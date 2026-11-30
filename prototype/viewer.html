@@ -36,7 +36,7 @@ h2{font-size:15px;margin:14px 0 6px}.small{font-size:12px;opacity:.7}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
-const $=i=>document.getElementById(i);
+const BUILD='202611302126';const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TCOL={normal:'#9a9a88',fire:'#e2622b',water:'#3f86d8',grass:'#4d9a37',elec:'#d8a90f',ice:'#5cc0d6',fighting:'#b8432f',poison:'#8d4cae',flying:'#7f95e0',psychic:'#e0548a',bug:'#8aa221',rock:'#a88a4a',ghost:'#5e5296',dragon:'#5a3fd0',dark:'#4a3a33'};
 const STATUSES=['未依頼','依頼中','届いた','差し替え待ち','完成','予備'];
@@ -46,7 +46,7 @@ const ALL=()=>BASE.map(merged);
 const bst=m=>m.b?(+m.b.hp||0)+(+m.b.atk||0)+(+m.b.def||0)+(+m.b.spd||0):null;
 const grp=m=>{if(!m.b)return null;if(/^\d+$/.test(m.code)&&+m.code>=86)return '伝説・幻';if(m.single)return '進化なし';return m.stage+'段目'+(m.final?'（最終）':'');};
 const tname=t=>TN[t]||t||'';const badge=t=>t?'<span class="badge" style="background:'+(TCOL[t]||'#888')+'">'+esc(tname(t))+'</span>':'';
-async function boot(){const [m,mv,ty]=await Promise.all(['data/monsters.json','data/moves.json','data/types.json'].map(u=>fetch(u).then(r=>r.json())));BASE=m.monsters;MOVES=mv;ty.types.forEach(t=>TN[t.id]=t.name);
+async function boot(){const [m,mv,ty]=await Promise.all(['data/monsters.json','data/moves.json','data/types.json'].map(u=>fetch(u+'?v='+BUILD,{cache:'no-cache'}).then(r=>r.json())));BASE=m.monsters;MOVES=mv;ty.types.forEach(t=>TN[t.id]=t.name);
 const ft=Object.keys(TN).map(t=>'<option value="'+t+'">'+esc(TN[t])+'</option>').join('');$('fType').insertAdjacentHTML('beforeend',ft);$('fType2').insertAdjacentHTML('beforeend',ft);$('fStat').insertAdjacentHTML('beforeend',STATUSES.map(s=>'<option>'+s+'</option>').join(''));
 renderList();select(BASE[0].code);renderTable();renderBal();$('sync').textContent='保存先に接続中…';connect();}
 async function connect(){let t=setTimeout(()=>{if(!db)$('sync').textContent='共有保存なし（この端末だけで表示）';},10000);try{const c=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!c){clearTimeout(t);$('sync').textContent='共有保存なし（サインインが必要）';return;}db=c;
@@ -137,7 +137,7 @@ function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;
 function showModel(){const m=merged(BASE.find(x=>x.code===sel));const keys=m.model?[m.model].concat((m.forms||[]).map(f=>m.model+'-'+f)):[];$('bForm').style.display=keys.length>1?'':'none';if(cur){scene.remove(cur);cur=null;}curKey=null;
 if(!keys.length){$('nomodel').style.display='flex';return;}$('nomodel').style.display='none';const key=keys[formIdx%keys.length];curKey=key;
 const go=()=>{if(curKey!==key)return;if(cur)scene.remove(cur);cur=glbMon(key);scene.add(cur);const sz=new THREE.Box3().setFromObject(cur).getSize(new THREE.Vector3());dist=Math.max(2.4,sz.y*2.4);};
-if(GLB[key])go();else{const ok=g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.scene.userData.anims=g.animations||[];GLB[key]=g.scene;go();};L.load('models/'+key+'.gltf.json',ok,undefined,()=>L.load('../assets/models/monsters/'+key+'.glb',ok,undefined,()=>{$('nomodel').textContent='モデルを読み込めませんでした';$('nomodel').style.display='flex';}));}}
+if(GLB[key])go();else{const ok=g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.scene.userData.anims=g.animations||[];GLB[key]=g.scene;go();};L.load('models/'+key+'.gltf.json?v='+BUILD,ok,undefined,()=>L.load('../assets/models/monsters/'+key+'.glb',ok,undefined,()=>{$('nomodel').textContent='モデルを読み込めませんでした';$('nomodel').style.display='flex';}));}}
 $('bSpin').onclick=()=>{spin=!spin;};$('bPain').onclick=()=>{if(cur)painFace(cur,1.2);};$('bForm').onclick=()=>{formIdx++;showModel();};
 let drag=null,pinch=null;const pts=new Map();const cv=R.domElement;cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(pts.size===1)drag=[e.clientX,e.clientY];});
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.min(8,Math.max(1.4,dist*pinch/d));pinch=d;return;}if(drag){yaw-=(e.clientX-drag[0])*0.01;pitch=Math.min(1.2,Math.max(-0.2,pitch+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];spin=false;}});
