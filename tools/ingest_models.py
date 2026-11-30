@@ -8,8 +8,10 @@ out=[]
 for f in sys.argv[1:]:
   b=open(f,'rb').read();cl,_=struct.unpack('<I4s',b[12:20]);j=json.loads(b[20:20+cl]);o=20+cl
   base=os.path.basename(f);base=base[base.index('-')+1:-4];no,rid=base.split('-',1)
-  fix=rid if rid in SPN else (difflib.get_close_matches(rid,SPN.keys(),1,0.7) or [rid])[0]
-  k=f'{no}-{fix}'
+  form=''
+  if '-' in rid:rid,form=rid.split('-',1)
+  fix=rid if rid in SPN else (difflib.get_close_matches(rid,SPN.keys(),1,0.6) or [rid])[0]
+  k=f'{no}-{fix}'+(f'-{form}' if form else '')
   mn=[9]*3;mx=[-9]*3;tri=[0]
   def walk(i,off):
     n=j['nodes'][i];t=n.get('translation',[0,0,0]);q=[off[x]+t[x] for x in range(3)]
@@ -34,7 +36,10 @@ for f in sys.argv[1:]:
 # viewer names + ids
 s=open(f'{V}/index.html').read()
 names=json.loads(re.search(r'const NAMES=(\{.*?\}),IDS=',s).group(1))
-for k,n,*_ in out:names[k]=n
+FORMS={'jashin':'邪神'}
+for k,n,*_ in out:
+  fm=k.split('-')[2] if k.count('-')>=2 else ''
+  names[k]=n+(f'（{FORMS.get(fm,fm)}）' if fm else '')
 ids=sorted(x[:-10] for x in os.listdir(f'{V}/models'))
 s=re.sub(r'const NAMES=\{.*?\},IDS=\[[^\]]*\];','const NAMES='+json.dumps(names,ensure_ascii=False)+',IDS='+json.dumps(ids)+';',s)
 open(f'{V}/index.html','w').write(s);shutil.copy(f'{V}/index.html',f'{R}/prototype/viewer.html')
