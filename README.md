@@ -6,6 +6,7 @@
 ## いまの中身
 - `prototype/index.html` … 試作版（オープニング〜1番道路・バトル・捕獲）。1ファイルで動く。
 - `docs/concept.md` … ゲームの方向性（決定事項）
+- `docs/new-monster-brief.md` … 追加モンスター51体のデザイン依頼（ChatGPT向け）
 - `docs/plan.md` … 開発の進め方
 - `assets/models/monsters/` … モンスターの3Dモデル（.glb、ずかん番号-名前）
 - `prototype/viewer.html` … モデルビューア（全モンスターを回して確認できる）
