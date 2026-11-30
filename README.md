@@ -9,7 +9,10 @@
 - `docs/new-monster-brief.md` … 追加モンスター51体のデザイン依頼（ChatGPT向け）
 - `docs/plan.md` … 開発の進め方
 - `assets/models/monsters/` … モンスターの3Dモデル（.glb、ずかん番号-名前）
-- `prototype/viewer.html` … モデルビューア（全モンスターを回して確認できる）
+- `prototype/viewer.html` … モンスター管理ツール（3Dモデル・ずかん・一覧表・バランス）
+- `data/monsters.json` … 151枠のモンスターデータ（前作95体＋新規51枠＋予備5）
+- `data/moves.json` … 技データ（前作から）
+- `docs/balance-check.md` … バランス検証の結果
 
 ## 遊び方（試作版）
 `prototype/index.html` をブラウザで開く（three.js をCDNから読み込むためネット接続が必要）。

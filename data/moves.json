@@ -1,0 +1,902 @@
+{
+"butsukaru": {
+"n": "ぶつかる",
+"t": "normal",
+"p": 35
+},
+"hinoiki": {
+"n": "ひのいき",
+"t": "fire",
+"p": 40
+},
+"mizushibuki": {
+"n": "みずしぶき",
+"t": "water",
+"p": 40
+},
+"happa": {
+"n": "はっぱとばし",
+"t": "grass",
+"p": 42
+},
+"kuchibashi": {
+"n": "くちばし",
+"t": "normal",
+"p": 38
+},
+"tsumuji": {
+"n": "つむじかぜ",
+"t": "normal",
+"p": 50
+},
+"ishinage": {
+"n": "いしなげ",
+"t": "rock",
+"p": 45
+},
+"biribiri": {
+"n": "ビリビリ",
+"t": "elec",
+"p": 40
+},
+"kamitsuku": {
+"n": "かみつく",
+"t": "normal",
+"p": 55
+},
+"zutsuki": {
+"n": "ずつき",
+"t": "normal",
+"p": 55
+},
+"suitoru": {
+"n": "すいとる",
+"t": "grass",
+"p": 35
+},
+"moeagaru": {
+"n": "もえあがる",
+"t": "fire",
+"p": 70
+},
+"oonami": {
+"n": "おおなみ",
+"t": "water",
+"p": 70
+},
+"hanafubuki": {
+"n": "はなふぶき",
+"t": "grass",
+"p": 70
+},
+"iwanadare": {
+"n": "いわなだれ",
+"t": "rock",
+"p": 60
+},
+"niramitsukeru": {
+"n": "にらみつける",
+"t": "normal",
+"p": 0
+},
+"subayai": {
+"n": "すばやいひっかき",
+"t": "normal",
+"p": 40
+},
+"honoonokiba": {
+"n": "ほむらのキバ",
+"t": "fire",
+"p": 65
+},
+"inazumakiba": {
+"n": "いなずまキバ",
+"t": "elec",
+"p": 65
+},
+"hinokomai": {
+"n": "ひのこまい",
+"t": "fire",
+"p": 20
+},
+"kagerou": {
+"n": "かげろう",
+"t": "fire",
+"p": 0
+},
+"kirisaku": {
+"n": "きりさく",
+"t": "normal",
+"p": 70
+},
+"kaenguruma": {
+"n": "ほのおぐるま",
+"t": "fire",
+"p": 90
+},
+"marukunaru": {
+"n": "まるくなる",
+"t": "water",
+"p": 0
+},
+"awanotate": {
+"n": "あわのたて",
+"t": "water",
+"p": 0
+},
+"aquatackle": {
+"n": "アクアタックル",
+"t": "water",
+"p": 65
+},
+"shizukudama": {
+"n": "しずくだま",
+"t": "water",
+"p": 25
+},
+"iyashi": {
+"n": "いやしのしずく",
+"t": "water",
+"p": 0
+},
+"uzumaki": {
+"n": "うずまき",
+"t": "water",
+"p": 50
+},
+"ishitsubute": {
+"n": "いしつぶて",
+"t": "rock",
+"p": 60
+},
+"honryu": {
+"n": "ほんりゅう",
+"t": "water",
+"p": 90
+},
+"amaikaori": {
+"n": "あまいかおり",
+"t": "grass",
+"p": 0
+},
+"shibirekafun": {
+"n": "しびれかふん",
+"t": "grass",
+"p": 0
+},
+"tsuruuchi": {
+"n": "つるうち",
+"t": "grass",
+"p": 65
+},
+"nemurikafun": {
+"n": "ねむりかふん",
+"t": "grass",
+"p": 0
+},
+"hinatabokko": {
+"n": "ひなたぼっこ",
+"t": "grass",
+"p": 0
+},
+"nekkokarame": {
+"n": "ねっこからめ",
+"t": "grass",
+"p": 0
+},
+"stoneseed": {
+"n": "ストーンシード",
+"t": "rock",
+"p": 60
+},
+"oosuitori": {
+"n": "おおすいとり",
+"t": "grass",
+"p": 75
+},
+"sunakake": {
+"n": "すなかけ",
+"t": "normal",
+"p": 0
+},
+"kazekiribane": {
+"n": "かぜきりばね",
+"t": "flying",
+"p": 60
+},
+"hayate": {
+"n": "はやてのつばさ",
+"t": "normal",
+"p": 40
+},
+"hitoyasumi": {
+"n": "ひとやすみ",
+"t": "flying",
+"p": 0
+},
+"tsutsuki": {
+"n": "つつきまくる",
+"t": "normal",
+"p": 18
+},
+"ishiotoshi": {
+"n": "いしおとし",
+"t": "rock",
+"p": 60
+},
+"kazeninoru": {
+"n": "かぜにのる",
+"t": "flying",
+"p": 0
+},
+"kyukoka": {
+"n": "きゅうこうか",
+"t": "flying",
+"p": 80
+},
+"kazenoyaiba": {
+"n": "かぜのやいば",
+"t": "flying",
+"p": 75
+},
+"niramioro": {
+"n": "にらみおろす",
+"t": "normal",
+"p": 0
+},
+"toppu": {
+"n": "とっぷう",
+"t": "flying",
+"p": 90
+},
+"hanefubuki": {
+"n": "はねふぶき",
+"t": "flying",
+"p": 25
+},
+"ootatsumaki": {
+"n": "おおたつまき",
+"t": "flying",
+"p": 100
+},
+"soranoou": {
+"n": "そらのおう",
+"t": "normal",
+"p": 120
+},
+"morinoibuki": {
+"n": "もりの いぶき",
+"t": "grass",
+"p": 120
+},
+"happagiri": {
+"n": "はっぱぎり",
+"t": "grass",
+"p": 55
+},
+"kyuketsu": {
+"n": "きゅうけつ",
+"t": "flying",
+"p": 45
+},
+"kowaikao": {
+"n": "こわいかお",
+"t": "normal",
+"p": 0
+},
+"ayashiikaze": {
+"n": "あやしいそよかぜ",
+"t": "flying",
+"p": 40
+},
+"katakunaru": {
+"n": "かたくなる",
+"t": "rock",
+"p": 0
+},
+"gorogoro": {
+"n": "ごろごろアタック",
+"t": "rock",
+"p": 30
+},
+"iwakudaki": {
+"n": "いわわり",
+"t": "rock",
+"p": 70
+},
+"jihibiki": {
+"n": "じひびき",
+"t": "normal",
+"p": 80
+},
+"gansekiyoroi": {
+"n": "がんせきのよろい",
+"t": "rock",
+"p": 0
+},
+"ooiwaotoshi": {
+"n": "おおいわおとし",
+"t": "rock",
+"p": 90
+},
+"gansekiho": {
+"n": "がんせきだん",
+"t": "rock",
+"p": 120
+},
+"daichi": {
+"n": "だいちのいかり",
+"t": "normal",
+"p": 100
+},
+"bakuretsugan": {
+"n": "ばくれつがん",
+"t": "rock",
+"p": 110
+},
+"shibiredenpa": {
+"n": "しびれでんぱ",
+"t": "elec",
+"p": 0
+},
+"denkiito": {
+"n": "でんきいと",
+"t": "elec",
+"p": 30
+},
+"biritackle": {
+"n": "ビリビリタックル",
+"t": "elec",
+"p": 70
+},
+"rinpun": {
+"n": "りんぷんスパーク",
+"t": "elec",
+"p": 75
+},
+"denkounohane": {
+"n": "でんこうのはね",
+"t": "elec",
+"p": 0
+},
+"kaminarinohane": {
+"n": "かみなりのはね",
+"t": "elec",
+"p": 90
+},
+"raimei": {
+"n": "らいめい",
+"t": "elec",
+"p": 110
+},
+"hasamu": {
+"n": "はさむ",
+"t": "normal",
+"p": 45
+},
+"kanibasami": {
+"n": "カニばさみ",
+"t": "water",
+"p": 75
+},
+"kitsunebi": {
+"n": "きつねび",
+"t": "fire",
+"p": 0
+},
+"homuranoyoroi": {
+"n": "ほむらのよろい",
+"t": "fire",
+"p": 0
+},
+"atsukaze": {
+"n": "あつかぜ",
+"t": "fire",
+"p": 95
+},
+"glenho": {
+"n": "グレンほう",
+"t": "fire",
+"p": 120
+},
+"homuranomai": {
+"n": "ほむらのまい",
+"t": "fire",
+"p": 0
+},
+"kirinotobari": {
+"n": "きりのとばり",
+"t": "water",
+"p": 0
+},
+"mizunohado": {
+"n": "みずのさざなみ",
+"t": "water",
+"p": 75
+},
+"shiomichi": {
+"n": "しおみち",
+"t": "water",
+"p": 0
+},
+"tsunami": {
+"n": "つなみ",
+"t": "water",
+"p": 100
+},
+"oouzushio": {
+"n": "おおうずしお",
+"t": "water",
+"p": 120
+},
+"shinkai": {
+"n": "しんかいのいのり",
+"t": "water",
+"p": 0
+},
+"kaorinoveil": {
+"n": "かおりのベール",
+"t": "grass",
+"p": 0
+},
+"sakurafubuki": {
+"n": "さくらふぶき",
+"t": "grass",
+"p": 90
+},
+"hananokanmuri": {
+"n": "はなのかんむり",
+"t": "grass",
+"p": 0
+},
+"nemurinouta": {
+"n": "ねむりのうた",
+"t": "grass",
+"p": 0
+},
+"daichinomegumi": {
+"n": "だいちのめぐみ",
+"t": "grass",
+"p": 110
+},
+"inochinohana": {
+"n": "いのちのはな",
+"t": "grass",
+"p": 0
+},
+"midoriissen": {
+"n": "みどりいっせん",
+"t": "grass",
+"p": 85
+},
+"kamae": {
+"n": "かまえ",
+"t": "normal",
+"p": 0
+},
+"senbagiri": {
+"n": "せんばぎり",
+"t": "grass",
+"p": 110
+},
+"kagenotsubasa": {
+"n": "かげのつばさ",
+"t": "ghost",
+"p": 70
+},
+"yaminohado": {
+"n": "やみのはどう",
+"t": "ghost",
+"p": 85
+},
+"maounotsume": {
+"n": "まおうのつめ",
+"t": "normal",
+"p": 100
+},
+"shinennohane": {
+"n": "しんえんのはね",
+"t": "flying",
+"p": 120
+},
+"kaigaragiri": {
+"n": "かいがらぎり",
+"t": "water",
+"p": 80
+},
+"yoroikudaki": {
+"n": "よろいくだき",
+"t": "normal",
+"p": 70
+},
+"kanihammer": {
+"n": "カニハンマー",
+"t": "water",
+"p": 100
+},
+"daiobasami": {
+"n": "だいおうばさみ",
+"t": "water",
+"p": 120
+},
+"nenriki": {
+"n": "ねんりき",
+"t": "psychic",
+"p": 50
+},
+"saiminjutsu": {
+"n": "さいみんじゅつ",
+"t": "psychic",
+"p": 0
+},
+"meisou": {
+"n": "めいそう",
+"t": "psychic",
+"p": 0
+},
+"barrier": {
+"n": "バリアー",
+"t": "psychic",
+"p": 0
+},
+"psybeam": {
+"n": "サイケビーム",
+"t": "psychic",
+"p": 65
+},
+"yumekui": {
+"n": "ゆめたべ",
+"t": "psychic",
+"p": 75
+},
+"tsukinohikari": {
+"n": "つきのひかり",
+"t": "psychic",
+"p": 0
+},
+"hoshifuri": {
+"n": "ほしふり",
+"t": "psychic",
+"p": 20
+},
+"psychokinesis": {
+"n": "サイコキネシス",
+"t": "psychic",
+"p": 90
+},
+"mugennoyume": {
+"n": "むげんのゆめ",
+"t": "psychic",
+"p": 100
+},
+"tomoshibi": {
+"n": "ともしび",
+"t": "fire",
+"p": 0
+},
+"yougantackle": {
+"n": "ようがんタックル",
+"t": "fire",
+"p": 80
+},
+"kazandan": {
+"n": "かざんだん",
+"t": "fire",
+"p": 95
+},
+"hisuinoibuki": {
+"n": "ひすいのいぶき",
+"t": "dragon",
+"p": 60
+},
+"urokonoyoroi": {
+"n": "うろこのよろい",
+"t": "dragon",
+"p": 0
+},
+"hisuireppa": {
+"n": "ひすいれっぱ",
+"t": "dragon",
+"p": 85
+},
+"morinokodou": {
+"n": "もりのこどう",
+"t": "grass",
+"p": 80
+},
+"hisuiounohoukou": {
+"n": "ひすいおうの ほうこう",
+"t": "dragon",
+"p": 130
+},
+"inferno": {
+"n": "インフェルノ",
+"t": "fire",
+"p": 110
+},
+"daikaishou": {
+"n": "だいかいしょう",
+"t": "water",
+"p": 110
+},
+"shinrinnoikari": {
+"n": "しんりんのいかり",
+"t": "grass",
+"p": 110
+},
+"daichiware": {
+"n": "だいちわれ",
+"t": "rock",
+"p": 110
+},
+"ikazuchi": {
+"n": "いかずち",
+"t": "elec",
+"p": 110
+},
+"tenkuuzan": {
+"n": "てんくうざん",
+"t": "flying",
+"p": 95
+},
+"psychoburst": {
+"n": "サイコバースト",
+"t": "psychic",
+"p": 110
+},
+"hisuinokakusei": {
+"n": "ひすいのかくせい",
+"t": "dragon",
+"p": 0
+},
+"horisusumu": {
+"n": "ほりすすむ",
+"t": "rock",
+"p": 65
+},
+"ishinoyari": {
+"n": "いしのやり",
+"t": "rock",
+"p": 85
+},
+"kiramekiishi": {
+"n": "きらめきいし",
+"t": "rock",
+"p": 70
+},
+"iwanoame": {
+"n": "いわのあめ",
+"t": "rock",
+"p": 22
+},
+"suishounokabe": {
+"n": "すいしょうのかべ",
+"t": "rock",
+"p": 0
+},
+"crystalray": {
+"n": "クリスタルレイ",
+"t": "rock",
+"p": 105
+},
+"chiteireppa": {
+"n": "ちていれっぱ",
+"t": "rock",
+"p": 100
+},
+"kodamagaeshi": {
+"n": "こだまがえし",
+"t": "normal",
+"p": 40
+},
+"hibikigoe": {
+"n": "ひびきごえ",
+"t": "normal",
+"p": 0
+},
+"oogoe": {
+"n": "おおごえ",
+"t": "normal",
+"p": 90
+},
+"ponpokoodori": {
+"n": "ぽんぽこおどり",
+"t": "normal",
+"p": 0
+},
+"dosukoi": {
+"n": "どすこい",
+"t": "normal",
+"p": 100
+},
+"nobirushita": {
+"n": "のびるした",
+"t": "normal",
+"p": 65
+},
+"gamanoabura": {
+"n": "がまのあぶら",
+"t": "normal",
+"p": 0
+},
+"datastream": {
+"n": "データストリーム",
+"t": "normal",
+"p": 90
+},
+"reboot": {
+"n": "リブート",
+"t": "normal",
+"p": 0
+},
+"holoslash": {
+"n": "ホロスラッシュ",
+"t": "normal",
+"p": 80
+},
+"pixelnova": {
+"n": "ピクセルノヴァ",
+"t": "normal",
+"p": 130
+},
+"hotarubi": {
+"n": "ほたるび",
+"t": "elec",
+"p": 60
+},
+"inazumanoya": {
+"n": "いなずまのや",
+"t": "elec",
+"p": 120
+},
+"kokenoshizuku": {
+"n": "こけのしずく",
+"t": "grass",
+"p": 0
+},
+"kokenadare": {
+"n": "こけなだれ",
+"t": "grass",
+"p": 95
+},
+"kagamiutsushi": {
+"n": "かがみうつし",
+"t": "psychic",
+"p": 0
+},
+"hikarinokagami": {
+"n": "ひかりのかがみ",
+"t": "psychic",
+"p": 85
+},
+"ryuujinnotsume": {
+"n": "りゅうじんのつめ",
+"t": "dragon",
+"p": 75
+},
+"ryuunokamae": {
+"n": "りゅうのかまえ",
+"t": "dragon",
+"p": 0
+},
+"zantetsu": {
+"n": "ざんてつ",
+"t": "dragon",
+"p": 95
+},
+"tenryuuzan": {
+"n": "てんりゅうざん",
+"t": "dragon",
+"p": 120
+},
+"kumokiri": {
+"n": "くもきり",
+"t": "flying",
+"p": 80
+},
+"tsunodokkou": {
+"n": "つのどっこう",
+"t": "dragon",
+"p": 85
+},
+"mizuchishibuki": {
+"n": "みずちしぶき",
+"t": "water",
+"p": 80
+},
+"ryuujinha": {
+"n": "りゅうじんは",
+"t": "dragon",
+"p": 100
+},
+"oounabara": {
+"n": "おおうなばら",
+"t": "water",
+"p": 120
+},
+"kokuenha": {
+"n": "こくえんは",
+"t": "dragon",
+"p": 120
+},
+"hiyaritouch": {
+"n": "ひやりタッチ",
+"t": "ghost",
+"p": 35
+},
+"mayoibi": {
+"n": "まよいび",
+"t": "ghost",
+"p": 45
+},
+"urameshiya": {
+"n": "うらめしや",
+"t": "ghost",
+"p": 0
+},
+"kagetsunagi": {
+"n": "かげつなぎ",
+"t": "ghost",
+"p": 60
+},
+"ayakashinote": {
+"n": "あやかしのて",
+"t": "ghost",
+"p": 75
+},
+"yominokaze": {
+"n": "よみのかぜ",
+"t": "ghost",
+"p": 90
+},
+"tamayura": {
+"n": "たまゆら",
+"t": "ghost",
+"p": 100
+},
+"hyakkiyakou": {
+"n": "ひゃっきやこう",
+"t": "ghost",
+"p": 120
+},
+"yamishio": {
+"n": "やみしお",
+"t": "ghost",
+"p": 50
+},
+"rekkaissen": {
+"n": "れっかいっせん",
+"t": "dragon",
+"p": 100
+},
+"shidenryuuga": {
+"n": "しでんりゅうが",
+"t": "dragon",
+"p": 95
+},
+"karyuuzan": {
+"n": "かりゅうざん",
+"t": "dragon",
+"p": 95
+},
+"genryuujin": {
+"n": "げんりゅうじん",
+"t": "dragon",
+"p": 95
+},
+"baikasenkou": {
+"n": "ばいかせんこう",
+"t": "elec",
+"p": 100
+},
+"shakunetsumai": {
+"n": "しゃくねつまい",
+"t": "fire",
+"p": 100
+},
+"geneishuriken": {
+"n": "げんえいしゅりけん",
+"t": "psychic",
+"p": 100
+}
+}

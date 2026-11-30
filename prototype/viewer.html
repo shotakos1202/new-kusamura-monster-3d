@@ -1,19 +1,104 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>くさむらモンスター3D モデルビューア</title>
-<style>html,body{margin:0;height:100%;background:#eef3ea;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#2a2a2a;overflow:hidden}
-#wrap{display:flex;flex-direction:column;height:100%}#view{flex:1;position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;left:12px;top:10px;pointer-events:none}#nm{font-size:22px;font-weight:700}#sub{font-size:12px;opacity:.7}
-#ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-button{font:inherit;border:1px solid #9bb08f;background:#fff;border-radius:10px;padding:7px 11px;font-size:14px;cursor:pointer}button.on{background:#4f8a3a;color:#fff;border-color:#4f8a3a}
-#list{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#fff;border-top:1px solid #d5ddcf;flex:none}#list button{flex:none;white-space:nowrap}
-#msg{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;opacity:.7}
-@media (min-aspect-ratio:1/1){#wrap{flex-direction:row-reverse}#list{flex-direction:column;overflow-y:auto;width:150px;border-top:none;border-right:1px solid #d5ddcf}}</style></head><body>
-<div id="wrap"><div id="view"><div id="hud"><div id="nm">読み込み中…</div><div id="sub"></div></div><div id="ctl"><button id="bSpin" class="on">自動回転</button><button id="bPain">痛がる</button><button id="bBack">後ろ</button></div><div id="msg">ドラッグで回転・ピンチ／ホイールで拡大</div></div><div id="list"></div></div>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>くさむらモンスター3D モンスター管理</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#eef3ea;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#24302a;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-bottom:1px solid #d5ddcf;flex:none;flex-wrap:wrap}
+header h1{font-size:15px;margin:0 6px 0 2px;white-space:nowrap}.tab{border:1px solid #9bb08f;background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}.tab.on{background:#4f8a3a;color:#fff;border-color:#4f8a3a}
+#sync{margin-left:auto;font-size:12px;opacity:.75}
+main{flex:1;min-height:0;position:relative}.pane{position:absolute;inset:0;display:none}.pane.on{display:flex}
+#pDex{flex-direction:row}#side{width:230px;flex:none;display:flex;flex-direction:column;border-right:1px solid #d5ddcf;background:#fff}
+.filters{padding:6px;display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #e3e8df}
+input,select,textarea{font-family:inherit;font-size:14px;border:1px solid #b9c7b1;border-radius:7px;padding:5px 7px;background:#fff;color:inherit;width:100%}
+.frow{display:flex;gap:5px}#list{overflow-y:auto;flex:1}
+.li{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #eef1ec;cursor:pointer;font-size:14px}.li.on{background:#e3f0da}.li .no{font-size:11px;opacity:.6;width:30px}.li .nm{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+#detail{flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto}
+#view{height:46%;min-height:220px;position:relative;flex:none;background:#eef3ea}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#vctl{position:absolute;right:8px;top:8px;display:flex;gap:5px}#vctl button,.btn{font-family:inherit;border:1px solid #9bb08f;background:#fff;border-radius:9px;padding:5px 10px;font-size:13px;cursor:pointer}
+#nomodel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:14px;opacity:.6}
+#form{padding:10px 12px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 10px}
+.f label{display:block;font-size:11px;opacity:.65;margin-bottom:2px}.wide{grid-column:1/-1}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:9px;color:#fff;margin-right:4px}
+.bar{height:8px;background:#e3e8df;border-radius:4px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;border-bottom:1px solid #e3e8df;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#f5f8f2;cursor:pointer;font-weight:600}tr.r:hover{background:#f0f6ea;cursor:pointer}
+#pTable,#pBal{flex-direction:column;overflow:auto;background:#fff}.wrap{padding:10px 12px}
+h2{font-size:15px;margin:14px 0 6px}.small{font-size:12px;opacity:.7}
+.warn{color:#b0451e}.ok{color:#2f7a34}
+@media (max-width:700px){#pDex{flex-direction:column}#side{width:auto;height:38%;border-right:none;border-bottom:1px solid #d5ddcf}#view{height:260px}}
+</style></head><body>
+<div id="app"><header><h1>くさモン3D 管理</h1><button class="tab on" data-p="pDex">ずかん</button><button class="tab" data-p="pTable">一覧表</button><button class="tab" data-p="pBal">バランス</button><span id="sync">読み込み中…</span></header>
+<main>
+<section class="pane on" id="pDex"><div id="side"><div class="filters"><input id="q" placeholder="名前・番号で検索"><div class="frow"><select id="fType"><option value="">全タイプ</option></select><select id="fStat"><option value="">全状態</option></select></div></div><div id="list"></div></div>
+<div id="detail"><div id="view"><div id="nomodel">モデルはまだありません</div><div id="vctl"><button id="bSpin">自動回転</button><button id="bPain">痛がる</button><button id="bForm" style="display:none">形態</button></div></div><div id="form"></div></div></section>
+<section class="pane" id="pTable"><div class="wrap"><div class="frow" style="max-width:520px;margin-bottom:8px"><input id="q2" placeholder="検索"><select id="fType2"><option value="">全タイプ</option></select></div><div id="tbl"></div></div></section>
+<section class="pane" id="pBal"><div class="wrap" id="bal"></div></section>
+</main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
-const NAMES={"001-hinokon": "ヒノコン", "002-homurakon": "ホムラコン", "004-mizutama": "ミズタマ", "005-namitama": "ナミタマ", "006-uzushion": "ウズシオン", "007-happaru": "ハッパル", "008-tsubomiru": "ツボミル", "009-hanamiru": "ハナミル", "010-piyotto": "ピヨット", "011-tsubametto": "ツバメット", "012-kazekirio": "カゼキリオー", "013-koroishi": "コロイシ", "014-goroiwa": "ゴロイワ", "015-gansekidon": "ガンセキドン", "016-denmushi": "デンムシ", "017-raidenga": "ライデンガ", "019-kamasamurai": "カマサムライ", "020-kagebasa": "カゲバサ", "021-yamibasa": "ヤミバサ", "022-maobasa": "マオバサ", "023-rakkoro": "ラッコロ", "025-hasagani": "ハサガニ", "047-tsuraran": "ツララン", "048-tsuraragi": "ツララギ", "040-hidane": "ヒダネ", "026-yoroigani": "ヨロイガニ", "027-daiogani": "ダイオウガニ", "028-yadoiwa": "ヤドイワ", "029-umidory": "ウミドリー", "030-puraguru": "プラグル", "031-hononyan": "ホノニャン", "032-hyouen": "ヒョウエン", "033-yumemi": "ユメミ", "034-bakumu": "バクーム", "035-powan": "ポワン", "036-lunapowan": "ルナポワン", "037-fuwakura": "フワクラ", "038-namigame": "ナミガメ", "039-tobiuon": "トビウオン", "043-magumajiro": "マグマジロ", "044-kazandori": "カザンドリ", "045-iwamogu": "イワモグ", "046-ganmogura": "ガンモグラ", "049-kirakoro": "キラコロ", "050-kiraseki": "キラセキ", "041-kagaribi": "カガリビ", "042-koromagu": "コロマグ", "054-miminaga": "ミミナガ", "055-hibikimimi": "ヒビキミミ", "051-suishouou": "スイショウオー", "052-ishigaeru": "イシガエル", "053-gamaiwa": "ガマイワ", "065-zantetsuryu": "ザンテツリュウ", "066-mizuchi": "ミズチノガミ", "067-hanetokage": "ハネトカゲ", "068-soutenryuu": "ソウテンリュウ", "069-tsunoryuu": "ツノリュウ", "070-ootsunoryuu": "オオツノリュウ", "071-hariden": "ハリデン", "072-raiharion": "ライハリオン", "073-yurari": "ユラリ", "074-yurameki": "ユラメキ", "075-kodamame": "コダマメ", "056-mofutanu": "モフタヌ", "057-tanuoyabun": "タヌオヤブン", "058-hotaden": "ホタデン", "059-inabikari": "イナビカリ", "060-kokedama": "コケダマ", "061-kokenonushi": "コケノヌシ", "062-kagamiko": "カガミコ", "063-makyou": "マキョウ", "064-tsurugidora": "ツルギドラ", "018-kamaleaf": "カマリーフ", "003-glencon": "グレンコン", "024-rakkoole": "ラッコール", "085-umibouzu": "ウミボウズ", "076-ookodama": "オオコダマ", "077-goroneko": "ゴロネコ", "078-hakutaku": "ハクタク", "079-fukuroujii": "フクロウジイ", "080-kazamidori": "カザミドリ", "081-chouchinko": "チョウチンコ", "082-oochouchin": "オオチョウチン", "083-katashiro": "カタシロ", "084-kamikakushi": "カミカクシ", "086-koume": "コウメ", "087-kotarou": "コタロー", "088-sasuke": "サスケ", "095-sazanami": "さざなみ", "089-hisuiko": "ヒスイコ", "090-hisuiryu": "ヒスイリュウ", "091-hisuijin": "ヒスイジン", "092-shounon": "ショウノーン", "094-minezou": "ミネゾーウ", "093-uppy": "ウッピー", "094-minezou-jashin": "ミネゾーウ（邪神）"},IDS=["001-hinokon", "002-homurakon", "003-glencon", "004-mizutama", "005-namitama", "006-uzushion", "007-happaru", "008-tsubomiru", "009-hanamiru", "010-piyotto", "011-tsubametto", "012-kazekirio", "013-koroishi", "014-goroiwa", "015-gansekidon", "016-denmushi", "017-raidenga", "018-kamaleaf", "019-kamasamurai", "020-kagebasa", "021-yamibasa", "022-maobasa", "023-rakkoro", "024-rakkoole", "025-hasagani", "026-yoroigani", "027-daiogani", "028-yadoiwa", "029-umidory", "030-puraguru", "031-hononyan", "032-hyouen", "033-yumemi", "034-bakumu", "035-powan", "036-lunapowan", "037-fuwakura", "038-namigame", "039-tobiuon", "040-hidane", "041-kagaribi", "042-koromagu", "043-magumajiro", "044-kazandori", "045-iwamogu", "046-ganmogura", "047-tsuraran", "048-tsuraragi", "049-kirakoro", "050-kiraseki", "051-suishouou", "052-ishigaeru", "053-gamaiwa", "054-miminaga", "055-hibikimimi", "056-mofutanu", "057-tanuoyabun", "058-hotaden", "059-inabikari", "060-kokedama", "061-kokenonushi", "062-kagamiko", "063-makyou", "064-tsurugidora", "065-zantetsuryu", "066-mizuchi", "067-hanetokage", "068-soutenryuu", "069-tsunoryuu", "070-ootsunoryuu", "071-hariden", "072-raiharion", "073-yurari", "074-yurameki", "075-kodamame", "076-ookodama", "077-goroneko", "078-hakutaku", "079-fukuroujii", "080-kazamidori", "081-chouchinko", "082-oochouchin", "083-katashiro", "084-kamikakushi", "085-umibouzu", "086-koume", "087-kotarou", "088-sasuke", "089-hisuiko", "090-hisuiryu", "091-hisuijin", "092-shounon", "093-uppy", "094-minezou", "094-minezou-jashin", "095-sazanami"];
-const $=i=>document.getElementById(i);const view=$('view');
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;view.prepend(R.domElement);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TCOL={normal:'#9a9a88',fire:'#e2622b',water:'#3f86d8',grass:'#4d9a37',elec:'#d8a90f',ice:'#5cc0d6',fighting:'#b8432f',poison:'#8d4cae',flying:'#7f95e0',psychic:'#e0548a',bug:'#8aa221',rock:'#a88a4a',ghost:'#5e5296',dragon:'#5a3fd0',dark:'#4a3a33'};
+const STATUSES=['未依頼','依頼中','届いた','差し替え待ち','完成','予備'];
+let BASE=[],MOVES={},TN={},EDITS={},db=null,sel=null,sortK='code',sortD=1;
+const merged=m=>{const e=EDITS[m.code];if(!e)return m;const o=JSON.parse(JSON.stringify(m));for(const k in e){if(k==='_t')continue;o[k]=e[k];}return o;};
+const ALL=()=>BASE.map(merged);
+const bst=m=>m.b?(+m.b.hp||0)+(+m.b.atk||0)+(+m.b.def||0)+(+m.b.spd||0):null;
+const grp=m=>{if(!m.b)return null;if(/^\d+$/.test(m.code)&&+m.code>=86)return '伝説・幻';if(m.single)return '進化なし';return m.stage+'段目'+(m.final?'（最終）':'');};
+const tname=t=>TN[t]||t||'';const badge=t=>t?'<span class="badge" style="background:'+(TCOL[t]||'#888')+'">'+esc(tname(t))+'</span>':'';
+async function boot(){const [m,mv,ty]=await Promise.all(['data/monsters.json','data/moves.json','data/types.json'].map(u=>fetch(u).then(r=>r.json())));BASE=m.monsters;MOVES=mv;ty.types.forEach(t=>TN[t.id]=t.name);
+const ft=Object.keys(TN).map(t=>'<option value="'+t+'">'+esc(TN[t])+'</option>').join('');$('fType').insertAdjacentHTML('beforeend',ft);$('fType2').insertAdjacentHTML('beforeend',ft);$('fStat').insertAdjacentHTML('beforeend',STATUSES.map(s=>'<option>'+s+'</option>').join(''));
+renderList();select(BASE[0].code);renderTable();renderBal();$('sync').textContent='保存先に接続中…';connect();}
+async function connect(){let t=setTimeout(()=>{if(!db)$('sync').textContent='共有保存なし（この端末だけで表示）';},10000);try{const c=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!c){clearTimeout(t);$('sync').textContent='共有保存なし（サインインが必要）';return;}db=c;
+c.collection('edits').onSnapshot(snap=>{clearTimeout(t);EDITS={};(snap.docs||snap).forEach(d=>{const v=d.data?d.data():d;EDITS[d.id]=v;});$('sync').textContent='共有保存：接続済み（編集 '+Object.keys(EDITS).length+'件）';renderList();renderTable();renderBal();if(sel&&!editing)renderForm();},e=>{clearTimeout(t);$('sync').textContent='共有保存に接続できません';});}catch(e){clearTimeout(t);$('sync').textContent='共有保存に接続できません';}}
+let editing=false,saveT={},pending={};
+function setField(code,k,v){const base=BASE.find(m=>m.code===code);const cur=merged(base);pending[code]=pending[code]||{};
+if(k.startsWith('b.')){const b=Object.assign({hp:0,atk:0,def:0,spd:0},cur.b||{},(pending[code].b)||{});b[k.slice(2)]=v===''?0:+v;pending[code].b=b;}else if(k.startsWith('evo.')){const e=Object.assign({},cur.evo||{},(pending[code].evo)||{});e[k.slice(4)]=k==='evo.lv'?(v===''?null:+v):v||null;pending[code].evo=(e.to||e.lv)?e:null;}else pending[code][k]=v===''?null:v;
+EDITS[code]=Object.assign({},EDITS[code]||{},pending[code]);clearTimeout(saveT[code]);$('sync').textContent='保存待ち…';saveT[code]=setTimeout(()=>flush(code),700);renderList();renderTable();renderBal();updStatsView();}
+async function flush(code){const p=pending[code];if(!p)return;delete pending[code];if(!db){$('sync').textContent='共有保存なし：この編集は保存されません';return;}try{await db.collection('edits').doc(code).set(Object.assign({},EDITS[code],{_t:Date.now()}));$('sync').textContent='保存しました';}catch(e){$('sync').textContent='保存に失敗しました（権限を確認）';}}
+function filt(list,q,ft,fs){q=(q||'').trim();return list.filter(m=>(!q||(m.name||'').includes(q)||m.code.includes(q)||(m.line||'').includes(q))&&(!ft||m.type===ft||m.type2===ft)&&(!fs||m.status===fs));}
+function renderList(){const l=filt(ALL(),$('q').value,$('fType').value,$('fStat').value);$('list').innerHTML=l.map(m=>'<div class="li'+(m.code===sel?' on':'')+'" data-c="'+m.code+'"><span class="no">'+m.code+'</span><span class="dot" style="background:'+(TCOL[m.type]||'#ccc')+'"></span>'+(m.type2?'<span class="dot" style="background:'+TCOL[m.type2]+'"></span>':'')+'<span class="nm">'+esc(m.name)+'</span><span class="small">'+(m.model?'●':'○')+'</span></div>').join('');}
+$('list').onclick=e=>{const d=e.target.closest('.li');if(d)select(d.dataset.c);};['q','fType','fStat'].forEach(i=>$(i).oninput=renderList);
+function select(code){sel=code;formIdx=0;renderList();renderForm();showModel();}
+function opts(arr,v,blank){return (blank?'<option value=""></option>':'')+arr.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');}
+function renderForm(){const m=merged(BASE.find(x=>x.code===sel));const T=Object.keys(TN).map(t=>[t,TN[t]]);const all=ALL();
+const evoT=all.filter(x=>x.code!==m.code).map(x=>[x.id||x.code,x.code+' '+x.name]);const mv=id=>MOVES[id]?esc(MOVES[id].n)+' <span class="small">'+esc(tname(MOVES[id].t))+(MOVES[id].p?' 威力'+MOVES[id].p:'')+'</span>':esc(id);
+const learn=Object.entries(m.learn||{}).sort((a,b)=>a[0]-b[0]).map(([lv,id])=>'Lv'+lv+' '+mv(id)).join('<br>')||'—';const hab=Object.entries(m.habitat||{}).map(([a,[l1,l2]])=>esc(a)+'（Lv'+l1+(l2!==l1?'〜'+l2:'')+'）').join('、')||'—';
+const f=(lab,html,cls)=>'<div class="f '+(cls||'')+'"><label>'+lab+'</label>'+html+'</div>';const inp=(k,v,type)=>'<input data-k="'+k+'" value="'+esc(v==null?'':v)+'"'+(type?' type="'+type+'" inputmode="numeric"':'')+'>';
+$('form').innerHTML=f('No. ／ 出典','<div style="padding:6px 0">'+esc(m.code)+'　'+esc(m.origin||'')+(m.line?'　'+esc(m.line):'')+'</div>')+f('名前',inp('name',m.name))+f('タイプ1','<select data-k="type">'+opts(T,m.type,true)+'</select>')+f('タイプ2','<select data-k="type2">'+opts(T,m.type2,true)+'</select>')+
+['hp','atk','def','spd'].map((s,i)=>f(['HP','攻撃','防御','素早さ'][i],inp('b.'+s,m.b?m.b[s]:'','number'))).join('')+
+f('能力の合計','<div id="bstv" style="padding:4px 0"></div>','wide')+f('進化レベル',inp('evo.lv',m.evo?m.evo.lv:'','number'))+f('進化先','<select data-k="evo.to">'+opts(evoT,m.evo?m.evo.to:'',true)+'</select>')+f('段階',inp('stage',m.stage,'number'))+
+f('モデルの状態','<select data-k="status">'+opts(STATUSES.map(s=>[s,s]),m.status)+'</select>')+f('捕まえやすさ',inp('cr',m.cr,'number'))+f('ずかんの説明','<textarea data-k="desc" rows="2">'+esc(m.desc)+'</textarea>','wide')+
+f('出現場所（前作）','<div class="small" style="padding:4px 0">'+hab+'</div>','wide')+f('最初の技','<div style="padding:4px 0">'+((m.moves||[]).map(mv).join('、')||'—')+'</div>','wide')+f('覚える技','<div style="padding:4px 0;line-height:1.7">'+learn+'</div>','wide')+f('メモ','<textarea data-k="note" rows="2">'+esc(m.note)+'</textarea>','wide');
+updStatsView();}
+$('form').addEventListener('focusin',()=>editing=true);$('form').addEventListener('focusout',()=>editing=false);
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setField(sel,k,e.target.value);if(k==='name')renderList();});
+function stageAvg(g){const l=ALL().filter(x=>grp(x)===g&&x.b);return l.length?l.reduce((a,x)=>a+bst(x),0)/l.length:null;}
+function updStatsView(){const el=$('bstv');if(!el)return;const m=merged(BASE.find(x=>x.code===sel));if(!m.b){el.innerHTML='<span class="small">能力値が未入力です</span>';return;}const b=bst(m),g=grp(m),av=stageAvg(g);const d=av?b-av:0;
+el.innerHTML='<b>'+b+'</b>　<span class="small">'+esc(g)+'の平均 '+(av?Math.round(av):'—')+'（'+(d>=0?'+':'')+Math.round(d)+'）</span>'+['hp','atk','def','spd'].map((s,i)=>'<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:44px">'+['HP','攻撃','防御','素早さ'][i]+'</span><div class="bar" style="flex:1"><i style="width:'+Math.min(100,(+m.b[s]||0)/1.5)+'%;background:'+(TCOL[m.type]||'#6a6')+'"></i></div><span style="width:28px;text-align:right">'+(+m.b[s]||0)+'</span></div>').join('');}
+function renderTable(){const cols=[['code','No.'],['name','名前'],['type','タイプ'],['hp','HP'],['atk','攻撃'],['def','防御'],['spd','素早さ'],['bst','合計'],['grp','分類'],['status','モデル']];
+let l=filt(ALL(),$('q2').value,$('fType2').value,'');const val=(m,k)=>k==='bst'?bst(m):k==='grp'?grp(m):['hp','atk','def','spd'].includes(k)?(m.b?+m.b[k]:null):m[k];
+l.sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortD;});
+$('tbl').innerHTML='<table><tr>'+cols.map(([k,n])=>'<th data-k="'+k+'">'+n+(sortK===k?(sortD>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>'+l.map(m=>'<tr class="r" data-c="'+m.code+'"><td>'+m.code+'</td><td>'+esc(m.name)+'</td><td>'+badge(m.type)+badge(m.type2)+'</td>'+['hp','atk','def','spd'].map(s=>'<td>'+(m.b?+m.b[s]:'')+'</td>').join('')+'<td><b>'+(bst(m)||'')+'</b></td><td>'+esc(grp(m)||'')+'</td><td>'+esc(m.status)+'</td></tr>').join('')+'</table>';}
+$('tbl').onclick=e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;renderTable();return;}const r=e.target.closest('tr.r');if(r){tab('pDex');select(r.dataset.c);}};['q2','fType2'].forEach(i=>$(i).oninput=renderTable);
+function renderBal(){const all=ALL(),M=all.filter(m=>m.b);const G={};M.forEach(m=>(G[grp(m)]=G[grp(m)]||[]).push(m));const order=['1段目','2段目','2段目（最終）','3段目（最終）','進化なし','伝説・幻'];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const u=mean(a);return Math.sqrt(mean(a.map(x=>(x-u)**2)));};
+let h='<h2>分類ごとの能力合計</h2><table><tr><th>分類</th><th>数</th><th>平均</th><th>最小</th><th>最大</th><th style="width:40%"></th></tr>';const mx=Math.max(...M.map(bst));
+order.filter(g=>G[g]).forEach(g=>{const b=G[g].map(bst),u=mean(b);h+='<tr><td>'+g+'</td><td>'+b.length+'</td><td><b>'+Math.round(u)+'</b></td><td>'+Math.min(...b)+'</td><td>'+Math.max(...b)+'</td><td><div class="bar"><i style="width:'+(u/mx*100)+'%;background:#4f8a3a"></i></div></td></tr>';});h+='</table>';
+h+='<h2>同じ分類の中で突出している子</h2><p class="small">分類の平均から大きく外れている（標準偏差1.6倍以上）モンスターです。終盤に出る子など、意図的なら問題ありません。</p><table><tr><th>No.</th><th>名前</th><th>分類</th><th>合計</th><th>分類平均</th><th>差</th></tr>';
+let outs=[];order.forEach(g=>{const l=G[g];if(!l||l.length<3)return;const b=l.map(bst),u=mean(b),s=sd(b);l.forEach(m=>{if(s&&Math.abs(bst(m)-u)/s>1.6)outs.push([m,g,u]);});});
+h+=outs.map(([m,g,u])=>{const d=bst(m)-u;return '<tr class="r" data-c="'+m.code+'"><td>'+m.code+'</td><td>'+esc(m.name)+'</td><td>'+g+'</td><td>'+bst(m)+'</td><td>'+Math.round(u)+'</td><td class="'+(d>0?'warn':'')+'">'+(d>0?'+':'')+Math.round(d)+'</td></tr>';}).join('')+'</table>';
+const by={};M.forEach(m=>{if(m.id)by[m.id]=m;});const ev=M.filter(m=>m.evo&&by[m.evo.to]).map(m=>[m,by[m.evo.to],bst(by[m.evo.to])/bst(m)]).sort((a,b)=>a[2]-b[2]);
+h+='<h2>進化したときの伸び</h2><p class="small">進化前→進化後の能力合計の倍率。低いと進化のうれしさが小さく、高いと急に強くなります。</p><table><tr><th>進化前</th><th>進化後</th><th>Lv</th><th>倍率</th></tr>'+ev.filter((x,i)=>i<5||i>=ev.length-5).map(([a,b,r])=>'<tr><td>'+esc(a.name)+'（'+bst(a)+'）</td><td>'+esc(b.name)+'（'+bst(b)+'）</td><td>'+(a.evo.lv||'')+'</td><td class="'+(r<1.2||r>1.45?'warn':'')+'">×'+r.toFixed(2)+'</td></tr>').join('')+'</table>';
+const tc={};all.forEach(m=>[m.type,m.type2].forEach(t=>{if(!t)return;tc[t]=tc[t]||{n:0,s:0,k:0};tc[t].n++;if(m.b){tc[t].s+=bst(m);tc[t].k++;}}));
+h+='<h2>タイプ別の数と平均（予定の新モンスターを含む）</h2><table><tr><th>タイプ</th><th>数</th><th>能力合計の平均</th></tr>'+Object.keys(TN).map(t=>{const c=tc[t]||{n:0,k:0};return '<tr><td>'+badge(t)+'</td><td>'+c.n+'</td><td>'+(c.k?Math.round(c.s/c.k):'—')+'</td></tr>';}).join('')+'</table>';
+const sp=[...M].sort((a,b)=>b.b.spd-a.b.spd).slice(0,8);h+='<h2>素早さ上位</h2><table><tr><th>名前</th><th>素早さ</th><th>分類</th></tr>'+sp.map(m=>'<tr class="r" data-c="'+m.code+'"><td>'+esc(m.name)+'</td><td>'+m.b.spd+'</td><td>'+grp(m)+'</td></tr>').join('')+'</table>';
+const st={};all.forEach(m=>st[m.status]=(st[m.status]||0)+1);h+='<h2>モデルの進み具合</h2><p>'+STATUSES.map(s=>s+' '+(st[s]||0)).join('　')+'</p>';$('bal').innerHTML=h;}
+$('bal').onclick=e=>{const r=e.target.closest('tr.r');if(r){tab('pDex');select(r.dataset.c);}};
+function tab(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));if(p==='pDex')resize();}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.p));
+/* ---- 3D ---- */
+const view=$('view');const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;view.prepend(R.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xeef3ea);const cam=new THREE.PerspectiveCamera(35,1,0.05,100);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8aa070,0.75));const sun=new THREE.DirectionalLight(0xfff2dd,1.1);sun.position.set(2.5,4,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});scene.add(sun);
 const gnd=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshStandardMaterial({color:0xcfe0c2,roughness:1}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
@@ -46,19 +131,18 @@ if(!m.userData.painOv){const mat=M(0x1a1410),ov=[];set.forEach(e=>{const g=new T
 const r=set.reduce((a,e)=>e.c.x>a.c.x?e:a,set[0]);const sw=mk(SP(0.05,8,6),M(0x9ad8ff,{transparent:true,opacity:0.85,flatShading:false,roughness:0.1}),r.c.x+r.s*1.6,r.c.y+r.s*1.4,r.c.z,r.o.parent,false);sw.scale.set(0.8,1.25,0.8);ov.push(sw);m.userData.painOv=ov;}
 const on=v=>{set.forEach(e=>{e.o.visible=!v;(e.hl||[]).forEach(h=>h.visible=!v);});m.userData.painOv.forEach(o=>o.visible=v);};on(true);m.userData.painT=setTimeout(()=>{on(false);m.userData.painT=null;},(dur||0.7)*1000);}
 
-let cur=null,curId=null,yaw=0.5,pitch=0.25,dist=3.4,spin=true;const L=new THREE.GLTFLoader();
-function resize(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}addEventListener('resize',resize);
-function show(id){document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$('nm').textContent=NAMES[id]||id;$('sub').textContent='No.'+id.slice(0,3)+'　読み込み中…';
-const go=()=>{if(cur)scene.remove(cur);cur=glbMon(id);scene.add(cur);curId=id;let tri=0,parts=[];cur.traverse(o=>{if(o.isMesh)tri+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;});const box=new THREE.Box3().setFromObject(cur);const sz=box.getSize(new THREE.Vector3());
-$('sub').textContent='No.'+id.slice(0,3)+'　高さ '+sz.y.toFixed(2)+'　ポリゴン '+Math.round(tri)+'　部位 '+cur.userData.P.parts.map(p=>p.o.name).join(' / ');dist=Math.max(2.6,sz.y*2.5);};
-if(GLB[id])go();else{const ok=g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.scene.userData.anims=g.animations||[];GLB[id]=g.scene;go();};L.load('models/'+id+'.gltf.json',ok,undefined,()=>L.load('../assets/models/monsters/'+id+'.glb',ok,undefined,()=>{$('sub').textContent='読み込みに失敗しました';}));}}
-IDS.forEach(id=>{const b=document.createElement('button');b.dataset.id=id;b.textContent=id.slice(0,3)+' '+(NAMES[id]||id);b.onclick=()=>show(id);$('list').appendChild(b);});
-$('bSpin').onclick=()=>{spin=!spin;$('bSpin').classList.toggle('on',spin);};$('bPain').onclick=()=>{if(cur)painFace(cur,1.2);};$('bBack').onclick=()=>{yaw=Math.PI;spin=false;$('bSpin').classList.remove('on');};
-let drag=null,pinch=null;const pts=new Map();R.domElement.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);R.domElement.setPointerCapture(e.pointerId);if(pts.size===1)drag=[e.clientX,e.clientY];});
-R.domElement.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.min(8,Math.max(1.4,dist*pinch/d));pinch=d;return;}if(drag){yaw-=(e.clientX-drag[0])*0.01;pitch=Math.min(1.2,Math.max(-0.2,pitch+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];spin=false;$('bSpin').classList.remove('on');}});
-const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null;};R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',up);
-R.domElement.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(8,Math.max(1.4,dist*(1+Math.sign(e.deltaY)*0.1)));},{passive:false});
-const clock=new THREE.Clock();function loop(){const dt=clock.getDelta(),t=clock.elapsedTime;if(spin)yaw+=dt*0.5;if(cur){const P=cur.userData.P;if(P&&P.glb)glbIdle(P,t,0);}
-const ty=0.55;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(0,ty,0);R.render(scene,cam);requestAnimationFrame(loop);}
-resize();show(IDS[0]);loop();
+
+let cur=null,curKey=null,yaw=0.5,pitch=0.25,dist=3.2,spin=true,formIdx=0;const L=new THREE.GLTFLoader();
+function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}addEventListener('resize',resize);
+function showModel(){const m=merged(BASE.find(x=>x.code===sel));const keys=m.model?[m.model].concat((m.forms||[]).map(f=>m.model+'-'+f)):[];$('bForm').style.display=keys.length>1?'':'none';if(cur){scene.remove(cur);cur=null;}curKey=null;
+if(!keys.length){$('nomodel').style.display='flex';return;}$('nomodel').style.display='none';const key=keys[formIdx%keys.length];curKey=key;
+const go=()=>{if(curKey!==key)return;if(cur)scene.remove(cur);cur=glbMon(key);scene.add(cur);const sz=new THREE.Box3().setFromObject(cur).getSize(new THREE.Vector3());dist=Math.max(2.4,sz.y*2.4);};
+if(GLB[key])go();else{const ok=g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.scene.userData.anims=g.animations||[];GLB[key]=g.scene;go();};L.load('models/'+key+'.gltf.json',ok,undefined,()=>L.load('../assets/models/monsters/'+key+'.glb',ok,undefined,()=>{$('nomodel').textContent='モデルを読み込めませんでした';$('nomodel').style.display='flex';}));}}
+$('bSpin').onclick=()=>{spin=!spin;};$('bPain').onclick=()=>{if(cur)painFace(cur,1.2);};$('bForm').onclick=()=>{formIdx++;showModel();};
+let drag=null,pinch=null;const pts=new Map();const cv=R.domElement;cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(pts.size===1)drag=[e.clientX,e.clientY];});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.min(8,Math.max(1.4,dist*pinch/d));pinch=d;return;}if(drag){yaw-=(e.clientX-drag[0])*0.01;pitch=Math.min(1.2,Math.max(-0.2,pitch+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];spin=false;}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(8,Math.max(1.4,dist*(1+Math.sign(e.deltaY)*0.1)));},{passive:false});
+const clock=new THREE.Clock();function loop(){const dt=clock.getDelta(),t=clock.elapsedTime;if(spin)yaw+=dt*0.5;if(cur&&cur.userData.P&&cur.userData.P.glb)glbIdle(cur.userData.P,t,0);
+const ty=0.55;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(0,ty,0);if(document.querySelector('#pDex.on'))R.render(scene,cam);requestAnimationFrame(loop);}
+resize();loop();boot().catch(e=>{$('sync').textContent='データを読み込めませんでした';console.error(e);});
 </script></body></html>

@@ -1,0 +1,6376 @@
+{
+ "version": 1,
+ "monsters": [
+  {
+   "code": "001",
+   "id": "hinokon",
+   "name": "ヒノコン",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 39,
+    "atk": 54,
+    "def": 43,
+    "spd": 65
+   },
+   "exp": 64,
+   "cr": 0.35,
+   "evo": {
+    "lv": 15,
+    "to": "homurakon"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "hinoiki"
+   ],
+   "learn": {
+    "4": "niramitsukeru",
+    "8": "kamitsuku",
+    "11": "moeagaru",
+    "13": "subayai"
+   },
+   "desc": "しっぽの ほのおが じまんの こぎつね",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     10,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     14
+    ]
+   },
+   "model": "001-hinokon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "002",
+   "id": "homurakon",
+   "name": "ホムラコン",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 52,
+    "atk": 70,
+    "def": 55,
+    "spd": 82
+   },
+   "exp": 142,
+   "cr": 0.2,
+   "evo": {
+    "lv": 30,
+    "to": "glencon"
+   },
+   "from": "hinokon",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "hinoiki"
+   ],
+   "learn": {
+    "4": "niramitsukeru",
+    "8": "kamitsuku",
+    "11": "moeagaru",
+    "13": "subayai",
+    "15": "honoonokiba",
+    "17": "inazumakiba",
+    "19": "hinokomai",
+    "22": "kagerou",
+    "25": "kirisaku",
+    "28": "kaenguruma"
+   },
+   "desc": "ふたつの しっぽの ほのおで あいてを まどわす。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     29
+    ]
+   },
+   "model": "002-homurakon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "003",
+   "id": "glencon",
+   "name": "グレンコン",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 78,
+    "atk": 104,
+    "def": 72,
+    "spd": 110
+   },
+   "exp": 240,
+   "cr": 0.05,
+   "evo": null,
+   "from": "homurakon",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "hinoiki"
+   ],
+   "learn": {
+    "4": "niramitsukeru",
+    "8": "kamitsuku",
+    "11": "moeagaru",
+    "13": "subayai",
+    "15": "honoonokiba",
+    "17": "inazumakiba",
+    "19": "hinokomai",
+    "22": "kagerou",
+    "25": "kirisaku",
+    "28": "kaenguruma",
+    "30": "kitsunebi",
+    "33": "iwakudaki",
+    "36": "homuranoyoroi",
+    "40": "atsukaze",
+    "45": "glenho",
+    "50": "homuranomai",
+    "54": "yougantackle",
+    "58": "inferno"
+   },
+   "desc": "みっつの しっぽと ほのおの たてがみを もつ。 その はしりは ほのおの すじを えがく。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     35,
+     37
+    ],
+    "9ばんどうろ": [
+     57,
+     59
+    ],
+    "11ばんどうろ": [
+     58,
+     60
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "003-glencon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "004",
+   "id": "mizutama",
+   "name": "ミズタマ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 46,
+    "atk": 48,
+    "def": 62,
+    "spd": 43
+   },
+   "exp": 64,
+   "cr": 0.35,
+   "evo": {
+    "lv": 15,
+    "to": "namitama"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "mizushibuki"
+   ],
+   "learn": {
+    "4": "marukunaru",
+    "8": "zutsuki",
+    "11": "oonami",
+    "13": "awanotate"
+   },
+   "desc": "いつも ぷるぷる ゆれている みずのたま",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     10,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     14
+    ]
+   },
+   "model": "004-mizutama",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "005",
+   "id": "namitama",
+   "name": "ナミタマ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 60,
+    "atk": 62,
+    "def": 80,
+    "spd": 56
+   },
+   "exp": 142,
+   "cr": 0.2,
+   "evo": {
+    "lv": 30,
+    "to": "uzushion"
+   },
+   "from": "mizutama",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "mizushibuki"
+   ],
+   "learn": {
+    "4": "marukunaru",
+    "8": "zutsuki",
+    "11": "oonami",
+    "13": "awanotate",
+    "15": "aquatackle",
+    "17": "shizukudama",
+    "19": "iyashi",
+    "22": "uzumaki",
+    "25": "ishitsubute",
+    "28": "honryu"
+   },
+   "desc": "なみの ヒレで ちゅうに うかぶ。からだは とても かたい。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     29
+    ],
+    "5ばんどうろ（うみ）": [
+     28,
+     29
+    ]
+   },
+   "model": "005-namitama",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "006",
+   "id": "uzushion",
+   "name": "ウズシオン",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 92,
+    "atk": 86,
+    "def": 110,
+    "spd": 72
+   },
+   "exp": 240,
+   "cr": 0.05,
+   "evo": null,
+   "from": "namitama",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "mizushibuki"
+   ],
+   "learn": {
+    "4": "marukunaru",
+    "8": "zutsuki",
+    "11": "oonami",
+    "13": "awanotate",
+    "15": "aquatackle",
+    "17": "shizukudama",
+    "19": "iyashi",
+    "22": "uzumaki",
+    "25": "ishitsubute",
+    "28": "honryu",
+    "30": "kirinotobari",
+    "33": "mizunohado",
+    "36": "shiomichi",
+    "40": "tsunami",
+    "45": "oouzushio",
+    "50": "shinkai",
+    "62": "daikaishou"
+   },
+   "desc": "からだの なかで うずが まく みずの せいれい。 うみの ながれを あやつる。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     35,
+     37
+    ],
+    "9ばんどうろ": [
+     57,
+     59
+    ],
+    "11ばんどうろ": [
+     58,
+     60
+    ]
+   },
+   "model": "006-uzushion",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "007",
+   "id": "happaru",
+   "name": "ハッパル",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 45,
+    "atk": 49,
+    "def": 52,
+    "spd": 45
+   },
+   "exp": 64,
+   "cr": 0.35,
+   "evo": {
+    "lv": 15,
+    "to": "tsubomiru"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "happa"
+   ],
+   "learn": {
+    "4": "amaikaori",
+    "8": "suitoru",
+    "11": "hanafubuki",
+    "13": "shibirekafun"
+   },
+   "desc": "あたまの はっぱで ひなたぼっこ",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     10,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     14
+    ]
+   },
+   "model": "007-happaru",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "008",
+   "id": "tsubomiru",
+   "name": "ツボミル",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 62,
+    "atk": 64,
+    "def": 70,
+    "spd": 58
+   },
+   "exp": 142,
+   "cr": 0.2,
+   "evo": {
+    "lv": 30,
+    "to": "hanamiru"
+   },
+   "from": "happaru",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "happa"
+   ],
+   "learn": {
+    "4": "amaikaori",
+    "8": "suitoru",
+    "11": "hanafubuki",
+    "13": "shibirekafun",
+    "15": "tsuruuchi",
+    "17": "nemurikafun",
+    "19": "hinatabokko",
+    "22": "nekkokarame",
+    "25": "stoneseed",
+    "28": "oosuitori"
+   },
+   "desc": "あたまの つぼみが さく ひを ゆめみている。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     29
+    ]
+   },
+   "model": "008-tsubomiru",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "009",
+   "id": "hanamiru",
+   "name": "ハナミル",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 90,
+    "atk": 88,
+    "def": 94,
+    "spd": 82
+   },
+   "exp": 240,
+   "cr": 0.05,
+   "evo": null,
+   "from": "tsubomiru",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "happa"
+   ],
+   "learn": {
+    "4": "amaikaori",
+    "8": "suitoru",
+    "11": "hanafubuki",
+    "13": "shibirekafun",
+    "15": "tsuruuchi",
+    "17": "nemurikafun",
+    "19": "hinatabokko",
+    "22": "nekkokarame",
+    "25": "stoneseed",
+    "28": "oosuitori",
+    "30": "kaorinoveil",
+    "33": "sakurafubuki",
+    "36": "hananokanmuri",
+    "40": "nemurinouta",
+    "45": "daichinomegumi",
+    "50": "inochinohana",
+    "55": "midoriissen",
+    "60": "shinrinnoikari"
+   },
+   "desc": "あたまの はなが さくと まわりの くさきも いっせいに めぶく。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     35,
+     37
+    ],
+    "9ばんどうろ": [
+     57,
+     59
+    ],
+    "10ばんどうろ": [
+     59,
+     61
+    ]
+   },
+   "model": "009-hanamiru",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "010",
+   "id": "piyotto",
+   "name": "ピヨット",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 40,
+    "atk": 45,
+    "def": 40,
+    "spd": 58
+   },
+   "exp": 50,
+   "cr": 0.6,
+   "evo": {
+    "lv": 10,
+    "to": "tsubametto"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "kuchibashi"
+   ],
+   "learn": {
+    "3": "sunakake",
+    "6": "butsukaru",
+    "9": "tsumuji"
+   },
+   "desc": "くさむらで よく みかける ことり",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     9,
+     9
+    ]
+   },
+   "model": "010-piyotto",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "011",
+   "id": "tsubametto",
+   "name": "ツバメット",
+   "type": "flying",
+   "type2": null,
+   "b": {
+    "hp": 55,
+    "atk": 62,
+    "def": 52,
+    "spd": 85
+   },
+   "exp": 120,
+   "cr": 0.3,
+   "evo": {
+    "lv": 24,
+    "to": "kazekirio"
+   },
+   "from": "piyotto",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "kuchibashi",
+    "sunakake"
+   ],
+   "learn": {
+    "3": "sunakake",
+    "6": "butsukaru",
+    "9": "tsumuji",
+    "10": "kazekiribane",
+    "12": "hayate",
+    "14": "hitoyasumi",
+    "17": "tsutsuki",
+    "19": "ishiotoshi",
+    "20": "kazeninoru",
+    "22": "kyukoka"
+   },
+   "desc": "ふたまたの おばねで くうきを きり すばやく とびまわる。",
+   "habitat": {
+    "まよいの もり": [
+     10,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     15
+    ],
+    "セセラギかいがん": [
+     17,
+     19
+    ],
+    "4ばんどうろ": [
+     18,
+     20
+    ],
+    "ミライの おか": [
+     19,
+     21
+    ]
+   },
+   "model": "011-tsubametto",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "012",
+   "id": "kazekirio",
+   "name": "カゼキリオー",
+   "type": "flying",
+   "type2": null,
+   "b": {
+    "hp": 72,
+    "atk": 82,
+    "def": 66,
+    "spd": 100
+   },
+   "exp": 190,
+   "cr": 0.15,
+   "evo": null,
+   "from": "tsubametto",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "kuchibashi",
+    "sunakake"
+   ],
+   "learn": {
+    "3": "sunakake",
+    "6": "butsukaru",
+    "9": "tsumuji",
+    "10": "kazekiribane",
+    "12": "hayate",
+    "14": "hitoyasumi",
+    "17": "tsutsuki",
+    "19": "ishiotoshi",
+    "20": "kazeninoru",
+    "22": "kyukoka",
+    "24": "kazenoyaiba",
+    "27": "niramioro",
+    "31": "toppu",
+    "36": "hanefubuki",
+    "42": "ootatsumaki",
+    "48": "soranoou",
+    "61": "tenkuuzan"
+   },
+   "desc": "はものの ような つばさで かぜを きりさく そらの おう。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "7ばんどうろ": [
+     41,
+     43
+    ],
+    "とがった いわの やま": [
+     52,
+     54
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     56,
+     59
+    ],
+    "11ばんどうろ": [
+     57,
+     60
+    ]
+   },
+   "model": "012-kazekirio",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "013",
+   "id": "koroishi",
+   "name": "コロイシ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 42,
+    "atk": 60,
+    "def": 80,
+    "spd": 22
+   },
+   "exp": 60,
+   "cr": 0.45,
+   "evo": {
+    "lv": 16,
+    "to": "goroiwa"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "ishinage"
+   ],
+   "learn": {
+    "5": "katakunaru",
+    "9": "zutsuki",
+    "11": "iwanadare",
+    "14": "gorogoro"
+   },
+   "desc": "ころころ ころがって いどうする いし",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     10,
+     13
+    ]
+   },
+   "model": "013-koroishi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "014",
+   "id": "goroiwa",
+   "name": "ゴロイワ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 58,
+    "atk": 82,
+    "def": 105,
+    "spd": 30
+   },
+   "exp": 130,
+   "cr": 0.25,
+   "evo": {
+    "lv": 32,
+    "to": "gansekidon"
+   },
+   "from": "koroishi",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "ishinage"
+   ],
+   "learn": {
+    "5": "katakunaru",
+    "9": "zutsuki",
+    "11": "iwanadare",
+    "14": "gorogoro",
+    "16": "iwakudaki",
+    "20": "jihibiki",
+    "24": "gansekiyoroi",
+    "28": "ooiwaotoshi"
+   },
+   "desc": "うでの いわで なんでも なぎはらう。 かたに ちいさな すいしょうが はえる。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     30,
+     31
+    ]
+   },
+   "model": "014-goroiwa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "015",
+   "id": "gansekidon",
+   "name": "ガンセキドン",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 80,
+    "atk": 108,
+    "def": 130,
+    "spd": 40
+   },
+   "exp": 200,
+   "cr": 0.1,
+   "evo": null,
+   "from": "goroiwa",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "ishinage"
+   ],
+   "learn": {
+    "5": "katakunaru",
+    "9": "zutsuki",
+    "11": "iwanadare",
+    "14": "gorogoro",
+    "16": "iwakudaki",
+    "20": "jihibiki",
+    "24": "gansekiyoroi",
+    "28": "ooiwaotoshi",
+    "32": "gansekiho",
+    "38": "daichi",
+    "44": "bakuretsugan",
+    "56": "daichiware"
+   },
+   "desc": "せなかの すいしょうが ひかると だいちが ゆれると いわれる。",
+   "habitat": {
+    "6ばんどうろ": [
+     32,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     35
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     37
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     37
+    ],
+    "7ばんどうろ": [
+     41,
+     43
+    ],
+    "とがった いわの やま": [
+     52,
+     54
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "10ばんどうろ": [
+     58,
+     62
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "015-gansekidon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "016",
+   "id": "denmushi",
+   "name": "デンムシ",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 36,
+    "atk": 52,
+    "def": 36,
+    "spd": 72
+   },
+   "exp": 55,
+   "cr": 0.5,
+   "evo": {
+    "lv": 18,
+    "to": "raidenga"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "biribiri"
+   ],
+   "learn": {
+    "5": "shibiredenpa",
+    "9": "kamitsuku",
+    "12": "denkiito",
+    "15": "biritackle"
+   },
+   "desc": "からだに でんきを ためる いもむし",
+   "habitat": {
+    "1ばんどうろ": [
+     2,
+     4
+    ],
+    "まよいの もり": [
+     9,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     14
+    ],
+    "4ばんどうろ": [
+     17,
+     17
+    ]
+   },
+   "model": "016-denmushi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "017",
+   "id": "raidenga",
+   "name": "ライデンガ",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 62,
+    "atk": 82,
+    "def": 58,
+    "spd": 98
+   },
+   "exp": 150,
+   "cr": 0.2,
+   "evo": null,
+   "from": "denmushi",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "biribiri"
+   ],
+   "learn": {
+    "5": "shibiredenpa",
+    "9": "kamitsuku",
+    "12": "denkiito",
+    "15": "biritackle",
+    "18": "rinpun",
+    "22": "denkounohane",
+    "26": "ayashiikaze",
+    "30": "kaminarinohane",
+    "36": "raimei",
+    "57": "ikazuchi"
+   },
+   "desc": "はねの りんぷんに でんきが ながれている。 よるの もりを ひかりながら とぶ。",
+   "habitat": {
+    "4ばんどうろ": [
+     18,
+     19
+    ],
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "11ばんどうろ": [
+     57,
+     60
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "017-raidenga",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "018",
+   "id": "kamaleaf",
+   "name": "カマリーフ",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 45,
+    "atk": 64,
+    "def": 46,
+    "spd": 70
+   },
+   "exp": 70,
+   "cr": 0.45,
+   "evo": {
+    "lv": 22,
+    "to": "kamasamurai"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "happa",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "9": "happagiri",
+    "12": "shibirekafun",
+    "15": "kirisaku",
+    "18": "tsuruuchi"
+   },
+   "desc": "はっぱの かまを ふりかざす もりの むし。 くさに まぎれて えものを まつ。",
+   "habitat": {
+    "まよいの もり": [
+     10,
+     13
+    ],
+    "3ばんどうろ": [
+     13,
+     14
+    ]
+   },
+   "model": "018-kamaleaf",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "019",
+   "id": "kamasamurai",
+   "name": "カマサムライ",
+   "type": "grass",
+   "type2": "fighting",
+   "b": {
+    "hp": 65,
+    "atk": 98,
+    "def": 70,
+    "spd": 92
+   },
+   "exp": 170,
+   "cr": 0.15,
+   "evo": null,
+   "from": "kamaleaf",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "happa",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "9": "happagiri",
+    "12": "shibirekafun",
+    "15": "kirisaku",
+    "18": "tsuruuchi",
+    "22": "midoriissen",
+    "26": "kamae",
+    "30": "kazenoyaiba",
+    "36": "senbagiri",
+    "44": "oosuitori",
+    "47": "sakurafubuki",
+    "52": "daichinomegumi",
+    "59": "shinrinnoikari"
+   },
+   "desc": "はっぱの かたなを ふたふり もつ もりの さむらい。 いっせんで おおきな きも たおす。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "019-kamasamurai",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": "3D版でタイプ変更（元：grass）"
+  },
+  {
+   "code": "020",
+   "id": "kagebasa",
+   "name": "カゲバサ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 48,
+    "atk": 58,
+    "def": 44,
+    "spd": 78
+   },
+   "exp": 72,
+   "cr": 0.4,
+   "evo": {
+    "lv": 20,
+    "to": "yamibasa"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "sunakake"
+   ],
+   "learn": {
+    "9": "kyuketsu",
+    "12": "kowaikao",
+    "14": "mayoibi",
+    "17": "kamitsuku"
+   },
+   "desc": "くらい もりの おくに すむ。 あかい めが ひかったら にげたほうが いい。",
+   "habitat": {
+    "まよいの もり": [
+     10,
+     13
+    ]
+   },
+   "model": "020-kagebasa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "021",
+   "id": "yamibasa",
+   "name": "ヤミバサ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 62,
+    "atk": 74,
+    "def": 58,
+    "spd": 96
+   },
+   "exp": 150,
+   "cr": 0.2,
+   "evo": {
+    "lv": 36,
+    "to": "maobasa"
+   },
+   "from": "kagebasa",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "sunakake"
+   ],
+   "learn": {
+    "9": "kyuketsu",
+    "12": "kowaikao",
+    "14": "mayoibi",
+    "17": "kamitsuku",
+    "20": "kagenotsubasa",
+    "24": "yaminohado",
+    "27": "urameshiya",
+    "30": "kyukoka",
+    "33": "ayakashinote"
+   },
+   "desc": "マントの ような つばさで よるの そらを おおう。 むねの しるしが ひかると ふきつ。",
+   "habitat": {
+    "ひびきの どうくつ": [
+     32,
+     35
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     35
+    ]
+   },
+   "model": "021-yamibasa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "022",
+   "id": "maobasa",
+   "name": "マオバサ",
+   "type": "ghost",
+   "type2": "dark",
+   "b": {
+    "hp": 82,
+    "atk": 96,
+    "def": 76,
+    "spd": 112
+   },
+   "exp": 230,
+   "cr": 0.05,
+   "evo": null,
+   "from": "yamibasa",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "sunakake"
+   ],
+   "learn": {
+    "9": "kyuketsu",
+    "12": "kowaikao",
+    "14": "mayoibi",
+    "17": "kamitsuku",
+    "20": "kagenotsubasa",
+    "24": "yaminohado",
+    "27": "urameshiya",
+    "30": "kyukoka",
+    "33": "ayakashinote",
+    "36": "maounotsume",
+    "42": "yominokaze",
+    "48": "tamayura",
+    "52": "shinennohane",
+    "57": "hyakkiyakou",
+    "65": "tenkuuzan"
+   },
+   "desc": "ツノと おうかんを もつ やみの おう。 その なきごえで もりが しずまりかえる。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     36,
+     38
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "とがった いわの やま": [
+     52,
+     54
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     57,
+     60
+    ]
+   },
+   "model": "022-maobasa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": "3D版でタイプ変更（元：ghost）"
+  },
+  {
+   "code": "023",
+   "id": "rakkoro",
+   "name": "ラッコロ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 52,
+    "atk": 56,
+    "def": 48,
+    "spd": 68
+   },
+   "exp": 80,
+   "cr": 0.4,
+   "evo": {
+    "lv": 22,
+    "to": "rakkoole"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "mizushibuki"
+   ],
+   "learn": {
+    "12": "aquatackle",
+    "14": "kamitsuku",
+    "16": "shizukudama",
+    "20": "honryu"
+   },
+   "desc": "おなかの うえで かいがらを わって たべる。 なかまおもいで よく あそぶ。",
+   "habitat": {
+    "3ばんどうろ": [
+     13,
+     15
+    ],
+    "セセラギかいがん": [
+     16,
+     18
+    ]
+   },
+   "model": "023-rakkoro",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "024",
+   "id": "rakkoole",
+   "name": "ラッコール",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 78,
+    "atk": 84,
+    "def": 72,
+    "spd": 88
+   },
+   "exp": 170,
+   "cr": 0.15,
+   "evo": null,
+   "from": "rakkoro",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "mizushibuki"
+   ],
+   "learn": {
+    "12": "aquatackle",
+    "14": "kamitsuku",
+    "16": "shizukudama",
+    "20": "honryu",
+    "22": "kaigaragiri",
+    "26": "iyashi",
+    "32": "tsunami",
+    "44": "mizunohado",
+    "47": "oouzushio",
+    "53": "daikaishou"
+   },
+   "desc": "かいがらの たてと つるぎで なかまを まもる うみの ゆうしゃ。",
+   "habitat": {
+    "5ばんどうろ（うみ）": [
+     27,
+     30
+    ]
+   },
+   "model": "024-rakkoole",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "025",
+   "id": "hasagani",
+   "name": "ハサガニ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 46,
+    "atk": 72,
+    "def": 74,
+    "spd": 40
+   },
+   "exp": 82,
+   "cr": 0.4,
+   "evo": {
+    "lv": 20,
+    "to": "yoroigani"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hasamu",
+    "mizushibuki"
+   ],
+   "learn": {
+    "12": "katakunaru",
+    "15": "kanibasami",
+    "18": "iwakudaki",
+    "22": "awanotate"
+   },
+   "desc": "おおきな はさみで いわも くだく。 よこあるきが とくい。",
+   "habitat": {
+    "3ばんどうろ": [
+     13,
+     15
+    ],
+    "セセラギかいがん": [
+     16,
+     18
+    ]
+   },
+   "model": "025-hasagani",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "026",
+   "id": "yoroigani",
+   "name": "ヨロイガニ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 62,
+    "atk": 92,
+    "def": 98,
+    "spd": 48
+   },
+   "exp": 150,
+   "cr": 0.2,
+   "evo": {
+    "lv": 36,
+    "to": "daiogani"
+   },
+   "from": "hasagani",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hasamu",
+    "mizushibuki"
+   ],
+   "learn": {
+    "12": "katakunaru",
+    "15": "kanibasami",
+    "18": "iwakudaki",
+    "20": "yoroikudaki",
+    "22": "awanotate",
+    "26": "gansekiyoroi",
+    "30": "kanihammer"
+   },
+   "desc": "こうらに かたい よろいを まとう。 はさみの とげは いわも つらぬく。",
+   "habitat": {
+    "5ばんどうろ（うみ）": [
+     27,
+     31
+    ]
+   },
+   "model": "026-yoroigani",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "027",
+   "id": "daiogani",
+   "name": "ダイオウガニ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 84,
+    "atk": 118,
+    "def": 122,
+    "spd": 52
+   },
+   "exp": 230,
+   "cr": 0.05,
+   "evo": null,
+   "from": "yoroigani",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hasamu",
+    "mizushibuki"
+   ],
+   "learn": {
+    "12": "katakunaru",
+    "15": "kanibasami",
+    "18": "iwakudaki",
+    "20": "yoroikudaki",
+    "22": "awanotate",
+    "26": "gansekiyoroi",
+    "30": "kanihammer",
+    "36": "daiobasami",
+    "42": "ooiwaotoshi",
+    "48": "gansekiho",
+    "52": "honryu",
+    "54": "tsunami",
+    "57": "oouzushio",
+    "61": "daikaishou"
+   },
+   "desc": "おうかんの ような こうらを もつ かいの おう。 かたほうの はさみが とても おおきい。",
+   "habitat": {
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "027-daiogani",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "028",
+   "id": "yadoiwa",
+   "name": "ヤドイワ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 64,
+    "atk": 74,
+    "def": 100,
+    "spd": 34
+   },
+   "exp": 90,
+   "cr": 0.4,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "hasamu",
+    "katakunaru"
+   ],
+   "learn": {
+    "18": "iwanadare",
+    "22": "gorogoro",
+    "26": "gansekiyoroi",
+    "30": "iwakudaki",
+    "34": "ishinoyari",
+    "39": "ooiwaotoshi",
+    "44": "gansekiho",
+    "48": "daichiware"
+   },
+   "desc": "いわの かいがらを せおう ヤドカリ。 きけんを かんじると からに こもる。",
+   "habitat": {
+    "セセラギかいがん": [
+     16,
+     19
+    ]
+   },
+   "model": "028-yadoiwa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "029",
+   "id": "umidory",
+   "name": "ウミドリー",
+   "type": "flying",
+   "type2": null,
+   "b": {
+    "hp": 60,
+    "atk": 66,
+    "def": 52,
+    "spd": 88
+   },
+   "exp": 88,
+   "cr": 0.45,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "kuchibashi",
+    "sunakake"
+   ],
+   "learn": {
+    "18": "kazekiribane",
+    "21": "mizushibuki",
+    "24": "kyukoka",
+    "28": "hanefubuki",
+    "32": "kazenoyaiba",
+    "36": "toppu",
+    "40": "hitoyasumi",
+    "44": "ootatsumaki",
+    "47": "tenkuuzan"
+   },
+   "desc": "うみの うえを とぶ かもめ。 ぼうしは じまんの たからもの。",
+   "habitat": {
+    "セセラギかいがん": [
+     16,
+     19
+    ],
+    "4ばんどうろ": [
+     18,
+     20
+    ],
+    "ミライの おか": [
+     19,
+     21
+    ],
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "5ばんどうろ（うみ）": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "029-umidory",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "030",
+   "id": "puraguru",
+   "name": "プラグル",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 56,
+    "atk": 72,
+    "def": 54,
+    "spd": 90
+   },
+   "exp": 92,
+   "cr": 0.4,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "butsukaru",
+    "biribiri"
+   ],
+   "learn": {
+    "19": "denkiito",
+    "22": "shibiredenpa",
+    "25": "biritackle",
+    "30": "raimei",
+    "34": "denkounohane",
+    "39": "kaminarinohane",
+    "44": "ikazuchi",
+    "50": "inazumanoya"
+   },
+   "desc": "コンセントが だいすき。 でんきを たべて げんきに なる。",
+   "habitat": {
+    "4ばんどうろ": [
+     18,
+     21
+    ],
+    "ミライの おか": [
+     19,
+     21
+    ],
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "030-puraguru",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "031",
+   "id": "hononyan",
+   "name": "ホノニャン",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 50,
+    "atk": 70,
+    "def": 46,
+    "spd": 78
+   },
+   "exp": 92,
+   "cr": 0.4,
+   "evo": {
+    "lv": 32,
+    "to": "hyouen"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hinoiki",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "19": "honoonokiba",
+    "22": "kirisaku",
+    "25": "hinokomai",
+    "30": "kaenguruma"
+   },
+   "desc": "しっぽの ほのおで ひなたぼっこ。 きまぐれな まちの ねこ。",
+   "habitat": {
+    "4ばんどうろ": [
+     18,
+     21
+    ],
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "6ばんどうろ": [
+     30,
+     31
+    ]
+   },
+   "model": "031-hononyan",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "032",
+   "id": "hyouen",
+   "name": "ヒョウエン",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 70,
+    "atk": 100,
+    "def": 62,
+    "spd": 104
+   },
+   "exp": 180,
+   "cr": 0.12,
+   "evo": null,
+   "from": "hononyan",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hinoiki",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "19": "honoonokiba",
+    "22": "kirisaku",
+    "25": "hinokomai",
+    "30": "kaenguruma",
+    "32": "atsukaze",
+    "36": "homuranomai",
+    "41": "glenho",
+    "45": "yougantackle",
+    "49": "inferno"
+   },
+   "desc": "たてがみの ほのおを なびかせて はしる。 きまぐれだが みとめた あいてには いちずに つくす。",
+   "habitat": {
+    "6ばんどうろ": [
+     32,
+     33
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "032-hyouen",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "033",
+   "id": "yumemi",
+   "name": "ユメミ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 62,
+    "atk": 48,
+    "def": 58,
+    "spd": 40
+   },
+   "exp": 95,
+   "cr": 0.4,
+   "evo": {
+    "lv": 28,
+    "to": "bakumu"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "nenriki"
+   ],
+   "learn": {
+    "19": "saiminjutsu",
+    "22": "psybeam",
+    "25": "yumekui",
+    "30": "barrier"
+   },
+   "desc": "ねむっている ひとの わるい ゆめを たべる。 ゆめを たべると からだが ふわふわ ひかる。",
+   "habitat": {
+    "4ばんどうろ": [
+     18,
+     20
+    ],
+    "ミライの おか": [
+     19,
+     22
+    ],
+    "5ばんどうろ": [
+     27,
+     27
+    ]
+   },
+   "model": "033-yumemi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "034",
+   "id": "bakumu",
+   "name": "バクーム",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 94,
+    "atk": 76,
+    "def": 82,
+    "spd": 58
+   },
+   "exp": 175,
+   "cr": 0.15,
+   "evo": null,
+   "from": "yumemi",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "nenriki"
+   ],
+   "learn": {
+    "19": "saiminjutsu",
+    "22": "psybeam",
+    "25": "yumekui",
+    "28": "tsukinohikari",
+    "30": "barrier",
+    "32": "psychokinesis",
+    "38": "mugennoyume",
+    "68": "psychoburst"
+   },
+   "desc": "せなかに よぞらの もようが ある。 みた ものを しずかな ねむりへ みちびく。",
+   "habitat": {
+    "5ばんどうろ": [
+     28,
+     30
+    ],
+    "11ばんどうろ": [
+     57,
+     60
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "034-bakumu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "035",
+   "id": "powan",
+   "name": "ポワン",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 44,
+    "atk": 60,
+    "def": 40,
+    "spd": 78
+   },
+   "exp": 95,
+   "cr": 0.4,
+   "evo": {
+    "lv": 26,
+    "to": "lunapowan"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "19": "meisou",
+    "22": "psybeam",
+    "24": "hoshifuri",
+    "30": "psychokinesis"
+   },
+   "desc": "ほしの アンテナで ふしぎな でんぱを うけとる。 ふわふわ ういて くらす。",
+   "habitat": {
+    "4ばんどうろ": [
+     18,
+     20
+    ],
+    "ミライの おか": [
+     19,
+     22
+    ]
+   },
+   "model": "035-powan",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "036",
+   "id": "lunapowan",
+   "name": "ルナポワン",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 66,
+    "atk": 92,
+    "def": 60,
+    "spd": 104
+   },
+   "exp": 175,
+   "cr": 0.15,
+   "evo": null,
+   "from": "powan",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "19": "meisou",
+    "22": "psybeam",
+    "24": "hoshifuri",
+    "26": "tsukinohikari",
+    "30": "psychokinesis",
+    "36": "mugennoyume",
+    "44": "yumekui",
+    "48": "psychoburst"
+   },
+   "desc": "つきの ちからを まとう。 ひたいの ほうせきで あいての こころを よみとる。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "10ばんどうろ": [
+     58,
+     61
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "036-lunapowan",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "037",
+   "id": "fuwakura",
+   "name": "フワクラ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 76,
+    "atk": 78,
+    "def": 68,
+    "spd": 90
+   },
+   "exp": 120,
+   "cr": 0.3,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "mizushibuki",
+    "awanotate"
+   ],
+   "learn": {
+    "28": "uzumaki",
+    "30": "shibiredenpa",
+    "33": "mizunohado",
+    "37": "iyashi",
+    "40": "honryu",
+    "44": "oouzushio",
+    "48": "daikaishou"
+   },
+   "desc": "なみに ゆられて ふわふわ ただよう。 しょくしゅに ふれると すこし しびれる。",
+   "habitat": {
+    "5ばんどうろ（うみ）": [
+     27,
+     31
+    ]
+   },
+   "model": "037-fuwakura",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "038",
+   "id": "namigame",
+   "name": "ナミガメ",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 104,
+    "atk": 76,
+    "def": 110,
+    "spd": 40
+   },
+   "exp": 130,
+   "cr": 0.25,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "aquatackle",
+    "katakunaru"
+   ],
+   "learn": {
+    "29": "honryu",
+    "33": "iyashi",
+    "38": "tsunami",
+    "41": "awanotate",
+    "44": "mizunohado",
+    "49": "oouzushio",
+    "57": "daikaishou"
+   },
+   "desc": "こうらの もようは なみの かたち。 のんびり うみを わたって せかいを たびする。",
+   "habitat": {
+    "5ばんどうろ（うみ）": [
+     28,
+     31
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "038-namigame",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "039",
+   "id": "tobiuon",
+   "name": "トビウオン",
+   "type": "water",
+   "type2": null,
+   "b": {
+    "hp": 68,
+    "atk": 96,
+    "def": 62,
+    "spd": 104
+   },
+   "exp": 125,
+   "cr": 0.3,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "aquatackle",
+    "kazekiribane"
+   ],
+   "learn": {
+    "29": "kyukoka",
+    "32": "shizukudama",
+    "36": "honryu",
+    "40": "kazenoyaiba",
+    "44": "mizunohado",
+    "48": "tsunami",
+    "55": "oouzushio",
+    "64": "daikaishou"
+   },
+   "desc": "ひれを つばさの ように ひろげて うみの うえを とぶ。 ふねと きょうそう するのが すき。",
+   "habitat": {
+    "5ばんどうろ（うみ）": [
+     27,
+     31
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "039-tobiuon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "040",
+   "id": "hidane",
+   "name": "ヒダネ",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 46,
+    "atk": 64,
+    "def": 42,
+    "spd": 76
+   },
+   "exp": 110,
+   "cr": 0.35,
+   "evo": {
+    "lv": 32,
+    "to": "kagaribi"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hinoiki",
+    "tomoshibi"
+   ],
+   "learn": {
+    "28": "hinokomai",
+    "30": "kitsunebi",
+    "33": "moeagaru"
+   },
+   "desc": "ちいさな ほのおの せいれい。 さむい よるは たびびとの そばに よりそう。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ]
+   },
+   "model": "040-hidane",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "041",
+   "id": "kagaribi",
+   "name": "カガリビ",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 68,
+    "atk": 96,
+    "def": 60,
+    "spd": 98
+   },
+   "exp": 180,
+   "cr": 0.12,
+   "evo": null,
+   "from": "hidane",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hinoiki",
+    "tomoshibi"
+   ],
+   "learn": {
+    "28": "hinokomai",
+    "30": "kitsunebi",
+    "32": "atsukaze",
+    "33": "moeagaru",
+    "36": "homuranomai",
+    "40": "glenho",
+    "45": "yougantackle",
+    "50": "kaenguruma",
+    "58": "inferno"
+   },
+   "desc": "まきの だいざに やどる おおきな ほのお。 まつりの よるに あらわれると いわれる。",
+   "habitat": {
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "041-kagaribi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "042",
+   "id": "koromagu",
+   "name": "コロマグ",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 58,
+    "atk": 66,
+    "def": 72,
+    "spd": 44
+   },
+   "exp": 110,
+   "cr": 0.35,
+   "evo": {
+    "lv": 33,
+    "to": "magumajiro"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "katakunaru"
+   ],
+   "learn": {
+    "28": "hinoiki",
+    "31": "gorogoro",
+    "34": "yougantackle"
+   },
+   "desc": "せなかの こうらの すきまから マグマが のぞく。 まるくなって ころがって いどうする。",
+   "habitat": {
+    "5ばんどうろ": [
+     27,
+     30
+    ]
+   },
+   "model": "042-koromagu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "043",
+   "id": "magumajiro",
+   "name": "マグマジロ",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 88,
+    "atk": 98,
+    "def": 104,
+    "spd": 46
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "koromagu",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "katakunaru"
+   ],
+   "learn": {
+    "28": "hinoiki",
+    "31": "gorogoro",
+    "33": "homuranoyoroi",
+    "34": "yougantackle",
+    "37": "iwanadare",
+    "41": "glenho",
+    "44": "kaenguruma",
+    "47": "atsukaze",
+    "52": "inferno"
+   },
+   "desc": "こうらの すじから ようがんが ふきだす。 かざんの ちかくで ねむるのが すき。",
+   "habitat": {
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "10ばんどうろ": [
+     58,
+     61
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "043-magumajiro",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "044",
+   "id": "kazandori",
+   "name": "カザンドリ",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 72,
+    "atk": 100,
+    "def": 66,
+    "spd": 102
+   },
+   "exp": 170,
+   "cr": 0.12,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "hinoiki",
+    "kazekiribane"
+   ],
+   "learn": {
+    "30": "atsukaze",
+    "33": "kyukoka",
+    "37": "kazandan",
+    "42": "glenho",
+    "47": "kaenguruma",
+    "52": "inferno"
+   },
+   "desc": "かざんの けむりの なかを とぶ めずらしい とり。 とさかから ひのこを ふりまく。",
+   "habitat": {
+    "5ばんどうろ": [
+     28,
+     30
+    ],
+    "6ばんどうろ": [
+     32,
+     33
+    ],
+    "7ばんどうろ": [
+     40,
+     42
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "044-kazandori",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "045",
+   "id": "iwamogu",
+   "name": "イワモグ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 58,
+    "atk": 80,
+    "def": 70,
+    "spd": 50
+   },
+   "exp": 120,
+   "cr": 0.3,
+   "evo": {
+    "lv": 38,
+    "to": "ganmogura"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "ishinage",
+    "katakunaru"
+   ],
+   "learn": {
+    "22": "horisusumu",
+    "26": "kowaikao",
+    "30": "iwakudaki",
+    "34": "jihibiki",
+    "37": "ooiwaotoshi"
+   },
+   "desc": "つめで いわを けずって すすむ。 どうくつの みちの おおくは この こが ほったと いわれる。",
+   "habitat": {
+    "ひびきの どうくつ": [
+     32,
+     35
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     37
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     37
+    ]
+   },
+   "model": "045-iwamogu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "046",
+   "id": "ganmogura",
+   "name": "ガンモグラ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 84,
+    "atk": 114,
+    "def": 98,
+    "spd": 62
+   },
+   "exp": 195,
+   "cr": 0.1,
+   "evo": null,
+   "from": "iwamogu",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "ishinage",
+    "katakunaru"
+   ],
+   "learn": {
+    "22": "horisusumu",
+    "26": "kowaikao",
+    "30": "iwakudaki",
+    "34": "jihibiki",
+    "37": "ooiwaotoshi",
+    "38": "chiteireppa",
+    "43": "gansekiyoroi",
+    "48": "bakuretsugan",
+    "55": "daichi",
+    "63": "daichiware"
+   },
+   "desc": "いわの よろいを まとった ちていの おう。 ひと かきで トンネルを ほりぬく。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     38,
+     39
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "046-ganmogura",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "047",
+   "id": "tsuraran",
+   "name": "ツララン",
+   "type": "ice",
+   "type2": null,
+   "b": {
+    "hp": 44,
+    "atk": 70,
+    "def": 48,
+    "spd": 88
+   },
+   "exp": 110,
+   "cr": 0.35,
+   "evo": {
+    "lv": 36,
+    "to": "tsuraragi"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "ishinage",
+    "kuchibashi"
+   ],
+   "learn": {
+    "22": "ayashiikaze",
+    "26": "iwanoame",
+    "30": "kyuketsu",
+    "33": "kiramekiishi"
+   },
+   "desc": "てんじょうに さかさまに ぶらさがる。 からだは つららいしで できている。",
+   "habitat": {
+    "ひびきの どうくつ": [
+     32,
+     35
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     35
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     35
+    ]
+   },
+   "model": "047-tsuraran",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": "3D版でタイプ変更（元：rock）"
+  },
+  {
+   "code": "048",
+   "id": "tsuraragi",
+   "name": "ツララギ",
+   "type": "ice",
+   "type2": null,
+   "b": {
+    "hp": 66,
+    "atk": 100,
+    "def": 66,
+    "spd": 112
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "tsuraran",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "ishinage",
+    "kuchibashi"
+   ],
+   "learn": {
+    "22": "ayashiikaze",
+    "26": "iwanoame",
+    "30": "kyuketsu",
+    "33": "kiramekiishi",
+    "36": "ishinoyari",
+    "40": "kyukoka",
+    "44": "kagenotsubasa",
+    "50": "ooiwaotoshi",
+    "58": "daichiware"
+   },
+   "desc": "つばさの ふちに いしの とげが ならぶ。 くらやみを おとも なく とびまわる。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     36,
+     37
+    ],
+    "とがった いわの やま": [
+     52,
+     54
+    ]
+   },
+   "model": "048-tsuraragi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": "3D版でタイプ変更（元：rock）"
+  },
+  {
+   "code": "049",
+   "id": "kirakoro",
+   "name": "キラコロ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 50,
+    "atk": 50,
+    "def": 80,
+    "spd": 40
+   },
+   "exp": 100,
+   "cr": 0.35,
+   "evo": {
+    "lv": 38,
+    "to": "kiraseki"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "katakunaru"
+   ],
+   "learn": {
+    "20": "ishitsubute",
+    "24": "kiramekiishi",
+    "28": "suishounokabe",
+    "32": "gorogoro",
+    "35": "iwakudaki"
+   },
+   "desc": "あたまの すいしょうが くらやみで ほのかに ひかる。 ころころ ころがって あそぶ。",
+   "habitat": {
+    "ひびきの どうくつ": [
+     32,
+     35
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     37
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     37
+    ]
+   },
+   "model": "049-kirakoro",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "050",
+   "id": "kiraseki",
+   "name": "キラセキ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 68,
+    "atk": 76,
+    "def": 104,
+    "spd": 52
+   },
+   "exp": 170,
+   "cr": 0.15,
+   "evo": {
+    "lv": 52,
+    "to": "suishouou"
+   },
+   "from": "kirakoro",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "katakunaru"
+   ],
+   "learn": {
+    "20": "ishitsubute",
+    "24": "kiramekiishi",
+    "28": "suishounokabe",
+    "32": "gorogoro",
+    "35": "iwakudaki",
+    "38": "iwanoame",
+    "43": "ooiwaotoshi",
+    "48": "gansekiyoroi"
+   },
+   "desc": "せなかの すいしょうは とし つきと ともに おおきく なる。 ひかりを あびると にじいろに かがやく。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     38,
+     39
+    ]
+   },
+   "model": "050-kiraseki",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "051",
+   "id": "suishouou",
+   "name": "スイショウオー",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 96,
+    "atk": 110,
+    "def": 130,
+    "spd": 64
+   },
+   "exp": 280,
+   "cr": 0.05,
+   "evo": null,
+   "from": "kiraseki",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "katakunaru"
+   ],
+   "learn": {
+    "20": "ishitsubute",
+    "24": "kiramekiishi",
+    "28": "suishounokabe",
+    "32": "gorogoro",
+    "35": "iwakudaki",
+    "38": "iwanoame",
+    "43": "ooiwaotoshi",
+    "48": "gansekiyoroi",
+    "52": "crystalray",
+    "58": "bakuretsugan",
+    "66": "daichiware"
+   },
+   "desc": "すいしょうの かんむりを いただく どうくつの おう。 むねの ひかりは けっして きえない。",
+   "habitat": {
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "11ばんどうろ": [
+     58,
+     61
+    ]
+   },
+   "model": "051-suishouou",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "052",
+   "id": "ishigaeru",
+   "name": "イシガエル",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 64,
+    "atk": 68,
+    "def": 72,
+    "spd": 56
+   },
+   "exp": 115,
+   "cr": 0.3,
+   "evo": {
+    "lv": 37,
+    "to": "gamaiwa"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "ishinage"
+   ],
+   "learn": {
+    "22": "nobirushita",
+    "26": "katakunaru",
+    "30": "iwakudaki",
+    "34": "gamanoabura"
+   },
+   "desc": "せなかの こぶは いしの ように かたい。 じっと していると いしころに しか みえない。",
+   "habitat": {
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     36
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     36
+    ]
+   },
+   "model": "052-ishigaeru",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "053",
+   "id": "gamaiwa",
+   "name": "ガマイワ",
+   "type": "rock",
+   "type2": null,
+   "b": {
+    "hp": 98,
+    "atk": 94,
+    "def": 96,
+    "spd": 50
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "ishigaeru",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "ishinage"
+   ],
+   "learn": {
+    "22": "nobirushita",
+    "26": "katakunaru",
+    "30": "iwakudaki",
+    "34": "gamanoabura",
+    "37": "jihibiki",
+    "41": "ooiwaotoshi",
+    "46": "mizunohado",
+    "53": "gansekiho",
+    "61": "daichiware"
+   },
+   "desc": "こけむした おおいわの ような おおガエル。 ひと なきで どうくつ じゅうが ふるえる。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     37,
+     38
+    ],
+    "11ばんどうろ": [
+     57,
+     60
+    ]
+   },
+   "model": "053-gamaiwa",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "054",
+   "id": "miminaga",
+   "name": "ミミナガ",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 52,
+    "atk": 62,
+    "def": 48,
+    "spd": 84
+   },
+   "exp": 105,
+   "cr": 0.4,
+   "evo": {
+    "lv": 36,
+    "to": "hibikimimi"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "sunakake"
+   ],
+   "learn": {
+    "20": "hibikigoe",
+    "24": "kodamagaeshi",
+    "28": "subayai",
+    "32": "kamitsuku"
+   },
+   "desc": "ながい みみで こだまを ききわけ まっくらな どうくつでも まよわない。",
+   "habitat": {
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     35
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     35
+    ]
+   },
+   "model": "054-miminaga",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "055",
+   "id": "hibikimimi",
+   "name": "ヒビキミミ",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 74,
+    "atk": 92,
+    "def": 66,
+    "spd": 112
+   },
+   "exp": 180,
+   "cr": 0.12,
+   "evo": null,
+   "from": "miminaga",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "sunakake"
+   ],
+   "learn": {
+    "20": "hibikigoe",
+    "24": "kodamagaeshi",
+    "28": "subayai",
+    "32": "kamitsuku",
+    "36": "oogoe",
+    "40": "kirisaku",
+    "45": "kyukoka",
+    "52": "yaminohado",
+    "60": "daichi"
+   },
+   "desc": "みみの わの もようで おとを あやつる。 おおごえは いわをも ゆらす。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     36,
+     38
+    ],
+    "7ばんどうろ": [
+     40,
+     42
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     57,
+     60
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "055-hibikimimi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "056",
+   "id": "mofutanu",
+   "name": "モフタヌ",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 70,
+    "atk": 66,
+    "def": 60,
+    "spd": 58
+   },
+   "exp": 105,
+   "cr": 0.4,
+   "evo": {
+    "lv": 35,
+    "to": "tanuoyabun"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "20": "ponpokoodori",
+    "24": "zutsuki",
+    "28": "kamitsuku",
+    "33": "jihibiki"
+   },
+   "desc": "もふもふの しっぽが じまん。 あたまの はっぱを のせると なにかに ばけられる らしい。",
+   "habitat": {
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ],
+    "ひびきの どうくつ おおひろま": [
+     34,
+     34
+    ],
+    "ひびきの どうくつ おく": [
+     34,
+     34
+    ]
+   },
+   "model": "056-mofutanu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "057",
+   "id": "tanuoyabun",
+   "name": "タヌオヤブン",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 108,
+    "atk": 102,
+    "def": 80,
+    "spd": 60
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "mofutanu",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "butsukaru",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "20": "ponpokoodori",
+    "24": "zutsuki",
+    "28": "kamitsuku",
+    "33": "jihibiki",
+    "35": "dosukoi",
+    "39": "kamae",
+    "44": "yoroikudaki",
+    "50": "daichi",
+    "58": "oogoe"
+   },
+   "desc": "やまの モフタヌたちを たばねる おやぶん。 たいこばらを たたくと やまびこが かえって くる。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     35,
+     37
+    ],
+    "7ばんどうろ": [
+     40,
+     42
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     57,
+     60
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "057-tanuoyabun",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "058",
+   "id": "hotaden",
+   "name": "ホタデン",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 50,
+    "atk": 66,
+    "def": 46,
+    "spd": 86
+   },
+   "exp": 110,
+   "cr": 0.35,
+   "evo": {
+    "lv": 38,
+    "to": "inabikari"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "biribiri",
+    "denkiito"
+   ],
+   "learn": {
+    "22": "shibiredenpa",
+    "26": "hotarubi",
+    "30": "biritackle",
+    "34": "rinpun"
+   },
+   "desc": "よるの やまみちで しっぽの あかりを ともす。 あかりの いろで なかまと はなしを する らしい。",
+   "habitat": {
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ]
+   },
+   "model": "058-hotaden",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "059",
+   "id": "inabikari",
+   "name": "イナビカリ",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 70,
+    "atk": 98,
+    "def": 62,
+    "spd": 116
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "hotaden",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "biribiri",
+    "denkiito"
+   ],
+   "learn": {
+    "22": "shibiredenpa",
+    "26": "hotarubi",
+    "30": "biritackle",
+    "34": "rinpun",
+    "38": "kaminarinohane",
+    "42": "denkounohane",
+    "47": "ikazuchi",
+    "54": "inazumanoya"
+   },
+   "desc": "いなずまの かたちの はねで よぞらを かける。 むれで とぶと やまに かみなりが おちた ように みえる。",
+   "habitat": {
+    "7ばんどうろ": [
+     40,
+     42
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     57,
+     60
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "059-inabikari",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "060",
+   "id": "kokedama",
+   "name": "コケダマ",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 68,
+    "atk": 58,
+    "def": 72,
+    "spd": 40
+   },
+   "exp": 105,
+   "cr": 0.4,
+   "evo": {
+    "lv": 37,
+    "to": "kokenonushi"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "suitoru",
+    "katakunaru"
+   ],
+   "learn": {
+    "22": "nekkokarame",
+    "25": "tsuruuchi",
+    "29": "kokenoshizuku",
+    "33": "oosuitori",
+    "35": "kaorinoveil"
+   },
+   "desc": "しめった いわの うえで ねむって いる こけの たま。 ひなたに だすと すこしずつ ころがって にげる。",
+   "habitat": {
+    "6ばんどうろ": [
+     30,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ]
+   },
+   "model": "060-kokedama",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "061",
+   "id": "kokenonushi",
+   "name": "コケノヌシ",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 100,
+    "atk": 88,
+    "def": 104,
+    "spd": 50
+   },
+   "exp": 185,
+   "cr": 0.12,
+   "evo": null,
+   "from": "kokedama",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "suitoru",
+    "katakunaru"
+   ],
+   "learn": {
+    "22": "nekkokarame",
+    "25": "tsuruuchi",
+    "29": "kokenoshizuku",
+    "33": "oosuitori",
+    "35": "kaorinoveil",
+    "37": "kokenadare",
+    "42": "hananokanmuri",
+    "47": "morinokodou",
+    "54": "daichinomegumi"
+   },
+   "desc": "なんびゃくねんも うごかずに やまを みまもって きた こけむす いわ。 しめなわは むかしの ひとが かけた もの。",
+   "habitat": {
+    "ひびきの どうくつ おく": [
+     37,
+     38
+    ],
+    "7ばんどうろ": [
+     40,
+     42
+    ],
+    "8ばんどうろ": [
+     49,
+     52
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "10ばんどうろ": [
+     58,
+     62
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "061-kokenonushi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "062",
+   "id": "kagamiko",
+   "name": "カガミコ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 54,
+    "atk": 72,
+    "def": 62,
+    "spd": 70
+   },
+   "exp": 115,
+   "cr": 0.35,
+   "evo": {
+    "lv": 40,
+    "to": "makyou"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "barrier"
+   ],
+   "learn": {
+    "24": "saiminjutsu",
+    "28": "psybeam",
+    "31": "kagamiutsushi",
+    "35": "psychokinesis",
+    "38": "meisou"
+   },
+   "desc": "どうくつの すいしょうに うつった かげから うまれた。 かがみを のぞくと べつの けしきが みえる。",
+   "habitat": {
+    "ひびきの どうくつ おおひろま": [
+     34,
+     37
+    ],
+    "ひびきの どうくつ おく": [
+     35,
+     37
+    ]
+   },
+   "model": "062-kagamiko",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "063",
+   "id": "makyou",
+   "name": "マキョウ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 76,
+    "atk": 104,
+    "def": 88,
+    "spd": 92
+   },
+   "exp": 195,
+   "cr": 0.1,
+   "evo": null,
+   "from": "kagamiko",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "barrier"
+   ],
+   "learn": {
+    "24": "saiminjutsu",
+    "28": "psybeam",
+    "31": "kagamiutsushi",
+    "35": "psychokinesis",
+    "38": "meisou",
+    "40": "hikarinokagami",
+    "44": "tsukinohikari",
+    "49": "mugennoyume",
+    "56": "psychoburst"
+   },
+   "desc": "おおきな ひとみで こころの おくまで うつしだす。 うそを ついた ものは かがみに とじこめられる という。",
+   "habitat": {
+    "7ばんどうろ": [
+     41,
+     42
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "9ばんどうろ": [
+     57,
+     60
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "063-makyou",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "064",
+   "id": "tsurugidora",
+   "name": "ツルギドラ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 60,
+    "atk": 86,
+    "def": 64,
+    "spd": 78
+   },
+   "exp": 170,
+   "cr": 0.08,
+   "evo": {
+    "lv": 46,
+    "to": "zantetsuryu"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "kamitsuku",
+    "kirisaku"
+   ],
+   "learn": {
+    "20": "kowaikao",
+    "28": "ryuujinnotsume",
+    "34": "kyukoka",
+    "38": "ryuunokamae",
+    "44": "zantetsu"
+   },
+   "desc": "ひたいの つのも うでの ひれも はものの ように するどい。 こうげんの いわを きりつけて とぎすます。",
+   "habitat": {
+    "7ばんどうろ": [
+     40,
+     42
+    ]
+   },
+   "model": "064-tsurugidora",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "065",
+   "id": "zantetsuryu",
+   "name": "ザンテツリュウ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 86,
+    "atk": 124,
+    "def": 92,
+    "spd": 104
+   },
+   "exp": 270,
+   "cr": 0.04,
+   "evo": null,
+   "from": "tsurugidora",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "kamitsuku",
+    "kirisaku"
+   ],
+   "learn": {
+    "20": "kowaikao",
+    "28": "ryuujinnotsume",
+    "34": "kyukoka",
+    "38": "ryuunokamae",
+    "44": "zantetsu",
+    "46": "yaminohado",
+    "50": "tenryuuzan",
+    "56": "daichi"
+   },
+   "desc": "はがねの つばさと けんの しっぽを もつ りゅう。 ひと ふりで おおきな いわも まっぷたつに する。",
+   "habitat": {},
+   "model": "065-zantetsuryu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "066",
+   "id": "mizuchi",
+   "name": "ミズチノガミ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 108,
+    "atk": 104,
+    "def": 98,
+    "spd": 107
+   },
+   "exp": 250,
+   "cr": 0.06,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "ryuujinnotsume",
+    "mizuchishibuki"
+   ],
+   "learn": {
+    "48": "iyashi",
+    "52": "honryu",
+    "55": "ryuujinha",
+    "59": "oouzushio",
+    "63": "tenryuuzan"
+   },
+   "desc": "とがった いわの やまの みずべに すむ しろい りゅうの かみ。 ひげが ひかると あめが ふりだし かわが よみがえる という。",
+   "habitat": {
+    "とがった いわの やま": [
+     52,
+     54
+    ],
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ]
+   },
+   "model": "066-mizuchi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "067",
+   "id": "hanetokage",
+   "name": "ハネトカゲ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 58,
+    "atk": 76,
+    "def": 56,
+    "spd": 96
+   },
+   "exp": 140,
+   "cr": 0.3,
+   "evo": {
+    "lv": 57,
+    "to": "soutenryuu"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "kamitsuku",
+    "kyukoka"
+   ],
+   "learn": {
+    "44": "ryuujinnotsume",
+    "49": "kumokiri",
+    "55": "ryuunokamae"
+   },
+   "desc": "いわから いわへ はねで とびうつる とかげ。 はねの いろで きもちが わかる。",
+   "habitat": {
+    "8ばんどうろ": [
+     49,
+     50
+    ],
+    "とがった いわの やま": [
+     51,
+     54
+    ]
+   },
+   "model": "067-hanetokage",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "068",
+   "id": "soutenryuu",
+   "name": "ソウテンリュウ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 84,
+    "atk": 112,
+    "def": 84,
+    "spd": 130
+   },
+   "exp": 265,
+   "cr": 0.05,
+   "evo": null,
+   "from": "hanetokage",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "kamitsuku",
+    "kyukoka"
+   ],
+   "learn": {
+    "44": "ryuujinnotsume",
+    "49": "kumokiri",
+    "55": "ryuunokamae",
+    "57": "ryuujinha",
+    "61": "tenkuuzan",
+    "66": "tenryuuzan"
+   },
+   "desc": "あおぞらの いろの はねで くもの うえを とぶ。 その すがたを みた ひは いちにち はれる という。",
+   "habitat": {
+    "マウントフジ ちゅうふく": [
+     62,
+     65
+    ],
+    "マウントフジ さんちょう": [
+     62,
+     65
+    ],
+    "10ばんどうろ": [
+     59,
+     62
+    ]
+   },
+   "model": "068-soutenryuu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "069",
+   "id": "tsunoryuu",
+   "name": "ツノリュウ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 76,
+    "atk": 86,
+    "def": 90,
+    "spd": 38
+   },
+   "exp": 140,
+   "cr": 0.3,
+   "evo": {
+    "lv": 58,
+    "to": "ootsunoryuu"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "zutsuki",
+    "kamitsuku"
+   ],
+   "learn": {
+    "44": "tsunodokkou",
+    "49": "katakunaru",
+    "55": "ryuunokamae"
+   },
+   "desc": "がんじょうな ツノで いわを つついて あそぶ。 せなかの とげは いわの かけら。",
+   "habitat": {
+    "とがった いわの やま": [
+     51,
+     54
+    ]
+   },
+   "model": "069-tsunoryuu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "070",
+   "id": "ootsunoryuu",
+   "name": "オオツノリュウ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 106,
+    "atk": 126,
+    "def": 118,
+    "spd": 56
+   },
+   "exp": 265,
+   "cr": 0.05,
+   "evo": null,
+   "from": "tsunoryuu",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "zutsuki",
+    "kamitsuku"
+   ],
+   "learn": {
+    "44": "tsunodokkou",
+    "49": "katakunaru",
+    "55": "ryuunokamae",
+    "58": "ryuujinha",
+    "62": "daichiware",
+    "67": "tenryuuzan"
+   },
+   "desc": "ひと つきで とがった いわを くだく。 やまの いわの かたちは この こが つくったとも いわれる。",
+   "habitat": {},
+   "model": "070-ootsunoryuu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "071",
+   "id": "hariden",
+   "name": "ハリデン",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 70,
+    "atk": 92,
+    "def": 80,
+    "spd": 120
+   },
+   "exp": 175,
+   "cr": 0.15,
+   "evo": {
+    "lv": 65,
+    "to": "raiharion"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "biribiri",
+    "subayai"
+   ],
+   "learn": {
+    "44": "inazumakiba",
+    "48": "shibiredenpa",
+    "52": "biritackle",
+    "56": "rinpun",
+    "60": "kaminarinohane",
+    "63": "raimei"
+   },
+   "desc": "せなかの はりに でんきを ためる。 おこると はりが いっせいに ひかって バチバチ なる。",
+   "habitat": {
+    "9ばんどうろ": [
+     56,
+     60
+    ],
+    "11ばんどうろ": [
+     57,
+     61
+    ],
+    "セセラギおきの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "071-hariden",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "072",
+   "id": "raiharion",
+   "name": "ライハリオン",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 92,
+    "atk": 118,
+    "def": 94,
+    "spd": 110
+   },
+   "exp": 270,
+   "cr": 0.05,
+   "evo": null,
+   "from": "hariden",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "biribiri",
+    "subayai"
+   ],
+   "learn": {
+    "44": "inazumakiba",
+    "48": "shibiredenpa",
+    "52": "biritackle",
+    "56": "rinpun",
+    "60": "kaminarinohane",
+    "63": "raimei",
+    "66": "ikazuchi",
+    "70": "inazumanoya",
+    "74": "oogoe"
+   },
+   "desc": "らいめいの たてがみを もつ けもの。 ほえごえ ひとつで かみなりぐもを よぶ という。",
+   "habitat": {},
+   "model": "072-raiharion",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "073",
+   "id": "yurari",
+   "name": "ユラリ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 80,
+    "atk": 96,
+    "def": 96,
+    "spd": 92
+   },
+   "exp": 175,
+   "cr": 0.15,
+   "evo": {
+    "lv": 65,
+    "to": "yurameki"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "saiminjutsu"
+   ],
+   "learn": {
+    "44": "psybeam",
+    "48": "meisou",
+    "52": "yumekui",
+    "56": "tsukinohikari",
+    "60": "psychokinesis",
+    "63": "hikarinokagami"
+   },
+   "desc": "ねむっている ひとの ゆめの なかを ゆらゆら ただよう。 いい ゆめを みせて くれるらしい。",
+   "habitat": {
+    "9ばんどうろ": [
+     56,
+     59
+    ],
+    "10ばんどうろ": [
+     58,
+     61
+    ],
+    "こうげんの かくれす": [
+     55,
+     58
+    ]
+   },
+   "model": "073-yurari",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "074",
+   "id": "yurameki",
+   "name": "ユラメキ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 100,
+    "atk": 120,
+    "def": 104,
+    "spd": 88
+   },
+   "exp": 270,
+   "cr": 0.05,
+   "evo": null,
+   "from": "yurari",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "nenriki",
+    "saiminjutsu"
+   ],
+   "learn": {
+    "44": "psybeam",
+    "48": "meisou",
+    "52": "yumekui",
+    "56": "tsukinohikari",
+    "60": "psychokinesis",
+    "63": "hikarinokagami",
+    "66": "mugennoyume",
+    "70": "psychoburst",
+    "74": "barrier"
+   },
+   "desc": "ほしの かんむりを かぶった ゆめの くらげ。 よぞらに うかぶと オーロラの ように ひかる。",
+   "habitat": {},
+   "model": "074-yurameki",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "075",
+   "id": "kodamame",
+   "name": "コダマメ",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 90,
+    "atk": 88,
+    "def": 110,
+    "spd": 72
+   },
+   "exp": 175,
+   "cr": 0.15,
+   "evo": {
+    "lv": 65,
+    "to": "ookodama"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "suitoru",
+    "tsuruuchi"
+   ],
+   "learn": {
+    "44": "nekkokarame",
+    "48": "oosuitori",
+    "52": "katakunaru",
+    "56": "morinokodou",
+    "60": "midoriissen",
+    "63": "kokenadare"
+   },
+   "desc": "もりの こえを きく まめの せい。 あたまの はっぱで かぜの むきを しる。",
+   "habitat": {
+    "10ばんどうろ": [
+     58,
+     62
+    ],
+    "11ばんどうろ": [
+     57,
+     61
+    ]
+   },
+   "model": "075-kodamame",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "076",
+   "id": "ookodama",
+   "name": "オオコダマ",
+   "type": "grass",
+   "type2": null,
+   "b": {
+    "hp": 118,
+    "atk": 112,
+    "def": 128,
+    "spd": 56
+   },
+   "exp": 270,
+   "cr": 0.05,
+   "evo": null,
+   "from": "kodamame",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "suitoru",
+    "tsuruuchi"
+   ],
+   "learn": {
+    "44": "nekkokarame",
+    "48": "oosuitori",
+    "52": "katakunaru",
+    "56": "morinokodou",
+    "60": "midoriissen",
+    "63": "kokenadare",
+    "66": "daichinomegumi",
+    "70": "shinrinnoikari",
+    "74": "inochinohana"
+   },
+   "desc": "なんびゃく ねんも いきる きの せい。 その まわりには ちいさな モンスターが あつまって くる。",
+   "habitat": {},
+   "model": "076-ookodama",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "077",
+   "id": "goroneko",
+   "name": "ゴロネコ",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 118,
+    "atk": 102,
+    "def": 84,
+    "spd": 76
+   },
+   "exp": 230,
+   "cr": 0.1,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "butsukaru",
+    "kamitsuku"
+   ],
+   "learn": {
+    "44": "kirisaku",
+    "48": "kamae",
+    "52": "nobirushita",
+    "56": "jihibiki",
+    "60": "dosukoi",
+    "64": "oogoe",
+    "68": "daichi"
+   },
+   "desc": "いちにちの ほとんどを ねころんで すごす。 おこすと ものすごい ちからで おしつぶして くる。",
+   "habitat": {
+    "9ばんどうろ": [
+     56,
+     60
+    ],
+    "とよっちょ にしの しま": [
+     55,
+     58
+    ]
+   },
+   "model": "077-goroneko",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "078",
+   "id": "hakutaku",
+   "name": "ハクタク",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 96,
+    "atk": 98,
+    "def": 96,
+    "spd": 96
+   },
+   "exp": 230,
+   "cr": 0.1,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "zutsuki",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "44": "kirisaku",
+    "48": "meisou",
+    "52": "psybeam",
+    "56": "oogoe",
+    "60": "psychokinesis",
+    "64": "dosukoi",
+    "68": "daichi"
+   },
+   "desc": "なんでも しっている しろい けもの。 まよった たびびとの まえに あらわれ みちを おしえる。",
+   "habitat": {
+    "10ばんどうろ": [
+     60,
+     62
+    ]
+   },
+   "model": "078-hakutaku",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "079",
+   "id": "fukuroujii",
+   "name": "フクロウジイ",
+   "type": "flying",
+   "type2": null,
+   "b": {
+    "hp": 96,
+    "atk": 94,
+    "def": 92,
+    "spd": 96
+   },
+   "exp": 230,
+   "cr": 0.1,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "kazekiribane",
+    "nenriki"
+   ],
+   "learn": {
+    "44": "kazeninoru",
+    "48": "kazenoyaiba",
+    "52": "yumekui",
+    "56": "kumokiri",
+    "60": "hitoyasumi",
+    "64": "ootatsumaki",
+    "68": "shinennohane"
+   },
+   "desc": "しろい まゆげと ひげの ものしり ふくろう。 よる おそくまで ほしを ながめて いる。",
+   "habitat": {
+    "11ばんどうろ": [
+     57,
+     61
+    ]
+   },
+   "model": "079-fukuroujii",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "080",
+   "id": "kazamidori",
+   "name": "カザミドリ",
+   "type": "flying",
+   "type2": null,
+   "b": {
+    "hp": 84,
+    "atk": 104,
+    "def": 76,
+    "spd": 120
+   },
+   "exp": 230,
+   "cr": 0.1,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "kazekiribane",
+    "hayate"
+   ],
+   "learn": {
+    "44": "kazenoyaiba",
+    "48": "kazeninoru",
+    "52": "kyukoka",
+    "56": "toppu",
+    "60": "tenkuuzan",
+    "64": "ootatsumaki",
+    "68": "shinennohane"
+   },
+   "desc": "やねの うえで かぜを よむ はがねいろの とり。 かぜの むきが かわる まえに なきだす。",
+   "habitat": {
+    "10ばんどうろ": [
+     58,
+     62
+    ],
+    "11ばんどうろ": [
+     57,
+     61
+    ]
+   },
+   "model": "080-kazamidori",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "081",
+   "id": "chouchinko",
+   "name": "チョウチンコ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 45,
+    "atk": 58,
+    "def": 42,
+    "spd": 75
+   },
+   "exp": 70,
+   "cr": 0.35,
+   "evo": {
+    "lv": 24,
+    "to": "oochouchin"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "sunakake"
+   ],
+   "learn": {
+    "14": "mayoibi",
+    "17": "urameshiya",
+    "20": "kagetsunagi",
+    "23": "kamitsuku"
+   },
+   "desc": "ふるい ちょうちんに たましいが やどった。 よるの もりで ぺろりと したを だして おどかす。",
+   "habitat": {
+    "まよいの もり": [
+     11,
+     13
+    ]
+   },
+   "model": "081-chouchinko",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "082",
+   "id": "oochouchin",
+   "name": "オオチョウチン",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 70,
+    "atk": 92,
+    "def": 62,
+    "spd": 100
+   },
+   "exp": 160,
+   "cr": 0.12,
+   "evo": null,
+   "from": "chouchinko",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "sunakake"
+   ],
+   "learn": {
+    "14": "mayoibi",
+    "17": "urameshiya",
+    "20": "kagetsunagi",
+    "23": "kamitsuku",
+    "24": "kitsunebi",
+    "28": "ayakashinote",
+    "32": "yominokaze",
+    "37": "tomoshibi",
+    "45": "tamayura",
+    "52": "hyakkiyakou"
+   },
+   "desc": "まつりの よるに あらわれる おおちょうちん。 やぶれめから のぞく ほのおを みると まよって しまう。",
+   "habitat": {},
+   "model": "082-oochouchin",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "083",
+   "id": "katashiro",
+   "name": "カタシロ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 50,
+    "atk": 62,
+    "def": 58,
+    "spd": 68
+   },
+   "exp": 105,
+   "cr": 0.35,
+   "evo": {
+    "lv": 40,
+    "to": "kamikakushi"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "urameshiya"
+   ],
+   "learn": {
+    "31": "mayoibi",
+    "34": "kagetsunagi",
+    "37": "ayakashinote"
+   },
+   "desc": "ひとの かたちに きった かみに たましいが やどった。 かぜが ふくと ひらひら まいあがる。",
+   "habitat": {
+    "6ばんどうろ": [
+     31,
+     33
+    ],
+    "ひびきの どうくつ": [
+     32,
+     34
+    ]
+   },
+   "model": "083-katashiro",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "084",
+   "id": "kamikakushi",
+   "name": "カミカクシ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 78,
+    "atk": 100,
+    "def": 82,
+    "spd": 96
+   },
+   "exp": 195,
+   "cr": 0.1,
+   "evo": null,
+   "from": "katashiro",
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "moves": [
+    "hiyaritouch",
+    "urameshiya"
+   ],
+   "learn": {
+    "31": "mayoibi",
+    "34": "kagetsunagi",
+    "37": "ayakashinote",
+    "40": "yominokaze",
+    "44": "meisou",
+    "48": "tamayura",
+    "54": "hyakkiyakou"
+   },
+   "desc": "なんまいもの かみが かさなった ひとかげ。 ゆうぐれに であうと どこかへ つれて いかれる と いう。",
+   "habitat": {},
+   "model": "084-kamikakushi",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "085",
+   "id": "umibouzu",
+   "name": "ウミボウズ",
+   "type": "ghost",
+   "type2": null,
+   "b": {
+    "hp": 120,
+    "atk": 85,
+    "def": 130,
+    "spd": 18
+   },
+   "exp": 220,
+   "cr": 0.1,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "yamishio",
+    "shiomichi"
+   ],
+   "learn": {
+    "50": "urameshiya",
+    "53": "yominokaze",
+    "57": "tamayura",
+    "62": "hyakkiyakou"
+   },
+   "desc": "よるの うみから ぬっと あらわれる おおぼうず。 おそいが かたく、 しおが みちるほど ちからを ます。",
+   "habitat": {},
+   "model": "085-umibouzu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "086",
+   "id": "koume",
+   "name": "コウメ",
+   "type": "elec",
+   "type2": null,
+   "b": {
+    "hp": 88,
+    "atk": 112,
+    "def": 92,
+    "spd": 133
+   },
+   "exp": 300,
+   "cr": 0.04,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "biritackle",
+    "kaminarinohane"
+   ],
+   "learn": {
+    "50": "raimei",
+    "55": "inazumanoya",
+    "60": "baikasenkou",
+    "65": "shidenryuuga",
+    "70": "kyukoka"
+   },
+   "desc": "うめの はなが さく ころ うみの むこうの しまに あらわれる。 しっぽの いなずまは うめの かおりが する。",
+   "habitat": {
+    "セセラギおきの しま": [
+     70,
+     70
+    ]
+   },
+   "model": "086-koume",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "087",
+   "id": "kotarou",
+   "name": "コタロー",
+   "type": "fire",
+   "type2": null,
+   "b": {
+    "hp": 100,
+    "atk": 122,
+    "def": 98,
+    "spd": 105
+   },
+   "exp": 300,
+   "cr": 0.04,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "honoonokiba",
+    "kaenguruma"
+   ],
+   "learn": {
+    "50": "atsukaze",
+    "55": "kazandan",
+    "60": "shakunetsumai",
+    "65": "karyuuzan",
+    "70": "homuranomai"
+   },
+   "desc": "かたなの しっぽを もつ さむらい おおかみ。 みとめた あいてとしか ほんきで たたかわない。",
+   "habitat": {
+    "とよっちょ にしの しま": [
+     70,
+     70
+    ]
+   },
+   "model": "087-kotarou",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "088",
+   "id": "sasuke",
+   "name": "サスケ",
+   "type": "psychic",
+   "type2": null,
+   "b": {
+    "hp": 92,
+    "atk": 118,
+    "def": 86,
+    "spd": 129
+   },
+   "exp": 300,
+   "cr": 0.04,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "psybeam",
+    "kyukoka"
+   ],
+   "learn": {
+    "50": "psychokinesis",
+    "55": "meisou",
+    "60": "geneishuriken",
+    "65": "genryuujin",
+    "70": "kagenotsubasa"
+   },
+   "desc": "つきよに すがたを みせる しのびの きつね。 まばたきする あいだに すがたを けして しまう。",
+   "habitat": {
+    "こうげんの かくれす": [
+     70,
+     70
+    ]
+   },
+   "model": "088-sasuke",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "089",
+   "id": "hisuiko",
+   "name": "ヒスイコ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 64,
+    "atk": 72,
+    "def": 66,
+    "spd": 62
+   },
+   "exp": 220,
+   "cr": 0.05,
+   "evo": {
+    "lv": 30,
+    "to": "hisuiryu"
+   },
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "moves": [
+    "zutsuki",
+    "kamitsuku"
+   ],
+   "learn": {
+    "20": "hisuinoibuki",
+    "25": "urokonoyoroi",
+    "30": "hisuireppa",
+    "38": "morinokodou",
+    "45": "hisuiounohoukou"
+   },
+   "desc": "まよいのもりの おくで ねむっていた ひすいいろの りゅう。 もりの かみと ふかい えんが あるらしい。",
+   "habitat": {},
+   "model": "089-hisuiko",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "090",
+   "id": "hisuiryu",
+   "name": "ヒスイリュウ",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 80,
+    "atk": 94,
+    "def": 84,
+    "spd": 80
+   },
+   "exp": 300,
+   "cr": 0.05,
+   "evo": {
+    "lv": 45,
+    "to": "hisuijin"
+   },
+   "from": "hisuiko",
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "moves": [
+    "zutsuki",
+    "kamitsuku"
+   ],
+   "learn": {
+    "20": "hisuinoibuki",
+    "25": "urokonoyoroi",
+    "30": "hisuireppa",
+    "38": "morinokodou",
+    "45": "hisuiounohoukou"
+   },
+   "desc": "つばさを ひろげると もりの かぜが うずを まく。 するどい めで とおくの えものも みのがさない。",
+   "habitat": {},
+   "model": "090-hisuiryu",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "091",
+   "id": "hisuijin",
+   "name": "ヒスイジン",
+   "type": "dragon",
+   "type2": null,
+   "b": {
+    "hp": 98,
+    "atk": 120,
+    "def": 102,
+    "spd": 98
+   },
+   "exp": 380,
+   "cr": 0.03,
+   "evo": null,
+   "from": "hisuiryu",
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "moves": [
+    "zutsuki",
+    "kamitsuku"
+   ],
+   "learn": {
+    "20": "hisuinoibuki",
+    "25": "urokonoyoroi",
+    "30": "hisuireppa",
+    "38": "morinokodou",
+    "45": "hisuiounohoukou",
+    "66": "hisuinokakusei"
+   },
+   "desc": "もりを まもる ひすいの おう。 その ほうこうは やまを こえて とおくまで ひびくという。",
+   "habitat": {},
+   "model": "091-hisuijin",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "092",
+   "id": "shounon",
+   "name": "ショウノーン",
+   "type": "normal",
+   "type2": null,
+   "b": {
+    "hp": 100,
+    "atk": 100,
+    "def": 100,
+    "spd": 100
+   },
+   "exp": 270,
+   "cr": 0.03,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "butsukaru",
+    "niramitsukeru"
+   ],
+   "learn": {
+    "10": "kodamagaeshi",
+    "20": "subayai",
+    "30": "kirisaku",
+    "36": "datastream",
+    "40": "reboot",
+    "41": "inferno",
+    "43": "daikaishou",
+    "45": "holoslash",
+    "47": "daichinomegumi",
+    "49": "ikazuchi",
+    "52": "daichi",
+    "54": "daichiware",
+    "56": "psychoburst",
+    "58": "shinennohane",
+    "60": "pixelnova",
+    "62": "tenryuuzan"
+   },
+   "desc": "ひびきの どうくつの おくで ねむっていた なぞの モンスター。 からだの なかを ひかる データが ながれている。",
+   "habitat": {},
+   "model": "092-shounon",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "093",
+   "id": "uppy",
+   "name": "ウッピー",
+   "type": "grass",
+   "type2": "flying",
+   "b": {
+    "hp": 108,
+    "atk": 120,
+    "def": 108,
+    "spd": 104
+   },
+   "exp": 0,
+   "cr": 0,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "morinoibuki",
+    "hanafubuki",
+    "nekkokarame",
+    "hinatabokko"
+   ],
+   "learn": {},
+   "desc": "まよいの もりを まもる かみさま。 その すがたを みた ものは すくない。",
+   "habitat": {},
+   "model": "093-uppy",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "094",
+   "id": "minezou",
+   "name": "ミネゾーウ",
+   "type": "dragon",
+   "type2": "flying",
+   "b": {
+    "hp": 118,
+    "atk": 124,
+    "def": 100,
+    "spd": 110
+   },
+   "exp": 0,
+   "cr": 0,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "yaminohado",
+    "kyukoka"
+   ],
+   "learn": {
+    "40": "kagenotsubasa",
+    "50": "tenkuuzan",
+    "58": "kokuenha"
+   },
+   "desc": "そらの かみ。 くろい ほのおを まとう ふしちょう。 むかしは ひかり かがやく とりだったと いう。",
+   "habitat": {},
+   "model": "094-minezou",
+   "forms": [
+    "jashin"
+   ],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "095",
+   "id": "sazanami",
+   "name": "さざなみ",
+   "type": "water",
+   "type2": "flying",
+   "b": {
+    "hp": 120,
+    "atk": 108,
+    "def": 108,
+    "spd": 104
+   },
+   "exp": 0,
+   "cr": 0,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "mizunohado",
+    "kyukoka"
+   ],
+   "learn": {
+    "40": "tsunami",
+    "50": "tenkuuzan",
+    "58": "oounabara"
+   },
+   "desc": "うみの かみ。 ふかい うみの そこで ねむり、 せかいの うみを みまもる。 その こころを みとめた ものだけを せなかに のせる。",
+   "habitat": {},
+   "model": "095-sazanami",
+   "forms": [],
+   "status": "届いた",
+   "origin": "くさモン",
+   "note": ""
+  },
+  {
+   "code": "N01",
+   "id": null,
+   "name": "（未定）雪だるま系 1段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "雪だるま系",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N02",
+   "id": null,
+   "name": "（未定）雪だるま系 2段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "雪だるま系",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N03",
+   "id": null,
+   "name": "（未定）雪だるま系 3段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "雪だるま系",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N04",
+   "id": null,
+   "name": "（未定）氷のリス 1段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "氷のリス",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N05",
+   "id": null,
+   "name": "（未定）氷のリス 2段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "氷のリス",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N06",
+   "id": null,
+   "name": "（未定）ペンギン 1段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "ペンギン",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N07",
+   "id": null,
+   "name": "（未定）ペンギン 2段目",
+   "type": "ice",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "ペンギン",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N08",
+   "id": null,
+   "name": "（未定）修行するサル 1段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "修行するサル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N09",
+   "id": null,
+   "name": "（未定）修行するサル 2段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "修行するサル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N10",
+   "id": null,
+   "name": "（未定）修行するサル 3段目",
+   "type": "fighting",
+   "type2": "rock",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "修行するサル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N11",
+   "id": null,
+   "name": "（未定）クマ 1段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "クマ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N12",
+   "id": null,
+   "name": "（未定）クマ 2段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "クマ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N13",
+   "id": null,
+   "name": "（未定）クマ 3段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "クマ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N14",
+   "id": null,
+   "name": "（未定）カンガルー拳士 1段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "カンガルー拳士",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N15",
+   "id": null,
+   "name": "（未定）カンガルー拳士 2段目",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "カンガルー拳士",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N16",
+   "id": null,
+   "name": "（未定）道場のぬし",
+   "type": "fighting",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "line": "道場のぬし",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N17",
+   "id": null,
+   "name": "（未定）ヘビ 1段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "ヘビ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N18",
+   "id": null,
+   "name": "（未定）ヘビ 2段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "ヘビ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N19",
+   "id": null,
+   "name": "（未定）ヘビ 3段目",
+   "type": "poison",
+   "type2": "dark",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "ヘビ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N20",
+   "id": null,
+   "name": "（未定）毒ガエル 1段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "毒ガエル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N21",
+   "id": null,
+   "name": "（未定）毒ガエル 2段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "毒ガエル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N22",
+   "id": null,
+   "name": "（未定）毒ガエル 3段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "毒ガエル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N23",
+   "id": null,
+   "name": "（未定）キノコ 1段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "キノコ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N24",
+   "id": null,
+   "name": "（未定）キノコ 2段目",
+   "type": "poison",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "キノコ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N25",
+   "id": null,
+   "name": "（未定）クラゲ",
+   "type": "poison",
+   "type2": "water",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "line": "クラゲ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N26",
+   "id": null,
+   "name": "（未定）チョウ 1段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "チョウ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N27",
+   "id": null,
+   "name": "（未定）チョウ 2段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "チョウ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N28",
+   "id": null,
+   "name": "（未定）チョウ 3段目",
+   "type": "bug",
+   "type2": "flying",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "チョウ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N29",
+   "id": null,
+   "name": "（未定）カブトムシ 1段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "カブトムシ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N30",
+   "id": null,
+   "name": "（未定）カブトムシ 2段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "カブトムシ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N31",
+   "id": null,
+   "name": "（未定）カブトムシ 3段目",
+   "type": "bug",
+   "type2": "fighting",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "カブトムシ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N32",
+   "id": null,
+   "name": "（未定）アリ 1段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "アリ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N33",
+   "id": null,
+   "name": "（未定）アリ 2段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "アリ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N34",
+   "id": null,
+   "name": "（未定）クモ 1段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "クモ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N35",
+   "id": null,
+   "name": "（未定）クモ 2段目",
+   "type": "bug",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "クモ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N36",
+   "id": null,
+   "name": "（未定）カラス 1段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "カラス",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N37",
+   "id": null,
+   "name": "（未定）カラス 2段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": false,
+   "single": false,
+   "line": "カラス",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N38",
+   "id": null,
+   "name": "（未定）カラス 3段目",
+   "type": "dark",
+   "type2": "flying",
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 3,
+   "final": true,
+   "single": false,
+   "line": "カラス",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N39",
+   "id": null,
+   "name": "（未定）黒服の番犬 1段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "黒服の番犬",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N40",
+   "id": null,
+   "name": "（未定）黒服の番犬 2段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "黒服の番犬",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N41",
+   "id": null,
+   "name": "（未定）盗みイタチ 1段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "盗みイタチ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N42",
+   "id": null,
+   "name": "（未定）盗みイタチ 2段目",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "盗みイタチ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N43",
+   "id": null,
+   "name": "（未定）キヨシの相棒",
+   "type": "dark",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "line": "キヨシの相棒",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N44",
+   "id": null,
+   "name": "（未定）ワシ 1段目",
+   "type": "flying",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "ワシ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N45",
+   "id": null,
+   "name": "（未定）ワシ 2段目",
+   "type": "flying",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "ワシ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N46",
+   "id": null,
+   "name": "（未定）ツル 1段目",
+   "type": "flying",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "ツル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N47",
+   "id": null,
+   "name": "（未定）ツル 2段目",
+   "type": "flying",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "ツル",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N48",
+   "id": null,
+   "name": "（未定）電気ウナギ 1段目",
+   "type": "elec",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": false,
+   "single": false,
+   "line": "電気ウナギ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N49",
+   "id": null,
+   "name": "（未定）電気ウナギ 2段目",
+   "type": "elec",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 2,
+   "final": true,
+   "single": false,
+   "line": "電気ウナギ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N50",
+   "id": null,
+   "name": "（未定）幸運を呼ぶ白いけもの",
+   "type": "normal",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "line": "幸運を呼ぶ白いけもの",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "N51",
+   "id": null,
+   "name": "（未定）古い人形のおばけ",
+   "type": "ghost",
+   "type2": null,
+   "b": null,
+   "exp": null,
+   "cr": null,
+   "evo": null,
+   "from": null,
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "line": "古い人形のおばけ",
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "未依頼",
+   "origin": "新規",
+   "note": ""
+  },
+  {
+   "code": "R1",
+   "id": null,
+   "name": "（予備）",
+   "type": null,
+   "type2": null,
+   "b": null,
+   "stage": null,
+   "final": null,
+   "single": null,
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "予備",
+   "origin": "予備",
+   "note": ""
+  },
+  {
+   "code": "R2",
+   "id": null,
+   "name": "（予備）",
+   "type": null,
+   "type2": null,
+   "b": null,
+   "stage": null,
+   "final": null,
+   "single": null,
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "予備",
+   "origin": "予備",
+   "note": ""
+  },
+  {
+   "code": "R3",
+   "id": null,
+   "name": "（予備）",
+   "type": null,
+   "type2": null,
+   "b": null,
+   "stage": null,
+   "final": null,
+   "single": null,
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "予備",
+   "origin": "予備",
+   "note": ""
+  },
+  {
+   "code": "R4",
+   "id": null,
+   "name": "（予備）",
+   "type": null,
+   "type2": null,
+   "b": null,
+   "stage": null,
+   "final": null,
+   "single": null,
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "予備",
+   "origin": "予備",
+   "note": ""
+  },
+  {
+   "code": "R5",
+   "id": null,
+   "name": "（予備）",
+   "type": null,
+   "type2": null,
+   "b": null,
+   "stage": null,
+   "final": null,
+   "single": null,
+   "moves": [],
+   "learn": {},
+   "desc": "",
+   "habitat": {},
+   "model": null,
+   "forms": [],
+   "status": "予備",
+   "origin": "予備",
+   "note": ""
+  }
+ ]
+}
