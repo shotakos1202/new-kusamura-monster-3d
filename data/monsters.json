@@ -5418,9 +5418,9 @@
    "habitat": {},
    "model": "N17-banded-viper",
    "forms": [],
-   "status": "届いた",
+   "status": "差し替え待ち",
    "origin": "新規",
-   "note": ""
+   "note": "しっぽが胴体から離れている。ChatGPTに作り直し依頼中"
   },
   {
    "code": "N18",
@@ -5443,9 +5443,9 @@
    "habitat": {},
    "model": "N18-frill-viper",
    "forms": [],
-   "status": "届いた",
+   "status": "差し替え待ち",
    "origin": "新規",
-   "note": ""
+   "note": "しっぽが胴体から離れている。ChatGPTに作り直し依頼中"
   },
   {
    "code": "N19",
@@ -5468,9 +5468,9 @@
    "habitat": {},
    "model": "N19-dusk-cobra",
    "forms": [],
-   "status": "届いた",
+   "status": "差し替え待ち",
    "origin": "新規",
-   "note": ""
+   "note": "しっぽが胴体から離れている。ChatGPTに作り直し依頼中"
   },
   {
    "code": "N20",
