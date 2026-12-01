@@ -1,9 +1,19 @@
 // follower: 手持ちの先頭の1体がプレイヤーの後ろをついて歩く
 const FOL={g:null,id:null,want:null,trail:[],map:null,ph:0,on:true,last:null};
-const FOL_H=0.8,FOL_GAP=1.15;// フィールドでの背の高さ（目安）と、プレイヤーとの間隔
+const FOL_GAP=1.15,FOL_MAXH=1.6;// プレイヤーとの間隔、最大の高さ（主人公は約1.45）
 function folRemove(){if(FOL.g){if(FOL.g.parent)FOL.g.parent.remove(FOL.g);FOL.g=null;}FOL.id=null;}
+// フィールドでの背の高さ：進化の段階と系統の長さ、合計ステータスから決める（data の fsize があればそれを優先）
+function folHeight(id){const m=MON[id];if(m.fsize)return Math.min(FOL_MAXH,m.fsize);let pre=0,x=id,post=0;const prev=k=>Object.keys(MON).find(q=>MON[q].evo&&MON[q].evo.to===k);
+while((x=prev(x))&&pre<3)pre++;x=id;while(MON[x].evo&&MON[MON[x].evo.to]&&post<3){x=MON[x].evo.to;post++;}const L=pre+post+1,s=pre+1,bst=m.b.reduce((a,b)=>a+b,0);
+let h;if(L===1)h=bst>=415?1.45+Math.min(0.15,(bst-415)/250):bst>=380?1.0:bst>=330?0.8:0.65;
+else{h=L===2?(s===1?0.62:1.15):([0.55,0.9,1.3][s-1]||1.3);h*=1+Math.max(-0.08,Math.min(0.1,(bst-[260,330,380][s-1])/600));}return Math.max(0.42,Math.min(FOL_MAXH,h));}
+let FOL_SHADOW=null;
+function folShadowTex(){if(FOL_SHADOW)return FOL_SHADOW;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,0.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);FOL_SHADOW=new THREE.CanvasTexture(c);return FOL_SHADOW;}
 function folBuild(id){const m=makeMon(id),w=new THREE.Group();w.add(m);w.userData.mon=m;
-const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1);w.scale.setScalar(Math.max(0.3,Math.min(1,FOL_H/h)));return w;}
+// 軽くするため：連れ歩きは影を落とさず（丸い影で代用）、影も受けない
+m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
+const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1),k=folHeight(id)/h;w.scale.setScalar(k);
+const r=Math.max(0.25,Math.max(sz.x||1,sz.z||1)*k*0.55);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:folShadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(r*2/k,r*2/k,1);sh.position.y=0.02/k;sh.renderOrder=1;w.add(sh);return w;}
 function folPlace(){const p=player.grp.position,r=player.grp.rotation.y,y=player.st.y!=null?player.st.y:groundAt(p.x,p.z);FOL.g.position.set(p.x-Math.sin(r)*FOL_GAP,y,p.z-Math.cos(r)*FOL_GAP);FOL.g.rotation.y=r;FOL.trail=[[p.x,y,p.z]];FOL.last=[p.x,p.z];}
 function folSync(){const lead=FOL.on&&G.team.length&&G.mode!=='title'&&G.mode!=='narr'?G.team[0].id:null;
 if(!lead){if(FOL.g)folRemove();FOL.want=null;return;}if(lead===FOL.id||lead===FOL.want)return;FOL.want=lead;
