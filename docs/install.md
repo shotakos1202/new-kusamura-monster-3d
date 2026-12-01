@@ -1,24 +1,19 @@
 # 開発版をスマホのホーム画面にインストールする
 
-開発版を Cloudflare Pages で公開し、スマホのブラウザから「ホーム画面に追加」する。タコモンと同じやり方。
+開発版を GitHub Pages で公開し、スマホのブラウザから「ホーム画面に追加」する。
 
-## 1回だけやる設定（Cloudflare）
+- 公開アドレス：https://shotakos1202.github.io/new-kusamura-monster-3d/
+- main に push するたびに `.github/workflows/pages.yml` が自動でビルドして公開する（1〜2分）
 
-1. Cloudflare のダッシュボード →「Workers & Pages」→「作成」→「Pages」→「Git に接続」
-2. リポジトリ `new-kusamura-monster-3d` を選ぶ（GitHub 連携でこのリポジトリへのアクセスを許可する）
-3. ビルドの設定
-   - プロダクションブランチ：`main`
-   - フレームワーク：なし
-   - ビルドコマンド：`python3 tools/build_game.py`
-   - ビルド出力ディレクトリ：`dist/game`
-   - （`requirements.txt` があるので numpy は自動で入る。ビルドは20秒ほど）
-4. 「保存してデプロイ」。終わると `https://〇〇.pages.dev` のアドレスができる
+## 1回だけやる設定（GitHub）
 
-これ以降は、GitHub に push するたびに自動で公開版が更新される。
+1. リポジトリの Settings → General → 一番下の Danger Zone →「Change visibility」→ Public（無料プランの GitHub Pages は公開リポジトリのみ）
+2. Settings → Pages →「Build and deployment」の Source を「GitHub Actions」にする
+3. Actions タブ →「開発版を公開」→「Run workflow」
 
 ## スマホでインストール
 
-1. Chrome で `https://〇〇.pages.dev` を開く
+1. Chrome で公開アドレスを開く
 2. 右上の「︙」→「ホーム画面に追加」→「インストール」
 3. ホーム画面のアイコンから起動すると、アドレスバーなしの全画面で遊べる
 
@@ -27,5 +22,5 @@
 
 ## 注意
 
-- リポジトリは非公開でも、公開されたアドレス自体は誰でも開ける。アドレスを知っている人だけが遊べる状態になる
-- 限られた人だけにしたい場合は、Cloudflare の「Access」でメールアドレスによるログイン制限をかけられる
+- 公開リポジトリなので、ソースコードやモデルは誰でも見られる。アドレスを配らなければ、まず見つかることはない
+- 非公開に戻したくなったら、Cloudflare Pages（無料・非公開リポジトリのまま公開できる）に切り替える。ビルドコマンド `python3 tools/build_game.py`、出力ディレクトリ `dist/game`
