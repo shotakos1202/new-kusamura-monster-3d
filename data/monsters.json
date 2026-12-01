@@ -7144,7 +7144,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 141
+   "dex": 142
   },
   {
    "code": "087",
@@ -7188,7 +7188,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 142
+   "dex": 143
   },
   {
    "code": "088",
@@ -7232,7 +7232,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 143
+   "dex": 144
   },
   {
    "code": "092",
@@ -7317,7 +7317,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 144
+   "dex": 146
   },
   {
    "code": "094",
@@ -7356,7 +7356,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 145
+   "dex": 147
   },
   {
    "code": "095",
@@ -7393,7 +7393,7 @@
    "status": "届いた",
    "origin": "くさモン",
    "note": "",
-   "dex": 146
+   "dex": 148
   },
   {
    "code": "R1",
@@ -7401,41 +7401,73 @@
    "name": "ヴォイドレム",
    "type": "dragon",
    "type2": null,
-   "b": null,
+   "b": {
+    "hp": 100,
+    "atk": 138,
+    "def": 98,
+    "spd": 104
+   },
    "stage": 1,
    "final": true,
    "single": true,
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "zantetsu",
+    "yaminohado"
+   ],
+   "learn": {
+    "50": "ryuunokamae",
+    "55": "ryuujinha",
+    "60": "utsuronokakuhou",
+    "65": "tenryuuzan",
+    "70": "hyakkiyakou"
+   },
    "desc": "胸の 紅い核が からっぽの 鎧を 動かしている 伝説の 竜。",
    "habitat": {},
    "model": "R1-voidrem",
    "forms": [],
    "status": "届いた",
    "origin": "くさモン",
-   "note": "伝説（ドラゴン）。図鑑番号・出現条件・能力値・技は未決定",
-   "dex": null
+   "note": "伝説（ドラゴン）。攻撃が高い。出現条件はシナリオ・マップ検討時に決める",
+   "dex": 145,
+   "exp": 300,
+   "cr": 0.03
   },
   {
    "code": "R2",
    "id": "rinshion",
    "name": "リンシオン",
-   "type": null,
+   "type": "psychic",
    "type2": null,
-   "b": null,
+   "b": {
+    "hp": 114,
+    "atk": 114,
+    "def": 114,
+    "spd": 114
+   },
    "stage": 1,
    "final": true,
    "single": true,
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "psychokinesis",
+    "meisou"
+   ],
+   "learn": {
+    "50": "iyashi",
+    "55": "tenkuuzan",
+    "60": "kourinnosabaki",
+    "65": "ryuujinha",
+    "70": "shinennohane"
+   },
    "desc": "金の 光輪を 背負う 幻獣。白い たてがみを なびかせ 姿を 見せることは めったにない。",
    "habitat": {},
    "model": "R2-rinshion",
    "forms": [],
    "status": "届いた",
    "origin": "くさモン",
-   "note": "幻。タイプ・図鑑番号・出現条件・能力値・技は未決定",
-   "dex": null
+   "note": "幻。全能力が同じで合計は現時点の最高。タイプは仮でエスパー（未決定）。出現条件はシナリオ・マップ検討時に決める",
+   "dex": 149,
+   "exp": 320,
+   "cr": 0.03
   },
   {
    "code": "R3",
@@ -7443,20 +7475,37 @@
    "name": "レイオウ",
    "type": "ghost",
    "type2": null,
-   "b": null,
+   "b": {
+    "hp": 96,
+    "atk": 102,
+    "def": 104,
+    "spd": 110
+   },
    "stage": 1,
    "final": true,
    "single": true,
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "kagetsunagi",
+    "urameshiya"
+   ],
+   "learn": {
+    "40": "yaminohado",
+    "45": "tamayura",
+    "50": "tamabinoshirube",
+    "55": "reiounokanmuri",
+    "60": "reboot",
+    "65": "hyakkiyakou"
+   },
    "desc": "青い 霊火の ランタンで 魂を 導く 霊王。浮かぶ 冠と 仮面の 下から 霊気が のびる。",
    "habitat": {},
    "model": "R3-reiou",
    "forms": [],
    "status": "届いた",
    "origin": "くさモン",
-   "note": "準伝説（おばけ）。図鑑番号・出現条件・能力値・技は未決定",
-   "dex": null
+   "note": "準伝説（おばけ）。能力は少し低めのぶん技が優秀。出現条件はシナリオ・マップ検討時に決める",
+   "dex": 141,
+   "exp": 270,
+   "cr": 0.04
   },
   {
    "code": "R4",

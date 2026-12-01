@@ -2149,5 +2149,61 @@
 "col": 8409343,
 "d": "こうげき ぐーんと↑",
 "new": true
+},
+"utsuronokakuhou": {
+"n": "うつろの かくほう",
+"t": "dragon",
+"p": 140,
+"acc": 90,
+"crit": true,
+"selfHit": {
+"stat": "atk",
+"st": -1
+},
+"d": "ヴォイドレム せんよう。 うったあと じぶんの こうげき↓・きゅうしょ↑",
+"fx": "dragon"
+},
+"kourinnosabaki": {
+"n": "こうりんの さばき",
+"t": "psychic",
+"p": 100,
+"acc": 100,
+"drain": true,
+"d": "リンシオン せんよう。 あたえた ダメージの はんぶん かいふく",
+"fx": "psy"
+},
+"tamabinoshirube": {
+"n": "たまびの しるべ",
+"t": "ghost",
+"p": 90,
+"acc": 100,
+"drain": true,
+"status": "brn",
+"chance": 0.3,
+"d": "レイオウ せんよう。 ダメージの はんぶん かいふく・たまに やけど",
+"fx": "ghost"
+},
+"reiounokanmuri": {
+"n": "れいおうの かんむり",
+"t": "ghost",
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"def",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "レイオウ せんよう。 こうげき・ぼうぎょ・すばやさ↑",
+"fx": "buff",
+"col": 10113279
 }
 }
