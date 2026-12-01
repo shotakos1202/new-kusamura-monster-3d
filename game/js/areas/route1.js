@@ -2,8 +2,9 @@
 function mergeRoute(mp){const OZ=-15.2,r=buildRoute(true);r.g.position.z=OZ;mp.g.add(r.g);const sh=a=>[a[0],a[1],a[2]+OZ,a[3]+OZ];
 r.blocks.forEach(b=>mp.blocks.push(sh(b)));r.circles.forEach(([x,z,q])=>mp.circles.push([x,z+OZ,q]));r.tall.forEach(t=>mp.tall.push(shA(t,OZ)));r.deep.forEach(d=>mp.deep.push({a:shA(d.a,OZ),y:d.y}));r.walk.forEach(w=>mp.walk.push(shA(w,OZ)));r.trails.forEach(w=>mp.trails.push(shA(w,OZ)));if(mp.walk.length)mp.walk.push({r:mp.bounds});r.paths.forEach(t=>mp.paths.push(sh(t)));
 r.solids.forEach(q=>mp.solids.push(q.c?{c:[q.c[0],q.c[1]+OZ,q.c[2]],top:q.top}:{r:sh(q.r),top:q.top}));r.water.forEach(w=>mp.water.push(w.e?{e:[w.e[0],w.e[1]+OZ,w.e[2],w.e[3]]}:{r:sh(w.r)}));r.ladders.forEach(l=>mp.ladders.push({r:sh(l.r),dir:l.dir,top:l.top}));
+r.triggers.forEach(t=>t.go&&String(t.go).includes('hanasaki')&&mp.triggers.push({r:sh(t.r),go:t.go}));mp.spawns.hanasakiSouth=[0,-148.4+OZ,0];
 r.inter.forEach(o=>mp.inter.push(Object.assign({},o,{z:o.z+OZ,fz:o.fz!=null?o.fz+OZ:undefined})));
-r.npcs.slice().forEach(n=>{r.g.remove(n.grp);n.grp.position.z+=OZ;mp.g.add(n.grp);mp.npcs.push(n);});mp.areas=[mp.bounds,[-28,28,-165.2,-14.6]];}
+r.npcs.slice().forEach(n=>{r.g.remove(n.grp);n.grp.position.z+=OZ;mp.g.add(n.grp);mp.npcs.push(n);});mp.areas=[mp.bounds,[-28,28,-166.2,-14.6]];}
 function buildRoute(merged){const mp=newMap();mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
 const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650),grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4f9a38',['#5fb043','#468a30']),1,1);
 const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
@@ -61,7 +62,7 @@ mp.tall.push([X(0)+0.5,X(1)-0.5,Z(2)+0.5,Z(1)-0.5],[X(4)+0.5,X(5)-0.5,Z(3)+0.5,Z
 addTall(mp,null,18);addDeep(mp);
 /* items */
 const items=[['r1',-19.5,-40.2,0.18,'potion',2],['r2',22,-58.4,2.4,'ball',3],['r3',-21.8,-105,2.4,'ball',2],['r4',-21.2,-107,2.4,'potion',1],['r5',mzItem[0],mzItem[1],0,'potion',2],['r6',23.5,-102.5,1.8,'ball',3]];
-items.forEach(([id,x,z,y,kind,n])=>{if(G.flags.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(G.flags.items[id])return;G.flags.items[id]=1;b.visible=false;sfx('get');if(kind==='ball')G.bag.ball+=n;else G.bag.potion+=n;updHud();await say([(kind==='ball'?'ボール':'くすり')+'を'+n+'個見つけた！']);}});});
+items.forEach(([id,x,z,y,kind,n])=>{if(G.flags.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(G.flags.items[id])return;G.flags.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
 /* forest: border rows + clusters in the open field */
 const border=[];for(let z=-0.5;z>-152;z-=2.1){[-27.4,-29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)+k,rnd(0.95,1.3)]));[27.4,29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)-k,rnd(0.95,1.3)]));}
 for(let x=-26;x<=26;x+=2.2)[-150.8,-153].forEach(z=>border.push([x+rnd(-0.5,0.5),z+rnd(-0.4,0.4),rnd(0.95,1.3)]));
@@ -78,13 +79,13 @@ sign(-2.6,-58.4,0,'みどりの迷路','いちばん奥に 宝物',['看板に�
 sign(2.6,-63.6,0,'見晴らしの丘','階段・はしごで登れる',['看板に書いてある。','「見晴らしの丘」','「この階段か、東側のはしごで登れます」']);
 sign(-9.5,-93,0.3,'岩の足場','ジャンプで登ろう',['看板に書いてある。','「岩の足場」','「ジャンプで上まで登れるかな？」']);
 sign(8.2,-97.6,0,'段差に注意','飛び降りられます',['看板に書いてある。','「この先、高い段差」','「下からは登れません。北の階段を使おう」']);
-sign(-2.6,-146.6,0,'この先','試作版はここまで',['看板に書いてある。','「この先 ハナサキタウン」','……試作版では、ここまでのようだ。']);
-for(let x=-26;x<=26;x+=1.5)fenceLine(mp,x,-148.6,Math.min(26,x+1.5),-148.6,0);mp.blocks.push([-28,28,-150,-148.3]);finishFences(mp,fenceM);
+sign(-2.6,-146.6,0,'この先','ハナサキタウン',['看板に書いてある。','「この先 ハナサキタウン」','花の さく 町。']);
+for(let x=-26;x<=26;x+=1.5){if(Math.abs(x)<2.4)continue;fenceLine(mp,x,-148.6,Math.min(26,x+1.5),-148.6,0);}mp.blocks.push([-28,-1.8,-150,-148.3],[1.8,28,-150,-148.3]);mp.paths.push([-1.2,1.2,-150,-148]);addPaths(mp,[[-1.2,1.2,-150,-148]]);finishFences(mp,fenceM);
 makeFlowers(g,260,[-26,26,-147,-2],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!onTrail(mp,x,z,0.2)&&!mp.tall.some(r=>inA(r,x,z,0.3))&&!mp.deep.some(d=>inA(d.a,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
 addGrass(mp,[-26,26,-149,1],14000);
-/* npcs */ addTrainer(mp,'r1_kenta',-2.6,-22,Math.PI/2,5.5);addTrainer(mp,'r1_takumi',2.6,-60,-Math.PI/2,5.5);addTrainer(mp,'r1_miho',-2.6,-100,Math.PI/2,5.5);
+/* npcs */
 addNPC(mp,{style:'short',hair:0x5a3a1e,top:0xe8e0c0,topD:0xc8b890,cap:0x6aa84f},-2.2,-2.6,Math.PI/2,['草むらに入ると、野生のモンスターが飛び出してくるよ！','背の高い草むらには、ふつうより強いモンスターがいるらしい。','しゃがんで歩くと、見つかりにくくなるよ。']);
 addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,cap:0xd8c090},-6,-35.2,Math.PI,['いい川だろう？ 橋の向こうにも、草むらが続いてるぞ。','西の小島には、何か落ちてるって話だ。']);
 addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe080a0,topD:0xc06080},-12,-56.2,0,['この迷路、子供のころはよく迷ったわ。','いちばん奥まで行けたら、いいことがあるかも。']);
 addNPC(mp,{style:'spiky',hair:0x2a2a2a,hair2:0x4a4a4a,top:0xd06030,topD:0xa04020},12,-60,0,['ここからの眺めは最高だろ！','柵があるから、落ちる心配はないぞ。','奥の背の高い草むらには、強いモンスターがいるぞ。']);
-mp.spawns={south:[0,-0.6,Math.PI]};if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,5],go:()=>goMap('village','north')});mp.camOff=[0,11,12];mp.song='village';return mp;}
+mp.triggers.push({r:[-1.6,1.6,-151,-149.6],go:()=>goMap('hanasaki','south')});mp.spawns={south:[0,-0.6,Math.PI],north:[0,-148.4,0]};if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,5],go:()=>goMap('village','north')});mp.camOff=[0,11,12];mp.song='village';return mp;}

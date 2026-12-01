@@ -2,7 +2,7 @@
 // スマホは1画面ずつ、横向き・Fold7を開いたときは「一覧＋詳細」の2列で表示する
 const MENU={open:false,page:'home',stack:[],sel:0,swapFrom:null,dexFilter:'all',dexType:'',dexQ:'',bagTab:'heal',detail:null,view:null};
 const BAG_TABS=[['heal','回復'],['ball','ボール'],['key','大事なもの']];
-const SHOPS={peddler:{n:'行商人の みせ'},town:{n:'フレンドリィショップ'}};
+const SHOPS={peddler:{n:'行商人の みせ'},town:{n:'どうぐや'}};
 // ---------- 見た目 ----------
 function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend',`<style>
 #mnuBtn{position:fixed;right:16px;bottom:140px;z-index:11;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(30,40,70,.75);color:#fff;font:inherit;font-size:22px;display:none;touch-action:none}

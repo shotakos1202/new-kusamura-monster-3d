@@ -7,6 +7,13 @@ const TRAINERS={
     pre:['目と目が あったら 勝負の 合図！','いくぞ！'],win:'くっそー、きみ 強いな！',after:['タイプの 相性を 考えて 戦うと いいよ。','ほのおは くさに、みずは ほのおに 強いんだ。']},
   r1_miho:{cls:'おねえさん',name:'ミホ',rate:40,team:[['mizutama',5],['happaru',5]],look:{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,pants:0xffd2a8,boot:0x8a5a32},
     pre:['あら、かわいい モンスターね。','わたしの 子たちと 勝負しましょ！'],win:'まあ、お見事！',after:['この先は ハナサキタウン。','町には モンスターを 回復できる 施設が あるのよ。']},
+  hs_gorou:{cls:'ジムトレーナー',name:'ゴロウ',rate:40,team:[['koroishi',7],['kirakoro',8]],look:{style:'short',hair:0x3a2a1a,top:0x8a7a5a,topD:0x6a5a3a,pants:0x4a3a2a,band:true},
+    pre:['イワイさんに 挑む 前に、おれの 岩を 砕いてみろ！'],win:'くっ……！ 砕かれたか！',after:['イワイさんの いわは、おれより ずっと かたいぞ。','みずや くさの 技を 用意しておけ！']},
+  hs_iwai:{cls:'ジムリーダー',name:'イワイ',rate:100,team:[['kirakoro',9],['koroishi',10],['iwamogu',12]],look:{style:'short',hair:0x5a4a3a,top:0xa0805a,topD:0x806040,pants:0x4a3a2a,boot:0x3a2a1a,beard:true},
+    pre:['よく来たな。わしが ハナサキジムの リーダー、イワイだ。','岩は かたく、動じない。','おまえの モンスターとの きずな、この岩で ためさせてもらおう！'],win:'……見事！ わしの 岩が 砕かれるとはな。',
+    after:['ガンセキバッジは、おまえが 一人前の トレーナーに なった 証だ。','北の まよいの もりは、道が 入り組んでおる。','モンスターと 力を 合わせて 進むのだぞ。'],
+    onWin:async()=>{const N='ジムリーダーの イワイ';G.flags.badges=G.flags.badges||{};G.flags.badges.hanasaki=1;await say(['見事な 戦いだった。','この ガンセキバッジを 受け取るがよい。'],N);sfx('get');await say(['ガンセキバッジを 手に入れた！']);
+      G.bag.superpotion=(G.bag.superpotion||0)+2;await say(['それと、これも 持っていけ。']);sfx('get');await say(['いいくすりを 2個 もらった！']);await say(['バッジが 増えるほど、どうぐやの 品ぞろえも 増える。','また 強くなったら、いつでも 顔を 見せに来い。'],N);}},
 };
 function trainerDone(id){return !!(G.flags.trainers&&G.flags.trainers[id]);}
 // マップにトレーナーを置く。ry はトレーナーが向いている方向（この方向に視線が伸びる）
@@ -24,4 +31,5 @@ async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;co
   const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);if(d>1.3){c.trWalking=true;const k=(d-1.1)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
   lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;}
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';await say(T.pre,T.cls+'の '+T.name);
-  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=T.cls+'の '+T.name;startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});}
+  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=T.cls+'の '+T.name;const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
+  if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}}

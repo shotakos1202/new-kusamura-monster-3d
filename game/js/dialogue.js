@@ -10,4 +10,4 @@ function showMenu(el,items,cols,init){return new Promise(res=>{el.innerHTML=item
 function close(i){el.style.display='none';menu=null;res(i);}});}
 function paint(){if(!menu)return;[...menu.el.children].forEach((b,i)=>{b.classList.toggle('sel',i===menu.i);if(i===menu.i&&b.scrollIntoView)try{b.scrollIntoView({block:'nearest'});}catch(e){}});}
 function menuKey(k){if(!menu)return false;const n=menu.items.length,c=menu.cols;if(k==='u')menu.i=(menu.i-c+n)%n;else if(k==='d')menu.i=(menu.i+c)%n;else if(k==='l'&&c>1)menu.i=(menu.i-1+n)%n;else if(k==='r'&&c>1)menu.i=(menu.i+1)%n;else if(k==='ok'){if(menu.items[menu.i].dis)return true;sfx('sel');menu.close(menu.i);return true;}else if(k==='back'){const bi=menu.items.findIndex(x=>x.back);if(bi>=0){menu.close(bi);}return true;}paint();return true;}
-function choose(opts){$('choice').style.flexDirection='column';return showMenu($('choice'),opts.map(l=>({label:l})),0);}
+function choose(opts){$('choice').style.flexDirection='column';return showMenu($('choice'),opts.map((l,i)=>({label:l,back:i===opts.length-1&&opts.length>1})),0);}
