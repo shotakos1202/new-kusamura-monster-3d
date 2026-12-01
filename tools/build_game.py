@@ -1,7 +1,8 @@
-"""ゲーム本体（game/）を公開用にまとめる。
+"""ゲーム本体（game/）を公開用にまとめる。モデルには高品質化パス（tools/hq_pass.py）をかけてから変換する。
 game/ のファイル、data/*.json、assets/models/monsters/*.glb（Web用の .gltf.json に変換）を出力先にコピーする。
 使い方: python3 tools/build_game.py [出力先]   （既定: dist/game）"""
 import os,sys,json,shutil,struct,base64,subprocess,time
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from hq_pass import run as hq_run
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.path.join(R,'dist','game')
 def glb_to_gltf(src,dst):
@@ -19,7 +20,9 @@ for m in M:
   if not k:continue
   src=os.path.join(R,'assets','models','monsters',k+'.glb')
   if not os.path.exists(src):miss.append(k);continue
-  glb_to_gltf(src,os.path.join(OUT,'models',k+'.gltf.json'));n+=1
+  cache=os.path.join(R,'dist','hqcache');os.makedirs(cache,exist_ok=True);hq=os.path.join(cache,k+'.glb')
+  if not os.path.exists(hq) or os.path.getmtime(hq)<max(os.path.getmtime(src),os.path.getmtime(os.path.join(R,'tools','hq_pass.py'))):hq_run(src,hq)
+  glb_to_gltf(hq,os.path.join(OUT,'models',k+'.gltf.json'));n+=1
 # キャッシュ対策：データとモデルの読み込みに版番号を付ける
 try:ver=subprocess.check_output(['git','-C',R,'rev-parse','--short','HEAD'],text=True).strip()
 except Exception:ver=str(int(time.time()))
