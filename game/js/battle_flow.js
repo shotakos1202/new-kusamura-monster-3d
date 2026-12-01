@@ -54,7 +54,7 @@ async function sendOut(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
 function wildEncounter(deep){if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=(G.map&&G.map.area)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
 const e=tb[Math.floor(Math.random()*tb.length)];const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep);}
-async function startBattle(enemy,deep){G.mode='battle';const ld=loadModels([enemy.id].concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
+async function startBattle(enemy,deep){G.mode='battle';dexSeen(enemy.id);const ld=loadModels([enemy.id].concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>m.lastMv=0);B.e=enemy;B.p=G.party;B.es={};B.ps={};B.parts=[];B.ems=[];B.cam.w=0;B.em=await sendOutSilent(enemy,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bmT').textContent='';updB();
@@ -79,9 +79,9 @@ const emv=pick(B.e);const pp=MV[pmv].pri||0,ep=MV[emv].pri||0;const pf=pp!==ep?p
 for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='switched'){sw=true;break;}if(r){result=r;break;}}
 if(!result&&!sw){await endTurn();const r=await settle();if(r&&r!=='switched')result=r;}}
 if(result==='win'){await faint(B.em);await bmsg('野生の '+MON[B.e.id].n+'は倒れた！',1200);sfx('win');await gainExp();}
-if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);}
+if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);const lost=losePenalty();if(lost>0)await bmsg('あわてて '+lost.toLocaleString()+'円を 落としてしまった……',1500);}
 await fade(1);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;B.on=false;$('bui').style.display='none';
-if(result==='lose'){G.team.forEach(m=>m.hp=stat(m).hp);await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+MON[G.party.id].n+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
+if(result==='lose'){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+MON[G.party.id].n+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
 else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;await say(['はじめてのバトルに勝った！','試作版の内容はここまでです。','草むらでは何度でも戦えます。レベル8になると新しい技も覚えるよ！'],'');}}}
 async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;battleScene.add(m);return m;}
 async function bagMenu(){const c=await showMenu($('moves'),[{label:'ボール ×'+G.bag.ball,dis:G.bag.ball<=0},{label:'くすり ×'+G.bag.potion,dis:G.bag.potion<=0},{label:'戻る',back:true}],2,B.lastBag||0);if(c===2)return 'back';B.lastBag=c;
@@ -99,7 +99,7 @@ const gy=EPOS.y+0.16;await tween(0.4,k=>{ball.position.y=en.y+(gy-en.y)*k*k;});s
 const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*({slp:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
 for(let i=0;i<shakes;i++){await wait(380);sfx('bump');await tween(0.36,k=>ball.rotation.z=Math.sin(k*Math.PI*2)*0.45);ball.rotation.z=0;}await wait(420);
 if(ok){sfx('get');for(let i=0;i<22;i++)sp({tex:'star',color:0xffe060,pos:ball.position.clone().add(V(0,0.2,0)),vel:V(rnd(-2,2),rnd(1,3),rnd(-2,2)),life:0.7,s0:0.25,s1:0.05,g:-4});await bmsg('やった！ '+MON[B.e.id].n+'を捕まえた！',1500);
-const caught=B.e;caught.lastMv=0;if(G.team.length<6){G.team.push(caught);await bmsg(MON[caught.id].n+'は手持ちに加わった！',1200);}else await bmsg('手持ちがいっぱいなので、逃がしてあげた。',1200);battleScene.remove(ball);await camBack(0.3);return 'caught';}
+const caught=B.e;caught.lastMv=0;dexCaught(caught.id);if(G.team.length<6){G.team.push(caught);await bmsg(MON[caught.id].n+'は手持ちに加わった！',1200);}else{caught.hp=stat(caught).hp;caught.st=null;G.box.push(caught);await bmsg('手持ちがいっぱいなので、'+MON[caught.id].n+'はボックスに送られた。',1400);}battleScene.remove(ball);await camBack(0.3);return 'caught';}
 sfx('run');flashL(0xffffff,5,ball.position,4);sp({tex:'star',color:0xffffff,pos:ball.position.clone().add(V(0,0.2,0)),life:0.3,s0:0.3,s1:2});battleScene.remove(ball);em.visible=true;em.position.copy(EPOS);await tween(0.3,k=>em.scale.setScalar(Math.sin(k*Math.PI/2)));em.scale.setScalar(1);
 await bmsg(['ああ！ 出てきてしまった！','うーん、もうちょっと！','おしい！ もう少しだったのに！'][shakes],1100);await camBack(0.3);return 'used';}
 async function recall(m){flashMon(m,0xff4040,0.3);for(let i=0;i<10;i++)sp({tex:'glow',color:0xff6060,pos:m.position.clone().add(V(0,0.5,0)),vel:V(rnd(-1,1),rnd(0,2),rnd(-1,1)),life:0.35,s0:0.15,s1:0.02});await tween(0.3,k=>m.scale.setScalar(1-k));m.visible=false;}
@@ -116,7 +116,7 @@ if(c>=4){await bmsg(nm+'は '+MV[id].n+'を 覚えずに 終わった。',1300);
 async function evolveMon(p){const M0=MON[p.id];if(!M0.evo||p.lv<M0.evo.lv||!MON[M0.evo.to])return;const to=M0.evo.to,oldN=M0.n,m=B.pm;
 await bmsg('おや！？ '+oldN+'の 様子が……！',1600);const ld=loadModel(to);bgm('');
 for(let i=0;i<7;i++){flashMon(m,0xffffff,0.22);flashL(0xffffff,3+i,m.position.clone().add(V(0,1,0)),3);for(let j=0;j<8;j++)sp({tex:'glow',color:0xfff4c0,pos:m.position.clone().add(V(rnd(-0.6,0.6),rnd(0,1.2),rnd(-0.6,0.6))),vel:V(0,rnd(0.5,1.5),0),life:0.5,s0:0.15,s1:0.02});await wait(Math.max(90,330-i*40));}
-await ld;const before=stat(p);p.id=to;const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);
+await ld;const before=stat(p);p.id=to;dexCaught(to);const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);
 const nm=makeMon(to);nm.position.copy(m.position);nm.rotation.y=m.rotation.y;battleScene.remove(m);battleScene.add(nm);B.pm=nm;scrFlash(0.9,120);groundRing(nm.position,0xffffff,2.6,0.7);
 for(let i=0;i<30;i++)sp({tex:'star',color:0xffe080,pos:nm.position.clone().add(V(0,0.6,0)),vel:V(rnd(-2.5,2.5),rnd(1,3.5),rnd(-2.5,2.5)),life:0.9,s0:0.25,s1:0.04,g:-4});sfx('get');updB();
 await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);bgm('battle');

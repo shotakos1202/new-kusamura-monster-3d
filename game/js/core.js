@@ -16,4 +16,4 @@ const BX=(a,b,c)=>new THREE.BoxGeometry(a,b,c),SP=(r,a,b)=>new THREE.SphereGeome
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clock=new THREE.Clock();
 const tweens=[];function tween(d,fn){return new Promise(res=>tweens.push({t:0,d,fn,res}));}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const bspd=()=>(typeof B!=='undefined'&&B.on&&typeof SET!=='undefined'?SET.bspd:1);const wait=ms=>new Promise(r=>setTimeout(r,ms/bspd()));

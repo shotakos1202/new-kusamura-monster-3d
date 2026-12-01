@@ -1,0 +1,39 @@
+// save: セーブ／ロード、図鑑の記録、プレイ時間、エリア名、自動セーブ
+const SAVE_KEY='ksm3d_save_v1';
+// ゲーム状態の追加分（お金・図鑑・ボックス・訪れた場所・設定）
+Object.assign(G,{money:3000,dex:{seen:{},caught:{}},box:[],visited:{},playTime:0,savedAt:0,lastHeal:{map:'home',spawn:'mom'},area:''});
+const SET={bspd:1,se:true,bgm:true};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('ksm3d_settings')||'{}'));}catch(e){}
+function saveSettings(){try{localStorage.setItem('ksm3d_settings',JSON.stringify(SET));}catch(e){}}
+// 図鑑
+function dexSeen(id){if(id&&MON[id])G.dex.seen[id]=1;}
+function dexCaught(id){if(id&&MON[id]){G.dex.seen[id]=1;G.dex.caught[id]=1;}}
+function dexSyncTeam(){G.team.concat(G.box).forEach(m=>dexCaught(m.id));}
+function dexCount(){const s=DEX.filter(id=>G.dex.seen[id]).length,c=DEX.filter(id=>G.dex.caught[id]).length;return {s,c,all:DEX.length};}
+// いまいるエリアの名前（村の地図の北側は1ばんどうろ）
+function areaName(){const n=G.mapName;if(n==='home'||n==='elder')return 'とよっちょむら';if(n==='village')return player.grp.position.z<-15.2?'1ばんどうろ':'とよっちょむら';if(n==='route')return '1ばんどうろ';return (G.map&&G.map.area)||'';}
+const TOWNS={'とよっちょむら':1,'ハナサキタウン':1,'セセラギシティ':1,'ミライポート':1,'ユノハマシティ':1,'タカネシティ':1,'オオアミシティ':1,'ぼうそうむら':1,'カモガワシティ':1};
+function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h+'時間'+String(m).padStart(2,'0')+'分';}
+// セーブデータ
+function packMon(m){return {id:m.id,lv:m.lv,exp:Math.floor(m.exp),hp:Math.ceil(m.hp),moves:m.moves.slice(),st:m.st||null};}
+function unpackMon(o){if(!MON[o.id])return null;const m=newMon(o.id,o.lv);m.exp=o.exp||m.exp;if(Array.isArray(o.moves)&&o.moves.length)m.moves=o.moves.filter(k=>MV[k]).slice(0,4);m.hp=Math.max(0,Math.min(stat(m).hp,o.hp==null?stat(m).hp:o.hp));m.st=o.st||null;return m;}
+function snapshot(){const p=player.grp.position;return {v:1,team:G.team.map(packMon),box:G.box.map(packMon),bag:Object.assign({},G.bag),money:G.money,flags:G.flags,dex:G.dex,visited:G.visited,playTime:G.playTime,lastHeal:G.lastHeal,
+  pos:{map:G.mapName,x:+p.x.toFixed(2),z:+p.z.toFixed(2),r:+player.grp.rotation.y.toFixed(3)},area:areaName(),savedAt:Date.now()};}
+function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
+function readSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return s&&s.v===1?s:null;}catch(e){return null;}}
+function saveGame(kind){if(!G.team.length||G.mode==='title')return false;try{const s=snapshot();localStorage.setItem(SAVE_KEY,JSON.stringify(s));G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
+async function loadGame(s){s=s||readSave();if(!s)return false;
+  G.team=s.team.map(unpackMon).filter(Boolean);G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({ball:0,potion:0},s.bag);G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
+  G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();
+  const pos=s.pos||{map:'village',x:0,z:0,r:0};await goMap(BUILD[pos.map]?pos.map:'village','title',true);
+  if(BUILD[pos.map]){player.grp.position.set(pos.x,0,pos.z);player.grp.rotation.y=pos.r||0;player.st.y=null;camT.copy(player.grp.position);}
+  G.area=areaName();return true;}
+// 引き継ぎコード（セーブデータを文字にして書き出す／読み込む）
+function exportCode(){const s=JSON.stringify(snapshot());return 'KSM3D1.'+btoa(unescape(encodeURIComponent(s)));}
+function importCode(code){try{code=(code||'').trim();if(!code.startsWith('KSM3D1.'))return null;const s=JSON.parse(decodeURIComponent(escape(atob(code.slice(7)))));return s&&s.v===1&&Array.isArray(s.team)?s:null;}catch(e){return null;}}
+// エリアが変わったら名前を出し、町なら自動セーブ
+let areaBannerT=null;
+function showAreaBanner(name){let b=$('areaBan');if(!b){document.body.insertAdjacentHTML('beforeend','<div id="areaBan"></div>');b=$('areaBan');}b.textContent=name;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(areaBannerT);areaBannerT=setTimeout(()=>b.classList.remove('show'),2200);}
+function areaTick(dt){if(G.mode==='title'||G.mode==='narr'||!G.team.length)return;G.playTime+=dt;if(G.mode!=='field')return;const a=areaName();if(a&&a!==G.area){const first=!G.visited[a];G.visited[a]=1;const prev=G.area;G.area=a;if(prev)showAreaBanner(a);if(prev&&TOWNS[a])saveGame('auto');}}
+// 負けたとき：所持金の5分の1を失う
+function losePenalty(){const lost=Math.floor(G.money/5);G.money-=lost;return lost;}

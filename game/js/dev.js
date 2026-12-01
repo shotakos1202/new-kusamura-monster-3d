@@ -12,7 +12,7 @@ if(mv.stats)a.push((mv.self===false?'相手':'自分')+'の'+mv.stats.map(([k,v]
 if(mv.selfHit)a.push('自分の'+STN[mv.selfHit.stat]+sg(mv.selfHit.st));if(mv.flinch)a.push('ひるみ'+pc(mv.flinch));if(mv.heal)a.push('HPを'+Math.round(mv.heal*100)+'%回復');if(mv.cure)a.push('状態異常を治す');
 if(mv.selfSleep)a.push('眠って全回復');if(mv.trap)a.push('数ターンしめつける');if(mv.seed)a.push('毎ターン体力を吸う');if(mv.stackP)a.push('使うたび威力+'+mv.stackP);return a.join(' / ');}
 // ---- 保存（開発用の手持ちを次回も使う） ----
-function devSave(){try{localStorage.setItem(DEV_KEY,JSON.stringify(G.team.map(m=>({id:m.id,lv:m.lv,moves:m.moves}))));}catch(e){}}
+function devSave(){if(typeof dexSyncTeam==='function')dexSyncTeam();try{localStorage.setItem(DEV_KEY,JSON.stringify(G.team.map(m=>({id:m.id,lv:m.lv,moves:m.moves}))));}catch(e){}}
 function devLoadTeam(){try{const a=JSON.parse(localStorage.getItem(DEV_KEY)||'null');if(!Array.isArray(a)||!a.length)return false;const t=a.filter(x=>MON[x.id]).map(x=>{const m=newMon(x.id,x.lv);if(Array.isArray(x.moves)&&x.moves.length)m.moves=x.moves.filter(k=>MV[k]).slice(0,4);return m;});if(!t.length)return false;G.team=t;return true;}catch(e){return false;}}
 // ---- 手持ちの操作 ----
 function devSetLv(m,lv){lv=Math.max(1,Math.min(100,lv|0));const b=stat(m).hp;m.lv=lv;m.exp=lv**3;const a=stat(m).hp;m.hp=Math.max(1,Math.min(a,m.hp+(a-b)));}
@@ -101,7 +101,7 @@ async function devBattle(id){if(B.on){toast('バトル中は呼べません');re
 function devEtc(el){const foe=DEV.foe||'koroishi';
 el.innerHTML='<div class="card"><div class="row"><b>テストバトル</b></div><div class="row">相手：<span class="nm">'+devEsc(MON[foe].n)+'</span>'+devTags(foe)+'<button data-a="foe">相手を選ぶ</button></div><div class="row">相手のLv <input type="number" min="1" max="100" value="'+DEV.foeLv+'" id="deLv"><button data-a="lvsame">手持ちと同じ</button><button data-a="fight"'+(B.on?' disabled':'')+'>バトル開始</button></div><div class="sub">「わざ」タブで再生するときも、この相手が使われます。</div></div>'+
 '<div class="card"><div class="row"><b>フィールド</b></div><div class="row"><button data-a="enc" class="'+(DEV.noEnc?'on':'')+'">野生の出現：'+(DEV.noEnc?'なし':'あり')+'</button><button data-a="fol" class="'+(FOL.on?'':'on')+'">連れ歩き：'+(FOL.on?'あり':'なし')+'</button></div><div class="row">ワープ：<button data-a="w1">村の北（1ばんどうろ前）</button><button data-a="w2">家の中</button></div></div>'+
-'<div class="card"><div class="row"><b>道具</b></div><div class="row"><button data-a="items">ボール・くすりを99個に</button><button data-a="heal">全員回復</button></div></div>'+
+'<div class="card"><div class="row"><b>道具・記録</b></div><div class="row"><button data-a="items">ボール・くすりを99個に</button><button data-a="money">おかね+10000</button><button data-a="dexall">図鑑：全部捕まえた扱い</button><button data-a="heal">全員回復</button></div></div>'+
 '<div class="card sub">データ：モンスター '+DEX.length+'体 / 技 '+Object.keys(MV).length+'種 / 読み込み済みモデル '+Object.keys(GLB).length+'体</div>';
 $('deLv').onchange=e=>{DEV.foeLv=Math.max(1,Math.min(100,+e.target.value||1));};
 el.onchange=null;el.onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
@@ -111,6 +111,8 @@ if(a==='fight'){devBattle(foe);return;}
 if(a==='enc')DEV.noEnc=!DEV.noEnc;
 if(a==='fol')FOL.on=!FOL.on;
 if(a==='items'){G.bag.ball=99;G.bag.potion=99;toast('ボールとくすりを99個にしました');}
+if(a==='money'){G.money+=10000;toast('おかねを増やしました');}
+if(a==='dexall'){DEX.forEach(id=>dexCaught(id));toast('図鑑を全部うめました');}
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}
 if((a==='w1'||a==='w2')&&!B.on){devClose();await fade(1);await goMap(a==='w1'?'village':'home',a==='w1'?'north':'start',true);showField(true);await fade(0);G.mode='field';return;}
 updHud();devRender('etc');};}

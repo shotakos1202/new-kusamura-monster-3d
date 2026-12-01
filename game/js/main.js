@@ -2,7 +2,7 @@
 /* ---------- main loop ---------- */
 let titleAng=0;
 const PF={acc:0,n:0,pr:Math.min(devicePixelRatio,2)};
-function loop(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;PF.acc+=dt;PF.n++;if(PF.acc>2.5){if(PF.acc/PF.n>1/48&&PF.pr>1){PF.pr=Math.max(1,PF.pr-0.25);R.setPixelRatio(PF.pr);}PF.acc=0;PF.n=0;}gUni.time.value=t;let tdt=dt;if(B.on&&B.freeze>0){B.freeze-=dt;tdt=0;}
+function loop(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;PF.acc+=dt;PF.n++;if(PF.acc>2.5){if(PF.acc/PF.n>1/48&&PF.pr>1){PF.pr=Math.max(1,PF.pr-0.25);R.setPixelRatio(PF.pr);}PF.acc=0;PF.n=0;}gUni.time.value=t;let tdt=dt*bspd();if(B.on&&B.freeze>0){B.freeze-=dt;tdt=0;}
 for(let i=tweens.length-1;i>=0;i--){const tw=tweens[i];tw.t+=tdt;const k=Math.min(1,tw.t/tw.d);tw.fn(k);if(k>=1){tweens.splice(i,1);tw.res();}}
 if(B.on){const bdt=tdt;if(B.em)idleMon(B.em,t,1);if(B.pm)idleMon(B.pm,t,2);
 for(let i=B.ems.length-1;i>=0;i--){const e=B.ems[i];e.t+=bdt;e.acc+=e.rate*bdt;while(e.acc>=1){e.acc--;e.fn(Math.min(1,e.t/e.dur));}if(e.t>=e.dur){B.ems.splice(i,1);e.res();}}
@@ -14,8 +14,8 @@ const base=B.camBase.clone().add(V(Math.sin(t*0.3)*0.25,Math.sin(t*0.5)*0.08,0))
 const c=B.cam,cr=1-Math.exp(-9*dt);c.pos.lerp(c.tp,cr);c.look.lerp(c.tl,cr);base.lerp(c.pos,c.w);lk.lerp(c.look,c.w);B.lastPos.copy(base);B.lastLook.copy(lk);
 bcam.position.copy(base).add(V(rnd(-sk,sk)*0.35,rnd(-sk,sk)*0.35,0));bcam.lookAt(lk);
 R.render(battleScene,bcam);}
-else{if(G.map){if(G.mode==='title'||G.mode==='narr'){titleAng+=dt*0.08;cam.position.set(Math.sin(titleAng)*20,14,Math.cos(titleAng)*20);cam.lookAt(0,0,0);sun.position.set(10,18,8);sun.target.position.set(0,0,0);G.map.npcs.forEach(n=>{if(n.behave)n.behave(n,dt,t);});}else{fieldUpdate(dt,t);folUpdate(dt,t);}}R.render(fieldScene,cam);}
+else if(MENU.open){}else{if(G.map){if(G.mode==='title'||G.mode==='narr'){titleAng+=dt*0.08;cam.position.set(Math.sin(titleAng)*20,14,Math.cos(titleAng)*20);cam.lookAt(0,0,0);sun.position.set(10,18,8);sun.target.position.set(0,0,0);G.map.npcs.forEach(n=>{if(n.behave)n.behave(n,dt,t);});}else{fieldUpdate(dt,t);folUpdate(dt,t);areaTick(dt);}}R.render(fieldScene,cam);}
 requestAnimationFrame(loop);}
-window.__dbg={FOL,DEV,devOpen,devPreview,devRender,useMove,MV,MON,get DEX(){return DEX;},loadModel,evolveMon,endTurn,MV_NEW,walkable,groundAt,isWater,G,goMap,startBattle,newMon,pickStarter,player,B};
+window.__dbg={MENU,menuOpen,menuClose,menuGo,saveGame,loadGame,readSave,exportCode,importCode,areaName,FOL,DEV,devOpen,devPreview,devRender,useMove,MV,MON,get DEX(){return DEX;},loadModel,evolveMon,endTurn,MV_NEW,walkable,groundAt,isWater,G,goMap,startBattle,newMon,pickStarter,player,B};
 goMap('village','title',true).then(()=>{G.mode='title';player.grp.visible=true;fade(0);});
 requestAnimationFrame(loop);
