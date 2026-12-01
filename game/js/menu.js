@@ -56,7 +56,7 @@ const stop=e=>e.stopPropagation();['pointerdown','touchstart'].forEach(ev=>{$('m
 const b=$('mnuBtn');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');menuOpen();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('on')));
 $('mnuBk').onclick=()=>{sfx('sel');menuBack();};
 // バトルの倍速ボタン（タップで ×1→×2→×3）
-$('bui').insertAdjacentHTML('beforeend','<button id="spdBtn" style="position:fixed;right:10px;top:50px;z-index:31;min-height:0;padding:6px 12px;font-size:14px;border-radius:12px;border:2px solid rgba(255,255,255,.85);background:rgba(30,40,70,.75);color:#fff">▶×'+SET.bspd+'</button>');
+$('bui').insertAdjacentHTML('beforeend','<button id="spdBtn" style="position:fixed;right:84px;top:10px;z-index:31;min-height:0;padding:5px 12px;font-size:14px;border-radius:12px;border:2px solid rgba(255,255,255,.85);background:rgba(30,40,70,.75);color:#fff">▶×'+SET.bspd+'</button>');
 const sb=$('spdBtn');sb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SET.bspd=SET.bspd%3+1;saveSettings();sb.textContent='▶×'+SET.bspd;sfx('sel');});$('mnuX').onclick=()=>{sfx('sel');menuClose();};}
 function canMenu(){return G.mode==='field'&&!dlg.open&&!menu&&!B.on&&G.team.length&&!(typeof DEV!=='undefined'&&DEV.open);}
 function menuOpen(page){if(MENU.open||!canMenu())return;MENU.open=true;MENU.direct=false;MENU.prev=G.mode;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];menuGo(page||'home',true);}

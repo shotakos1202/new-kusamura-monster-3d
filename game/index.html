@@ -43,15 +43,15 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 .bar i{display:block;height:100%;background:#4cd964;transition:width .5s}
 .xbar i{background:#4aa8ff}
 #mute{position:fixed;right:10px;top:10px;z-index:12;font:inherit;font-size:14px;color:#fff;background:rgba(16,20,40,.7);border:2px solid #fff;border-radius:10px;padding:4px 10px;cursor:pointer}
-#pills{position:fixed;right:10px;top:46px;z-index:10;display:none;gap:4px}
+#pills{position:fixed;right:10px;top:84px;z-index:10;display:none;gap:4px}
 .pill{font-size:12px;padding:2px 8px;border-radius:8px;background:rgba(18,20,32,.55);color:rgba(255,255,255,.45)}
 .pill.act{background:#ffd650;color:#3a2a00}
 #zone{position:fixed;left:0;bottom:0;width:52%;height:58%;z-index:8;touch-action:none;display:none}
 #base{position:fixed;width:104px;height:104px;border-radius:50%;background:rgba(20,22,36,.32);border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:9;display:none}
 #knob{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85)}
-.ab{position:fixed;z-index:9;width:60px;height:60px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(200,60,80,.78);color:#fff;font:inherit;font-size:20px;touch-action:none;display:none}
-#bB{background:rgba(60,110,210,.78)}#bJ{background:rgba(60,170,90,.8)}#bC{background:rgba(130,90,190,.8)}
-.ab.on{filter:brightness(1.3);transform:scale(.94)}.ab.lit{box-shadow:0 0 0 3px #ffe066}
+.ab{position:fixed;z-index:9;width:62px;height:62px;padding:0;border-radius:50%;border:2px solid rgba(255,140,160,.85);background:rgba(20,22,36,.32);color:#fff;font:inherit;font-size:20px;font-weight:bold;text-shadow:0 1px 2px rgba(0,0,0,.6);touch-action:none;display:none}.ab.sm{width:52px;height:52px;font-size:17px}
+#bB{border-color:rgba(130,170,255,.85)}#bJ{border-color:rgba(120,220,140,.85)}#bC{border-color:rgba(190,150,250,.85)}
+.ab.on{background:rgba(255,255,255,.3);transform:scale(.94)}.ab.lit{box-shadow:0 0 0 3px #ffe066;background:rgba(255,214,80,.28)}
 #bui{position:fixed;inset:0;z-index:15;display:none;pointer-events:none}
 #ebox{position:absolute;left:10px;top:12px;width:min(56vw,280px);padding:8px 12px}
 #pbox{position:absolute;right:10px;bottom:172px;width:min(60vw,290px);padding:8px 12px}
@@ -65,6 +65,17 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #dmg{position:fixed;z-index:16;font-size:28px;color:#fff;text-shadow:2px 2px 0 #c02020,-2px 2px 0 #c02020,0 -2px 0 #c02020;pointer-events:none;display:none}
 #wipe{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent var(--r,150%),#000 var(--r,150%))}
 #toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;display:none;padding:12px 20px;font-size:18px;text-align:center}
+#bmsg{background:rgba(16,20,40,.82)}
+#cmd{width:min(60vw,250px)}#cmd button{white-space:nowrap}
+/* 手持ちの常時表示は、画面の大きいPCだけ（スマホ・タブレットは ≡ メニューから） */
+@media (max-width:1023px),(max-height:639px),(pointer:coarse){#hud{display:none!important}}
+@media (orientation:landscape) and (max-height:540px){
+ #bmsg{min-height:0;height:auto;right:270px;bottom:8px;padding:6px 14px;font-size:15px;line-height:1.55;border-width:2px}
+ #cmd{right:8px;bottom:8px;width:252px}#cmd button{padding:6px 6px 6px 24px;font-size:15px;min-height:0}
+ #moves{left:auto;right:8px;bottom:8px;width:min(62vw,470px)}#moves button{padding:5px 6px 5px 24px;font-size:15px;min-height:0}#moves button small{font-size:11px}
+ #pbox{bottom:122px;right:8px;width:250px;padding:5px 10px;border-width:2px}#ebox{top:8px;left:8px;padding:5px 10px;border-width:2px}
+ .nmrow{font-size:15px}.hpn{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -77,10 +88,10 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 <div id="dlg" class="box"><span class="nm" id="dlgN"></span><span id="dlgT"></span><span class="nx">▼</span></div>
 <div id="choice" class="box"></div>
 <div id="zone"></div><div id="base"><div id="knob"></div></div>
-<button id="bC" class="ab" style="right:150px;bottom:30px;width:48px;height:48px;font-size:16px">C</button>
-<button id="bJ" class="ab" style="right:86px;bottom:96px;width:52px;height:52px;font-size:17px">J</button>
-<button id="bB" class="ab" style="right:78px;bottom:18px">B</button>
-<button id="bA" class="ab" style="right:12px;bottom:58px">A</button>
+<button id="bC" class="ab sm" style="right:150px;bottom:36px">C</button>
+<button id="bJ" class="ab sm" style="right:88px;bottom:100px">J</button>
+<button id="bB" class="ab sm" style="right:88px;bottom:22px">B</button>
+<button id="bA" class="ab" style="right:14px;bottom:60px">A</button>
 <div id="bui">
  <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
  <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pL"></span></div><div class="bar"><i id="pH"></i></div><div class="hpn" id="pHn"></div><div class="bar xbar"><i id="pX"></i></div></div>

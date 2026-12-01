@@ -21,7 +21,8 @@ zone.addEventListener('pointerdown',e=>{e.preventDefault();if(dlg.open){dlgNext(
 zone.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-jcx,dy=e.clientY-jcy;const d=Math.hypot(dx,dy);if(d>JR){dx=dx/d*JR;dy=dy/d*JR;}knob.style.left=(28+dx)+'px';knob.style.top=(28+dy)+'px';let m=Math.min(1,d/JR);m=m<0.18?0:(m-0.18)/0.82;const l=Math.hypot(dx,dy)||1;inp.jx=dx/l*m;inp.jz=dy/l*m;});
 const jend=e=>{if(e.pointerId!==jid)return;jid=null;inp.jx=inp.jz=0;homeBase();};zone.addEventListener('pointerup',jend);zone.addEventListener('pointercancel',jend);
 function btn(el,fn){el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');fn();});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>el.classList.remove('on')));}
-btn($('bA'),()=>{if(menu)menuKey('ok');else pressA();});btn($('bB'),()=>{inp.dash=!inp.dash;if(inp.dash)inp.crouch=false;refreshPills();});btn($('bJ'),()=>{inp.jumpQ=0.15;});btn($('bC'),()=>{inp.crouch=!inp.crouch;if(inp.crouch)inp.dash=false;refreshPills();});
+btn($('bA'),()=>{if(menu)menuKey('ok');else pressA();});// B：会話中は文を送る、選択肢では「やめる」、それ以外はダッシュの切り替え
+btn($('bB'),()=>{if(menu){menuKey('back');return;}if(dlg.open){dlgNext();return;}inp.dash=!inp.dash;if(inp.dash)inp.crouch=false;refreshPills();});btn($('bJ'),()=>{inp.jumpQ=0.15;});btn($('bC'),()=>{inp.crouch=!inp.crouch;if(inp.crouch)inp.dash=false;refreshPills();});
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 addEventListener('keydown',e=>{if(typeof DEV!=='undefined'&&DEV.open)return;if(e.ctrlKey&&e.key!=='Control')return;const k=KM[e.code];
 if(G.mode==='title'){if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();startGame(hasSave());}return;}
