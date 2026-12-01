@@ -1,0 +1,74 @@
+// field
+function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute};
+
+/* ---------- field ---------- */
+const sun=new THREE.DirectionalLight(0xfff4e0,1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-0.0006;fieldScene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xbfe3ff,0x557733,0.7);fieldScene.add(hemi);
+const player=makePerson({cape:true,sword:true,band:true,scarf:true});player.st.v=[0,0];player.st.jy=0;player.st.vy=0;player.st.sq=1;player.st.cr=1;fieldScene.add(player.grp);
+const birds=[];{const bm=M(0xf4f4f0);for(let i=0;i<6;i++){const g=new THREE.Group();const b=mk(CO(0.11,0.55,5),bm,0,0,0,g);b.rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const p=new THREE.Group();mk(BX(0.6,0.02,0.24),bm,s*0.3,0,0,p);p.position.x=s*0.06;g.add(p);return p;});fieldScene.add(g);birds.push({g,ws,ph:i});}}
+async function goMap(name,spawn,noFade){G.mode='trans';if(!noFade)await fade(1);if(G.map){fieldScene.remove(G.map.g);G.map.g.traverse(o=>{if(o.geometry&&o.geometry!==shortBlade&&o.geometry!==tallBlade&&o.geometry!==deepBlade)o.geometry.dispose();});}
+const mp=BUILD[name]();G.map=mp;G.mapName=name;player.st.y=null;player.st.climb=false;player.st.vy=0;fieldScene.add(mp.g);const sp=mp.spawns[spawn]||Object.values(mp.spawns)[0];player.grp.position.set(sp[0],0,sp[1]);player.grp.rotation.y=sp[2];player.st.v=[0,0];
+fieldScene.background=new THREE.Color(mp.interior?0x1a1410:0x9fd8ff);fieldScene.fog=mp.interior?null:new THREE.Fog(0x9fd8ff,28,60);hemi.intensity=mp.interior?0.55:0.7;sun.intensity=mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior);
+G.lastTrig=mp.triggers.map(tr=>inR(tr.r,sp[0],sp[1]));camT.copy(player.grp.position);bgm(mp.song);updHud();
+if(!noFade){await fade(0);}G.mode='field';if(mp.onEnter)await mp.onEnter();}
+const camT=new THREE.Vector3();
+function walkable(x,z,self,air){const mp=G.map;if(!(mp.areas||[mp.bounds]).some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3])||(mp.walk.length&&!mp.walk.some(w=>inA(w,x,z))))return mp.triggers.some(tr=>inR(tr.r,x,z));if(mp.blocks.some(r=>inR(r,x,z,0.3)))return false;if(mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.1))return false;
+if(mp.npcs.some(c=>c!==self&&Math.hypot(x-c.grp.position.x,z-c.grp.position.z)<0.7))return false;if(self!==player&&Math.hypot(x-player.grp.position.x,z-player.grp.position.z)<0.7)return false;return true;}
+const inp={jx:0,jz:0,keys:new Set(),dash:false,crouch:false,jumpQ:0};
+function inputVec(){let x=inp.jx,z=inp.jz;const k=inp.keys;if(k.size){const kx=(k.has('r')?1:0)-(k.has('l')?1:0),kz=(k.has('d')?1:0)-(k.has('u')?1:0);if(kx||kz){const l=Math.hypot(kx,kz);x=kx/l;z=kz/l;}}return[x,z];}
+function turnTo(c,ang,dt,s){let d=ang-c.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));c.grp.rotation.y+=d*Math.min(1,dt*(s||8));}
+let encDist=0;
+function groundAt(x,z){return Math.max(onPath(x,z)?0.08:0,solidTop(G.map,x,z));}
+function isWater(x,z){return inWaterM(G.map,x,z)&&solidTop(G.map,x,z)<0.05;}
+function canStand(x,z,self,y,air){if(!walkable(x,z,self))return false;const g=groundAt(x,z);if(g>y+0.42)return false;if(!air&&isWater(x,z))return false;return true;}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||1400);}
+function climbPose(c,ph){const r=c.rig;r.armL.rotation.x=-2.7+Math.sin(ph)*0.35;r.armR.rotation.x=-2.7-Math.sin(ph)*0.35;r.legL.rotation.x=-0.4+Math.sin(ph)*0.4;r.legR.rotation.x=-0.4-Math.sin(ph)*0.4;}
+function fieldUpdate(dt,t){const c=player,s=c.st,canMove=G.mode==='field'&&!dlg.open,p=c.grp.position;
+if(s.y==null){s.y=groundAt(p.x,p.z);s.vy=0;s.safe=[p.x,p.z];}
+const g0=groundAt(p.x,p.z);let grounded=s.y<=g0+0.03&&s.vy<=0;const lad=G.map.ladders.find(l=>inR(l.r,p.x,p.z));
+if(inp.jumpQ>0){inp.jumpQ-=dt;if((grounded||s.climb)&&canMove){if(inp.crouch){inp.crouch=false;refreshPills();}s.vy=7.2;s.climb=false;inp.jumpQ=0;s.sq=0.82;grounded=false;}}
+let ix=0,iz=0;const au=s.auto;if(au){au.t+=dt;const dx=au.x-p.x,dz=au.z-p.z,dd=Math.hypot(dx,dz);if(dd<0.12||au.t>5){s.auto=null;au.res();}else{ix=dx/dd*au.s;iz=dz/dd*au.s;}}else if(canMove){[ix,iz]=inputVec();}
+const mag=Math.min(1,Math.hypot(ix,iz));const ox=p.x,oz=p.z;
+if(lad&&!au){const dot=ix*lad.dir[0]+iz*lad.dir[1];if(!s.climb&&grounded&&dot>0.5&&s.y<lad.top-0.3){s.climb=true;if(lad.dir[0]===0)p.x=(lad.r[0]+lad.r[1])/2;else p.z=(lad.r[2]+lad.r[3])/2;}}else s.climb=false;
+if(s.climb){const dot=ix*lad.dir[0]+iz*lad.dir[1];s.vy=0;s.v=[0,0];s.y+=dot*2.3*dt;turnTo(c,Math.atan2(lad.dir[0],lad.dir[1]),dt,14);
+if(s.y>=lad.top){s.y=lad.top;s.climb=false;p.x+=lad.dir[0]*1.0;p.z+=lad.dir[1]*1.0;}else if(dot<0&&s.y<=groundAt(p.x,p.z)){s.y=groundAt(p.x,p.z);s.climb=false;}
+s.cph=(s.cph||0)+Math.abs(dot)*dt*8;animRig(c,dt,t,0,false,false,false);climbPose(c,s.cph);c.inner.scale.set(1,1,1);}
+else{const air=!grounded,cr=inp.crouch&&!au;const bs=au?3.4:(cr?1.5:(inp.dash?6.2:3.4)),sp=bs*mag,tx=mag>0?ix/Math.hypot(ix,iz)*sp:0,tz=mag>0?iz/Math.hypot(ix,iz)*sp:0;
+const a=Math.min(1,dt*(air?(mag>0?5:2):(mag>0?14:18)));s.v[0]+=(tx-s.v[0])*a;s.v[1]+=(tz-s.v[1])*a;
+let nx=p.x+s.v[0]*dt,nz=p.z+s.v[1]*dt;const ok=(x,z)=>canStand(x,z,c,s.y,air);
+if(ok(nx,nz)){p.x=nx;p.z=nz;}else if(ok(nx,p.z)){p.x=nx;s.v[1]*=0.5;}else if(ok(p.x,nz)){p.z=nz;s.v[0]*=0.5;}else{s.v[0]=s.v[1]=0;}
+const g=groundAt(p.x,p.z);
+if(grounded&&g<=s.y+0.43&&g>=s.y-0.45){s.y+=(g-s.y)*Math.min(1,dt*22);s.vy=0;}
+else{s.vy-=20*dt;s.y+=s.vy*dt;if(s.y<=g){if(s.vy<-7)s.sq=0.72;else if(s.vy<-2)s.sq=0.84;s.y=g;s.vy=0;if(isWater(p.x,p.z)){sfx('bump');toast('ザブン！ 水に落ちてしまった……');p.x=s.safe[0];p.z=s.safe[1];s.y=groundAt(p.x,p.z);s.v=[0,0];}}}
+const onG=s.y<=g+0.03;if(onG&&!isWater(p.x,p.z))s.safe=[p.x,p.z];
+s.sq+=(1-s.sq)*Math.min(1,dt*10);s.cr+=((cr&&onG?0.7:1)-s.cr)*Math.min(1,dt*12);c.inner.scale.set(1+(1-s.sq)*0.5+(1-s.cr)*0.2,s.sq*s.cr+(!onG?Math.max(0,s.vy)*0.012:0),1+(1-s.sq)*0.5+(1-s.cr)*0.2);
+const spd=Math.hypot(s.v[0],s.v[1]);if(mag>0.05){s.faceT=null;turnTo(c,Math.atan2(ix,iz),dt,16);}else if(s.faceT!=null)turnTo(c,s.faceT,dt,9);
+animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
+if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z)));
+if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}}}
+p.y=s.y;
+G.map.npcs.forEach(n=>npcUpdate(n,dt,t));if(G.map.update)G.map.update(dt,t);
+if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr.r,p.x,p.z);if(now&&!G.lastTrig[i]){G.lastTrig[i]=true;tr.go();}else if(!now)G.lastTrig[i]=false;});}
+const off=G.map.camOff,v=s.v;camT.lerp(new THREE.Vector3(p.x+v[0]*0.25,s.y*0.75,p.z+v[1]*0.25),Math.min(1,dt*4));
+cam.position.set(camT.x+off[0],camT.y+off[1]*camK,camT.z+off[2]*camK);cam.lookAt(camT.x,camT.y+0.8,camT.z);
+sun.position.set(camT.x+10,18,camT.z+8);sun.target.position.copy(camT);
+birds.forEach(b=>{const a=t*0.12+b.ph*0.06;b.g.position.set(camT.x+Math.cos(a)*14+(b.ph%3-1)*1.3,9+Math.sin(t*0.8+b.ph)*0.4,camT.z+Math.sin(a)*10+Math.floor(b.ph/3)*1.2);b.g.rotation.y=Math.atan2(-Math.sin(a)*14,Math.cos(a)*10);const f=Math.sin(t*9+b.ph*2)*0.6;b.ws[0].rotation.z=-f;b.ws[1].rotation.z=f;});
+G.map.inter.forEach(o=>{});if(G.mapName==='elder')Object.values(G.map.starters).forEach((m,i)=>idleMon(m,t,i));}
+function faceAngle(c,v){return Math.atan2(v.x-c.grp.position.x,v.z-c.grp.position.z);}
+function lookAt(c,o){c.st.faceT=faceAngle(c,o.grp.position);}
+function walkTo(c,x,z,spd){return new Promise(res=>{c.st.goto={x,z,res,spd:spd||2,t:0};});}
+function walkPlayer(x,z,s){return new Promise(res=>{player.st.auto={x,z,res,s:s||0.62,t:0};});}
+function npcUpdate(n,dt,t){const op=n.grp.position.clone(),g=n.st.goto,pp=player.grp.position;
+if(g){g.t+=dt;const dx=g.x-n.grp.position.x,dz=g.z-n.grp.position.z,dd=Math.hypot(dx,dz),st=g.spd*dt;turnTo(n,Math.atan2(dx,dz),dt,10);if(dd<=st||g.t>6){n.grp.position.x=g.x;n.grp.position.z=g.z;n.st.goto=null;g.res();}else{n.grp.position.x+=dx/dd*st;n.grp.position.z+=dz/dd*st;}}
+else if(n.talking&&n.style!=='glance')turnTo(n,faceAngle(n,pp),dt,8);
+else if(!n.talking&&n.behave)n.behave(n,dt,t);
+else if(!n.talking&&n.st.faceT!=null)turnTo(n,n.st.faceT,dt,6);
+const ms=Math.hypot(n.grp.position.x-op.x,n.grp.position.z-op.z)/Math.max(dt,0.001);animRig(n,dt,t,ms,false,false,false);
+let hy=0;if(n.talking&&!g){let d=faceAngle(n,pp)-n.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hy=Math.max(-1.1,Math.min(1.1,d));}n.rig.head.rotation.y+=(hy-n.rig.head.rotation.y)*Math.min(1,dt*6);
+if(n.cook&&!g&&!(n.talking&&n.style!=='glance')&&ms<0.2){const r=n.rig;r.armR.rotation.x=-1.25+Math.sin(t*7)*0.18;r.armR.rotation.z=0.3+Math.cos(t*7)*0.18;r.armL.rotation.x=-0.9;r.armL.rotation.z=-0.25;if(!n.talking)r.head.rotation.x=0.2;}
+n.grp.position.y=groundAt(n.grp.position.x,n.grp.position.z);}
+function pressA(){if(dlg.open){dlgNext();return;}if(G.mode!=='field')return;const p=player.grp.position,ry=player.grp.rotation.y,fx=p.x+Math.sin(ry)*0.95,fz=p.z+Math.cos(ry)*0.95;
+let best=null,bd=1.15;G.map.npcs.forEach(c=>{const d=Math.hypot(fx-c.grp.position.x,fz-c.grp.position.z);if(d<bd){bd=d;best=c;}});
+if(best){best.talking=true;lookAt(player,best);const done=()=>{best.talking=false;};if(best.onTalk)best.onTalk(best).then(done);else say(best.lines).then(done);return;}
+const it=G.map.inter.find(o=>Math.hypot(fx-o.x,fz-o.z)<o.r&&(o.y==null||Math.abs((player.st.y||0)-o.y)<1.1));if(it){player.st.faceT=Math.atan2(it.x-p.x,(it.fz!=null?it.fz:it.z)-p.z);it.act();return;}}

@@ -1,0 +1,44 @@
+// areas/village
+function buildHome(){const mp=newMap();interiorRoom(mp,0xf3e3c3);const g=mp.g;
+const bed=new THREE.Group();mk(BX(1.6,0.45,2.4),M(0x8a5a32),0,0.22,0,bed);mk(BX(1.5,0.2,2.2),M(0xffffff),0,0.55,0,bed);mk(BX(1.52,0.14,1.4),M(0x4a7ad8),0,0.66,0.35,bed);mk(BX(0.9,0.16,0.45),M(0xfff4e0),0,0.7,-0.8,bed);mk(BX(1.6,0.9,0.15),M(0x8a5a32),0,0.45,-1.15,bed);bed.position.set(-3.6,0,-2.7);g.add(bed);mp.blocks.push([-4.5,-2.7,-4,-1.4]);
+const tb=new THREE.Group();mk(CY(0.85,0.85,0.08,10),M(0xa8743f),0,0.8,0,tb);mk(CY(0.1,0.16,0.8,6),M(0x7a5232),0,0.4,0,tb);[-1,1].forEach(s=>{mk(BX(0.45,0.08,0.45),M(0xc8412f),s*1.1,0.48,0,tb);mk(BX(0.45,0.6,0.08),M(0x8a5a32),s*1.1+s*0.2,0.75,0,tb).rotation.y=Math.PI/2;});mk(CY(0.12,0.1,0.18,8),M(0xffffff),0.2,0.93,0.1,tb);tb.position.set(1.6,0,0.2);g.add(tb);mp.blocks.push([0.2,3,-0.6,1]);
+const sh=new THREE.Group();mk(BX(1.8,2.2,0.6),M(0x8a5a32),0,1.1,0,sh);[0.5,1.2,1.9].forEach(y=>mk(BX(1.7,0.06,0.55),M(0x6b4422),0,y,0.02,sh));[0xd23a3a,0x2f6fd1,0x6cc04a,0xe6b84a].forEach((c,i)=>mk(BX(0.18,0.42,0.4),M(c),-0.6+i*0.25,0.75,0.05,sh));sh.position.set(3.6,0,-3.7);g.add(sh);mp.blocks.push([2.6,4.6,-4,-3.2]);
+const kit=new THREE.Group();mk(BX(2.4,0.95,0.7),M(0xe8e0d0),0,0.47,0,kit);mk(BX(2.5,0.08,0.8),M(0x9a958a),0,0.98,0,kit);mk(CY(0.18,0.15,0.22,10),M(0x555a60,{metalness:0.6}),-0.5,1.12,0,kit);kit.position.set(1.2,0,-3.75);g.add(kit);mp.blocks.push([-0.1,2.5,-4,-3.3]);
+const pl=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(0xc87a4a),0,0.25,0,pl);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,pl);pl.position.set(4.2,0,3);g.add(pl);mp.circles.push([4.2,3,0.45]);
+mk(CY(1.6,1.6,0.03,20),M(0x6a8ad0,{flatShading:false}),-1.2,0.02,0.8,g,false);
+const mom=addNPC(mp,{style:'bun',hair:0x6b3e22,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:0xffd2a8,boot:0x8a5a32},0.75,-2.75,Math.PI,null,(c,dt)=>turnTo(c,Math.PI,dt,4));mom.onTalk=momTalk;mom.cook=true;mom.style='glance';mp.mom=mom;
+const pan=new THREE.Group();mk(CY(0.26,0.22,0.07,14),M(0x2a2a2e,{metalness:0.5,roughness:0.4}),0,0,0,pan);mk(BX(0.32,0.03,0.05),M(0x3a2a1a),0.38,0.02,0,pan);mk(SP(0.07,8,6),M(0xfff4c0),-0.05,0.04,0,pan).scale.set(1,0.3,1);mk(SP(0.04,8,6),M(0xffb020),-0.05,0.055,0,pan);pan.position.set(0.55,1.06,-3.62);g.add(pan);
+const steam=[0,1,2,3].map(i=>mk(SP(0.09,8,6),M(0xffffff,{transparent:true,opacity:0.5,flatShading:false}),0.55,1.2,-3.62,g,false));
+mp.update=(dt,t)=>{steam.forEach((m,i)=>{const k=(t*0.45+i*0.25)%1;m.position.set(0.55+Math.sin(t*2+i)*0.08,1.12+k*0.9,-3.62);m.scale.setScalar(0.6+k*1.6);m.material.opacity=0.45*(1-k);});};
+mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','homeDoor')});
+mp.spawns={start:[-2.4,-0.8,0],door:[0,2.9,Math.PI],mom:[0.35,-1.55,Math.PI*0.85]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
+function buildElder(){const mp=newMap();interiorRoom(mp,0xe8dcc0);const g=mp.g;
+[-3.4,3.4].forEach(x=>{const sh=new THREE.Group();mk(BX(2,2.6,0.6),M(0x6b4422),0,1.3,0,sh);[0.5,1.2,1.9].forEach(y=>{mk(BX(1.9,0.06,0.55),M(0x4a2e16),0,y,0.02,sh);for(let i=0;i<7;i++)mk(BX(0.2,0.45,0.4),M([0x8a2a2a,0x2a4a8a,0x3a6a2a,0x8a6a2a][i%4]),-0.7+i*0.23,y+0.26,0.05,sh,false);});sh.position.set(x,0,-3.75);g.add(sh);mp.blocks.push([x-1.1,x+1.1,-4,-3.3]);});
+const tb=new THREE.Group();mk(BX(4.6,0.12,1.3),M(0x8a5a32),0,0.8,0,tb);[[-2.1,-0.5],[2.1,-0.5],[-2.1,0.5],[2.1,0.5]].forEach(([x,z])=>mk(BX(0.14,0.8,0.14),M(0x6b4422),x,0.4,z,tb));tb.position.set(0,0,-1.6);g.add(tb);mp.blocks.push([-2.5,2.5,-2.4,-0.9]);
+mk(BX(0.9,1.4,0.1),M(0xf3ecd8),0,2,-4.02,g,false);mk(BX(0.06,1.5,0.14),M(0x6b4422),0,2,-4.0,g);
+mp.starters={};['hinokon','mizutama','happaru'].forEach((id,i)=>{const x=-1.5+i*1.5;mk(CY(0.4,0.45,0.12,12),M(0xc8412f),x,0.92,-1.6,g);if(G.flags.starter===id||G.flags.allStarters)return;const m=makeMon(id);m.scale.setScalar(0.62);m.position.set(x,0.98,-1.6);g.add(m);mp.starters[id]=m;mp.inter.push({x,z:-1.1,fz:-1.6,r:1.1,act:()=>pickStarter(id)});});
+const pl=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(0x5a7aa8),0,0.25,0,pl);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,pl);pl.position.set(-4.2,0,2.8);g.add(pl);mp.circles.push([-4.2,2.8,0.45]);
+mk(CY(1.8,1.8,0.03,20),M(0xb04a3a,{flatShading:false}),0,0.02,1.2,g,false);
+const el=addNPC(mp,{style:'bald',beard:true,top:0x6a5a8a,topD:0x4a3a6a,dress:true,pants:0xffd2a8,boot:0x5a3a1e,scale:0.95},3.3,-1.5,G.flags.elderMet?-Math.PI/2:Math.PI,null,null);el.onTalk=elderTalk;el.st.faceT=G.flags.elderMet?-Math.PI/2:Math.PI;mp.elder=el;
+mp.onEnter=async()=>{if(G.flags.elderMet)return;G.mode='trans';await wait(500);el.talking=true;await say(['……ん？'],'長老');await walkTo(el,0.9,1.0,1.5);await walkPlayer(0,2.05);lookAt(player,el);
+await say(['おお、来たか。','そろそろ、おまえも旅に出る年頃じゃな。','父さんと兄ちゃんを探したいんじゃろう？','……わかっておる。止めはせんよ。','こっちへ来なさい。'],'長老');el.talking=false;
+await Promise.all([walkTo(el,3.3,-1.5,1.5),wait(400).then(()=>walkPlayer(0,-0.35))]);el.st.faceT=-Math.PI/2;player.st.faceT=Math.PI;await wait(350);el.talking=true;
+await say(['この机の上に、3匹のモンスターがおる。','好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');el.talking=false;G.flags.elderMet=true;G.mode='field';};
+mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
+function buildVillage(){const mp=newMap();mp.bounds=[-16,16,-15.2,15];groundPlane(mp,84,214,0,-72);
+mp.paths=[[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,9]];addPaths(mp);
+const h1=makeHouse(6,5,3,0xd04a38);h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
+const h2=makeHouse(6,5,3,0x4a9a5a);h2.position.set(7,0,-1);mp.g.add(h2);mp.blocks.push([3.7,10.3,-3.8,1.6]);
+const h3=makeHouse(5,4,2.8,0x4a6ad0);h3.position.set(-9,0,9.5);mp.g.add(h3);mp.blocks.push([-11.8,-6.2,7.2,11.8]);
+const sg=makeSign('とよっちょむら','↑ 1番道路');sg.position.set(2.6,0,-10.5);sg.rotation.y=-0.2;mp.g.add(sg);mp.blocks.push([1.7,3.5,-10.8,-10.2]);mp.inter.push({x:2.6,z:-10,r:1.2,act:()=>say(['看板に書いてある。','「とよっちょむら」 ↑1番道路'])});
+const pond=mk(CY(2.4,2.4,0.06,24),M(0x4a90d9,{roughness:0.15,metalness:0.1,flatShading:false}),8,0.02,9,mp.g,false);mp.circles.push([8,9,2.6]);for(let i=0;i<16;i++){const a=i/16*6.28;mk(new THREE.DodecahedronGeometry(rnd(0.25,0.4),0),M(0x8d8d95),8+Math.cos(a)*2.6,0.12,9+Math.sin(a)*2.6,mp.g);}
+const fm=M(0xa07650);for(let x=-15;x<=15;x+=1.5){if(Math.abs(x)<2.5)continue;mk(BX(0.16,0.9,0.16),fm,x,0.45,-15,mp.g);}mk(BX(12.4,0.1,0.08),fm,-8.6,0.7,-15,mp.g);mk(BX(12.4,0.1,0.08),fm,8.6,0.7,-15,mp.g);mp.blocks.push([-16.6,-2.4,-15.25,-14.75],[2.4,16.6,-15.25,-14.75]);
+const tp=[];for(let i=0;i<46;i++){const a=i/46*6.28;let x=Math.cos(a)*17.5,z=Math.sin(a)*17.5;if(z<-12&&Math.abs(x)<11.5)continue;tp.push([x,z]);}tp.push([-13.5,-12.5],[13.5,-12],[-13,4],[14,3],[3,12.5],[-4,13],[12.5,13.5],[-14.5,13]);tp.forEach(([x,z])=>addTree(mp,x,z,rnd(0.9,1.2)));
+mp.tall=[];
+makeFlowers(mp.g,140,[-15,15,-14,14],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
+addGrass(mp,[-16,16,-15,15],5200);
+const guard=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5aa84a,topD:0x3a8a3a,cap:0x3a6ad0},2.4,-13.1,-Math.PI/2,null,null);guard.onTalk=guardTalk;guard.st.faceT=-Math.PI/2;mp.guard=guard;
+addNPC(mp,{style:'short',hair:0xd8a040,hair2:0xf0c060,top:0xf0a030,topD:0xd08020,scale:0.78},-3,7,0,['ぼく、大きくなったらモンスターマスターになるんだ！','でも、草むらはまだ怖いんだよね……'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.45;const r=1.6;c.grp.position.x=-3.4+Math.cos(c.st.a)*r;c.grp.position.z=7+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=1.6*0.45;});
+addNPC(mp,{style:'bun',hair:0x2a1a12,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8},5.2,8.6,Math.PI/2,['この池の水は、とってもきれいなのよ。','昔はもっと大きな池だったって、長老が言ってたわ。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI/2+Math.sin(t*0.4)*0.4;});
+mp.triggers.push({r:[-7.8,-6.2,1.5,2.2],go:()=>goMap('home','door')},{r:[6.2,7.8,1.5,2.2],go:()=>goMap('elder','door')},{r:[-2.6,2.6,-15.2,-13.4],go:()=>{if(!G.party)blockExit();}});
+mp.spawns={homeDoor:[-7,3,0],elderDoor:[7,3,0],north:[0,-13.6,0],title:[0,5,0]};mp.camOff=[0,11,12];mp.song='village';mergeRoute(mp);return mp;}

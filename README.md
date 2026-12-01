@@ -17,3 +17,10 @@
 
 ## 遊び方（試作版）
 `prototype/index.html` をブラウザで開く（three.js をCDNから読み込むためネット接続が必要）。
+
+## ゲーム本体（game/）
+- `game/index.html` と `game/js/*.js` がゲーム本体。データは `data/*.json` から読み込む（管理ツールで直した内容がそのまま反映される）。
+- モデルは戦うときに必要な分だけ読み込む（`models/<model>.gltf.json`）。
+- 公開用のまとめ: `python3 tools/build_game.py` → `dist/game/`（game + data + モデルをWeb用に変換）。
+- js の分担: core（描画の土台）/ data（JSON読み込み・タイプ相性）/ audio / gfx（草・人・小物）/ monsters（モデル）/ state / world（マップ共通）/ areas/*（村・1ばんどうろ）/ field / dialogue / story / battle・fx・battle_flow（バトル）/ ui / title / main。
+- 試作テスト中は `title.js` の `TEST_START=true`（御三家3体で開始、バッグに「テスト」メニュー、バトルに「技テスト」）。
