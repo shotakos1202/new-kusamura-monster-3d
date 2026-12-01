@@ -84,19 +84,22 @@ await fade(1);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.pm=nul
 if(result==='lose'){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+MON[G.party.id].n+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
 else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;await say(['はじめてのバトルに勝った！','試作版の内容はここまでです。','草むらでは何度でも戦えます。レベル8になると新しい技も覚えるよ！'],'');}}}
 async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;battleScene.add(m);return m;}
-async function bagMenu(){const c=await showMenu($('moves'),[{label:'ボール ×'+G.bag.ball,dis:G.bag.ball<=0},{label:'くすり ×'+G.bag.potion,dis:G.bag.potion<=0},{label:'戻る',back:true}],2,B.lastBag||0);if(c===2)return 'back';B.lastBag=c;
-if(c===0)return await throwBall();
-const its=G.team.map(m=>({label:MON[m.id].n,sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:m.hp<=0||m.hp>=stat(m).hp})).concat([{label:'戻る',back:true}]);if(its.every(x=>x.dis||x.back)){await bmsg('回復が必要なモンスターがいない。',900);return 'back';}
-const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],mx=stat(m).hp;G.bag.potion--;await bmsg('くすりを使った！',600);sfx('heal');
-if(m===B.p){for(let i=0;i<24;i++)sp({tex:'glow',color:0x7dff9a,pos:B.pm.position.clone().add(V(rnd(-0.6,0.6),rnd(0,0.4),rnd(-0.6,0.6))),vel:V(0,rnd(1.2,2.4),0),life:0.8,s0:0.2,s1:0.02});groundRing(B.pm.position,0x7dff9a,1.8,0.6);await hpTo(m,Math.min(mx,m.hp+20));}else m.hp=Math.min(mx,m.hp+20);
-await bmsg(MON[m.id].n+'の体力が回復した！',900);return 'used';}
-async function throwBall(){G.bag.ball--;await bmsg('きみは ボールを投げた！',500);const ball=makeBall();const st=PPOS.clone().add(V(-0.6,1.4,0.8)),en=EPOS.clone().add(V(0,0.7,0));ball.position.copy(st);battleScene.add(ball);camGo(EPOS.clone().add(V(-1.4,1.3,3.1)),EPOS.clone().add(V(0,0.5,0)),0.5);
+async function bagMenu(){const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&(ITEMS[k].ball||ITEMS[k].heal||ITEMS[k].revive));
+if(!ks.length){await bmsg('使える道具がない。',900);return 'back';}
+const c=await showMenu($('moves'),ks.map(k=>({label:ITEMS[k].n+' ×'+G.bag[k]})).concat([{label:'戻る',back:true}]),2,Math.min(B.lastBag||0,ks.length-1));if(c===ks.length)return 'back';B.lastBag=c;const k=ks[c],it=ITEMS[k];
+if(it.ball)return await throwBall(k);
+const its=G.team.map(m=>({label:MON[m.id].n,sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:!!canUseOn(k,m)})).concat([{label:'戻る',back:true}]);
+if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
+const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],before=m.hp;await bmsg(it.n+'を使った！',600);sfx('heal');const msg=applyItem(k,m);const after=m.hp;
+if(m===B.p){m.hp=before;for(let i=0;i<24;i++)sp({tex:'glow',color:0x7dff9a,pos:B.pm.position.clone().add(V(rnd(-0.6,0.6),rnd(0,0.4),rnd(-0.6,0.6))),vel:V(0,rnd(1.2,2.4),0),life:0.8,s0:0.2,s1:0.02});groundRing(B.pm.position,0x7dff9a,1.8,0.6);await hpTo(m,after);}
+updB();await bmsg(msg||'しかし、効果がなかった……',1000);return 'used';}
+async function throwBall(k){k=k||'ball';G.bag[k]--;await bmsg('きみは '+ITEMS[k].n+'を投げた！',500);const ball=makeBall();const st=PPOS.clone().add(V(-0.6,1.4,0.8)),en=EPOS.clone().add(V(0,0.7,0));ball.position.copy(st);battleScene.add(ball);camGo(EPOS.clone().add(V(-1.4,1.3,3.1)),EPOS.clone().add(V(0,0.5,0)),0.5);
 await tween(0.6,k=>{ball.position.lerpVectors(st,en,k);ball.position.y+=Math.sin(k*Math.PI)*1.6;ball.rotation.x-=0.4;});
 sfx('hit');flashL(0xffffff,6,en,4);sp({tex:'star',color:0xffffff,pos:en.clone(),life:0.3,s0:0.4,s1:2.4});ball.rotation.set(0,0,0);
 const em=B.em;await tween(0.35,k=>{em.scale.setScalar(1-k);em.position.lerpVectors(EPOS,en,k);});em.visible=false;
 for(let i=0;i<14;i++)sp({tex:'glow',color:0xff6060,pos:en.clone(),vel:V(rnd(-1.5,1.5),rnd(-1,1.5),rnd(-1.5,1.5)),life:0.4,s0:0.15,s1:0.02});
 const gy=EPOS.y+0.16;await tween(0.4,k=>{ball.position.y=en.y+(gy-en.y)*k*k;});sfx('bump');await tween(0.18,k=>ball.position.y=gy+Math.sin(k*Math.PI)*0.25);
-const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*({slp:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
+const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*(ITEMS[k].ball||1)*({slp:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
 for(let i=0;i<shakes;i++){await wait(380);sfx('bump');await tween(0.36,k=>ball.rotation.z=Math.sin(k*Math.PI*2)*0.45);ball.rotation.z=0;}await wait(420);
 if(ok){sfx('get');for(let i=0;i<22;i++)sp({tex:'star',color:0xffe060,pos:ball.position.clone().add(V(0,0.2,0)),vel:V(rnd(-2,2),rnd(1,3),rnd(-2,2)),life:0.7,s0:0.25,s1:0.05,g:-4});await bmsg('やった！ '+MON[B.e.id].n+'を捕まえた！',1500);
 const caught=B.e;caught.lastMv=0;dexCaught(caught.id);if(G.team.length<6){G.team.push(caught);await bmsg(MON[caught.id].n+'は手持ちに加わった！',1200);}else{caught.hp=stat(caught).hp;caught.st=null;G.box.push(caught);await bmsg('手持ちがいっぱいなので、'+MON[caught.id].n+'はボックスに送られた。',1400);}battleScene.remove(ball);await camBack(0.3);return 'caught';}

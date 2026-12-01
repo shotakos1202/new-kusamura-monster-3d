@@ -101,7 +101,7 @@ async function devBattle(id){if(B.on){toast('バトル中は呼べません');re
 function devEtc(el){const foe=DEV.foe||'koroishi';
 el.innerHTML='<div class="card"><div class="row"><b>テストバトル</b></div><div class="row">相手：<span class="nm">'+devEsc(MON[foe].n)+'</span>'+devTags(foe)+'<button data-a="foe">相手を選ぶ</button></div><div class="row">相手のLv <input type="number" min="1" max="100" value="'+DEV.foeLv+'" id="deLv"><button data-a="lvsame">手持ちと同じ</button><button data-a="fight"'+(B.on?' disabled':'')+'>バトル開始</button></div><div class="sub">「わざ」タブで再生するときも、この相手が使われます。</div></div>'+
 '<div class="card"><div class="row"><b>フィールド</b></div><div class="row"><button data-a="enc" class="'+(DEV.noEnc?'on':'')+'">野生の出現：'+(DEV.noEnc?'なし':'あり')+'</button><button data-a="fol" class="'+(FOL.on?'':'on')+'">連れ歩き：'+(FOL.on?'あり':'なし')+'</button></div><div class="row">ワープ：<button data-a="w1">村の北（1ばんどうろ前）</button><button data-a="w2">家の中</button></div></div>'+
-'<div class="card"><div class="row"><b>道具・記録</b></div><div class="row"><button data-a="items">ボール・くすりを99個に</button><button data-a="money">おかね+10000</button><button data-a="dexall">図鑑：全部捕まえた扱い</button><button data-a="heal">全員回復</button></div></div>'+
+'<div class="card"><div class="row"><b>道具・記録</b></div><div class="row"><button data-a="items">道具を全部99個に</button><button data-a="money">おかね+10000</button><button data-a="dexall">図鑑：全部捕まえた扱い</button><button data-a="heal">全員回復</button></div></div>'+
 '<div class="card sub">データ：モンスター '+DEX.length+'体 / 技 '+Object.keys(MV).length+'種 / 読み込み済みモデル '+Object.keys(GLB).length+'体</div>';
 $('deLv').onchange=e=>{DEV.foeLv=Math.max(1,Math.min(100,+e.target.value||1));};
 el.onchange=null;el.onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
@@ -110,7 +110,7 @@ if(a==='lvsame'){DEV.foeLv=G.team[0]?G.team[0].lv:10;}
 if(a==='fight'){devBattle(foe);return;}
 if(a==='enc')DEV.noEnc=!DEV.noEnc;
 if(a==='fol')FOL.on=!FOL.on;
-if(a==='items'){G.bag.ball=99;G.bag.potion=99;toast('ボールとくすりを99個にしました');}
+if(a==='items'){ITEM_ORDER.forEach(k=>{if(!ITEMS[k].key)G.bag[k]=99;});G.bag.pocketbox=1;toast('道具を全部99個にしました（どこでもボックス付き）');}
 if(a==='money'){G.money+=10000;toast('おかねを増やしました');}
 if(a==='dexall'){DEX.forEach(id=>dexCaught(id));toast('図鑑を全部うめました');}
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}

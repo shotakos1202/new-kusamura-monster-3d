@@ -10,6 +10,9 @@ const mom=addNPC(mp,{style:'bun',hair:0x6b3e22,top:0xe86a8a,topD:0xc85070,dress:
 const pan=new THREE.Group();mk(CY(0.26,0.22,0.07,14),M(0x2a2a2e,{metalness:0.5,roughness:0.4}),0,0,0,pan);mk(BX(0.32,0.03,0.05),M(0x3a2a1a),0.38,0.02,0,pan);mk(SP(0.07,8,6),M(0xfff4c0),-0.05,0.04,0,pan).scale.set(1,0.3,1);mk(SP(0.04,8,6),M(0xffb020),-0.05,0.055,0,pan);pan.position.set(0.55,1.06,-3.62);g.add(pan);
 const steam=[0,1,2,3].map(i=>mk(SP(0.09,8,6),M(0xffffff,{transparent:true,opacity:0.5,flatShading:false}),0.55,1.2,-3.62,g,false));
 mp.update=(dt,t)=>{steam.forEach((m,i)=>{const k=(t*0.45+i*0.25)%1;m.position.set(0.55+Math.sin(t*2+i)*0.08,1.12+k*0.9,-3.62);m.scale.setScalar(0.6+k*1.6);m.material.opacity=0.45*(1-k);});};
+// パソコン（ボックス）
+const pc=new THREE.Group();mk(BX(1.3,0.08,0.7),M(0xa8743f),0,0.78,0,pc);[[-0.55,-0.28],[0.55,-0.28],[-0.55,0.28],[0.55,0.28]].forEach(([x,z])=>mk(BX(0.07,0.78,0.07),M(0x7a5232),x,0.39,z,pc));mk(BX(0.62,0.42,0.06),M(0x2a2e36),0,1.12,-0.18,pc);const scr=mk(BX(0.54,0.34,0.02),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.8}),0,1.12,-0.145,pc);mk(BX(0.08,0.14,0.08),M(0x2a2e36),0,0.88,-0.18,pc);mk(BX(0.46,0.03,0.16),M(0x3a3e46),0,0.83,0.08,pc);
+pc.position.set(3.7,0,1.3);pc.rotation.y=-Math.PI/2;g.add(pc);mp.blocks.push([3.25,4.6,0.6,2]);mp.inter.push({x:3.4,z:1.3,r:1.3,act:async()=>{sfx('sel');await say(['パソコンを つけた。','モンスターの ボックスに つなぎます……']);openBox();}});
 mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','homeDoor')});
 mp.spawns={start:[-2.4,-0.8,0],door:[0,2.9,Math.PI],mom:[0.35,-1.55,Math.PI*0.85]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
 function buildElder(){const mp=newMap();interiorRoom(mp,0xe8dcc0);const g=mp.g;
@@ -41,4 +44,11 @@ const guard=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5aa84a,topD:0x3a8a3a,ca
 addNPC(mp,{style:'short',hair:0xd8a040,hair2:0xf0c060,top:0xf0a030,topD:0xd08020,scale:0.78},-3,7,0,['ぼく、大きくなったらモンスターマスターになるんだ！','でも、草むらはまだ怖いんだよね……'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.45;const r=1.6;c.grp.position.x=-3.4+Math.cos(c.st.a)*r;c.grp.position.z=7+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=1.6*0.45;});
 addNPC(mp,{style:'bun',hair:0x2a1a12,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8},5.2,8.6,Math.PI/2,['この池の水は、とってもきれいなのよ。','昔はもっと大きな池だったって、長老が言ってたわ。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI/2+Math.sin(t*0.4)*0.4;});
 mp.triggers.push({r:[-7.8,-6.2,1.5,2.2],go:()=>goMap('home','door')},{r:[6.2,7.8,1.5,2.2],go:()=>goMap('elder','door')},{r:[-2.6,2.6,-15.2,-13.4],go:()=>{if(!G.party)blockExit();}});
-mp.spawns={homeDoor:[-7,3,0],elderDoor:[7,3,0],north:[0,-13.6,0],title:[0,5,0]};mp.camOff=[0,11,12];mp.song='village';mergeRoute(mp);return mp;}
+mp.spawns={homeDoor:[-7,3,0],elderDoor:[7,3,0],north:[0,-13.6,0],title:[0,5,0]};mp.camOff=[0,11,12];mp.song='village';mergeRoute(mp);// 行商人（ショップ）：町ができるまでのお店
+{const g=mp.g;const cart=new THREE.Group();mk(BX(1.6,0.7,0.9),M(0x8a5a32),0,0.6,0,cart);mk(BX(1.7,0.08,1.0),M(0x6b4422),0,0.98,0,cart);[[-0.6,0.5],[0.6,0.5],[-0.6,-0.5],[0.6,-0.5]].forEach(([x,z])=>{const w=mk(CY(0.28,0.28,0.08,12),M(0x3a2a1a),x,0.28,z,cart);w.rotation.x=Math.PI/2;});
+[[-0.55,0xd23a3a],[-0.2,0x2f6fd1],[0.15,0x6cc04a],[0.5,0xe6b84a]].forEach(([x,c])=>mk(BX(0.28,0.22,0.28),M(c),x,1.13,0.1,cart));mk(BX(1.9,0.06,1.3),M(0xe8e0d0),0,1.75,0,cart);[[-0.8,-0.5],[0.8,-0.5],[-0.8,0.5],[0.8,0.5]].forEach(([x,z])=>mk(BX(0.06,0.8,0.06),M(0x6b4422),x,1.36,z,cart));
+cart.position.set(12.2,0,5);cart.rotation.y=-Math.PI/2;g.add(cart);mp.blocks.push([11.6,12.8,4,6]);
+const ped=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x6a8a3a,topD:0x4a6a2a,pants:0x5a4a3a,boot:0x3a2a1a,beard:true},11.1,5,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));
+ped.onTalk=async()=>{await say(['いらっしゃい！ たびの 行商人だよ。','町に お店が できるまで、ここで 道具を 売っているんだ。'],'行商人');openShop('peddler');};
+const sg2=makeSign('どうぐ','行商人の みせ');sg2.position.set(10.6,0,6.6);sg2.rotation.y=-0.4;g.add(sg2);mp.blocks.push([10.2,11,6.3,6.9]);}
+return mp;}

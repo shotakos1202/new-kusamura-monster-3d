@@ -23,7 +23,7 @@ function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return 
 function readSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return s&&s.v===1?s:null;}catch(e){return null;}}
 function saveGame(kind){if(!G.team.length||G.mode==='title')return false;try{const s=snapshot();localStorage.setItem(SAVE_KEY,JSON.stringify(s));G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
 async function loadGame(s){s=s||readSave();if(!s)return false;
-  G.team=s.team.map(unpackMon).filter(Boolean);G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({ball:0,potion:0},s.bag);G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
+  G.team=s.team.map(unpackMon).filter(Boolean);G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
   G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();
   const pos=s.pos||{map:'village',x:0,z:0,r:0};await goMap(BUILD[pos.map]?pos.map:'village','title',true);
   if(BUILD[pos.map]){player.grp.position.set(pos.x,0,pos.z);player.grp.rotation.y=pos.r||0;player.st.y=null;camT.copy(player.grp.position);}

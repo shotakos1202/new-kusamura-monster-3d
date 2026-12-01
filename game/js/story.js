@@ -1,7 +1,7 @@
 // story
 /* ---------- story events ---------- */
 async function momTalk(){const mom=G.map.mom;if(!G.party){await say(['おじいちゃんが呼んでたわよ。','隣の緑の屋根の家ね。'],'ママ');return;}
-if(G.team.some(m=>m.hp<stat(m).hp)){mom.style='face';await say(['あら、おかえり。','……まあ、疲れてるみたいね。','少し休んでいきなさい。'],'ママ');await fade(1);G.team.forEach(m=>m.hp=stat(m).hp);sfx('heal');updHud();await wait(500);await fade(0);await say(['モンスターたちは元気になった！','行ってらっしゃい。無理はしないでね。'],'ママ');mom.style='glance';}
+G.lastHeal={map:'home',spawn:'mom'};if(G.team.some(m=>m.hp<stat(m).hp||m.st)){mom.style='face';await say(['あら、おかえり。','……まあ、疲れてるみたいね。','少し休んでいきなさい。'],'ママ');await healAll({map:'home',spawn:'mom'});await say(['モンスターたちは元気になった！','行ってらっしゃい。無理はしないでね。'],'ママ');mom.style='glance';}
 else await say(['あら、'+MON[G.party.id].n+'と仲良くなったのね。','父さんと兄ちゃんも、昔はそうやって旅に出たのよ……。','気をつけて行ってらっしゃい！'],'ママ');}
 async function elderTalk(){if(!G.party){await say(['好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');return;}
 await say(['……古い言い伝えが……','いや、なんでもない。今のおまえには、まだ早い話じゃ。','まずは1番道路の草むらで、モンスターと戦ってみるのじゃ。','疲れたら、ママのところで休むとよい。'],'長老');}

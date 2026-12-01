@@ -1,0 +1,35 @@
+// items: 道具の一覧と効果（フィールドとバトルで共通）
+// tab：heal（回復）／ball（ボール）／key（大事なもの）。price は買値（売値は半分）。badge は店に並ぶバッジ数
+const ITEMS={
+  potion:{n:'くすり',tab:'heal',price:300,badge:0,d:'モンスター1体の HP を 20 回復する。',heal:20},
+  superpotion:{n:'いいくすり',tab:'heal',price:700,badge:2,d:'モンスター1体の HP を 60 回復する。',heal:60},
+  hyperpotion:{n:'すげーくすり',tab:'heal',price:1500,badge:4,d:'モンスター1体の HP を 200 回復する。',heal:200},
+  revive:{n:'げんきのつぶ',tab:'heal',price:1500,badge:1,d:'ひんしのモンスターを HP 半分で復活させる。',revive:0.5},
+  maxrevive:{n:'げんきのけっしょう',tab:'heal',price:4000,badge:7,d:'ひんしのモンスターを HP 満タンで復活させる。',revive:1},
+  candy:{n:'ふしぎなキャンディ',tab:'heal',price:0,d:'モンスター1体のレベルを 1 上げる。（店では買えない）',candy:1},
+  ball:{n:'ボール',tab:'ball',price:200,badge:0,d:'野生のモンスターに投げて捕まえる。',ball:1},
+  ballplus:{n:'ボールプラス',tab:'ball',price:600,badge:2,d:'ボールより 1.5倍 捕まえやすい。',ball:1.5},
+  ballultra:{n:'ボールウルトラ',tab:'ball',price:1200,badge:5,d:'ボールより 2倍 捕まえやすい。',ball:2},
+  pocketbox:{n:'どこでもボックス',tab:'key',price:0,d:'どこにいても、ボックスのモンスターを出し入れできる。',key:1},
+};
+const ITEM_ORDER=Object.keys(ITEMS);
+function badgeCount(){return Object.keys(G.flags.badges||{}).length;}
+function bagList(tab){return ITEM_ORDER.filter(k=>ITEMS[k].tab===tab&&(G.bag[k]||0)>0);}
+// 使えるかどうか（理由つき）
+function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
+  if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx&&!m.st)return '元気いっぱい';return '';}
+  if(it.revive){return m.hp>0?'ひんしではない':'';}
+  if(it.candy){return m.lv>=100?'これ以上上がらない':'';}
+  return 'ここでは使えない';}
+// 使う（フィールド用）。戻り値はメッセージ、使えなければ null
+function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=stat(m).hp,nm=MON[m.id].n;G.bag[k]--;
+  if(it.heal){const b=m.hp;m.hp=Math.min(mx,m.hp+it.heal);return nm+'の HP が '+Math.ceil(m.hp-b)+' 回復した！';}
+  if(it.revive){m.hp=Math.max(1,Math.floor(mx*it.revive));m.st=null;return nm+'は 元気を とりもどした！';}
+  if(it.candy){const b=stat(m);m.lv++;m.exp=m.lv**3;const a=stat(m);m.hp=Math.min(a.hp,m.hp+a.hp-b.hp);
+    for(const [l,id] of MON[m.id].ls)if(l===m.lv&&!m.moves.includes(id)){if(m.moves.length<4)m.moves.push(id);}
+    return nm+'は レベル'+m.lv+'に 上がった！'+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
+  return null;}
+// 回復（ママ・回復施設）
+async function healAll(where){await fade(1);G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});sfx('heal');updHud();await wait(600);await fade(0);if(where)G.lastHeal=where;}
+// 古いセーブの持ち物の名前をそろえる
+function bagFix(){ITEM_ORDER.forEach(k=>{if(G.bag[k]==null)G.bag[k]=0;});}
