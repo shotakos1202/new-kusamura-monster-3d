@@ -45,7 +45,7 @@ const onG=s.y<=g+0.03;if(onG&&!isWater(p.x,p.z))s.safe=[p.x,p.z];
 s.sq+=(1-s.sq)*Math.min(1,dt*10);s.cr+=((cr&&onG?0.7:1)-s.cr)*Math.min(1,dt*12);c.inner.scale.set(1+(1-s.sq)*0.5+(1-s.cr)*0.2,s.sq*s.cr+(!onG?Math.max(0,s.vy)*0.012:0),1+(1-s.sq)*0.5+(1-s.cr)*0.2);
 const spd=Math.hypot(s.v[0],s.v[1]);if(mag>0.05){s.faceT=null;turnTo(c,Math.atan2(ix,iz),dt,16);}else if(s.faceT!=null)turnTo(c,s.faceT,dt,9);
 animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
-if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z)));
+if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=!onRoad(G.map,p.x,p.z,0.1)&&(deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z))));
 if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}}}
 p.y=s.y;
 G.map.npcs.forEach(n=>npcUpdate(n,dt,t));if(G.map.update)G.map.update(dt,t);

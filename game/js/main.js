@@ -16,6 +16,6 @@ bcam.position.copy(base).add(V(rnd(-sk,sk)*0.35,rnd(-sk,sk)*0.35,0));bcam.lookAt
 R.render(battleScene,bcam);}
 else if(MENU.open){}else{if(G.map){if(G.mode==='title'||G.mode==='narr'){titleAng+=dt*0.08;cam.position.set(Math.sin(titleAng)*20,14,Math.cos(titleAng)*20);cam.lookAt(0,0,0);sun.position.set(10,18,8);sun.target.position.set(0,0,0);G.map.npcs.forEach(n=>{if(n.behave)n.behave(n,dt,t);});}else{fieldUpdate(dt,t);folUpdate(dt,t);areaTick(dt);trainerSight();}}R.render(fieldScene,cam);}
 requestAnimationFrame(loop);}
-window.__dbg={say,menuOpenAt,dexSyncTeam,showField,fxOf,TRAINERS,trainerSight,openBox,openShop,ITEMS,applyItem,MENU,menuOpen,menuClose,menuGo,saveGame,loadGame,readSave,exportCode,importCode,areaName,FOL,DEV,devOpen,devPreview,devRender,useMove,MV,MON,get DEX(){return DEX;},loadModel,evolveMon,endTurn,MV_NEW,walkable,groundAt,isWater,G,goMap,startBattle,newMon,pickStarter,player,B};
+window.__dbg={goMap,inA,onRoad,say,menuOpenAt,dexSyncTeam,showField,fxOf,TRAINERS,trainerSight,openBox,openShop,ITEMS,applyItem,MENU,menuOpen,menuClose,menuGo,saveGame,loadGame,readSave,exportCode,importCode,areaName,FOL,DEV,devOpen,devPreview,devRender,useMove,MV,MON,get DEX(){return DEX;},loadModel,evolveMon,endTurn,MV_NEW,walkable,groundAt,isWater,G,goMap,startBattle,newMon,pickStarter,player,B};
 goMap('village','title',true).then(()=>{G.mode='title';player.grp.visible=true;fade(0);});
 requestAnimationFrame(loop);
