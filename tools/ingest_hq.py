@@ -50,3 +50,10 @@ for f in files:
   hq=os.path.join(R,'dist','hqcache',k+'.glb');os.makedirs(os.path.dirname(hq),exist_ok=True);rep=hq_run(dst,hq)
   if os.path.isdir(V+'/models'):g2(hq,f'{V}/models/{k}.gltf.json')
   print(k,'|',chk,'|',len(moved) if moved else 0,'|',rep[-1])
+
+# 管理ツールのキャッシュ番号を更新（古いモデルが残って読み込めなくなるのを防ぐ）
+import time
+vi=V+'/index.html'
+if files and os.path.exists(vi):
+  t=open(vi).read();t=re.sub(r"const BUILD='[^']*'","const BUILD='%d'"%int(time.time()),t);open(vi,'w').write(t)
+  shutil.copy(vi,os.path.join(R,'prototype','viewer.html'))
