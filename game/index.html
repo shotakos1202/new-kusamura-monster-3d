@@ -66,15 +66,22 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #wipe{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent var(--r,150%),#000 var(--r,150%))}
 #toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;display:none;padding:12px 20px;font-size:18px;text-align:center}
 #bmsg{background:rgba(16,20,40,.82)}
-#cmd{width:min(60vw,250px)}#cmd button{white-space:nowrap}
+#cmd{width:min(60vw,250px)}
+/* バトルのHP・経験値欄はできるだけ小さく */
+#ebox,#pbox{padding:3px 8px 5px;border-width:2px;border-radius:8px;background:rgba(16,20,40,.78)}
+#ebox{width:min(48vw,200px)}#pbox{width:min(52vw,210px);bottom:168px}
+#ebox .nmrow,#pbox .nmrow{font-size:13px;gap:4px;white-space:nowrap}
+#ebox .nmrow>span:first-child,#pbox .nmrow>span:first-child{overflow:hidden;text-overflow:ellipsis}
+#ebox .tp,#pbox .tp{font-size:9px;padding:0 4px;margin-left:3px;vertical-align:1px}
+.lvhp{display:flex;gap:6px;align-items:baseline}#pbox .hpn{font-size:11px;margin:0;opacity:.9}
+#ebox .bar,#pbox .bar{height:5px;margin-top:2px;border-radius:3px}#pbox .xbar{height:3px;margin-top:2px}#cmd button{white-space:nowrap}
 /* 手持ちの常時表示は、画面の大きいPCだけ（スマホ・タブレットは ≡ メニューから） */
 @media (max-width:1023px),(max-height:639px),(pointer:coarse){#hud{display:none!important}}
 @media (orientation:landscape) and (max-height:540px){
  #bmsg{min-height:0;height:auto;right:270px;bottom:8px;padding:6px 14px;font-size:15px;line-height:1.55;border-width:2px}
  #cmd{right:8px;bottom:8px;width:252px}#cmd button{padding:6px 6px 6px 24px;font-size:15px;min-height:0}
  #moves{left:auto;right:8px;bottom:8px;width:min(62vw,470px)}#moves button{padding:5px 6px 5px 24px;font-size:15px;min-height:0}#moves button small{font-size:11px}
- #pbox{bottom:122px;right:8px;width:250px;padding:5px 10px;border-width:2px}#ebox{top:8px;left:8px;padding:5px 10px;border-width:2px}
- .nmrow{font-size:15px}.hpn{font-size:13px}
+ #pbox{bottom:118px;right:8px}#ebox{top:8px;left:8px}
 }
 </style>
 </head>
@@ -94,7 +101,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 <button id="bA" class="ab" style="right:14px;bottom:60px">A</button>
 <div id="bui">
  <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
- <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pL"></span></div><div class="bar"><i id="pH"></i></div><div class="hpn" id="pHn"></div><div class="bar xbar"><i id="pX"></i></div></div>
+ <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
  <div id="bmsg" class="box"><span id="bmT"></span></div>
  <div id="cmd" class="box"></div>
  <div id="moves" class="box"></div>
