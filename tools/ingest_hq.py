@@ -1,0 +1,43 @@
+"""ChatGPTの作り込み版モデルをまとめて取り込む（.glb または .zip を何個でも）。
+ファイル名から対象を探す：「001-hinokon.glb」「N38-dusk-raven.glb」「hinokon.glb」「ヒノコン.glb」のどれでもよい。
+やること：元ファイルの置き換え → 顔パーツの左右チェック → 旧モデルと可動ノード名・階層を照合 → 高品質化パス → 管理ツール用に変換 → 報告
+使い方: python3 tools/ingest_hq.py <glbかzip...>"""
+import sys,os,re,json,shutil,zipfile,tempfile,struct,base64
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.join(R,'tools'))
+from fix_face_parts import fix
+from hq_pass import run as hq_run,load
+V='/home/claude/viewer'
+MD=json.load(open(os.path.join(R,'data','monsters.json')))['monsters']
+def find(base):
+  s=os.path.splitext(os.path.basename(base))[0];s=re.sub(r'^[0-9a-f]{8}-','',s)  # アップロード時の先頭の英数字を除く
+  for m in MD:
+    k=m.get('model')
+    if not k:continue
+    if s==k or s.startswith(m['code']+'-') or s==m['code'] or s==m['id'] or s==m['name'] or s.split('-',1)[-1]==k.split('-',1)[-1]:return m,k
+  if 'jashin' in s:return None,'094-minezou-jashin'
+  return None,None
+def nodes(f):
+  j,_=load(f);return {n.get('name'):[j['nodes'][c].get('name') for c in n.get('children',[])] for n in j['nodes']}
+def g2(src,dst):
+  b=open(src,'rb').read();cl,_=struct.unpack('<I4s',b[12:20]);j=json.loads(b[20:20+cl]);o=20+cl;bl,_=struct.unpack('<I4s',b[o:o+8]);bb=b[o+8:o+8+bl]
+  j['buffers'][0]['uri']='data:application/octet-stream;base64,'+base64.b64encode(bb).decode();j['buffers'][0]['byteLength']=len(bb);json.dump(j,open(dst,'w'),separators=(',',':'))
+files=[]
+tmp=tempfile.mkdtemp()
+for a in sys.argv[1:]:
+  if a.lower().endswith('.zip'):
+    with zipfile.ZipFile(a) as z:
+      for n in z.namelist():
+        if n.lower().endswith('.glb') and not n.startswith('__MACOSX'):p=os.path.join(tmp,os.path.basename(n));open(p,'wb').write(z.read(n));files.append(p)
+  elif a.lower().endswith('.glb'):files.append(a)
+print('対象,旧ノードとの照合,顔パーツ修正,高品質化')
+for f in files:
+  m,k=find(f)
+  if not k:print(os.path.basename(f),'→ 対象が見つからない（ファイル名を確認）');continue
+  dst=os.path.join(R,'assets','models','monsters',k+'.glb');old=nodes(dst) if os.path.exists(dst) else {}
+  shutil.copy(f,dst);moved=fix(dst);new=nodes(dst)
+  miss=[n for n in old if n not in new and n and not n.startswith('Eye')];add=[n for n in new if n not in old and n]
+  chk='一致' if not miss else '旧にあって新にない: '+','.join(miss)
+  if add:chk+=' / 新しく増えた: '+','.join(add)
+  hq=os.path.join(R,'dist','hqcache',k+'.glb');os.makedirs(os.path.dirname(hq),exist_ok=True);rep=hq_run(dst,hq)
+  if os.path.isdir(V+'/models'):g2(hq,f'{V}/models/{k}.gltf.json')
+  print(k,'|',chk,'|',len(moved) if moved else 0,'|',rep[-1])
