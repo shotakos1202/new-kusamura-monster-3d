@@ -38,12 +38,26 @@ for a in sys.argv[1:]:
       for n in z.namelist():
         if n.lower().endswith('.glb') and not n.startswith('__MACOSX'):p=os.path.join(tmp,os.path.basename(n));open(p,'wb').write(z.read(n));files.append(p)
   elif a.lower().endswith('.glb'):files.append(a)
+def reparent_orb(f):
+  # N36：くちばしにくわえた小石（Orb）が頭と別に浮く → Head の子にして Pebble にする
+  import struct as S
+  b=open(f,'rb').read();cl,_=S.unpack('<I4s',b[12:20]);j=json.loads(b[20:20+cl]);rest=b[20+cl:]
+  N=j['nodes'];nm={n.get('name'):i for i,n in enumerate(N)}
+  if 'Orb' not in nm or 'Head' not in nm:return False
+  o,h=nm['Orb'],nm['Head'];root=next(i for i,n in enumerate(N) if o in n.get('children',[]))
+  if root==h:return False
+  N[root]['children'].remove(o);N[h].setdefault('children',[]).append(o)
+  to=N[o].get('translation',[0,0,0]);th=N[h].get('translation',[0,0,0]);N[o]['translation']=[to[k]-th[k] for k in range(3)];N[o]['name']='Pebble'
+  js=json.dumps(j,separators=(',',':')).encode();js+=b' '*((4-len(js)%4)%4)
+  open(f,'wb').write(S.pack('<4sII',b'glTF',2,12+8+len(js)+len(rest))+S.pack('<I4s',len(js),b'JSON')+js+rest);return True
 print('対象,旧ノードとの照合,顔パーツ修正,高品質化')
 for f in files:
   m,k=find(f)
   if not k:print(os.path.basename(f),'→ 対象が見つからない（ファイル名を確認）');continue
   dst=os.path.join(R,'assets','models','monsters',k+'.glb');old=nodes(dst) if os.path.exists(dst) else {}
-  shutil.copy(f,dst);moved=fix(dst);new=nodes(dst)
+  shutil.copy(f,dst);moved=fix(dst)
+  if k.startswith('N36') and reparent_orb(dst):print('  N36：小石（Orb）を頭の子に付け直し、名前を Pebble に')
+  new=nodes(dst)
   miss=[n for n in old if n not in new and n and not n.startswith('Eye')];add=[n for n in new if n not in old and n]
   chk='一致' if not miss else '旧にあって新にない: '+','.join(miss)
   if add:chk+=' / 新しく増えた: '+','.join(add)
