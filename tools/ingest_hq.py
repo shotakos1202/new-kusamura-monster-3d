@@ -10,11 +10,20 @@ V='/home/claude/viewer'
 MD=json.load(open(os.path.join(R,'data','monsters.json')))['monsters']
 def find(base):
   s=os.path.splitext(os.path.basename(base))[0];s=re.sub(r'^[0-9a-f]{8}-','',s)  # アップロード時の先頭の英数字を除く
+  if 'jashin' in s.lower():return None,'094-minezou-jashin'
   for m in MD:
     k=m.get('model')
     if not k:continue
     if s==k or s.startswith(m['code']+'-') or s==m['code'] or s==m['id'] or s==m['name'] or s.split('-',1)[-1]==k.split('-',1)[-1]:return m,k
-  if 'jashin' in s:return None,'094-minezou-jashin'
+  num=re.match(r'^(\d{3}|N\d{2})',s)
+  if num:  # 番号が付いていれば番号で決める（綴り違い対策）
+    for m in MD:
+      k=m.get('model')
+      if k and k.split('-')[0]==num.group(1):return m,k
+  low=s.lower()
+  for m in MD:  # 綴りが少し違う（piyot→piyotto など）
+    k=m.get('model')
+    if k and len(low)>=4 and (m['id'].startswith(low) or low.startswith(m['id'][:5])):return m,k
   return None,None
 def nodes(f):
   j,_=load(f);return {n.get('name'):[j['nodes'][c].get('name') for c in n.get('children',[])] for n in j['nodes']}
