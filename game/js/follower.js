@@ -15,7 +15,7 @@ function folBuild(id){const m=makeMon(id),w=new THREE.Group();w.add(m);w.userDat
 m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
 const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1),k=folHeight(id)/h;w.scale.setScalar(k);
 const r=Math.max(0.25,Math.max(sz.x||1,sz.z||1)*k*0.55);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:folShadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(r*2/k,r*2/k,1);sh.position.y=0.02/k;sh.renderOrder=1;w.add(sh);return w;}
-function folPlace(){const p=player.grp.position,r=player.grp.rotation.y,y=player.st.y!=null?player.st.y:groundAt(p.x,p.z);FOL.g.position.set(p.x-Math.sin(r)*FOL_GAP,y,p.z-Math.cos(r)*FOL_GAP);FOL.g.rotation.y=r;FOL.trail=[[p.x,y,p.z]];FOL.last=[p.x,p.z];}
+function folPlace(){const p=player.grp.position,r=player.grp.rotation.y,y=player.st.y!=null?player.st.y:groundAt(p.x,p.z);FOL.g.position.set(p.x-Math.sin(r)*FOL_GAP,y,p.z-Math.cos(r)*FOL_GAP);FOL.g.rotation.y=r;FOL.trail=[[p.x,y,p.z]];FOL.last=[p.x,p.z];FOL.vx=FOL.vz=0;FOL.by=y;}
 function folSync(){const lead=FOL.on&&G.team.length&&G.mode!=='title'&&G.mode!=='narr'?G.team[0].id:null;
 if(!lead){if(FOL.g)folRemove();FOL.want=null;return;}if(lead===FOL.id||lead===FOL.want)return;FOL.want=lead;
 loadModel(lead).then(()=>{if(FOL.want!==lead)return;folRemove();FOL.g=folBuild(lead);FOL.id=lead;FOL.want=null;fieldScene.add(FOL.g);folPlace();});}
@@ -31,11 +31,16 @@ for(let i=tr.length-1;i>=0;i--){const q=tr[i],d=Math.hypot(px-q[0],pz-q[2]);if(d
 if(!found&&Math.hypot(p.x-g.position.x,p.z-g.position.z)>FOL_GAP){const q=tr[0];tx=q[0];ty=q[1];tz=q[2];}
 const dx=tx-g.position.x,dz=tz-g.position.z,dd=Math.hypot(dx,dz);
 if(dd>8){folPlace();return;}
-const sp=Math.min(dd,Math.max(3.6,dd*6)*dt);let moving=false;
-if(dd>0.03){g.position.x+=dx/dd*sp;g.position.z+=dz/dd*sp;moving=sp/dt>0.4;const ang=Math.atan2(dx,dz);let da=ang-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*Math.min(1,dt*10);}
-else{const ang=Math.atan2(p.x-g.position.x,p.z-g.position.z);let da=ang-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*Math.min(1,dt*3);}
-// 高さ：足あとの高さに寄せる（段差・高台でも浮かない）
-const gy=Math.max(groundAt(g.position.x,g.position.z),Math.min(ty,groundAt(g.position.x,g.position.z)+0.5));
-FOL.ph=moving?FOL.ph+dt*Math.min(16,6+sp/dt*2):FOL.ph*0.9;const hop=moving?Math.abs(Math.sin(FOL.ph))*0.09:0;
-g.position.y+=(gy+hop-g.position.y)*Math.min(1,dt*(moving?20:10));
-const m=g.userData.mon;m.rotation.z=moving?Math.sin(FOL.ph)*0.06:0;idleMon(m,t*(moving?1.4:1),3);}
+// なめらかに追う：目標までの距離に比例した速さ（最低速度なし・小さな遊び）を、速度ベクトルごと少しずつ変える
+const want=dd<0.05?0:Math.min(9,dd*5),vx=dd>1e-6?dx/dd*want:0,vz=dd>1e-6?dz/dd*want:0,ka=1-Math.exp(-dt*10);
+FOL.vx=(FOL.vx||0)+(vx-(FOL.vx||0))*ka;FOL.vz=(FOL.vz||0)+(vz-(FOL.vz||0))*ka;g.position.x+=FOL.vx*dt;g.position.z+=FOL.vz*dt;
+const spd=Math.hypot(FOL.vx,FOL.vz);FOL.mv=(FOL.mv||0)+(Math.min(1,spd/1.5)-(FOL.mv||0))*(1-Math.exp(-dt*6));
+// 向き：歩いているときは進む向き、止まっているときはゆっくりプレイヤーの方
+const ang=spd>0.3?Math.atan2(FOL.vx,FOL.vz):Math.atan2(p.x-g.position.x,p.z-g.position.z);let da=ang-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));
+if(spd>0.3||Math.abs(da)>0.35){let st=da*(1-Math.exp(-dt*(spd>0.3?8:2.5)));const mx=dt*7;st=Math.max(-mx,Math.min(mx,st));g.rotation.y+=st;}
+// 高さ：足あとの高さに寄せる（段差・高台でも浮かない）。ぴょこぴょこは別に足す
+const gnd=groundAt(g.position.x,g.position.z),gy=Math.max(gnd,Math.min(ty,gnd+0.5));
+if(FOL.by==null)FOL.by=gy;FOL.by+=(gy-FOL.by)*(1-Math.exp(-dt*12));
+FOL.ph=(FOL.ph||0)+dt*(6+spd*2);const hop=Math.abs(Math.sin(FOL.ph))*0.08*FOL.mv;g.position.y=FOL.by+hop;
+// 待機アニメの時計は積み上げ式（速さで切り替えても姿勢が飛ばない）
+FOL.at=(FOL.at||0)+dt*(1+0.4*FOL.mv);const m=g.userData.mon;m.rotation.z=Math.sin(FOL.ph)*0.05*FOL.mv;idleMon(m,FOL.at,3);}
