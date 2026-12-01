@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 .bar{height:8px;background:#333;border-radius:4px;overflow:hidden;margin-top:3px;border:1px solid #000}
 .bar i{display:block;height:100%;background:#4cd964;transition:width .5s}
 .xbar i{background:#4aa8ff}
-#mute{position:fixed;right:10px;top:10px;z-index:12;font:inherit;font-size:14px;color:#fff;background:rgba(16,20,40,.7);border:2px solid #fff;border-radius:10px;padding:4px 10px;cursor:pointer}
+#mute{position:fixed;right:10px;top:10px;z-index:12;width:34px;height:34px;padding:0;font:inherit;font-size:17px;line-height:1;color:#fff;background:rgba(20,22,36,.32);border:2px solid rgba(255,255,255,.6);border-radius:50%;cursor:pointer;min-height:0}#mute.off{color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.35)}#mute.off::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;background:#ff7070;transform:rotate(-45deg)}
 #pills{position:fixed;right:10px;top:84px;z-index:10;display:none;gap:4px}
 .pill{font-size:12px;padding:2px 8px;border-radius:8px;background:rgba(18,20,32,.55);color:rgba(255,255,255,.45)}
 .pill.act{background:#ffd650;color:#3a2a00}
@@ -81,7 +81,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 <body>
 <div id="stage"></div>
 <div id="hud" class="box"></div>
-<button id="mute">♪ ON</button>
+<button id="mute" title="音：オン">♪</button>
 <div id="pills"><span id="sDash" class="pill">ダッシュ</span><span id="sCr" class="pill">しゃがみ</span></div>
 <div id="title"><div class="logo">くさむら<b>モンスター<i>3D</i></b></div><div class="sub">開発版</div><button class="big" id="cont" style="display:none">つづきから</button><button class="big" id="start">はじめから</button><div class="sub" style="font-size:13px">移動：左下スライド／矢印・WASD　話す：A／E　ダッシュ：B／Shift　ジャンプ：J／Space　しゃがみ：C／Ctrl（見つかりにくい）　メニュー：≡ボタン／X</div></div>
 <div id="narr"><span id="narrT"></span><small>タップ または E で次へ</small></div>
