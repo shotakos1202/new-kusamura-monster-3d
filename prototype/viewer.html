@@ -36,13 +36,13 @@ h2{font-size:15px;margin:14px 0 6px}.small{font-size:12px;opacity:.7}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
-const BUILD='202611302126';const $=i=>document.getElementById(i);
+const BUILD='202612010946';const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TCOL={normal:'#9a9a88',fire:'#e2622b',water:'#3f86d8',grass:'#4d9a37',elec:'#d8a90f',ice:'#5cc0d6',fighting:'#b8432f',poison:'#8d4cae',flying:'#7f95e0',psychic:'#e0548a',bug:'#8aa221',rock:'#a88a4a',ghost:'#5e5296',dragon:'#5a3fd0',dark:'#4a3a33'};
 const STATUSES=['未依頼','依頼中','届いた','差し替え待ち','完成','予備'];
-let BASE=[],MOVES={},TN={},EDITS={},db=null,sel=null,sortK='code',sortD=1;
+let BASE=[],MOVES={},TN={},EDITS={},db=null,sel=null,sortK='dex',sortD=1;
 const merged=m=>{const e=EDITS[m.code];if(!e)return m;const o=JSON.parse(JSON.stringify(m));for(const k in e){if(k==='_t')continue;o[k]=e[k];}return o;};
-const ALL=()=>BASE.map(merged);
+const dexs=m=>m.dex?String(m.dex).padStart(3,'0'):'—';const ALL=()=>BASE.map(merged).sort((a,b)=>(a.dex||999)-(b.dex||999));
 const bst=m=>m.b?(+m.b.hp||0)+(+m.b.atk||0)+(+m.b.def||0)+(+m.b.spd||0):null;
 const grp=m=>{if(!m.b)return null;if(/^\d+$/.test(m.code)&&+m.code>=86)return '伝説・幻';if(m.single)return '進化なし';return m.stage+'段目'+(m.final?'（最終）':'');};
 const tname=t=>TN[t]||t||'';const badge=t=>t?'<span class="badge" style="background:'+(TCOL[t]||'#888')+'">'+esc(tname(t))+'</span>':'';
@@ -56,8 +56,8 @@ function setField(code,k,v){const base=BASE.find(m=>m.code===code);const cur=mer
 if(k.startsWith('b.')){const b=Object.assign({hp:0,atk:0,def:0,spd:0},cur.b||{},(pending[code].b)||{});b[k.slice(2)]=v===''?0:+v;pending[code].b=b;}else if(k.startsWith('evo.')){const e=Object.assign({},cur.evo||{},(pending[code].evo)||{});e[k.slice(4)]=k==='evo.lv'?(v===''?null:+v):v||null;pending[code].evo=(e.to||e.lv)?e:null;}else pending[code][k]=v===''?null:v;
 EDITS[code]=Object.assign({},EDITS[code]||{},pending[code]);clearTimeout(saveT[code]);$('sync').textContent='保存待ち…';saveT[code]=setTimeout(()=>flush(code),700);renderList();renderTable();renderBal();updStatsView();}
 async function flush(code){const p=pending[code];if(!p)return;delete pending[code];if(!db){$('sync').textContent='共有保存なし：この編集は保存されません';return;}try{await db.collection('edits').doc(code).set(Object.assign({},EDITS[code],{_t:Date.now()}));$('sync').textContent='保存しました';}catch(e){$('sync').textContent='保存に失敗しました（権限を確認）';}}
-function filt(list,q,ft,fs){q=(q||'').trim();return list.filter(m=>(!q||(m.name||'').includes(q)||m.code.includes(q)||(m.line||'').includes(q))&&(!ft||m.type===ft||m.type2===ft)&&(!fs||m.status===fs));}
-function renderList(){const l=filt(ALL(),$('q').value,$('fType').value,$('fStat').value);$('list').innerHTML=l.map(m=>'<div class="li'+(m.code===sel?' on':'')+'" data-c="'+m.code+'"><span class="no">'+m.code+'</span><span class="dot" style="background:'+(TCOL[m.type]||'#ccc')+'"></span>'+(m.type2?'<span class="dot" style="background:'+TCOL[m.type2]+'"></span>':'')+'<span class="nm">'+esc(m.name)+'</span><span class="small">'+(m.model?'●':'○')+'</span></div>').join('');}
+function filt(list,q,ft,fs){q=(q||'').trim();return list.filter(m=>(!q||(m.name||'').includes(q)||m.code.includes(q)||dexs(m).includes(q)||(m.line||'').includes(q))&&(!ft||m.type===ft||m.type2===ft)&&(!fs||m.status===fs));}
+function renderList(){const l=filt(ALL(),$('q').value,$('fType').value,$('fStat').value);$('list').innerHTML=l.map(m=>'<div class="li'+(m.code===sel?' on':'')+'" data-c="'+m.code+'"><span class="no">'+dexs(m)+'</span><span class="dot" style="background:'+(TCOL[m.type]||'#ccc')+'"></span>'+(m.type2?'<span class="dot" style="background:'+TCOL[m.type2]+'"></span>':'')+'<span class="nm">'+esc(m.name)+'</span><span class="small">'+(m.model?'●':'○')+'</span></div>').join('');}
 $('list').onclick=e=>{const d=e.target.closest('.li');if(d)select(d.dataset.c);};['q','fType','fStat'].forEach(i=>$(i).oninput=renderList);
 function select(code){sel=code;formIdx=0;renderList();renderForm();showModel();}
 function opts(arr,v,blank){return (blank?'<option value=""></option>':'')+arr.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');}
@@ -65,7 +65,7 @@ function renderForm(){const m=merged(BASE.find(x=>x.code===sel));const T=Object.
 const evoT=all.filter(x=>x.code!==m.code).map(x=>[x.id||x.code,x.code+' '+x.name]);const mv=id=>MOVES[id]?esc(MOVES[id].n)+' <span class="small">'+esc(tname(MOVES[id].t))+(MOVES[id].p?' 威力'+MOVES[id].p:'')+'</span>':esc(id);
 const learn=Object.entries(m.learn||{}).sort((a,b)=>a[0]-b[0]).map(([lv,id])=>'Lv'+lv+' '+mv(id)).join('<br>')||'—';const hab=Object.entries(m.habitat||{}).map(([a,[l1,l2]])=>esc(a)+'（Lv'+l1+(l2!==l1?'〜'+l2:'')+'）').join('、')||'—';
 const f=(lab,html,cls)=>'<div class="f '+(cls||'')+'"><label>'+lab+'</label>'+html+'</div>';const inp=(k,v,type)=>'<input data-k="'+k+'" value="'+esc(v==null?'':v)+'"'+(type?' type="'+type+'" inputmode="numeric"':'')+'>';
-$('form').innerHTML=f('No. ／ 出典','<div style="padding:6px 0">'+esc(m.code)+'　'+esc(m.origin||'')+(m.line?'　'+esc(m.line):'')+'</div>')+f('名前',inp('name',m.name))+f('タイプ1','<select data-k="type">'+opts(T,m.type,true)+'</select>')+f('タイプ2','<select data-k="type2">'+opts(T,m.type2,true)+'</select>')+
+$('form').innerHTML=f('No. ／ 出典','<div style="padding:6px 0">No.'+dexs(m)+'　<span class="small">（'+esc(m.code)+'）</span>　'+esc(m.origin||'')+(m.line?'　'+esc(m.line):'')+'</div>')+f('名前',inp('name',m.name))+f('タイプ1','<select data-k="type">'+opts(T,m.type,true)+'</select>')+f('タイプ2','<select data-k="type2">'+opts(T,m.type2,true)+'</select>')+
 ['hp','atk','def','spd'].map((s,i)=>f(['HP','攻撃','防御','素早さ'][i],inp('b.'+s,m.b?m.b[s]:'','number'))).join('')+
 f('能力の合計','<div id="bstv" style="padding:4px 0"></div>','wide')+f('進化レベル',inp('evo.lv',m.evo?m.evo.lv:'','number'))+f('進化先','<select data-k="evo.to">'+opts(evoT,m.evo?m.evo.to:'',true)+'</select>')+f('段階',inp('stage',m.stage,'number'))+
 f('モデルの状態','<select data-k="status">'+opts(STATUSES.map(s=>[s,s]),m.status)+'</select>')+f('捕まえやすさ',inp('cr',m.cr,'number'))+f('ずかんの説明','<textarea data-k="desc" rows="2">'+esc(m.desc)+'</textarea>','wide')+
@@ -76,10 +76,10 @@ $('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;s
 function stageAvg(g){const l=ALL().filter(x=>grp(x)===g&&x.b);return l.length?l.reduce((a,x)=>a+bst(x),0)/l.length:null;}
 function updStatsView(){const el=$('bstv');if(!el)return;const m=merged(BASE.find(x=>x.code===sel));if(!m.b){el.innerHTML='<span class="small">能力値が未入力です</span>';return;}const b=bst(m),g=grp(m),av=stageAvg(g);const d=av?b-av:0;
 el.innerHTML='<b>'+b+'</b>　<span class="small">'+esc(g)+'の平均 '+(av?Math.round(av):'—')+'（'+(d>=0?'+':'')+Math.round(d)+'）</span>'+['hp','atk','def','spd'].map((s,i)=>'<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:44px">'+['HP','攻撃','防御','素早さ'][i]+'</span><div class="bar" style="flex:1"><i style="width:'+Math.min(100,(+m.b[s]||0)/1.5)+'%;background:'+(TCOL[m.type]||'#6a6')+'"></i></div><span style="width:28px;text-align:right">'+(+m.b[s]||0)+'</span></div>').join('');}
-function renderTable(){const cols=[['code','No.'],['name','名前'],['type','タイプ'],['hp','HP'],['atk','攻撃'],['def','防御'],['spd','素早さ'],['bst','合計'],['grp','分類'],['status','モデル']];
+function renderTable(){const cols=[['dex','No.'],['name','名前'],['type','タイプ'],['hp','HP'],['atk','攻撃'],['def','防御'],['spd','素早さ'],['bst','合計'],['grp','分類'],['status','モデル']];
 let l=filt(ALL(),$('q2').value,$('fType2').value,'');const val=(m,k)=>k==='bst'?bst(m):k==='grp'?grp(m):['hp','atk','def','spd'].includes(k)?(m.b?+m.b[k]:null):m[k];
 l.sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortD;});
-$('tbl').innerHTML='<table><tr>'+cols.map(([k,n])=>'<th data-k="'+k+'">'+n+(sortK===k?(sortD>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>'+l.map(m=>'<tr class="r" data-c="'+m.code+'"><td>'+m.code+'</td><td>'+esc(m.name)+'</td><td>'+badge(m.type)+badge(m.type2)+'</td>'+['hp','atk','def','spd'].map(s=>'<td>'+(m.b?+m.b[s]:'')+'</td>').join('')+'<td><b>'+(bst(m)||'')+'</b></td><td>'+esc(grp(m)||'')+'</td><td>'+esc(m.status)+'</td></tr>').join('')+'</table>';}
+$('tbl').innerHTML='<table><tr>'+cols.map(([k,n])=>'<th data-k="'+k+'">'+n+(sortK===k?(sortD>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>'+l.map(m=>'<tr class="r" data-c="'+m.code+'"><td>'+dexs(m)+'</td><td>'+esc(m.name)+'</td><td>'+badge(m.type)+badge(m.type2)+'</td>'+['hp','atk','def','spd'].map(s=>'<td>'+(m.b?+m.b[s]:'')+'</td>').join('')+'<td><b>'+(bst(m)||'')+'</b></td><td>'+esc(grp(m)||'')+'</td><td>'+esc(m.status)+'</td></tr>').join('')+'</table>';}
 $('tbl').onclick=e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;renderTable();return;}const r=e.target.closest('tr.r');if(r){tab('pDex');select(r.dataset.c);}};['q2','fType2'].forEach(i=>$(i).oninput=renderTable);
 function renderBal(){const all=ALL(),M=all.filter(m=>m.b);const G={};M.forEach(m=>(G[grp(m)]=G[grp(m)]||[]).push(m));const order=['1段目','2段目','2段目（最終）','3段目（最終）','進化なし','伝説・幻'];
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const u=mean(a);return Math.sqrt(mean(a.map(x=>(x-u)**2)));};
@@ -87,7 +87,7 @@ let h='<h2>分類ごとの能力合計</h2><table><tr><th>分類</th><th>数</th
 order.filter(g=>G[g]).forEach(g=>{const b=G[g].map(bst),u=mean(b);h+='<tr><td>'+g+'</td><td>'+b.length+'</td><td><b>'+Math.round(u)+'</b></td><td>'+Math.min(...b)+'</td><td>'+Math.max(...b)+'</td><td><div class="bar"><i style="width:'+(u/mx*100)+'%;background:#4f8a3a"></i></div></td></tr>';});h+='</table>';
 h+='<h2>同じ分類の中で突出している子</h2><p class="small">分類の平均から大きく外れている（標準偏差1.6倍以上）モンスターです。終盤に出る子など、意図的なら問題ありません。</p><table><tr><th>No.</th><th>名前</th><th>分類</th><th>合計</th><th>分類平均</th><th>差</th></tr>';
 let outs=[];order.forEach(g=>{const l=G[g];if(!l||l.length<3)return;const b=l.map(bst),u=mean(b),s=sd(b);l.forEach(m=>{if(s&&Math.abs(bst(m)-u)/s>1.6)outs.push([m,g,u]);});});
-h+=outs.map(([m,g,u])=>{const d=bst(m)-u;return '<tr class="r" data-c="'+m.code+'"><td>'+m.code+'</td><td>'+esc(m.name)+'</td><td>'+g+'</td><td>'+bst(m)+'</td><td>'+Math.round(u)+'</td><td class="'+(d>0?'warn':'')+'">'+(d>0?'+':'')+Math.round(d)+'</td></tr>';}).join('')+'</table>';
+h+=outs.map(([m,g,u])=>{const d=bst(m)-u;return '<tr class="r" data-c="'+m.code+'"><td>'+dexs(m)+'</td><td>'+esc(m.name)+'</td><td>'+g+'</td><td>'+bst(m)+'</td><td>'+Math.round(u)+'</td><td class="'+(d>0?'warn':'')+'">'+(d>0?'+':'')+Math.round(d)+'</td></tr>';}).join('')+'</table>';
 const by={};M.forEach(m=>{if(m.id)by[m.id]=m;});const ev=M.filter(m=>m.evo&&by[m.evo.to]).map(m=>[m,by[m.evo.to],bst(by[m.evo.to])/bst(m)]).sort((a,b)=>a[2]-b[2]);
 h+='<h2>進化したときの伸び</h2><p class="small">進化前→進化後の能力合計の倍率。低いと進化のうれしさが小さく、高いと急に強くなります。</p><table><tr><th>進化前</th><th>進化後</th><th>Lv</th><th>倍率</th></tr>'+ev.filter((x,i)=>i<5||i>=ev.length-5).map(([a,b,r])=>'<tr><td>'+esc(a.name)+'（'+bst(a)+'）</td><td>'+esc(b.name)+'（'+bst(b)+'）</td><td>'+(a.evo.lv||'')+'</td><td class="'+(r<1.2||r>1.45?'warn':'')+'">×'+r.toFixed(2)+'</td></tr>').join('')+'</table>';
 const tc={};all.forEach(m=>[m.type,m.type2].forEach(t=>{if(!t)return;tc[t]=tc[t]||{n:0,s:0,k:0};tc[t].n++;if(m.b){tc[t].s+=bst(m);tc[t].k++;}}));

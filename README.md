@@ -13,6 +13,7 @@
 - `data/monsters.json` … 151枠のモンスターデータ（前作95体＋新規51枠＋予備5）
 - `data/moves.json` … 技データ（前作から）
 - `docs/balance-check.md` … バランス検証の結果
+- `docs/dex-order.md` … ずかん番号の並び（案）
 
 ## 遊び方（試作版）
 `prototype/index.html` をブラウザで開く（three.js をCDNから読み込むためネット接続が必要）。
