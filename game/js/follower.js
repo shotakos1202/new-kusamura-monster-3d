@@ -1,12 +1,13 @@
 // follower: 手持ちの先頭の1体がプレイヤーの後ろをついて歩く
 const FOL={g:null,id:null,want:null,trail:[],map:null,ph:0,on:true,last:null};
-const FOL_GAP=1.15,FOL_MAXH=1.6;// プレイヤーとの間隔、最大の高さ（主人公は約1.45）
+const FOL_GAP=1.15,FOL_MINH=0.8,FOL_MAXH=1.6;// プレイヤーとの間隔、最大の高さ（主人公は約1.45）
 function folRemove(){if(FOL.g){if(FOL.g.parent)FOL.g.parent.remove(FOL.g);FOL.g=null;}FOL.id=null;}
 // フィールドでの背の高さ：進化の段階と系統の長さ、合計ステータスから決める（data の fsize があればそれを優先）
-function folHeight(id){const m=MON[id];if(m.fsize)return Math.min(FOL_MAXH,m.fsize);let pre=0,x=id,post=0;const prev=k=>Object.keys(MON).find(q=>MON[q].evo&&MON[q].evo.to===k);
+function folHeight(id){const m=MON[id];if(m.fsize)return Math.max(FOL_MINH,Math.min(FOL_MAXH,m.fsize));let pre=0,x=id,post=0;const prev=k=>Object.keys(MON).find(q=>MON[q].evo&&MON[q].evo.to===k);
 while((x=prev(x))&&pre<3)pre++;x=id;while(MON[x].evo&&MON[MON[x].evo.to]&&post<3){x=MON[x].evo.to;post++;}const L=pre+post+1,s=pre+1,bst=m.b.reduce((a,b)=>a+b,0);
 let h;if(L===1)h=bst>=415?1.45+Math.min(0.15,(bst-415)/250):bst>=380?1.0:bst>=330?0.8:0.65;
-else{h=L===2?(s===1?0.62:1.15):([0.55,0.9,1.3][s-1]||1.3);h*=1+Math.max(-0.08,Math.min(0.1,(bst-[260,330,380][s-1])/600));}return Math.max(0.42,Math.min(FOL_MAXH,h));}
+else{h=L===2?(s===1?0.62:1.15):([0.55,0.9,1.3][s-1]||1.3);h*=1+Math.max(-0.08,Math.min(0.1,(bst-[260,330,380][s-1])/600));}// 一番小さい子でも FOL_MINH（最初の連れ歩きの大きさ）、一番大きい子でも FOL_MAXH になるように並べ直す
+return Math.max(FOL_MINH,Math.min(FOL_MAXH,FOL_MINH+(h-0.5)/(FOL_MAXH-0.5)*(FOL_MAXH-FOL_MINH)));}
 let FOL_SHADOW=null;
 function folShadowTex(){if(FOL_SHADOW)return FOL_SHADOW;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,0.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);FOL_SHADOW=new THREE.CanvasTexture(c);return FOL_SHADOW;}
 function folBuild(id){const m=makeMon(id),w=new THREE.Group();w.add(m);w.userData.mon=m;
