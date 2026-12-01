@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>くさむらモンスター2 試作</title>
+<title>くさむらモンスター3D 開発版</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5a2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="くさモン3D">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -140,5 +148,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 <script src="js/dev.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/main.js"></script>
+<script>/* ホーム画面インストール用（公開サイトのときだけ。claude.ai のプレビューでは何もしない） */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|anthropic/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
