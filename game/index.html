@@ -77,6 +77,9 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #ebox .bar,#pbox .bar{height:5px;margin-top:2px;border-radius:3px}#pbox .xbar{height:3px;margin-top:2px}#cmd button{white-space:nowrap}
 /* 手持ちの常時表示は、画面の大きいPCだけ（スマホ・タブレットは ≡ メニューから） */
 @media (max-width:1023px),(max-height:639px),(pointer:coarse){#hud{display:none!important}}
+#bmsg{min-height:112px;font-size:17px;line-height:1.6}
+/* Fold7を開いた画面など幅に余裕がある時：メッセージは左、コマンドは右に分けて下を細く */
+@media (min-width:700px){#bmsg{min-height:0;right:280px;padding:8px 16px}#cmd{width:256px}#moves{left:auto;width:min(62vw,480px)}#pbox{bottom:150px}}
 @media (orientation:landscape) and (max-height:540px){
  #bmsg{min-height:0;height:auto;right:270px;bottom:8px;padding:6px 14px;font-size:15px;line-height:1.55;border-width:2px}
  #cmd{right:8px;bottom:8px;width:252px}#cmd button{padding:6px 6px 6px 24px;font-size:15px;min-height:0}

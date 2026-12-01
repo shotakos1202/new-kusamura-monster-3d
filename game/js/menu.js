@@ -25,7 +25,7 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu [data-nav].msel,#mnu [data-nav]:focus-visible{outline:3px solid #ffd447;outline-offset:1px}
 #mnu .card{display:flex;align-items:center;gap:10px;width:100%;font:inherit;color:#fff;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:62px}
 #mnu .card.cur{border-color:#ffd447;background:rgba(255,212,71,.12)}
-#mnu .card.pick{border-color:#7fd3ff;background:rgba(127,211,255,.18)}
+#mnu .card.pick{border-color:#7fd3ff;background:rgba(127,211,255,.18)}#mnu .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#mnu .card.drag{position:relative;z-index:5;border-color:#ffd447;background:rgba(40,50,80,.97);box-shadow:0 8px 20px rgba(0,0,0,.5);transition:none}#mnu .card.shift{transition:transform .15s}
 #mnu .dot{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 #mnu .cm{flex:1;min-width:0}#mnu .cm .n{font-weight:bold;font-size:16px;display:flex;justify-content:space-between;gap:6px}
 #mnu .mbar{height:7px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden;margin-top:5px}#mnu .mbar i{display:block;height:100%}
@@ -77,11 +77,22 @@ function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.te
 el.innerHTML='<div class="tiles">'+it.map(x=>'<button class="tile" data-nav data-go="'+x[0]+'"><span class="ic">'+x[1]+'</span><span class="t">'+x[2]+'</span><span class="s">'+esc(x[3])+'</span></button>').join('')+'</div><div class="row msub" style="justify-content:space-between;margin-top:14px"><span>プレイ時間 '+fmtTime(G.playTime)+'</span><span>'+esc(areaName())+'</span></div>';
 el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('sel');menuGo(b.dataset.go);});}
 // 手持ち
+// ---------- 長押しで並べ替え（手持ち・バッグ共通） ----------
+// cards：並べ替える要素、done(from,to)：放した位置で呼ばれる。長押し0.35秒で持ち上がり、上下に動かして離す
+function dragSort(cards,done){cards=[...cards];cards.forEach((c,i)=>{let tm=null,sx=0,sy=0,on=false,to=i,h=0,pid=null;
+const tmv=e=>{if(on)e.preventDefault();};
+const end=()=>{clearTimeout(tm);tm=null;if(!on)return;on=false;document.removeEventListener('touchmove',tmv);c.classList.remove('drag');cards.forEach(o=>{o.style.transform='';o.classList.remove('shift');});c.dataset.dragged='1';setTimeout(()=>{delete c.dataset.dragged;},50);if(to!==i){sfx('sel');done(i,to);}};
+c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;pid=e.pointerId;clearTimeout(tm);tm=setTimeout(()=>{on=true;to=i;h=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginBottom||0);c.classList.add('drag');cards.forEach(o=>o!==c&&o.classList.add('shift'));try{c.setPointerCapture(pid);}catch(_){}document.addEventListener('touchmove',tmv,{passive:false});if(navigator.vibrate)navigator.vibrate(15);sfx('sel');},350);});
+c.addEventListener('pointermove',e=>{if(!on){if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){clearTimeout(tm);tm=null;}return;}e.preventDefault();const dy=e.clientY-sy;c.style.transform='translateY('+dy+'px) scale(1.03)';
+to=Math.max(0,Math.min(cards.length-1,i+Math.round(dy/h)));cards.forEach((o,j)=>{if(o===c)return;let s=0;if(i<to&&j>i&&j<=to)s=-h;else if(i>to&&j<i&&j>=to)s=h;o.style.transform=s?'translateY('+s+'px)':'';});});
+['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,end));c.addEventListener('contextmenu',e=>e.preventDefault());
+c.addEventListener('click',e=>{if(c.dataset.dragged){e.stopImmediatePropagation();e.preventDefault();}},true);});}
 function partyCard(m,i){const s=stat(m),r=Math.max(0,m.hp/s.hp),M0=MON[m.id];return '<button class="card'+(MENU.swapFrom===i?' pick':'')+(MENU.detail===m&&wide()?' cur':'')+'" data-nav data-i="'+i+'">'+dotH(m.id)+'<span class="cm"><span class="n"><span>'+esc(M0.n)+(m.st&&STATUS_NM[m.st]?' <span class="tp" style="background:'+STATUS_NM[m.st][1]+'">'+STATUS_NM[m.st][0]+'</span>':'')+'</span><span>Lv'+m.lv+'</span></span><span class="msub">'+tpH(M0.t)+tpH(M0.t2)+' HP '+Math.ceil(m.hp)+'/'+s.hp+'</span><span class="mbar"><i style="width:'+(r*100)+'%;background:'+hpCol(r)+'"></i></span></span></button>';}
-function pParty(el){const list='<div class="msub" style="margin-bottom:8px">'+(MENU.swapFrom!=null?'入れ替える相手をタップ（もどるで取り消し）':'タップで詳しく見る')+'</div>'+G.team.map(partyCard).join('')+'<div class="row"><button class="btn g" id="pSw" data-nav>'+(MENU.swapFrom!=null?'並べ替えをやめる':'並べ替え')+'</button>'+(G.bag.pocketbox>0?'<button class="btn g" id="pBox" data-nav>ボックス（'+G.box.length+'）</button>':'')+'</div>';
+function pParty(el){const list='<div class="msub" style="margin-bottom:8px">'+(MENU.swapFrom!=null?'入れ替える相手をタップ（もどるで取り消し）':'タップで詳しく見る・長押しで並べ替え')+'</div>'+G.team.map(partyCard).join('')+'<div class="row"><button class="btn g" id="pSw" data-nav>'+(MENU.swapFrom!=null?'並べ替えをやめる':'並べ替え')+'</button>'+(G.bag.pocketbox>0?'<button class="btn g" id="pBox" data-nav>ボックス（'+G.box.length+'）</button>':'')+'</div>';
 if(wide()){if(!MENU.detail||!G.team.includes(MENU.detail))MENU.detail=G.team[0];el.innerHTML='<div class="split"><div class="l">'+list+'</div><div class="r" id="pR"></div></div>';monDetail($('pR'),MENU.detail);}else el.innerHTML=list;
 el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sfx('sel');if(MENU.swapFrom!=null){if(MENU.swapFrom!==i){const t=G.team[i];G.team[i]=G.team[MENU.swapFrom];G.team[MENU.swapFrom]=t;}MENU.swapFrom=null;render();return;}
 MENU.detail=G.team[i];if(wide())render();else menuGo('mon');});
+dragSort(el.querySelectorAll('[data-i]'),(a,b)=>{const t=G.team.splice(a,1)[0];G.team.splice(b,0,t);MENU.swapFrom=null;if(typeof updHud==='function')updHud();render();});
 if($('pBox'))$('pBox').onclick=()=>{sfx('sel');MENU.pick=null;menuGo('box');};
 $('pSw').onclick=()=>{sfx('sel');MENU.swapFrom=MENU.swapFrom==null?(wide()?G.team.indexOf(MENU.detail):0):null;if(MENU.swapFrom===-1)MENU.swapFrom=0;render();};}
 function pMon(el){monDetail(el,MENU.detail);}
@@ -121,6 +132,7 @@ function pBag(el){const keys=bagList(MENU.bagTab);
 el.innerHTML='<div class="row" style="justify-content:space-between"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px">'+BAG_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(MENU.bagTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+
 (keys.length?keys.map(k=>'<button class="card" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+(ITEMS[k].key?'':'×'+G.bag[k])+'</span></span><span class="msub">'+esc(ITEMS[k].d)+'</span></span></button>').join(''):'<div class="note">このポケットには何も入っていない。</div>')+'<div id="bagUse"></div>';
 el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{MENU.bagTab=b.dataset.t;sfx('sel');render();});
+if(keys.length>1)dragSort(el.querySelectorAll('[data-k]'),(a,b)=>{const ks=keys.slice(),t=ks.splice(a,1)[0];ks.splice(b,0,t);bagSetOrder(ks);render();});
 el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,it=ITEMS[k];sfx('sel');
 if(k==='pocketbox'){MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}
 $('bagUse').innerHTML='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');

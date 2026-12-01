@@ -14,7 +14,10 @@ const ITEMS={
 };
 const ITEM_ORDER=Object.keys(ITEMS);
 function badgeCount(){return Object.keys(G.flags.badges||{}).length;}
-function bagList(tab){return ITEM_ORDER.filter(k=>ITEMS[k].tab===tab&&(G.bag[k]||0)>0);}
+// バッグの並び順（長押しで並べ替えた順。G.bagOrder に保存、無いものは元の順で後ろ）
+function bagRank(k){const o=G.bagOrder||[],i=o.indexOf(k);return i<0?1000+ITEM_ORDER.indexOf(k):i;}
+function bagList(tab){return ITEM_ORDER.filter(k=>ITEMS[k].tab===tab&&(G.bag[k]||0)>0).sort((a,b)=>bagRank(a)-bagRank(b));}
+function bagSetOrder(ks){const all=ITEM_ORDER.slice().sort((a,b)=>bagRank(a)-bagRank(b));const rest=all.filter(k=>!ks.includes(k));const first=all.findIndex(k=>ks.includes(k));G.bagOrder=rest.slice(0,first).concat(ks,rest.slice(first));}
 // 使えるかどうか（理由つき）
 function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
   if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx&&!m.st)return '元気いっぱい';return '';}
