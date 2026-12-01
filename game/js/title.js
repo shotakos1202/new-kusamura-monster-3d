@@ -6,8 +6,8 @@ async function narrNext(){if(narrBusy)return;narrBusy=true;sfx('sel');const s=$(
 $('narr').addEventListener('pointerdown',e=>{e.preventDefault();narrNext();});
 let started=false;
 const TEST_START=true;/* 試作テスト用：OPを飛ばし御三家3体を持った状態で始める */
-async function quickStart(){$('title').style.display='none';G.team=['hinokon','mizutama','happaru'].map(id=>newMon(id,5));G.flags.starter='hinokon';G.flags.elderMet=true;G.flags.allStarters=true;G.bag.ball=10;G.bag.potion=5;
-await fade(1);await goMap('village','north',true);showField(true);updHud();await fade(0);G.mode='field';toast('試作テスト：御三家3体を持った状態で開始',2600);}
+async function quickStart(){$('title').style.display='none';G.team=['hinokon','mizutama','happaru'].map(id=>newMon(id,5));const devT=typeof devLoadTeam==='function'&&devLoadTeam();G.flags.starter='hinokon';G.flags.elderMet=true;G.flags.allStarters=true;G.bag.ball=10;G.bag.potion=5;
+await fade(1);await goMap('village','north',true);showField(true);updHud();await fade(0);G.mode='field';toast(devT?'開発用に保存した手持ちで開始（右上「開発」で編集）':'試作テスト：御三家3体で開始（右上「開発」で手持ち編集）',2800);}
 async function startGame(){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}sfx('get');if(TEST_START){bgmName='';return quickStart();}bgmName='';bgm('inside');
 $('title').style.display='none';G.mode='narr';const n=$('narr');n.style.display='flex';narrI=0;$('narrT').textContent=NARR[0];$('narrT').style.opacity=1;
 await new Promise(r=>narrRes=r);await fade(1);n.style.display='none';await goMap('home','start',true);showField(true);await fade(0);G.mode='trans';

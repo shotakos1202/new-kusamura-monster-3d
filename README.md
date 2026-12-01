@@ -23,4 +23,4 @@
 - モデルは戦うときに必要な分だけ読み込む（`models/<model>.gltf.json`）。
 - 公開用のまとめ: `python3 tools/build_game.py` → `dist/game/`（game + data + モデルをWeb用に変換）。
 - js の分担: core（描画の土台）/ data（JSON読み込み・タイプ相性）/ audio / gfx（草・人・小物）/ monsters（モデル）/ state / world（マップ共通）/ areas/*（村・1ばんどうろ）/ field / dialogue / story / battle・fx・battle_flow（バトル）/ ui / title / main。
-- 試作テスト中は `title.js` の `TEST_START=true`（御三家3体で開始、バッグに「テスト」メニュー、バトルに「技テスト」）。
+- 試作テスト中は `title.js` の `TEST_START=true`。右上の「開発」ボタンで開発モード（手持ち編集・レベル変更・進化・わざ一覧と演出再生・テストバトル・ワープ・野生出現の切替・道具補充）。編集した手持ちはブラウザに保存され次回も使われる。

@@ -23,7 +23,7 @@ const jend=e=>{if(e.pointerId!==jid)return;jid=null;inp.jx=inp.jz=0;homeBase();}
 function btn(el,fn){el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');fn();});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>el.classList.remove('on')));}
 btn($('bA'),()=>{if(menu)menuKey('ok');else pressA();});btn($('bB'),()=>{inp.dash=!inp.dash;if(inp.dash)inp.crouch=false;refreshPills();});btn($('bJ'),()=>{inp.jumpQ=0.15;});btn($('bC'),()=>{inp.crouch=!inp.crouch;if(inp.crouch)inp.dash=false;refreshPills();});
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
-addEventListener('keydown',e=>{if(e.ctrlKey&&e.key!=='Control')return;const k=KM[e.code];
+addEventListener('keydown',e=>{if(typeof DEV!=='undefined'&&DEV.open)return;if(e.ctrlKey&&e.key!=='Control')return;const k=KM[e.code];
 if(G.mode==='title'){if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();startGame();}return;}
 if(G.mode==='narr'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')){e.preventDefault();narrNext();}return;}
 if(menu){if(k&&!e.repeat){menuKey(k);e.preventDefault();return;}if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){if(!e.repeat)menuKey('ok');e.preventDefault();return;}if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace'){menuKey('back');e.preventDefault();return;}}
