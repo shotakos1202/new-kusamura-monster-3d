@@ -203,7 +203,7 @@ const bb=new THREE.Box3().setFromObject(m),c=new THREE.Vector3(),s=new THREE.Vec
 const pd=e=>{V2.drag={x:e.clientX,y0:V2.yaw};cv.setPointerCapture(e.pointerId);e.preventDefault();},pm=e=>{if(!V2.drag)return;const nv=V2.drag.y0+(e.clientX-V2.drag.x)*0.012;V2.vy=(nv-V2.yaw);V2.yaw=nv;},pu=()=>{V2.drag=null;};
 cv.addEventListener('pointerdown',pd);cv.addEventListener('pointermove',pm);cv.addEventListener('pointerup',pu);cv.addEventListener('pointercancel',pu);
 const tick=()=>{if(!V2.alive)return;const now=performance.now(),dt=Math.min(0.05,(now-V2.last)/1000);V2.last=now;V2.t+=dt;if(!V2.drag){V2.vy*=0.92;V2.yaw+=V2.vy+(Math.abs(V2.vy)<0.002?dt*0.35:0);}
-if(V2.obj){V2.obj.rotation.y=V2.yaw;if(V2.mon&&!sil)idleMon(V2.mon,V2.t,3);}if(cv.clientWidth&&Math.abs(cv.clientWidth-cv.width/R2.getPixelRatio())>2)size();R2.render(sc,cam2);V2.raf=requestAnimationFrame(tick);};tick();}
+if(V2.obj){V2.obj.rotation.y=V2.yaw;if(V2.mon)idleMon(V2.mon,V2.t,3);}if(cv.clientWidth&&Math.abs(cv.clientWidth-cv.width/R2.getPixelRatio())>2)size();R2.render(sc,cam2);V2.raf=requestAnimationFrame(tick);};tick();}
 function viewStop(){const V2=MENU.view;if(!V2)return;V2.alive=false;cancelAnimationFrame(V2.raf);try{V2.R.dispose();V2.R.forceContextLoss&&V2.R.forceContextLoss();}catch(e){}MENU.view=null;}
 // ---------- キーボード操作 ----------
 function navEls(){return [...$('mnu').querySelectorAll('[data-nav]')].filter(e=>!e.disabled&&e.offsetParent);}
