@@ -85,6 +85,33 @@ c.camD();for(let i=0;i<3;i++){sp({tex:'ring',color:col,pos:d.clone(),life:0.5,s0
 buff:async c=>{const {a,n,side,aM,col}=c;camGo(a.clone().addScaledVector(n,2.3).addScaledVector(side,0.8).add(V(0,0.8,0)),a,0.3);flashL(col,3,a,1.5);await emit(0.8,42,()=>{const ang=rnd(0,6.28),r=0.68;sp({tex:'glow',color:col,pos:aM.position.clone().add(V(Math.cos(ang)*r,0,Math.sin(ang)*r)),vel:V(0,rnd(1.5,2.6),0),life:0.6,s0:0.22,s1:0.02});});
 for(let i=0;i<3;i++){groundRing(aM.position,col,1.7,0.6);await wait(100);}sp({tex:'star',color:0xffffff,pos:a.clone().add(V(0,0.3,0)),life:0.32,s0:0.4,s1:2.2});flashMon(aM,col,0.25);await wait(320);await camBack(0.4);}};
 
+
+// ひこう：かまいたちの風
+NFX.wind=async c=>{const {a,d,n,side,aM,dM,dir}=c;c.camA();flashL(0xe8fff4,2,a,1.5);
+await emit(0.35,30,()=>{const ang=rnd(0,6.28);sp({tex:'soft',color:0xf0fff8,pos:aM.position.clone().add(V(Math.cos(ang)*0.8,rnd(0.2,1),Math.sin(ang)*0.8)),vel:V(-Math.sin(ang)*3,rnd(0.5,1.5),Math.cos(ang)*3),life:0.4,s0:0.15,s1:0.5,op:0.6});});
+c.camD();const L=dir.length();for(let i=0;i<4;i++){const off=(i-1.5)*0.25;const st=a.clone().addScaledVector(n,0.4).addScaledVector(side,off).add(V(0,0.2+i*0.08,0));
+tween(0.3,k=>{const q=st.clone().lerp(d.clone().addScaledVector(side,off*0.4),k);sp({tex:'ring',color:0xffffff,pos:q,life:0.18,s0:0.5,s1:0.9,op:0.7});if(Math.random()<0.5)sp({tex:'soft',color:0xd8ffe8,pos:q,vel:V(rnd(-1,1),rnd(-0.5,0.5),rnd(-1,1)),life:0.3,s0:0.12,s1:0.3,op:0.5});});await wait(70);}
+await wait(240);for(let i=0;i<3;i++){slash(d.clone().add(V(rnd(-0.2,0.2),rnd(-0.1,0.3),0)),0xffffff);await wait(50);}await impact(dM,d,0xd8ffe8,1,n);
+await emit(0.5,30,()=>{const ang=rnd(0,6.28),r=rnd(0.3,0.9);sp({tex:'soft',color:0xf0fff8,pos:d.clone().add(V(Math.cos(ang)*r,rnd(-0.3,0.6),Math.sin(ang)*r)),vel:V(-Math.sin(ang)*2.5,rnd(0.5,1.5),Math.cos(ang)*2.5),life:0.4,s0:0.12,s1:0.4,op:0.5});});await camBack(0.4);};
+// エスパー：ねんりきの波と、相手が浮いてゆれる
+NFX.psy=async c=>{const {a,d,n,side,aM,dM}=c;camGo(a.clone().addScaledVector(n,1.8).addScaledVector(side,0.4).add(V(0,0.3,0)),a,0.3);await wait(250);
+[-1,1].forEach(sd=>sp({tex:'star',color:0xff80d0,pos:a.clone().add(V(0,0.3,0)).addScaledVector(n,0.36).addScaledVector(side,sd*0.12),life:0.45,s0:0.1,s1:1.1}));flashL(0xff60c0,4,a,3);await wait(300);
+c.camD();for(let i=0;i<5;i++){const st=a.clone().addScaledVector(n,0.5);const r0=0.25;tween(0.45,k=>{sp({tex:'ring',color:i%2?0xff80d0:0xc070ff,pos:st.clone().lerp(d,k),life:0.12,s0:r0+k*0.8,s1:r0+k*1,op:0.6});});await wait(90);}
+await wait(300);const o=dM.position.clone();flashMon(dM,0xff80d0,0.5);await tween(0.7,k=>{dM.position.y=o.y+Math.sin(k*Math.PI)*0.5;dM.position.x=o.x+Math.sin(k*40)*0.04*(1-k);dM.rotation.z=Math.sin(k*30)*0.12*(1-k);if(Math.random()<0.4)sp({tex:'glow',color:0xff80d0,pos:dM.position.clone().add(V(rnd(-0.6,0.6),rnd(0,1),rnd(-0.6,0.6))),life:0.4,s0:0.15,s1:0.02});});
+dM.position.copy(o);dM.rotation.z=0;await impact(dM,d,0xff60c0,1.05,n);for(let i=0;i<2;i++){groundRing(dM.position,0xff80d0,2.2+i*0.6,0.6);await wait(90);}await camBack(0.4);};
+// おばけ：影の玉と、まとわりつく人魂
+NFX.ghost=async c=>{const {a,d,n,side,aM,dM}=c;c.camA();const op0=[];aM.traverse(o=>{if(o.isMesh&&o.material){op0.push([o,o.material.transparent,o.material.opacity]);o.material.transparent=true;}});
+await tween(0.3,k=>op0.forEach(([o])=>o.material.opacity=1-k*0.6));await emit(0.4,24,()=>sp({tex:'soft',color:0x3a1a5a,add:false,pos:aM.position.clone().add(V(rnd(-0.5,0.5),rnd(0,0.8),rnd(-0.5,0.5))),vel:V(0,rnd(0.3,0.9),0),life:0.6,s0:0.25,s1:0.7,op:0.6}));
+const ball=new THREE.Mesh(SP(0.22,14,12),new THREE.MeshBasicMaterial({color:0x2a0a40,transparent:true,opacity:0.9}));const st=a.clone().addScaledVector(n,0.5).add(V(0,0.2,0));ball.position.copy(st);battleScene.add(ball);c.camD();
+await tween(0.55,k=>{ball.position.lerpVectors(st,d,k);ball.position.y+=Math.sin(k*Math.PI)*0.3+Math.sin(k*20)*0.05;sp({tex:'glow',color:Math.random()<0.5?0x9a50ff:0x3a1a5a,add:Math.random()<0.5,pos:ball.position.clone(),life:0.35,s0:0.3,s1:0.05});});battleScene.remove(ball);
+await impact(dM,d,0x9a50ff,1.1,n);await emit(0.8,40,k=>{const ang=k*14,r=0.7;sp({tex:'glow',color:0xb080ff,pos:dM.position.clone().add(V(Math.cos(ang)*r,0.3+k*0.8,Math.sin(ang)*r)),life:0.35,s0:0.18,s1:0.04});});
+await tween(0.3,k=>op0.forEach(([o])=>o.material.opacity=0.4+k*0.6));op0.forEach(([o,t,op])=>{o.material.transparent=t;o.material.opacity=op;});await camBack(0.4);};
+// ドラゴン：りゅうの いぶき（青紫の大きな光線）
+NFX.dragon=async c=>{const {a,d,n,side,aM,dM,dir}=c;c.camA();flashL(0x7a5aff,5,a,2.5);
+await emit(0.55,50,k=>{const ang=rnd(0,6.28),r=1.2*(1-k)+0.15;sp({tex:'glow',color:Math.random()<0.5?0x7a5aff:0x40c8ff,pos:aM.position.clone().add(V(Math.cos(ang)*r,0.6+rnd(-0.3,0.3),Math.sin(ang)*r)),vel:V(-Math.cos(ang)*2,0,-Math.sin(ang)*2),life:0.35,s0:0.22,s1:0.04});});
+c.camD();const L=dir.length();await emit(0.6,140,()=>{const q=a.clone().addScaledVector(n,0.45).add(V(0,0.25,0));const v=n.clone().multiplyScalar(L/0.35).add(V(rnd(-0.6,0.6),rnd(-0.4,0.4),rnd(-0.6,0.6)));sp({tex:Math.random()<0.3?'star':'glow',color:[0x7a5aff,0x40c8ff,0xffffff][Math.floor(rnd(0,3))],pos:q,vel:v,life:0.35,s0:0.35,s1:0.9,op:0.85});});
+await impact(dM,d,0x7a5aff,1.4,n);scrFlash(0.5,90);for(let i=0;i<3;i++){groundRing(dM.position,i===1?0x40c8ff:0x7a5aff,2+i*0.9,0.7);await wait(70);}
+await emit(0.6,30,()=>sp({tex:'glow',color:0x9a7aff,pos:d.clone().add(V(rnd(-0.6,0.6),rnd(-0.3,0.6),rnd(-0.6,0.6))),vel:V(0,rnd(0.5,1.5),0),life:0.6,s0:0.2,s1:0.03}));await camBack(0.4);};
 async function fxPlay(fx,aM,dM,col){const a=aM.position.clone().add(V(0,0.55,0)),d=dM.position.clone().add(V(0,0.55,0)),dir=d.clone().sub(a),n=dir.clone().normalize(),side=V(-n.z,0,n.x);
 const behind=a.clone().addScaledVector(n,-2.5).addScaledVector(side,1.2).add(V(0,1.0,0)),near=d.clone().addScaledVector(side,-1.7).addScaledVector(n,-2.3).add(V(0,0.5,0));
 const camA=()=>camGo(behind,d,0.35),camD=()=>camGo(near,d,0.22);

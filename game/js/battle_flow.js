@@ -2,7 +2,7 @@ const TEST_TYPES=[['ice','こおり'],['fighting','かくとう'],['poison','ど
 // battle_flow
 async function hpTo(mon,to){const from=mon.hp;await tween(0.55,k=>{mon.hp=from+(to-from)*k;updB();});mon.hp=to;updB();}
 const STN={atk:'攻撃',def:'防御',acc:'命中率',eva:'回避率',spd:'素早さ'};
-function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?'野生の ':'')+MON[m.id].n;}
+function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?(B.tr?'相手の ':'野生の '):'')+MON[m.id].n;}
 async function changeStat(side,k,dv){const S=side==='p'?B.ps:B.es,cur=S[k]||0;if((dv>0&&cur>=6)||(dv<0&&cur<=-6)){await bmsg(bName(side)+'の '+STN[k]+'は もう '+(dv>0?'上がらない！':'下がらない！'),900);return;}
 S[k]=Math.max(-6,Math.min(6,cur+dv));await bmsg(bName(side)+'の '+STN[k]+'が '+(Math.abs(dv)>1?'ぐーんと ':'')+(dv>0?'上がった！':'下がった！'),1000);}
 async function inflict(side,st,quiet){const m=side==='p'?B.p:B.e;if(m.hp<=0)return false;if(m.st){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
@@ -54,23 +54,23 @@ async function sendOut(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
 function wildEncounter(deep){if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=(G.map&&G.map.area)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
 const e=tb[Math.floor(Math.random()*tb.length)];const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep);}
-async function startBattle(enemy,deep){G.mode='battle';dexSeen(enemy.id);const ld=loadModels([enemy.id].concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
+async function startBattle(enemy,deep,tr){G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>m.lastMv=0);B.e=enemy;B.p=G.party;B.es={};B.ps={};B.parts=[];B.ems=[];B.cam.w=0;B.em=await sendOutSilent(enemy,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bmT').textContent='';updB();
 B.intro=1;await tween(0.5,k=>wp.style.setProperty('--r',(150*k)+'%'));wp.style.display='none';
-await tween(1.1,k=>{B.intro=1-k;});$('ebox').style.visibility='visible';await bmsg((deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+MON[enemy.id].n+'が飛び出してきた！',1600);
+await tween(1.1,k=>{B.intro=1-k;});$('ebox').style.visibility='visible';if(B.tr){await bmsg(B.tr.who+'が 勝負を しかけてきた！',1400);await bmsg(B.tr.who+'は '+MON[enemy.id].n+'を 繰り出した！',1100);}else await bmsg((deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+MON[enemy.id].n+'が飛び出してきた！',1600);
 await bmsg('行けっ！ '+MON[G.party.id].n+'！',700);B.pm=await sendOut(G.party,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);$('pbox').style.visibility='visible';updB();
 let result=null;
 const afterP=async()=>{if(B.p.hp>0)return null;await faint(B.pm);await bmsg(MON[B.p.id].n+'は倒れた！',1100);if(!G.team.some(m=>m.hp>0))return 'lose';$('bmT').textContent='次のモンスターを選んでください';await switchMenu(true);return null;};
-const settle=async()=>{if(B.e.hp<=0)return 'win';if(B.p.hp<=0){const r=await afterP();return r||'switched';}return null;};
+const settle=async()=>{if(B.e.hp<=0){if(B.tr&&await trainerNext())return 'switched';return 'win';}if(B.p.hp<=0){const r=await afterP();return r||'switched';}return null;};
 const enemyOnly=async()=>{await useMove('e',pick(B.e));let r=await settle();if(r==='switched')return null;if(r)return r;await endTurn();r=await settle();return r==='switched'?null:r;};
 while(!result){let pmv=null;
 if(B.ps.recharge){pmv=B.p.moves[0];}
 else{$('bmT').textContent=MON[B.p.id].n+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}].concat(TEST_START?[{label:'技テスト'}]:[]),2,B.lastCmd||0);B.lastCmd=c;
 if(c===4){const ti=await showMenu($('moves'),TEST_TYPES.map(t=>({label:t[1]})).concat([{label:'戻る',back:true}]),2,B.lastTT||0);if(ti===TEST_TYPES.length)continue;B.lastTT=ti;const ids=Object.keys(MV_NEW).filter(k=>MV_NEW[k].t===TEST_TYPES[ti][0]);
 const mi=await showMenu($('moves'),ids.map(k=>({label:MV_NEW[k].n,sub:MV_NEW[k].p?'威力 '+MV_NEW[k].p:'変化'})).concat([{label:'戻る',back:true}]),2,0);if(mi===ids.length)continue;await useMove('p',ids[mi]);B.ps.acted=false;B.ps.recharge=false;if(B.e.hp<=0){result='win';break;}continue;}
-if(c===3){if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
+if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
 if(c===1){const r=await bagMenu();if(r==='back')continue;if(r==='caught'){result='catch';break;}result=await enemyOnly();continue;}
 if(c===2){const r=await switchMenu(false);if(r==='back')continue;result=await enemyOnly();continue;}
 const opts=B.p.moves.map(id=>({label:MV[id].n,sub:TYPES[MV[id].t][0]+(MV[id].p?'　威力 '+MV[id].p:'　変化')})).concat([{label:'戻る',back:true}]);
@@ -78,16 +78,17 @@ const mi=await showMenu($('moves'),opts,2,B.p.lastMv||0);if(mi===opts.length-1)c
 const emv=pick(B.e);const pp=MV[pmv].pri||0,ep=MV[emv].pri||0;const pf=pp!==ep?pp>ep:(spdOf('p')===spdOf('e')?Math.random()<0.5:spdOf('p')>spdOf('e'));const order=pf?[['p',pmv],['e',emv]]:[['e',emv],['p',pmv]];let sw=false;
 for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='switched'){sw=true;break;}if(r){result=r;break;}}
 if(!result&&!sw){await endTurn();const r=await settle();if(r&&r!=='switched')result=r;}}
-if(result==='win'){await faint(B.em);await bmsg('野生の '+MON[B.e.id].n+'は倒れた！',1200);sfx('win');await gainExp();}
+if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+MON[B.e.id].n+'は倒れた！',1200);sfx('win');await gainExp();}
+if(result==='win'&&B.tr){const tr=B.tr;bgm('');sfx('win');await bmsg(tr.who+'との 勝負に 勝った！',1400);await bmsg('「'+tr.win+'」',1500);G.money+=tr.prize;await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);G.flags.trainers=G.flags.trainers||{};G.flags.trainers[tr.id]=1;}
 if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);const lost=losePenalty();if(lost>0)await bmsg('あわてて '+lost.toLocaleString()+'円を 落としてしまった……',1500);}
 await fade(1);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;B.on=false;$('bui').style.display='none';
 if(result==='lose'){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+MON[G.party.id].n+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
-else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;await say(['はじめてのバトルに勝った！','試作版の内容はここまでです。','草むらでは何度でも戦えます。レベル8になると新しい技も覚えるよ！'],'');}}}
+else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;}B.tr=null;}}
 async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;battleScene.add(m);return m;}
 async function bagMenu(){const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&(ITEMS[k].ball||ITEMS[k].heal||ITEMS[k].revive));
 if(!ks.length){await bmsg('使える道具がない。',900);return 'back';}
 const c=await showMenu($('moves'),ks.map(k=>({label:ITEMS[k].n+' ×'+G.bag[k]})).concat([{label:'戻る',back:true}]),2,Math.min(B.lastBag||0,ks.length-1));if(c===ks.length)return 'back';B.lastBag=c;const k=ks[c],it=ITEMS[k];
-if(it.ball)return await throwBall(k);
+if(it.ball){if(B.tr){await bmsg('人の モンスターは 捕まえられない！',1100);return 'back';}return await throwBall(k);}
 const its=G.team.map(m=>({label:MON[m.id].n,sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:!!canUseOn(k,m)})).concat([{label:'戻る',back:true}]);
 if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
 const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],before=m.hp;await bmsg(it.n+'を使った！',600);sfx('heal');const msg=applyItem(k,m);const after=m.hp;
@@ -110,7 +111,13 @@ async function switchMenu(forced){const its=G.team.map(m=>({label:MON[m.id].n+' 
 if(!forced&&its.every(x=>x.dis||x.back)){await bmsg('交代できるモンスターがいない！',900);return 'back';}
 const c=await showMenu($('moves'),its,2,its.findIndex(x=>!x.dis));if(!forced&&c===G.team.length)return 'back';const nm=G.team[c];
 if(!forced){await bmsg(MON[B.p.id].n+'、もどれ！',600);await recall(B.pm);}battleScene.remove(B.pm);B.p=nm;B.ps={};await bmsg('行けっ！ '+MON[nm.id].n+'！',600);B.pm=await sendOut(nm,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);updB();return 'ok';}
-function pick(m){return m.moves[Math.floor(Math.random()*m.moves.length)];}
+// 相手の技選び：野生はでたらめ、トレーナーは7割で一番効きそうな技
+function pick(m){const r=m.moves[Math.floor(Math.random()*m.moves.length)];if(!B.tr||Math.random()<0.3)return r;let best=r,bv=-1;
+for(const k of m.moves){const v=MV[k];if(!v)continue;let s=v.p>0?v.p*effOf(v.t,B.p.id)*(hasType(m.id,v.t)?1.5:1):(B.es&&B.es.used&&B.es.used[k]?5:25);if(v.status&&B.p.st)s=1;if(s>bv){bv=s;best=k;}}
+B.es.used=B.es.used||{};B.es.used[best]=1;return best;}
+// トレーナーの次のモンスター（いなければ false）
+async function trainerNext(){const tr=B.tr;const last=tr.i+1>=tr.team.length;await faint(B.em);await bmsg(tr.who+'の '+MON[B.e.id].n+'は 倒れた！',1100);sfx('win');await gainExp(last);if(last)return false;
+tr.i++;battleScene.remove(B.em);const nx=tr.team[tr.i];B.e=nx;B.es={};dexSeen(nx.id);await loadModel(nx.id);await bmsg(tr.who+'は '+MON[nx.id].n+'を 繰り出した！',1000);B.em=await sendOut(nx,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));updB();return true;}
 async function learnMove(p,id){if(p.moves.includes(id)||!MV[id])return;const nm=MON[p.id].n;
 if(p.moves.length<4){p.moves.push(id);sfx('lvl');await bmsg(nm+'は 新しく '+MV[id].n+'を 覚えた！',1400);return;}
 await bmsg(nm+'は '+MV[id].n+'を 覚えたい……',1300);await bmsg('しかし、技を 4つ 覚えているので、どれか 忘れさせますか？',1600);
@@ -124,8 +131,8 @@ const nm=makeMon(to);nm.position.copy(m.position);nm.rotation.y=m.rotation.y;bat
 for(let i=0;i<30;i++)sp({tex:'star',color:0xffe080,pos:nm.position.clone().add(V(0,0.6,0)),vel:V(rnd(-2.5,2.5),rnd(1,3.5),rnd(-2.5,2.5)),life:0.9,s0:0.25,s1:0.04,g:-4});sfx('get');updB();
 await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);bgm('battle');
 for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
-async function gainExp(){const p=B.p,e=B.e;const g=Math.floor(MON[e.id].x*e.lv/7*1.5);await bmsg(MON[p.id].n+'は '+g+' の経験値をもらった！',1100);const target=p.exp+g;
+async function gainExp(evo){const p=B.p,e=B.e;const g=Math.floor(MON[e.id].x*e.lv/7*1.5);await bmsg(MON[p.id].n+'は '+g+' の経験値をもらった！',1100);const target=p.exp+g;
 while(p.exp<target&&p.lv<100){const hi=(p.lv+1)**3,step=Math.min(target,hi);const from=p.exp;await tween(0.5,k=>{p.exp=from+(step-from)*k;updB();});p.exp=step;
 if(p.exp>=hi){const before=stat(p);p.lv++;const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await bmsg(MON[p.id].n+'は レベル'+p.lv+'に上がった！',1300);
 for(const [l,id] of MON[p.id].ls)if(l===p.lv)await learnMove(p,id);}}
-await evolveMon(p);}
+if(evo!==false)await evolveMon(p);}

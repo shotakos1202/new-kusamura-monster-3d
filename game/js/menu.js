@@ -54,7 +54,10 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 document.body.insertAdjacentHTML('beforeend','<button id="mnuBtn" aria-label="メニュー">≡</button><div id="mnu"><div class="mh"><button class="mbk" id="mnuBk">← もどる</button><b id="mnuT">メニュー</b><button class="mx" id="mnuX">とじる</button></div><div class="mb" id="mnuB"></div></div><div id="mnuConf"><div id="mnuConfB"></div></div>');
 const stop=e=>e.stopPropagation();['pointerdown','touchstart'].forEach(ev=>{$('mnu').addEventListener(ev,stop);$('mnuConf').addEventListener(ev,stop);});
 const b=$('mnuBtn');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');menuOpen();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('on')));
-$('mnuBk').onclick=()=>{sfx('sel');menuBack();};$('mnuX').onclick=()=>{sfx('sel');menuClose();};}
+$('mnuBk').onclick=()=>{sfx('sel');menuBack();};
+// バトルの倍速ボタン（タップで ×1→×2→×3）
+$('bui').insertAdjacentHTML('beforeend','<button id="spdBtn" style="position:fixed;right:10px;top:50px;z-index:31;min-height:0;padding:6px 12px;font-size:14px;border-radius:12px;border:2px solid rgba(255,255,255,.85);background:rgba(30,40,70,.75);color:#fff">▶×'+SET.bspd+'</button>');
+const sb=$('spdBtn');sb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SET.bspd=SET.bspd%3+1;saveSettings();sb.textContent='▶×'+SET.bspd;sfx('sel');});$('mnuX').onclick=()=>{sfx('sel');menuClose();};}
 function canMenu(){return G.mode==='field'&&!dlg.open&&!menu&&!B.on&&G.team.length&&!(typeof DEV!=='undefined'&&DEV.open);}
 function menuOpen(page){if(MENU.open||!canMenu())return;MENU.open=true;MENU.direct=false;MENU.prev=G.mode;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];menuGo(page||'home',true);}
 function menuOpenAt(page,o){if(MENU.open||!canMenu())return;Object.assign(MENU,o||{});MENU.open=true;MENU.direct=true;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];MENU.sel=0;MENU.pick=null;MENU.page=page;render();}
@@ -183,7 +186,7 @@ function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><
 '<div class="msub" style="margin-top:14px">引き継ぎコード（ほかの端末やブラウザへデータを移す）</div><div class="row"><button class="btn g" id="stEx" data-nav>コードを書き出す</button><button class="btn g" id="stIm" data-nav>コードを読み込む</button></div><div id="stCode"></div>'+
 '<div class="msub" style="margin-top:14px">そうさ</div><div class="note">移動：左下をスライド／矢印・WASD<br>話す・決める：A／E　もどる：Q／Esc<br>ダッシュ：B／Shift　ジャンプ：J／Space　しゃがむ：C／Ctrl<br>メニュー：≡ボタン／X</div>'+
 '<div class="row" style="margin-top:14px"><button class="btn w" id="stDel" data-nav>レポートを消す</button></div>';
-el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();sfx('sel');render();});
+el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();if($('spdBtn'))$('spdBtn').textContent='▶×'+SET.bspd;sfx('sel');render();});
 $('stSnd').onclick=()=>{$('mute').onclick();render();};
 $('stEx').onclick=async()=>{sfx('sel');const c=exportCode();$('stCode').innerHTML='<textarea readonly id="stTa">'+esc(c)+'</textarea><div class="row"><button class="btn" id="stCp">コピー</button></div>';$('stCp').onclick=async()=>{try{await navigator.clipboard.writeText(c);toast('コピーしました',1200);}catch(e){$('stTa').select();document.execCommand('copy');toast('コピーしました',1200);}};};
 $('stIm').onclick=()=>{sfx('sel');$('stCode').innerHTML='<textarea id="stTa" placeholder="ここにコードを貼りつけ"></textarea><div class="row"><button class="btn" id="stGo">読み込む</button></div>';$('stGo').onclick=async()=>{const s=importCode($('stTa').value);if(!s){toast('コードが正しくありません',1800);return;}
