@@ -2,901 +2,2152 @@
 "butsukaru": {
 "n": "ぶつかる",
 "t": "normal",
-"p": 35
+"p": 35,
+"fx": "tackle"
 },
 "hinoiki": {
 "n": "ひのいき",
 "t": "fire",
-"p": 40
+"p": 40,
+"fx": "fire"
 },
 "mizushibuki": {
 "n": "みずしぶき",
 "t": "water",
-"p": 40
+"p": 40,
+"fx": "water"
 },
 "happa": {
 "n": "はっぱとばし",
 "t": "grass",
-"p": 42
+"p": 42,
+"fx": "leaf"
 },
 "kuchibashi": {
 "n": "くちばし",
 "t": "normal",
-"p": 38
+"p": 38,
+"fx": "tackle"
 },
 "tsumuji": {
 "n": "つむじかぜ",
 "t": "normal",
-"p": 50
+"p": 50,
+"fx": "tackle"
 },
 "ishinage": {
 "n": "いしなげ",
 "t": "rock",
-"p": 45
+"p": 45,
+"fx": "rock"
 },
 "biribiri": {
 "n": "ビリビリ",
 "t": "elec",
-"p": 40
+"p": 40,
+"fx": "spark"
 },
 "kamitsuku": {
 "n": "かみつく",
 "t": "normal",
-"p": 55
+"p": 55,
+"fx": "tackle"
 },
 "zutsuki": {
 "n": "ずつき",
 "t": "normal",
-"p": 55
+"p": 55,
+"fx": "tackle"
 },
 "suitoru": {
 "n": "すいとる",
 "t": "grass",
-"p": 35
+"p": 35,
+"drain": true,
+"d": "HPを すいとる",
+"fx": "leaf"
 },
 "moeagaru": {
 "n": "もえあがる",
 "t": "fire",
-"p": 70
+"p": 70,
+"fx": "fire"
 },
 "oonami": {
 "n": "おおなみ",
 "t": "water",
-"p": 70
+"p": 70,
+"fx": "water"
 },
 "hanafubuki": {
 "n": "はなふぶき",
 "t": "grass",
-"p": 70
+"p": 70,
+"fx": "leaf"
 },
 "iwanadare": {
 "n": "いわなだれ",
 "t": "rock",
-"p": 60
+"p": 60,
+"fx": "rock"
 },
 "niramitsukeru": {
 "n": "にらみつける",
 "t": "normal",
-"p": 0
+"p": 0,
+"stat": "def",
+"st": -1,
+"d": "あいての ぼうぎょ↓",
+"fx": "glare"
 },
 "subayai": {
 "n": "すばやいひっかき",
 "t": "normal",
-"p": 40
+"p": 40,
+"pri": 1,
+"d": "かならず せんせい",
+"fx": "tackle"
 },
 "honoonokiba": {
 "n": "ほむらのキバ",
 "t": "fire",
-"p": 65
+"p": 65,
+"status": "brn",
+"chance": 0.15,
+"d": "たまに やけど",
+"fx": "fire"
 },
 "inazumakiba": {
 "n": "いなずまキバ",
 "t": "elec",
-"p": 65
+"p": 65,
+"status": "par",
+"chance": 0.15,
+"d": "たまに まひ",
+"fx": "spark"
 },
 "hinokomai": {
 "n": "ひのこまい",
 "t": "fire",
-"p": 20
+"p": 20,
+"hits": [
+2,
+3
+],
+"d": "2〜3かい こうげき",
+"fx": "fire"
 },
 "kagerou": {
 "n": "かげろう",
 "t": "fire",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "spd",
+"st": 1,
+"d": "じぶんの すばやさ↑",
+"fx": "buff"
 },
 "kirisaku": {
 "n": "きりさく",
 "t": "normal",
-"p": 70
+"p": 70,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "tackle"
 },
 "kaenguruma": {
 "n": "ほのおぐるま",
 "t": "fire",
-"p": 90
+"p": 90,
+"d": "",
+"fx": "fire"
 },
 "marukunaru": {
 "n": "まるくなる",
 "t": "water",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 1,
+"d": "じぶんの ぼうぎょ↑",
+"fx": "buff"
 },
 "awanotate": {
 "n": "あわのたて",
 "t": "water",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 2,
+"d": "ぼうぎょ ぐーんと↑",
+"fx": "buff"
 },
 "aquatackle": {
 "n": "アクアタックル",
 "t": "water",
-"p": 65
+"p": 65,
+"d": "",
+"fx": "water"
 },
 "shizukudama": {
 "n": "しずくだま",
 "t": "water",
-"p": 25
+"p": 25,
+"hits": [
+2,
+5
+],
+"d": "2〜5かい こうげき",
+"fx": "water"
 },
 "iyashi": {
 "n": "いやしのしずく",
 "t": "water",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"d": "HPを はんぶん かいふく",
+"fx": "buff"
 },
 "uzumaki": {
 "n": "うずまき",
 "t": "water",
-"p": 50
+"p": 50,
+"trap": true,
+"acc": 90,
+"d": "すうターン ダメージ",
+"trapNm": "うずまき",
+"fx": "water"
 },
 "ishitsubute": {
 "n": "いしつぶて",
 "t": "rock",
-"p": 60
+"p": 60,
+"d": "",
+"fx": "rock"
 },
 "honryu": {
 "n": "ほんりゅう",
 "t": "water",
-"p": 90
+"p": 90,
+"acc": 95,
+"d": "",
+"fx": "water"
 },
 "amaikaori": {
 "n": "あまいかおり",
 "t": "grass",
-"p": 0
+"p": 0,
+"stat": "atk",
+"st": -1,
+"d": "あいての こうげき↓",
+"fx": "glare"
 },
 "shibirekafun": {
 "n": "しびれかふん",
 "t": "grass",
-"p": 0
+"p": 0,
+"status": "par",
+"acc": 75,
+"d": "あいてを まひ",
+"fx": "glare"
 },
 "tsuruuchi": {
 "n": "つるうち",
 "t": "grass",
-"p": 65
+"p": 65,
+"d": "",
+"fx": "leaf"
 },
 "nemurikafun": {
 "n": "ねむりかふん",
 "t": "grass",
-"p": 0
+"p": 0,
+"status": "slp",
+"acc": 75,
+"d": "あいてを ねむらせる",
+"fx": "glare"
 },
 "hinatabokko": {
 "n": "ひなたぼっこ",
 "t": "grass",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"d": "HPを はんぶん かいふく",
+"fx": "buff"
 },
 "nekkokarame": {
 "n": "ねっこからめ",
 "t": "grass",
-"p": 0
+"p": 0,
+"seed": true,
+"acc": 90,
+"d": "まいターン HPを すう",
+"fx": "glare"
 },
 "stoneseed": {
 "n": "ストーンシード",
 "t": "rock",
-"p": 60
+"p": 60,
+"d": "",
+"fx": "rock"
 },
 "oosuitori": {
 "n": "おおすいとり",
 "t": "grass",
-"p": 75
+"p": 75,
+"drain": true,
+"d": "HPを すいとる",
+"fx": "leaf"
 },
 "sunakake": {
 "n": "すなかけ",
 "t": "normal",
-"p": 0
+"p": 0,
+"stat": "acc",
+"st": -1,
+"d": "あいての めいちゅう↓",
+"fx": "glare"
 },
 "kazekiribane": {
 "n": "かぜきりばね",
 "t": "flying",
-"p": 60
+"p": 60,
+"sure": true,
+"d": "かならず あたる",
+"fx": "wind"
 },
 "hayate": {
 "n": "はやてのつばさ",
 "t": "normal",
-"p": 40
+"p": 40,
+"pri": 1,
+"d": "かならず せんせい",
+"fx": "tackle"
 },
 "hitoyasumi": {
 "n": "ひとやすみ",
 "t": "flying",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"d": "HPを はんぶん かいふく",
+"fx": "buff"
 },
 "tsutsuki": {
 "n": "つつきまくる",
 "t": "normal",
-"p": 18
+"p": 18,
+"hits": [
+2,
+5
+],
+"d": "2〜5かい こうげき",
+"fx": "tackle"
 },
 "ishiotoshi": {
 "n": "いしおとし",
 "t": "rock",
-"p": 60
+"p": 60,
+"d": "",
+"fx": "rock"
 },
 "kazeninoru": {
 "n": "かぜにのる",
 "t": "flying",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "spd",
+"st": 2,
+"d": "すばやさ ぐーんと↑",
+"fx": "buff"
 },
 "kyukoka": {
 "n": "きゅうこうか",
 "t": "flying",
-"p": 80
+"p": 80,
+"d": "",
+"fx": "wind"
 },
 "kazenoyaiba": {
 "n": "かぜのやいば",
 "t": "flying",
-"p": 75
+"p": 75,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "wind"
 },
 "niramioro": {
 "n": "にらみおろす",
 "t": "normal",
-"p": 0
+"p": 0,
+"stat": "def",
+"st": -2,
+"d": "ぼうぎょ がくっと↓",
+"fx": "glare"
 },
 "toppu": {
 "n": "とっぷう",
 "t": "flying",
-"p": 90
+"p": 90,
+"flinch": 0.3,
+"d": "たまに ひるませる",
+"fx": "wind"
 },
 "hanefubuki": {
 "n": "はねふぶき",
 "t": "flying",
-"p": 25
+"p": 25,
+"hits": [
+2,
+5
+],
+"d": "2〜5かい こうげき",
+"fx": "wind"
 },
 "ootatsumaki": {
 "n": "おおたつまき",
 "t": "flying",
-"p": 100
+"p": 100,
+"acc": 85,
+"trap": true,
+"trapNm": "たつまき",
+"d": "すうターン ダメージ",
+"fx": "wind"
 },
 "soranoou": {
 "n": "そらのおう",
 "t": "normal",
-"p": 120
+"p": 120,
+"acc": 90,
+"recharge": true,
+"d": "つぎの ターン うごけない",
+"fx": "tackle"
 },
 "morinoibuki": {
 "n": "もりの いぶき",
 "t": "grass",
-"p": 120
+"p": 120,
+"d": "もりの かみの いぶき",
+"fx": "leaf"
 },
 "happagiri": {
 "n": "はっぱぎり",
 "t": "grass",
-"p": 55
+"p": 55,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "leaf"
 },
 "kyuketsu": {
 "n": "きゅうけつ",
 "t": "flying",
-"p": 45
+"p": 45,
+"drain": true,
+"d": "HPを すいとる",
+"fx": "wind"
 },
 "kowaikao": {
 "n": "こわいかお",
 "t": "normal",
-"p": 0
+"p": 0,
+"stat": "spd",
+"st": -2,
+"d": "すばやさ がくっと↓",
+"fx": "glare"
 },
 "ayashiikaze": {
 "n": "あやしいそよかぜ",
 "t": "flying",
-"p": 40
+"p": 40,
+"flinch": 0.2,
+"d": "たまに ひるませる",
+"fx": "wind"
 },
 "katakunaru": {
 "n": "かたくなる",
 "t": "rock",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 1,
+"d": "じぶんの ぼうぎょ↑",
+"fx": "buff"
 },
 "gorogoro": {
 "n": "ごろごろアタック",
 "t": "rock",
-"p": 30
+"p": 30,
+"hits": [
+2,
+4
+],
+"d": "2〜4かい こうげき",
+"fx": "rock"
 },
 "iwakudaki": {
 "n": "いわわり",
 "t": "rock",
-"p": 70
+"p": 70,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.5
+},
+"d": "たまに ぼうぎょ↓",
+"fx": "rock"
 },
 "jihibiki": {
 "n": "じひびき",
 "t": "normal",
-"p": 80
+"p": 80,
+"flinch": 0.2,
+"d": "たまに ひるませる",
+"fx": "tackle"
 },
 "gansekiyoroi": {
 "n": "がんせきのよろい",
 "t": "rock",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 2,
+"d": "ぼうぎょ ぐーんと↑",
+"fx": "buff"
 },
 "ooiwaotoshi": {
 "n": "おおいわおとし",
 "t": "rock",
-"p": 90
+"p": 90,
+"acc": 90,
+"d": "",
+"fx": "rock"
 },
 "gansekiho": {
 "n": "がんせきだん",
 "t": "rock",
-"p": 120
+"p": 120,
+"acc": 90,
+"recharge": true,
+"d": "つぎの ターン うごけない",
+"fx": "rock"
 },
 "daichi": {
 "n": "だいちのいかり",
 "t": "normal",
-"p": 100
+"p": 100,
+"acc": 90,
+"d": "",
+"fx": "tackle"
 },
 "bakuretsugan": {
 "n": "ばくれつがん",
 "t": "rock",
-"p": 110
+"p": 110,
+"acc": 80,
+"d": "めいちゅうが ひくい",
+"fx": "rock"
 },
 "shibiredenpa": {
 "n": "しびれでんぱ",
 "t": "elec",
-"p": 0
+"p": 0,
+"status": "par",
+"acc": 90,
+"d": "あいてを まひ",
+"fx": "glare"
 },
 "denkiito": {
 "n": "でんきいと",
 "t": "elec",
-"p": 30
+"p": 30,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 1
+},
+"d": "あいての すばやさ↓",
+"fx": "spark"
 },
 "biritackle": {
 "n": "ビリビリタックル",
 "t": "elec",
-"p": 70
+"p": 70,
+"d": "",
+"fx": "spark"
 },
 "rinpun": {
 "n": "りんぷんスパーク",
 "t": "elec",
-"p": 75
+"p": 75,
+"status": "par",
+"chance": 0.2,
+"d": "たまに まひ",
+"fx": "spark"
 },
 "denkounohane": {
 "n": "でんこうのはね",
 "t": "elec",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "spd",
+"st": 2,
+"d": "すばやさ ぐーんと↑",
+"fx": "buff"
 },
 "kaminarinohane": {
 "n": "かみなりのはね",
 "t": "elec",
-"p": 90
+"p": 90,
+"d": "",
+"fx": "spark"
 },
 "raimei": {
 "n": "らいめい",
 "t": "elec",
-"p": 110
+"p": 110,
+"acc": 85,
+"status": "par",
+"chance": 0.3,
+"d": "たまに まひ",
+"fx": "spark"
 },
 "hasamu": {
 "n": "はさむ",
 "t": "normal",
-"p": 45
+"p": 45,
+"d": "",
+"fx": "tackle"
 },
 "kanibasami": {
 "n": "カニばさみ",
 "t": "water",
-"p": 75
+"p": 75,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "water"
 },
 "kitsunebi": {
 "n": "きつねび",
 "t": "fire",
-"p": 0
+"p": 0,
+"status": "brn",
+"acc": 85,
+"d": "あいてを やけど",
+"fx": "glare"
 },
 "homuranoyoroi": {
 "n": "ほむらのよろい",
 "t": "fire",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 1,
+"d": "じぶんの こうげき↑",
+"fx": "buff"
 },
 "atsukaze": {
 "n": "あつかぜ",
 "t": "fire",
-"p": 95
+"p": 95,
+"status": "brn",
+"chance": 0.2,
+"d": "たまに やけど",
+"fx": "fire"
 },
 "glenho": {
 "n": "グレンほう",
 "t": "fire",
-"p": 120
+"p": 120,
+"acc": 90,
+"recharge": true,
+"d": "つぎの ターン うごけない",
+"fx": "fire"
 },
 "homuranomai": {
 "n": "ほむらのまい",
 "t": "fire",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "こうげきと すばやさ↑",
+"fx": "buff"
 },
 "kirinotobari": {
 "n": "きりのとばり",
 "t": "water",
-"p": 0
+"p": 0,
+"stat": "acc",
+"st": -1,
+"d": "あいての めいちゅう↓",
+"fx": "glare"
 },
 "mizunohado": {
 "n": "みずのさざなみ",
 "t": "water",
-"p": 75
+"p": 75,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに すばやさ↓",
+"fx": "water"
 },
 "shiomichi": {
 "n": "しおみち",
 "t": "water",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.25,
+"stats": [
+[
+"def",
+1
+]
+],
+"d": "すこし かいふく＋ぼうぎょ↑",
+"fx": "buff"
 },
 "tsunami": {
 "n": "つなみ",
 "t": "water",
-"p": 100
+"p": 100,
+"d": "",
+"fx": "water"
 },
 "oouzushio": {
 "n": "おおうずしお",
 "t": "water",
-"p": 120
+"p": 120,
+"acc": 80,
+"d": "めいちゅうが ひくい",
+"fx": "water"
 },
 "shinkai": {
 "n": "しんかいのいのり",
 "t": "water",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 1,
+"selfSleep": true,
+"d": "ぜんかいふく して ねむる",
+"fx": "buff"
 },
 "kaorinoveil": {
 "n": "かおりのベール",
 "t": "grass",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"def",
+1
+]
+],
+"cure": true,
+"d": "ぼうぎょ↑ じょうたいを なおす",
+"fx": "buff"
 },
 "sakurafubuki": {
 "n": "さくらふぶき",
 "t": "grass",
-"p": 90
+"p": 90,
+"d": "",
+"fx": "leaf"
 },
 "hananokanmuri": {
 "n": "はなのかんむり",
 "t": "grass",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 2,
+"d": "こうげき ぐーんと↑",
+"fx": "buff"
 },
 "nemurinouta": {
 "n": "ねむりのうた",
 "t": "grass",
-"p": 0
+"p": 0,
+"status": "slp",
+"acc": 60,
+"d": "あいてを ねむらせる",
+"fx": "glare"
 },
 "daichinomegumi": {
 "n": "だいちのめぐみ",
 "t": "grass",
-"p": 110
+"p": 110,
+"d": "",
+"fx": "leaf"
 },
 "inochinohana": {
 "n": "いのちのはな",
 "t": "grass",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 1,
+"cure": true,
+"d": "ぜんかいふく じょうたいも なおす",
+"fx": "buff"
 },
 "midoriissen": {
 "n": "みどりいっせん",
 "t": "grass",
-"p": 85
+"p": 85,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "leaf"
 },
 "kamae": {
 "n": "かまえ",
 "t": "normal",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 2,
+"d": "こうげき ぐーんと↑",
+"fx": "buff"
 },
 "senbagiri": {
 "n": "せんばぎり",
 "t": "grass",
-"p": 110
+"p": 110,
+"acc": 85,
+"d": "",
+"fx": "leaf"
 },
 "kagenotsubasa": {
 "n": "かげのつばさ",
 "t": "ghost",
-"p": 70
+"p": 70,
+"d": "",
+"fx": "ghost"
 },
 "yaminohado": {
 "n": "やみのはどう",
 "t": "ghost",
-"p": 85
+"p": 85,
+"flinch": 0.2,
+"d": "たまに ひるませる",
+"fx": "ghost"
 },
 "maounotsume": {
 "n": "まおうのつめ",
 "t": "normal",
-"p": 100
+"p": 100,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "tackle"
 },
 "shinennohane": {
 "n": "しんえんのはね",
 "t": "flying",
-"p": 120
+"p": 120,
+"acc": 85,
+"d": "",
+"fx": "wind"
 },
 "kaigaragiri": {
 "n": "かいがらぎり",
 "t": "water",
-"p": 80
+"p": 80,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "water"
 },
 "yoroikudaki": {
 "n": "よろいくだき",
 "t": "normal",
-"p": 70
+"p": 70,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.5
+},
+"d": "たまに ぼうぎょ↓",
+"fx": "tackle"
 },
 "kanihammer": {
 "n": "カニハンマー",
 "t": "water",
-"p": 100
+"p": 100,
+"acc": 90,
+"d": "",
+"fx": "water"
 },
 "daiobasami": {
 "n": "だいおうばさみ",
 "t": "water",
-"p": 120
+"p": 120,
+"acc": 85,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "water"
 },
 "nenriki": {
 "n": "ねんりき",
 "t": "psychic",
-"p": 50
+"p": 50,
+"d": "",
+"fx": "psy"
 },
 "saiminjutsu": {
 "n": "さいみんじゅつ",
 "t": "psychic",
-"p": 0
+"p": 0,
+"status": "slp",
+"acc": 60,
+"d": "あいてを ねむらせる",
+"fx": "glare"
 },
 "meisou": {
 "n": "めいそう",
 "t": "psychic",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 1,
+"d": "じぶんの こうげき↑",
+"fx": "buff"
 },
 "barrier": {
 "n": "バリアー",
 "t": "psychic",
-"p": 0
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 2,
+"d": "ぼうぎょ ぐーんと↑",
+"fx": "buff"
 },
 "psybeam": {
 "n": "サイケビーム",
 "t": "psychic",
-"p": 65
+"p": 65,
+"d": "",
+"fx": "psy"
 },
 "yumekui": {
 "n": "ゆめたべ",
 "t": "psychic",
-"p": 75
+"p": 75,
+"drain": true,
+"d": "HPを すいとる",
+"fx": "psy"
 },
 "tsukinohikari": {
 "n": "つきのひかり",
 "t": "psychic",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"d": "HPを はんぶん かいふく",
+"fx": "buff"
 },
 "hoshifuri": {
 "n": "ほしふり",
 "t": "psychic",
-"p": 20
+"p": 20,
+"hits": [
+2,
+4
+],
+"d": "2〜4かい こうげき",
+"fx": "psy"
 },
 "psychokinesis": {
 "n": "サイコキネシス",
 "t": "psychic",
-"p": 90
+"p": 90,
+"d": "",
+"fx": "psy"
 },
 "mugennoyume": {
 "n": "むげんのゆめ",
 "t": "psychic",
-"p": 100
+"p": 100,
+"acc": 90,
+"d": "",
+"fx": "psy"
 },
 "tomoshibi": {
 "n": "ともしび",
 "t": "fire",
-"p": 0
+"p": 0,
+"stat": "atk",
+"st": -1,
+"d": "あいての こうげき↓",
+"fx": "glare"
 },
 "yougantackle": {
 "n": "ようがんタックル",
 "t": "fire",
-"p": 80
+"p": 80,
+"status": "brn",
+"chance": 0.2,
+"d": "たまに やけど",
+"fx": "fire"
 },
 "kazandan": {
 "n": "かざんだん",
 "t": "fire",
-"p": 95
+"p": 95,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "fire"
 },
 "hisuinoibuki": {
 "n": "ひすいのいぶき",
 "t": "dragon",
-"p": 60
+"p": 60,
+"hitStat": {
+"stat": "atk",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての こうげき↓・きゅうしょ↑",
+"fx": "dragon"
 },
 "urokonoyoroi": {
 "n": "うろこのよろい",
 "t": "dragon",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"def",
+2
+],
+[
+"spd",
+1
+]
+],
+"d": "ぼうぎょ↑↑ すばやさ↑",
+"fx": "buff"
 },
 "hisuireppa": {
 "n": "ひすいれっぱ",
 "t": "dragon",
-"p": 85
+"p": 85,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "dragon"
 },
 "morinokodou": {
 "n": "もりのこどう",
 "t": "grass",
-"p": 80
+"p": 80,
+"drain": true,
+"d": "HPを すいとる",
+"fx": "leaf"
 },
 "hisuiounohoukou": {
 "n": "ひすいおうの ほうこう",
 "t": "dragon",
-"p": 130
+"p": 130,
+"recharge": true,
+"d": "つぎの ターンは うごけない・きゅうしょ↑",
+"fx": "dragon"
 },
 "inferno": {
 "n": "インフェルノ",
 "t": "fire",
-"p": 110
+"p": 110,
+"acc": 85,
+"status": "brn",
+"chance": 0.3,
+"d": "たまに やけど",
+"fx": "fire"
 },
 "daikaishou": {
 "n": "だいかいしょう",
 "t": "water",
-"p": 110
+"p": 110,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "water"
 },
 "shinrinnoikari": {
 "n": "しんりんのいかり",
 "t": "grass",
-"p": 110
+"p": 110,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "leaf"
 },
 "daichiware": {
 "n": "だいちわれ",
 "t": "rock",
-"p": 110
+"p": 110,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "rock"
 },
 "ikazuchi": {
 "n": "いかずち",
 "t": "elec",
-"p": 110
+"p": 110,
+"acc": 85,
+"status": "par",
+"chance": 0.3,
+"d": "たまに まひ",
+"fx": "spark"
 },
 "tenkuuzan": {
 "n": "てんくうざん",
 "t": "flying",
-"p": 95
+"p": 95,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "wind"
 },
 "psychoburst": {
 "n": "サイコバースト",
 "t": "psychic",
-"p": 110
+"p": 110,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "psy"
 },
 "hisuinokakusei": {
 "n": "ひすいのかくせい",
 "t": "dragon",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"def",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "こうげき・ぼうぎょ・すばやさ↑",
+"fx": "buff"
 },
 "horisusumu": {
 "n": "ほりすすむ",
 "t": "rock",
-"p": 65
+"p": 65,
+"d": "",
+"fx": "rock"
 },
 "ishinoyari": {
 "n": "いしのやり",
 "t": "rock",
-"p": 85
+"p": 85,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "rock"
 },
 "kiramekiishi": {
 "n": "きらめきいし",
 "t": "rock",
-"p": 70
+"p": 70,
+"hitStat": {
+"stat": "acc",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての めいちゅう↓",
+"fx": "rock"
 },
 "iwanoame": {
 "n": "いわのあめ",
 "t": "rock",
-"p": 22
+"p": 22,
+"hits": [
+2,
+5
+],
+"d": "2〜5かい こうげき",
+"fx": "rock"
 },
 "suishounokabe": {
 "n": "すいしょうのかべ",
 "t": "rock",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"def",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "ぼうぎょ↑ すばやさ↑",
+"fx": "buff"
 },
 "crystalray": {
 "n": "クリスタルレイ",
 "t": "rock",
-"p": 105
+"p": 105,
+"acc": 90,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.2
+},
+"d": "たまに あいての ぼうぎょ↓",
+"fx": "rock"
 },
 "chiteireppa": {
 "n": "ちていれっぱ",
 "t": "rock",
-"p": 100
+"p": 100,
+"acc": 90,
+"flinch": 0.2,
+"d": "たまに ひるませる",
+"fx": "rock"
 },
 "kodamagaeshi": {
 "n": "こだまがえし",
 "t": "normal",
-"p": 40
+"p": 40,
+"hits": [
+2,
+2
+],
+"d": "2かい こうげき",
+"fx": "tackle"
 },
 "hibikigoe": {
 "n": "ひびきごえ",
 "t": "normal",
-"p": 0
+"p": 0,
+"stat": "atk",
+"st": -2,
+"d": "あいての こうげき がくっと↓",
+"fx": "glare"
 },
 "oogoe": {
 "n": "おおごえ",
 "t": "normal",
-"p": 90
+"p": 90,
+"acc": 95,
+"flinch": 0.1,
+"d": "たまに ひるませる",
+"fx": "tackle"
 },
 "ponpokoodori": {
 "n": "ぽんぽこおどり",
 "t": "normal",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "こうげき↑ すばやさ↑",
+"fx": "buff"
 },
 "dosukoi": {
 "n": "どすこい",
 "t": "normal",
-"p": 100
+"p": 100,
+"acc": 90,
+"flinch": 0.2,
+"d": "たまに ひるませる",
+"fx": "tackle"
 },
 "nobirushita": {
 "n": "のびるした",
 "t": "normal",
-"p": 65
+"p": 65,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての すばやさ↓",
+"fx": "tackle"
 },
 "gamanoabura": {
 "n": "がまのあぶら",
 "t": "normal",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"d": "HPを はんぶん かいふく",
+"fx": "buff"
 },
 "datastream": {
 "n": "データストリーム",
 "t": "normal",
-"p": 90
+"p": 90,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての すばやさ↓",
+"fx": "tackle"
 },
 "reboot": {
 "n": "リブート",
 "t": "normal",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"cure": true,
+"d": "HPと じょうたいを かいふく",
+"fx": "buff"
 },
 "holoslash": {
 "n": "ホロスラッシュ",
 "t": "normal",
-"p": 80
+"p": 80,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "tackle"
 },
 "pixelnova": {
 "n": "ピクセルノヴァ",
 "t": "normal",
-"p": 130
+"p": 130,
+"acc": 90,
+"recharge": true,
+"d": "つぎの ターンは うごけない",
+"fx": "tackle"
 },
 "hotarubi": {
 "n": "ほたるび",
 "t": "elec",
-"p": 60
+"p": 60,
+"hitStat": {
+"stat": "acc",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての めいちゅう↓",
+"fx": "spark"
 },
 "inazumanoya": {
 "n": "いなずまのや",
 "t": "elec",
-"p": 120
+"p": 120,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい",
+"fx": "spark"
 },
 "kokenoshizuku": {
 "n": "こけのしずく",
 "t": "grass",
-"p": 0
+"p": 0,
+"self": true,
+"heal": 0.5,
+"cure": true,
+"d": "HPと じょうたいを かいふく",
+"fx": "buff"
 },
 "kokenadare": {
 "n": "こけなだれ",
 "t": "grass",
-"p": 95
+"p": 95,
+"acc": 90,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての すばやさ↓",
+"fx": "leaf"
 },
 "kagamiutsushi": {
 "n": "かがみうつし",
 "t": "psychic",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"def",
+1
+]
+],
+"d": "こうげき↑ ぼうぎょ↑",
+"fx": "buff"
 },
 "hikarinokagami": {
 "n": "ひかりのかがみ",
 "t": "psychic",
-"p": 85
+"p": 85,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "psy"
 },
 "ryuujinnotsume": {
 "n": "りゅうじんのつめ",
 "t": "dragon",
-"p": 75
+"p": 75,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "dragon"
 },
 "ryuunokamae": {
 "n": "りゅうのかまえ",
 "t": "dragon",
-"p": 0
+"p": 0,
+"self": true,
+"stats": [
+[
+"atk",
+1
+],
+[
+"spd",
+1
+]
+],
+"d": "こうげき↑ すばやさ↑",
+"fx": "buff"
 },
 "zantetsu": {
 "n": "ざんてつ",
 "t": "dragon",
-"p": 95
+"p": 95,
+"acc": 95,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての ぼうぎょ↓・きゅうしょ↑",
+"fx": "dragon"
 },
 "tenryuuzan": {
 "n": "てんりゅうざん",
 "t": "dragon",
-"p": 120
+"p": 120,
+"acc": 85,
+"d": "めいちゅうが すこし ひくい・きゅうしょ↑",
+"fx": "dragon"
 },
 "kumokiri": {
 "n": "くもきり",
 "t": "flying",
-"p": 80
+"p": 80,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "wind"
 },
 "tsunodokkou": {
 "n": "つのどっこう",
 "t": "dragon",
-"p": 85
+"p": 85,
+"acc": 95,
+"flinch": 0.2,
+"d": "たまに ひるませる・きゅうしょ↑",
+"fx": "dragon"
 },
 "mizuchishibuki": {
 "n": "みずちしぶき",
 "t": "water",
-"p": 80
+"p": 80,
+"hitStat": {
+"stat": "acc",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに あいての めいちゅう↓",
+"fx": "water"
 },
 "ryuujinha": {
 "n": "りゅうじんは",
 "t": "dragon",
-"p": 100
+"p": 100,
+"acc": 90,
+"d": "めいちゅうが すこし ひくい・きゅうしょ↑",
+"fx": "dragon"
 },
 "oounabara": {
 "n": "おおうなばら",
 "t": "water",
-"p": 120
+"p": 120,
+"acc": 90,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.5
+},
+"d": "さざなみ せんよう。 はんぶんの かくりつで あいての すばやさ↓",
+"fx": "water"
 },
 "kokuenha": {
 "n": "こくえんは",
 "t": "dragon",
-"p": 120
+"p": 120,
+"acc": 90,
+"status": "brn",
+"chance": 0.3,
+"d": "ミネゾーウ せんよう・やけど・きゅうしょ↑",
+"fx": "dragon"
 },
 "hiyaritouch": {
 "n": "ひやりタッチ",
 "t": "ghost",
-"p": 35
+"p": 35,
+"d": "",
+"fx": "ghost"
 },
 "mayoibi": {
 "n": "まよいび",
 "t": "ghost",
-"p": 45
+"p": 45,
+"status": "brn",
+"chance": 0.1,
+"d": "たまに やけど",
+"fx": "ghost"
 },
 "urameshiya": {
 "n": "うらめしや",
 "t": "ghost",
-"p": 0
+"p": 0,
+"stat": "atk",
+"st": -1,
+"d": "あいての こうげき↓",
+"fx": "glare"
 },
 "kagetsunagi": {
 "n": "かげつなぎ",
 "t": "ghost",
-"p": 60
+"p": 60,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.5
+},
+"d": "たまに あいての すばやさ↓",
+"fx": "ghost"
 },
 "ayakashinote": {
 "n": "あやかしのて",
 "t": "ghost",
-"p": 75
+"p": 75,
+"crit": true,
+"d": "きゅうしょに あたりやすい",
+"fx": "ghost"
 },
 "yominokaze": {
 "n": "よみのかぜ",
 "t": "ghost",
-"p": 90
+"p": 90,
+"d": "",
+"fx": "ghost"
 },
 "tamayura": {
 "n": "たまゆら",
 "t": "ghost",
-"p": 100
+"p": 100,
+"acc": 95,
+"d": "",
+"fx": "ghost"
 },
 "hyakkiyakou": {
 "n": "ひゃっきやこう",
 "t": "ghost",
-"p": 120
+"p": 120,
+"acc": 85,
+"d": "",
+"fx": "ghost"
 },
 "yamishio": {
 "n": "やみしお",
 "t": "ghost",
-"p": 50
+"p": 50,
+"stackP": 20,
+"selfHit": {
+"stat": "atk",
+"st": 1
+},
+"d": "ウミボウズ せんよう。 じぶんの こうげき↑・こうげきが あがって いるほど いりょく↑",
+"fx": "ghost"
 },
 "rekkaissen": {
 "n": "れっかいっせん",
 "t": "dragon",
-"p": 100
+"p": 100,
+"acc": 95,
+"crit": true,
+"hitStat": {
+"stat": "atk",
+"st": -1
+},
+"d": "ひでんの わざもの で おぼえる。 あいての こうげき↓",
+"fx": "dragon"
 },
 "shidenryuuga": {
 "n": "しでんりゅうが",
 "t": "dragon",
-"p": 95
+"p": 95,
+"acc": 100,
+"crit": true,
+"hitStat": {
+"stat": "def",
+"st": -1
+},
+"d": "コウメ せんよう。 あいての ぼうぎょ↓",
+"fx": "dragon"
 },
 "karyuuzan": {
 "n": "かりゅうざん",
 "t": "dragon",
-"p": 95
+"p": 95,
+"acc": 100,
+"crit": true,
+"hitStat": {
+"stat": "def",
+"st": -1
+},
+"d": "コタロー せんよう。 あいての ぼうぎょ↓",
+"fx": "dragon"
 },
 "genryuujin": {
 "n": "げんりゅうじん",
 "t": "dragon",
-"p": 95
+"p": 95,
+"acc": 100,
+"crit": true,
+"hitStat": {
+"stat": "def",
+"st": -1
+},
+"d": "サスケ せんよう。 あいての ぼうぎょ↓",
+"fx": "dragon"
 },
 "baikasenkou": {
 "n": "ばいかせんこう",
 "t": "elec",
-"p": 100
+"p": 100,
+"acc": 95,
+"status": "par",
+"chance": 0.3,
+"d": "コウメ せんよう。 たまに まひ",
+"fx": "spark"
 },
 "shakunetsumai": {
 "n": "しゃくねつまい",
 "t": "fire",
-"p": 100
+"p": 100,
+"acc": 95,
+"status": "brn",
+"chance": 0.3,
+"d": "コタロー せんよう。 たまに やけど",
+"fx": "fire"
 },
 "geneishuriken": {
 "n": "げんえいしゅりけん",
 "t": "psychic",
-"p": 100
+"p": 100,
+"acc": 95,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "サスケ せんよう。 たまに あいての すばやさ↓",
+"fx": "psy"
+},
+"shimofuri": {
+"n": "しもふり",
+"t": "ice",
+"p": 40,
+"fx": "ice",
+"d": "",
+"new": true
+},
+"koorinotsubu": {
+"n": "こおりの つぶ",
+"t": "ice",
+"p": 25,
+"hits": [
+2,
+4
+],
+"fx": "ice",
+"d": "2〜4かい こうげき",
+"new": true
+},
+"tsuraranage": {
+"n": "つららなげ",
+"t": "ice",
+"p": 65,
+"crit": true,
+"fx": "ice",
+"d": "きゅうしょに あたりやすい",
+"new": true
+},
+"hyougaken": {
+"n": "ひょうがけん",
+"t": "ice",
+"p": 75,
+"fx": "punch",
+"col": 10479359,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに すばやさ↓",
+"new": true
+},
+"yukinadare": {
+"n": "ゆきなだれ",
+"t": "ice",
+"p": 85,
+"acc": 90,
+"fx": "frost",
+"d": "めいちゅうが すこし ひくい",
+"new": true
+},
+"gokkannoibuki": {
+"n": "ごっかんの いぶき",
+"t": "ice",
+"p": 120,
+"acc": 80,
+"fx": "frost",
+"d": "めいちゅうが ひくい",
+"new": true
+},
+"shimonokabe": {
+"n": "しもの かべ",
+"t": "ice",
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 2,
+"fx": "buff",
+"col": 10479359,
+"d": "ぼうぎょ ぐーんと↑",
+"new": true
+},
+"tsumetaimanazashi": {
+"n": "つめたい まなざし",
+"t": "ice",
+"p": 0,
+"stat": "spd",
+"st": -1,
+"fx": "glare",
+"col": 10479359,
+"d": "あいての すばやさ↓",
+"new": true
+},
+"hyouheki": {
+"n": "ひょうへきの まい",
+"t": "ice",
+"p": 0,
+"self": true,
+"stats": [
+[
+"def",
+1
+],
+[
+"spd",
+1
+]
+],
+"fx": "buff",
+"col": 10479359,
+"d": "ぼうぎょと すばやさ↑",
+"new": true
+},
+"tsuki": {
+"n": "すばやい つき",
+"t": "fighting",
+"p": 40,
+"pri": 1,
+"fx": "punch",
+"d": "かならず せんせい",
+"new": true
+},
+"hizageri": {
+"n": "ひざげり",
+"t": "fighting",
+"p": 55,
+"fx": "kick",
+"d": "",
+"new": true
+},
+"koshinage": {
+"n": "こしなげ",
+"t": "fighting",
+"p": 70,
+"fx": "throw",
+"d": "",
+"new": true
+},
+"seikenzuki": {
+"n": "せいけんづき",
+"t": "fighting",
+"p": 80,
+"fx": "punch",
+"d": "",
+"new": true
+},
+"gansaiken": {
+"n": "がんさいけん",
+"t": "fighting",
+"p": 90,
+"fx": "punch",
+"col": 14198880,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.3
+},
+"d": "たまに ぼうぎょ↓",
+"new": true
+},
+"renzokugeri": {
+"n": "れんぞくげり",
+"t": "fighting",
+"p": 25,
+"hits": [
+2,
+5
+],
+"fx": "kick",
+"d": "2〜5かい こうげき",
+"new": true
+},
+"hissatsu": {
+"n": "ひっさつの いちげき",
+"t": "fighting",
+"p": 120,
+"acc": 80,
+"fx": "punch",
+"col": 16765008,
+"d": "めいちゅうが ひくい",
+"new": true
+},
+"kokorowototonoeru": {
+"n": "こころを ととのえる",
+"t": "fighting",
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 2,
+"fx": "buff",
+"col": 16756800,
+"d": "こうげき ぐーんと↑",
+"new": true
+},
+"ukenagashi": {
+"n": "うけながし",
+"t": "fighting",
+"p": 0,
+"self": true,
+"stat": "def",
+"st": 1,
+"fx": "buff",
+"col": 16756800,
+"d": "じぶんの ぼうぎょ↑",
+"new": true
+},
+"dokunoshizuku": {
+"n": "どくの しずく",
+"t": "poison",
+"p": 40,
+"status": "psn",
+"chance": 0.2,
+"fx": "poison",
+"d": "たまに どく",
+"new": true
+},
+"dokunotoge": {
+"n": "どくの とげ",
+"t": "poison",
+"p": 50,
+"status": "psn",
+"chance": 0.3,
+"fx": "pin",
+"col": 11555040,
+"d": "たまに どく",
+"new": true
+},
+"dorodoku": {
+"n": "どろどく",
+"t": "poison",
+"p": 65,
+"status": "psn",
+"chance": 0.2,
+"fx": "poison",
+"d": "たまに どく",
+"new": true
+},
+"mudokunokiba": {
+"n": "もうどくの きば",
+"t": "poison",
+"p": 80,
+"status": "psn",
+"chance": 0.3,
+"fx": "bite",
+"col": 11555040,
+"d": "たまに どく",
+"new": true
+},
+"dokunonuma": {
+"n": "どくの ぬま",
+"t": "poison",
+"p": 90,
+"acc": 90,
+"status": "psn",
+"chance": 0.2,
+"fx": "poison",
+"d": "たまに どく",
+"new": true
+},
+"dokunotaihou": {
+"n": "どくの たいほう",
+"t": "poison",
+"p": 110,
+"acc": 85,
+"status": "psn",
+"chance": 0.3,
+"fx": "poison",
+"d": "めいちゅうが ひくい たまに どく",
+"new": true
+},
+"suidoku": {
+"n": "すいどく",
+"t": "poison",
+"p": 55,
+"drain": true,
+"fx": "poison",
+"d": "HPを すいとる",
+"new": true
+},
+"murasakinokiri": {
+"n": "むらさきの きり",
+"t": "poison",
+"p": 0,
+"stat": "acc",
+"st": -1,
+"fx": "cloud",
+"col": 11555040,
+"d": "あいての めいちゅう↓",
+"new": true
+},
+"houshiwomaku": {
+"n": "ほうしを まく",
+"t": "poison",
+"p": 0,
+"status": "psn",
+"chance": 1,
+"acc": 90,
+"fx": "cloud",
+"col": 12640320,
+"d": "あいてを どくに する",
+"new": true
+},
+"chikuri": {
+"n": "ちくり",
+"t": "bug",
+"p": 40,
+"fx": "pin",
+"d": "",
+"new": true
+},
+"mushinomure": {
+"n": "むしの むれ",
+"t": "bug",
+"p": 60,
+"fx": "swarm",
+"d": "",
+"new": true
+},
+"agobasami": {
+"n": "あごばさみ",
+"t": "bug",
+"p": 70,
+"crit": true,
+"fx": "bite",
+"col": 11059264,
+"d": "きゅうしょに あたりやすい",
+"new": true
+},
+"tsunotsuki": {
+"n": "つのつき",
+"t": "bug",
+"p": 75,
+"flinch": 0.2,
+"fx": "horn",
+"d": "たまに ひるませる",
+"new": true
+},
+"mushinototsugeki": {
+"n": "むしの とつげき",
+"t": "bug",
+"p": 85,
+"fx": "horn",
+"d": "",
+"new": true
+},
+"semishigure": {
+"n": "せみしぐれ",
+"t": "bug",
+"p": 95,
+"acc": 90,
+"fx": "swarm",
+"d": "めいちゅうが すこし ひくい",
+"new": true
+},
+"kabutowari": {
+"n": "かぶとわり",
+"t": "bug",
+"p": 110,
+"acc": 85,
+"fx": "horn",
+"col": 16765008,
+"d": "めいちゅうが ひくい",
+"new": true
+},
+"itomaki": {
+"n": "いとまき",
+"t": "bug",
+"p": 0,
+"stat": "spd",
+"st": -2,
+"fx": "silk",
+"d": "あいての すばやさ がくっと↓",
+"new": true
+},
+"rinpunnomai": {
+"n": "りんぷんの まい",
+"t": "bug",
+"p": 0,
+"self": true,
+"stats": [
+[
+"spd",
+1
+],
+[
+"atk",
+1
+]
+],
+"fx": "powder",
+"d": "こうげきと すばやさ↑",
+"new": true
+},
+"yamiuchi": {
+"n": "やみうち",
+"t": "dark",
+"p": 40,
+"pri": 1,
+"fx": "dslash",
+"d": "かならず せんせい",
+"new": true
+},
+"suritoru": {
+"n": "すりとる",
+"t": "dark",
+"p": 55,
+"drain": true,
+"fx": "dslash",
+"d": "HPを すいとる",
+"new": true
+},
+"kurayamigiri": {
+"n": "くらやみぎり",
+"t": "dark",
+"p": 70,
+"crit": true,
+"fx": "dslash",
+"d": "きゅうしょに あたりやすい",
+"new": true
+},
+"kuroikiba": {
+"n": "くろい きば",
+"t": "dark",
+"p": 75,
+"flinch": 0.2,
+"fx": "bite",
+"col": 6308000,
+"d": "たまに ひるませる",
+"new": true
+},
+"yaminouzu": {
+"n": "やみの うず",
+"t": "dark",
+"p": 85,
+"fx": "dwave",
+"d": "",
+"new": true
+},
+"gekkanotsume": {
+"n": "げっかの つめ",
+"t": "dark",
+"p": 95,
+"crit": true,
+"fx": "dslash",
+"col": 13682943,
+"d": "きゅうしょに あたりやすい",
+"new": true
+},
+"shikkokunoarashi": {
+"n": "しっこくの あらし",
+"t": "dark",
+"p": 110,
+"acc": 85,
+"fx": "dwave",
+"d": "めいちゅうが ひくい",
+"new": true
+},
+"odosu": {
+"n": "おどす",
+"t": "dark",
+"p": 0,
+"stat": "atk",
+"st": -1,
+"fx": "glare",
+"col": 8409343,
+"d": "あいての こうげき↓",
+"new": true
+},
+"takuramu": {
+"n": "たくらむ",
+"t": "dark",
+"p": 0,
+"self": true,
+"stat": "atk",
+"st": 2,
+"fx": "buff",
+"col": 8409343,
+"d": "こうげき ぐーんと↑",
+"new": true
 }
 }

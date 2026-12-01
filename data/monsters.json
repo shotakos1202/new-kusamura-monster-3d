@@ -801,8 +801,21 @@
    "final": true,
    "single": true,
    "line": "幸運を呼ぶ白いけもの",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "tsutsuki"
+   ],
+   "learn": {
+    "41": "niramitsukeru",
+    "44": "subayai",
+    "46": "hasamu",
+    "49": "psybeam",
+    "52": "kagetsunagi",
+    "55": "gamanoabura",
+    "58": "kirisaku",
+    "60": "jihibiki",
+    "63": "dosukoi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N50-fortune-foxhare",
@@ -1199,7 +1212,7 @@
    "exp": 64,
    "cr": 0.45,
    "evo": {
-    "lv": 24,
+    "lv": 26,
     "to": "hakutouou"
    },
    "from": null,
@@ -1207,8 +1220,20 @@
    "final": false,
    "single": false,
    "line": "ワシ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "hanefubuki"
+   ],
+   "learn": {
+    "22": "hitoyasumi",
+    "27": "kyuketsu",
+    "31": "kazenoyaiba",
+    "35": "koshinage",
+    "40": "kazeninoru",
+    "44": "kyukoka",
+    "48": "toppu",
+    "53": "shinennohane"
+   },
    "desc": "",
    "habitat": {},
    "model": "N44-eaglet",
@@ -1238,8 +1263,20 @@
    "final": true,
    "single": false,
    "line": "ワシ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "hanefubuki"
+   ],
+   "learn": {
+    "22": "hitoyasumi",
+    "27": "kyuketsu",
+    "31": "kazenoyaiba",
+    "35": "koshinage",
+    "40": "kazeninoru",
+    "44": "kyukoka",
+    "48": "toppu",
+    "53": "shinennohane"
+   },
    "desc": "",
    "habitat": {},
    "model": "N45-whitecrest-eagle",
@@ -1264,7 +1301,7 @@
    "exp": 62,
    "cr": 0.45,
    "evo": {
-    "lv": 30,
+    "lv": 32,
     "to": "maizuru"
    },
    "from": null,
@@ -1272,8 +1309,21 @@
    "final": false,
    "single": false,
    "line": "ツル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "hanefubuki"
+   ],
+   "learn": {
+    "29": "hitoyasumi",
+    "32": "kyuketsu",
+    "35": "kazenoyaiba",
+    "38": "aquatackle",
+    "42": "psybeam",
+    "45": "kazeninoru",
+    "48": "kyukoka",
+    "51": "toppu",
+    "54": "shinennohane"
+   },
    "desc": "",
    "habitat": {},
    "model": "N46-crane-chick",
@@ -1303,8 +1353,21 @@
    "final": true,
    "single": false,
    "line": "ツル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "hanefubuki"
+   ],
+   "learn": {
+    "29": "hitoyasumi",
+    "32": "kyuketsu",
+    "35": "kazenoyaiba",
+    "38": "aquatackle",
+    "42": "psybeam",
+    "45": "kazeninoru",
+    "48": "kyukoka",
+    "51": "toppu",
+    "54": "shinennohane"
+   },
    "desc": "",
    "habitat": {},
    "model": "N47-redcrest-crane",
@@ -1425,7 +1488,7 @@
    "exp": 49,
    "cr": 0.6,
    "evo": {
-    "lv": 7,
+    "lv": 14,
     "to": "hamakimayu"
    },
    "from": null,
@@ -1433,8 +1496,19 @@
    "final": false,
    "single": false,
    "line": "チョウ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "itomaki"
+   ],
+   "learn": {
+    "12": "chikuri",
+    "16": "mushinomure",
+    "19": "rinpunnomai",
+    "23": "tsuruuchi",
+    "35": "semishigure",
+    "38": "kazenoyaiba",
+    "42": "toppu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N26-sprout-caterpillar",
@@ -1459,7 +1533,7 @@
    "exp": 54,
    "cr": 0.45,
    "evo": {
-    "lv": 10,
+    "lv": 26,
     "to": "yuuhibane"
    },
    "from": "mebukimushi",
@@ -1467,8 +1541,19 @@
    "final": false,
    "single": false,
    "line": "チョウ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "itomaki"
+   ],
+   "learn": {
+    "12": "chikuri",
+    "16": "mushinomure",
+    "19": "rinpunnomai",
+    "23": "tsuruuchi",
+    "35": "semishigure",
+    "38": "kazenoyaiba",
+    "42": "toppu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N27-leaf-cocoon",
@@ -1498,8 +1583,19 @@
    "final": true,
    "single": false,
    "line": "チョウ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "itomaki"
+   ],
+   "learn": {
+    "12": "chikuri",
+    "16": "mushinomure",
+    "19": "rinpunnomai",
+    "23": "tsuruuchi",
+    "35": "semishigure",
+    "38": "kazenoyaiba",
+    "42": "toppu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N28-sunset-butterfly",
@@ -1524,7 +1620,7 @@
    "exp": 52,
    "cr": 0.5,
    "evo": {
-    "lv": 14,
+    "lv": 18,
     "to": "guntaiga"
    },
    "from": null,
@@ -1532,8 +1628,19 @@
    "final": false,
    "single": false,
    "line": "アリ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "13": "itomaki",
+    "18": "mushinomure",
+    "23": "agobasami",
+    "28": "horisusumu",
+    "39": "mushinototsugeki",
+    "44": "semishigure",
+    "49": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N32-leafworker",
@@ -1563,8 +1670,19 @@
    "final": true,
    "single": false,
    "line": "アリ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "13": "itomaki",
+    "18": "mushinomure",
+    "23": "agobasami",
+    "28": "horisusumu",
+    "39": "mushinototsugeki",
+    "44": "semishigure",
+    "49": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N33-ant-guard",
@@ -1589,7 +1707,7 @@
    "exp": 58,
    "cr": 0.45,
    "evo": {
-    "lv": 16,
+    "lv": 20,
     "to": "tsunokko"
    },
    "from": null,
@@ -1597,8 +1715,22 @@
    "final": false,
    "single": false,
    "line": "カブトムシ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "16": "itomaki",
+    "20": "mushinomure",
+    "24": "agobasami",
+    "28": "horisusumu",
+    "32": "ukenagashi",
+    "37": "mushinototsugeki",
+    "41": "semishigure",
+    "45": "koshinage",
+    "49": "gansaiken",
+    "53": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N29-burrow-grub",
@@ -1623,7 +1755,7 @@
    "exp": 72,
    "cr": 0.3,
    "evo": {
-    "lv": 32,
+    "lv": 38,
     "to": "mushakabuto"
    },
    "from": "tsuchimugu",
@@ -1631,8 +1763,22 @@
    "final": false,
    "single": false,
    "line": "カブトムシ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "16": "itomaki",
+    "20": "mushinomure",
+    "24": "agobasami",
+    "28": "horisusumu",
+    "32": "ukenagashi",
+    "37": "mushinototsugeki",
+    "41": "semishigure",
+    "45": "koshinage",
+    "49": "gansaiken",
+    "53": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N30-horn-beetle",
@@ -1662,8 +1808,22 @@
    "final": true,
    "single": false,
    "line": "カブトムシ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "16": "itomaki",
+    "20": "mushinomure",
+    "24": "agobasami",
+    "28": "horisusumu",
+    "32": "ukenagashi",
+    "37": "mushinototsugeki",
+    "41": "semishigure",
+    "45": "koshinage",
+    "49": "gansaiken",
+    "53": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N31-kabuto-champion",
@@ -1688,7 +1848,7 @@
    "exp": 60,
    "cr": 0.45,
    "evo": {
-    "lv": 22,
+    "lv": 26,
     "to": "itomatoi"
    },
    "from": null,
@@ -1696,8 +1856,20 @@
    "final": false,
    "single": false,
    "line": "クモ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "24": "itomaki",
+    "27": "mushinomure",
+    "31": "agobasami",
+    "35": "dorodoku",
+    "38": "kurayamigiri",
+    "46": "mushinototsugeki",
+    "50": "semishigure",
+    "53": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N34-fuzz-spider",
@@ -1727,8 +1899,20 @@
    "final": true,
    "single": false,
    "line": "クモ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "chikuri"
+   ],
+   "learn": {
+    "24": "itomaki",
+    "27": "mushinomure",
+    "31": "agobasami",
+    "35": "dorodoku",
+    "38": "kurayamigiri",
+    "46": "mushinototsugeki",
+    "50": "semishigure",
+    "53": "kabutowari"
+   },
    "desc": "",
    "habitat": {},
    "model": "N35-silk-mantle-spider",
@@ -3194,7 +3378,7 @@
    "exp": 64,
    "cr": 0.45,
    "evo": {
-    "lv": 32,
+    "lv": 34,
     "to": "narukaminagi"
    },
    "from": null,
@@ -3202,8 +3386,20 @@
    "final": false,
    "single": false,
    "line": "電気ウナギ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "denkiito"
+   ],
+   "learn": {
+    "33": "shibiredenpa",
+    "36": "hotarubi",
+    "39": "biritackle",
+    "42": "aquatackle",
+    "46": "denkounohane",
+    "49": "rinpun",
+    "52": "raimei",
+    "55": "inazumanoya"
+   },
    "desc": "",
    "habitat": {},
    "model": "N48-volt-eel",
@@ -3233,8 +3429,20 @@
    "final": true,
    "single": false,
    "line": "電気ウナギ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "denkiito"
+   ],
+   "learn": {
+    "33": "shibiredenpa",
+    "36": "hotarubi",
+    "39": "biritackle",
+    "42": "aquatackle",
+    "46": "denkounohane",
+    "49": "rinpun",
+    "52": "raimei",
+    "55": "inazumanoya"
+   },
    "desc": "",
    "habitat": {},
    "model": "N49-thunder-eel",
@@ -3358,7 +3566,7 @@
    "exp": 62,
    "cr": 0.45,
    "evo": {
-    "lv": 28,
+    "lv": 32,
     "to": "sekkarisu"
    },
    "from": null,
@@ -3366,8 +3574,20 @@
    "final": false,
    "single": false,
    "line": "氷のリス",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "29": "shimonokabe",
+    "33": "shimofuri",
+    "36": "tsuraranage",
+    "40": "kirisaku",
+    "43": "hyouheki",
+    "47": "hyougaken",
+    "50": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N04-frost-squirrel",
@@ -3397,8 +3617,20 @@
    "final": true,
    "single": false,
    "line": "氷のリス",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "29": "shimonokabe",
+    "33": "shimofuri",
+    "36": "tsuraranage",
+    "40": "kirisaku",
+    "43": "hyouheki",
+    "47": "hyougaken",
+    "50": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N05-crystal-squirrel",
@@ -3423,7 +3655,7 @@
    "exp": 64,
    "cr": 0.45,
    "evo": {
-    "lv": 30,
+    "lv": 32,
     "to": "hyouteigin"
    },
    "from": null,
@@ -3431,8 +3663,20 @@
    "final": false,
    "single": false,
    "line": "ペンギン",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "31": "shimonokabe",
+    "34": "shimofuri",
+    "38": "tsuraranage",
+    "41": "aquatackle",
+    "44": "hyouheki",
+    "47": "hyougaken",
+    "51": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N06-penguin-chick",
@@ -3462,8 +3706,20 @@
    "final": true,
    "single": false,
    "line": "ペンギン",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "31": "shimonokabe",
+    "34": "shimofuri",
+    "38": "tsuraranage",
+    "41": "aquatackle",
+    "44": "hyouheki",
+    "47": "hyougaken",
+    "51": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N07-glacier-penguin",
@@ -3594,7 +3850,7 @@
    "exp": 60,
    "cr": 0.45,
    "evo": {
-    "lv": 30,
+    "lv": 32,
     "to": "yukidaruto"
    },
    "from": null,
@@ -3602,8 +3858,21 @@
    "final": false,
    "single": false,
    "line": "雪だるま系",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "30": "shimonokabe",
+    "33": "shimofuri",
+    "36": "tsuraranage",
+    "39": "aquatackle",
+    "42": "horisusumu",
+    "45": "hyouheki",
+    "48": "hyougaken",
+    "51": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N01-snow-sprite",
@@ -3628,7 +3897,7 @@
    "exp": 75,
    "cr": 0.3,
    "evo": {
-    "lv": 42,
+    "lv": 46,
     "to": "hyougaia"
    },
    "from": "yukipon",
@@ -3636,8 +3905,21 @@
    "final": false,
    "single": false,
    "line": "雪だるま系",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "30": "shimonokabe",
+    "33": "shimofuri",
+    "36": "tsuraranage",
+    "39": "aquatackle",
+    "42": "horisusumu",
+    "45": "hyouheki",
+    "48": "hyougaken",
+    "51": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N02-snow-scout",
@@ -3667,8 +3949,21 @@
    "final": true,
    "single": false,
    "line": "雪だるま系",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "koorinotsubu"
+   ],
+   "learn": {
+    "30": "shimonokabe",
+    "33": "shimofuri",
+    "36": "tsuraranage",
+    "39": "aquatackle",
+    "42": "horisusumu",
+    "45": "hyouheki",
+    "48": "hyougaken",
+    "51": "yukinadare",
+    "54": "gokkannoibuki"
+   },
    "desc": "",
    "habitat": {},
    "model": "N03-glacier-giant",
@@ -3693,7 +3988,7 @@
    "exp": 61,
    "cr": 0.45,
    "evo": {
-    "lv": 18,
+    "lv": 20,
     "to": "dougimaru"
    },
    "from": null,
@@ -3701,8 +3996,22 @@
    "final": false,
    "single": false,
    "line": "修行するサル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "20": "kokorowototonoeru",
+    "23": "tsuki",
+    "27": "hizageri",
+    "31": "kirisaku",
+    "35": "ukenagashi",
+    "38": "seikenzuki",
+    "42": "gansaiken",
+    "46": "iwakudaki",
+    "50": "ooiwaotoshi",
+    "53": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N08-dojo-macaque",
@@ -3727,7 +4036,7 @@
    "exp": 76,
    "cr": 0.3,
    "evo": {
-    "lv": 36,
+    "lv": 38,
     "to": "gankenou"
    },
    "from": "kobushiko",
@@ -3735,8 +4044,22 @@
    "final": false,
    "single": false,
    "line": "修行するサル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "20": "kokorowototonoeru",
+    "23": "tsuki",
+    "27": "hizageri",
+    "31": "kirisaku",
+    "35": "ukenagashi",
+    "38": "seikenzuki",
+    "42": "gansaiken",
+    "46": "iwakudaki",
+    "50": "ooiwaotoshi",
+    "53": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N09-gi-macaque",
@@ -3766,8 +4089,22 @@
    "final": true,
    "single": false,
    "line": "修行するサル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "20": "kokorowototonoeru",
+    "23": "tsuki",
+    "27": "hizageri",
+    "31": "kirisaku",
+    "35": "ukenagashi",
+    "38": "seikenzuki",
+    "42": "gansaiken",
+    "46": "iwakudaki",
+    "50": "ooiwaotoshi",
+    "53": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N10-stone-fist-macaque",
@@ -3792,7 +4129,7 @@
    "exp": 62,
    "cr": 0.45,
    "evo": {
-    "lv": 22,
+    "lv": 24,
     "to": "tsukinowan"
    },
    "from": null,
@@ -3800,8 +4137,21 @@
    "final": false,
    "single": false,
    "line": "クマ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "26": "kokorowototonoeru",
+    "29": "tsuki",
+    "32": "hizageri",
+    "36": "horisusumu",
+    "40": "kirisaku",
+    "43": "ukenagashi",
+    "46": "seikenzuki",
+    "50": "gansaiken",
+    "54": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N11-glove-cub",
@@ -3826,7 +4176,7 @@
    "exp": 78,
    "cr": 0.3,
    "evo": {
-    "lv": 40,
+    "lv": 42,
     "to": "yamaoroshi"
    },
    "from": "tebukuron",
@@ -3834,8 +4184,21 @@
    "final": false,
    "single": false,
    "line": "クマ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "26": "kokorowototonoeru",
+    "29": "tsuki",
+    "32": "hizageri",
+    "36": "horisusumu",
+    "40": "kirisaku",
+    "43": "ukenagashi",
+    "46": "seikenzuki",
+    "50": "gansaiken",
+    "54": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N12-crescent-bear",
@@ -3865,8 +4228,21 @@
    "final": true,
    "single": false,
    "line": "クマ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "26": "kokorowototonoeru",
+    "29": "tsuki",
+    "32": "hizageri",
+    "36": "horisusumu",
+    "40": "kirisaku",
+    "43": "ukenagashi",
+    "46": "seikenzuki",
+    "50": "gansaiken",
+    "54": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N13-veteran-bear",
@@ -3891,7 +4267,7 @@
    "exp": 65,
    "cr": 0.4,
    "evo": {
-    "lv": 26,
+    "lv": 28,
     "to": "nakkuruun"
    },
    "from": null,
@@ -3899,8 +4275,20 @@
    "final": false,
    "single": false,
    "line": "カンガルー拳士",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "28": "kokorowototonoeru",
+    "31": "tsuki",
+    "35": "hizageri",
+    "39": "kirisaku",
+    "42": "ukenagashi",
+    "46": "seikenzuki",
+    "50": "gansaiken",
+    "53": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N14-pouch-joey",
@@ -3930,8 +4318,20 @@
    "final": true,
    "single": false,
    "line": "カンガルー拳士",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "28": "kokorowototonoeru",
+    "31": "tsuki",
+    "35": "hizageri",
+    "39": "kirisaku",
+    "42": "ukenagashi",
+    "46": "seikenzuki",
+    "50": "gansaiken",
+    "53": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N15-ring-kangaroo",
@@ -3961,8 +4361,21 @@
    "final": true,
    "single": true,
    "line": "道場のぬし",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "renzokugeri"
+   ],
+   "learn": {
+    "45": "kokorowototonoeru",
+    "48": "tsuki",
+    "50": "hizageri",
+    "53": "honoonokiba",
+    "56": "kirisaku",
+    "59": "ukenagashi",
+    "62": "seikenzuki",
+    "64": "gansaiken",
+    "67": "hissatsu"
+   },
    "desc": "",
    "habitat": {},
    "model": "N16-dojo-lion",
@@ -3987,7 +4400,7 @@
    "exp": 60,
    "cr": 0.45,
    "evo": {
-    "lv": 16,
+    "lv": 18,
     "to": "erimakiba"
    },
    "from": null,
@@ -3995,8 +4408,22 @@
    "final": false,
    "single": false,
    "line": "ヘビ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "18": "murasakinokiri",
+    "22": "dokunotoge",
+    "26": "suidoku",
+    "30": "kirisaku",
+    "34": "houshiwomaku",
+    "37": "mudokunokiba",
+    "41": "dokunonuma",
+    "45": "kurayamigiri",
+    "49": "gekkanotsume",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N17-banded-viper",
@@ -4021,7 +4448,7 @@
    "exp": 74,
    "cr": 0.3,
    "evo": {
-    "lv": 34,
+    "lv": 36,
     "to": "yamihabu"
    },
    "from": "dokushima",
@@ -4029,8 +4456,22 @@
    "final": false,
    "single": false,
    "line": "ヘビ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "18": "murasakinokiri",
+    "22": "dokunotoge",
+    "26": "suidoku",
+    "30": "kirisaku",
+    "34": "houshiwomaku",
+    "37": "mudokunokiba",
+    "41": "dokunonuma",
+    "45": "kurayamigiri",
+    "49": "gekkanotsume",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N18-frill-viper",
@@ -4060,8 +4501,22 @@
    "final": true,
    "single": false,
    "line": "ヘビ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "18": "murasakinokiri",
+    "22": "dokunotoge",
+    "26": "suidoku",
+    "30": "kirisaku",
+    "34": "houshiwomaku",
+    "37": "mudokunokiba",
+    "41": "dokunonuma",
+    "45": "kurayamigiri",
+    "49": "gekkanotsume",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N19-dusk-cobra",
@@ -4086,7 +4541,7 @@
    "exp": 60,
    "cr": 0.45,
    "evo": {
-    "lv": 22,
+    "lv": 24,
     "to": "parasodake"
    },
    "from": null,
@@ -4094,8 +4549,20 @@
    "final": false,
    "single": false,
    "line": "キノコ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "21": "murasakinokiri",
+    "25": "dokunotoge",
+    "30": "suidoku",
+    "34": "tsuruuchi",
+    "39": "houshiwomaku",
+    "43": "mudokunokiba",
+    "48": "dokunonuma",
+    "52": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N23-spored-button",
@@ -4125,8 +4592,20 @@
    "final": true,
    "single": false,
    "line": "キノコ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "21": "murasakinokiri",
+    "25": "dokunotoge",
+    "30": "suidoku",
+    "34": "tsuruuchi",
+    "39": "houshiwomaku",
+    "43": "mudokunokiba",
+    "48": "dokunonuma",
+    "52": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N24-spore-parasol",
@@ -4151,7 +4630,7 @@
    "exp": 60,
    "cr": 0.45,
    "evo": {
-    "lv": 20,
+    "lv": 22,
     "to": "dokubukuro"
    },
    "from": null,
@@ -4159,8 +4638,20 @@
    "final": false,
    "single": false,
    "line": "毒ガエル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "22": "murasakinokiri",
+    "27": "dokunotoge",
+    "31": "suidoku",
+    "35": "aquatackle",
+    "40": "houshiwomaku",
+    "44": "mudokunokiba",
+    "48": "dokunonuma",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N20-dart-frog",
@@ -4185,7 +4676,7 @@
    "exp": 75,
    "cr": 0.3,
    "evo": {
-    "lv": 36,
+    "lv": 38,
     "to": "kerodokuou"
    },
    "from": "dokukero",
@@ -4193,8 +4684,20 @@
    "final": false,
    "single": false,
    "line": "毒ガエル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "22": "murasakinokiri",
+    "27": "dokunotoge",
+    "31": "suidoku",
+    "35": "aquatackle",
+    "40": "houshiwomaku",
+    "44": "mudokunokiba",
+    "48": "dokunonuma",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N21-venom-frog",
@@ -4224,8 +4727,20 @@
    "final": true,
    "single": false,
    "line": "毒ガエル",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "22": "murasakinokiri",
+    "27": "dokunotoge",
+    "31": "suidoku",
+    "35": "aquatackle",
+    "40": "houshiwomaku",
+    "44": "mudokunokiba",
+    "48": "dokunonuma",
+    "53": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N22-toxin-king",
@@ -4255,8 +4770,21 @@
    "final": true,
    "single": true,
    "line": "クラゲ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "dokunoshizuku"
+   ],
+   "learn": {
+    "35": "murasakinokiri",
+    "38": "dokunotoge",
+    "40": "suidoku",
+    "43": "houshiwomaku",
+    "46": "mudokunokiba",
+    "49": "dokunonuma",
+    "52": "oonami",
+    "54": "honryu",
+    "57": "dokunotaihou"
+   },
    "desc": "",
    "habitat": {},
    "model": "N25-violet-drifter",
@@ -5264,8 +5792,19 @@
    "final": true,
    "single": true,
    "line": "古い人形のおばけ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "hiyaritouch"
+   ],
+   "learn": {
+    "38": "urameshiya",
+    "41": "yamishio",
+    "44": "kagetsunagi",
+    "48": "psybeam",
+    "52": "ayakashinote",
+    "55": "yaminohado",
+    "58": "tamayura"
+   },
    "desc": "",
    "habitat": {},
    "model": "N51-kimono-doll",
@@ -5764,7 +6303,7 @@
    "exp": 59,
    "cr": 0.45,
    "evo": {
-    "lv": 20,
+    "lv": 22,
     "to": "erikurou"
    },
    "from": null,
@@ -5772,8 +6311,22 @@
    "final": false,
    "single": false,
    "line": "カラス",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "22": "odosu",
+    "25": "suritoru",
+    "29": "kurayamigiri",
+    "32": "kirisaku",
+    "36": "takuramu",
+    "39": "yaminouzu",
+    "43": "gekkanotsume",
+    "46": "kazenoyaiba",
+    "50": "toppu",
+    "53": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N36-pebble-crow",
@@ -5798,7 +6351,7 @@
    "exp": 74,
    "cr": 0.3,
    "evo": {
-    "lv": 38,
+    "lv": 40,
     "to": "kokuyouou"
    },
    "from": "koishikuro",
@@ -5806,8 +6359,22 @@
    "final": false,
    "single": false,
    "line": "カラス",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "22": "odosu",
+    "25": "suritoru",
+    "29": "kurayamigiri",
+    "32": "kirisaku",
+    "36": "takuramu",
+    "39": "yaminouzu",
+    "43": "gekkanotsume",
+    "46": "kazenoyaiba",
+    "50": "toppu",
+    "53": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N37-ruff-crow",
@@ -5837,8 +6404,22 @@
    "final": true,
    "single": false,
    "line": "カラス",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "22": "odosu",
+    "25": "suritoru",
+    "29": "kurayamigiri",
+    "32": "kirisaku",
+    "36": "takuramu",
+    "39": "yaminouzu",
+    "43": "gekkanotsume",
+    "46": "kazenoyaiba",
+    "50": "toppu",
+    "53": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N38-dusk-raven",
@@ -5863,7 +6444,7 @@
    "exp": 62,
    "cr": 0.45,
    "evo": {
-    "lv": 26,
+    "lv": 28,
     "to": "tsujikama"
    },
    "from": null,
@@ -5871,8 +6452,20 @@
    "final": false,
    "single": false,
    "line": "盗みイタチ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "28": "odosu",
+    "31": "suritoru",
+    "35": "kurayamigiri",
+    "39": "kirisaku",
+    "42": "takuramu",
+    "46": "yaminouzu",
+    "50": "gekkanotsume",
+    "53": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N41-bundle-weasel",
@@ -5902,8 +6495,20 @@
    "final": true,
    "single": false,
    "line": "盗みイタチ",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "28": "odosu",
+    "31": "suritoru",
+    "35": "kurayamigiri",
+    "39": "kirisaku",
+    "42": "takuramu",
+    "46": "yaminouzu",
+    "50": "gekkanotsume",
+    "53": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N42-sickle-weasel",
@@ -5928,7 +6533,7 @@
    "exp": 64,
    "cr": 0.45,
    "evo": {
-    "lv": 28,
+    "lv": 30,
     "to": "yoroiken"
    },
    "from": null,
@@ -5936,8 +6541,20 @@
    "final": false,
    "single": false,
    "line": "黒服の番犬",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "29": "odosu",
+    "33": "suritoru",
+    "36": "kurayamigiri",
+    "40": "honoonokiba",
+    "43": "takuramu",
+    "47": "yaminouzu",
+    "50": "gekkanotsume",
+    "54": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N39-collar-pup",
@@ -5967,8 +6584,20 @@
    "final": true,
    "single": false,
    "line": "黒服の番犬",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "29": "odosu",
+    "33": "suritoru",
+    "36": "kurayamigiri",
+    "40": "honoonokiba",
+    "43": "takuramu",
+    "47": "yaminouzu",
+    "50": "gekkanotsume",
+    "54": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N40-armored-hound",
@@ -5998,8 +6627,20 @@
    "final": true,
    "single": true,
    "line": "キヨシの相棒",
-   "moves": [],
-   "learn": {},
+   "moves": [
+    "butsukaru",
+    "yamiuchi"
+   ],
+   "learn": {
+    "50": "odosu",
+    "53": "suritoru",
+    "56": "kurayamigiri",
+    "59": "kirisaku",
+    "63": "takuramu",
+    "66": "yaminouzu",
+    "69": "gekkanotsume",
+    "72": "shikkokunoarashi"
+   },
    "desc": "",
    "habitat": {},
    "model": "N43-kiyoshi-panther",
