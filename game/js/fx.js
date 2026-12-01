@@ -112,6 +112,10 @@ await emit(0.55,50,k=>{const ang=rnd(0,6.28),r=1.2*(1-k)+0.15;sp({tex:'glow',col
 c.camD();const L=dir.length();await emit(0.6,140,()=>{const q=a.clone().addScaledVector(n,0.45).add(V(0,0.25,0));const v=n.clone().multiplyScalar(L/0.35).add(V(rnd(-0.6,0.6),rnd(-0.4,0.4),rnd(-0.6,0.6)));sp({tex:Math.random()<0.3?'star':'glow',color:[0x7a5aff,0x40c8ff,0xffffff][Math.floor(rnd(0,3))],pos:q,vel:v,life:0.35,s0:0.35,s1:0.9,op:0.85});});
 await impact(dM,d,0x7a5aff,1.4,n);scrFlash(0.5,90);for(let i=0;i<3;i++){groundRing(dM.position,i===1?0x40c8ff:0x7a5aff,2+i*0.9,0.7);await wait(70);}
 await emit(0.6,30,()=>sp({tex:'glow',color:0x9a7aff,pos:d.clone().add(V(rnd(-0.6,0.6),rnd(-0.3,0.6),rnd(-0.6,0.6))),vel:V(0,rnd(0.5,1.5),0),life:0.6,s0:0.2,s1:0.03}));await camBack(0.4);};
+// 技ごとの専用エフェクト名（fx）に対応する関数がまだ無いときは、タイプ別の演出で代用する
+const FX_BASE=new Set(['bite','buff','cloud','dragon','dslash','dwave','fire','frost','ghost','glare','horn','ice','kick','leaf','pin','poison','powder','psy','punch','rock','silk','spark','swarm','tackle','throw','water','wind']);
+const FX_TYPE={normal:'tackle',fire:'fire',water:'water',grass:'leaf',elec:'spark',ice:'ice',fighting:'punch',poison:'poison',flying:'wind',psychic:'psy',bug:'swarm',rock:'rock',ghost:'ghost',dragon:'dragon',dark:'bite'};
+function fxOf(mv){if(NFX[mv.fx]||FX_BASE.has(mv.fx))return mv.fx;return mv.p>0?(FX_TYPE[mv.t]||'tackle'):(mv.self?'buff':'glare');}
 async function fxPlay(fx,aM,dM,col){const a=aM.position.clone().add(V(0,0.55,0)),d=dM.position.clone().add(V(0,0.55,0)),dir=d.clone().sub(a),n=dir.clone().normalize(),side=V(-n.z,0,n.x);
 const behind=a.clone().addScaledVector(n,-2.5).addScaledVector(side,1.2).add(V(0,1.0,0)),near=d.clone().addScaledVector(side,-1.7).addScaledVector(n,-2.3).add(V(0,0.5,0));
 const camA=()=>camGo(behind,d,0.35),camD=()=>camGo(near,d,0.22);
