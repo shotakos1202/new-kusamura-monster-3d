@@ -15,8 +15,8 @@ function areaName(){const n=G.mapName;if(n==='home'||n==='elder')return 'とよ�
 const TOWNS={'とよっちょむら':1,'ハナサキタウン':1,'セセラギシティ':1,'ミライポート':1,'ユノハマシティ':1,'タカネシティ':1,'オオアミシティ':1,'ぼうそうむら':1,'カモガワシティ':1};
 function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h+'時間'+String(m).padStart(2,'0')+'分';}
 // セーブデータ
-function packMon(m){return {id:m.id,lv:m.lv,exp:Math.floor(m.exp),hp:Math.ceil(m.hp),moves:m.moves.slice(),st:m.st||null};}
-function unpackMon(o){if(!MON[o.id])return null;const m=newMon(o.id,o.lv);m.exp=o.exp||m.exp;if(Array.isArray(o.moves)&&o.moves.length)m.moves=o.moves.filter(k=>MV[k]).slice(0,4);m.hp=Math.max(0,Math.min(stat(m).hp,o.hp==null?stat(m).hp:o.hp));m.st=o.st||null;return m;}
+function packMon(m){return {id:m.id,lv:m.lv,exp:Math.floor(m.exp),hp:Math.ceil(m.hp),moves:m.moves.slice(),st:m.st||null,nick:m.nick||null,ot:m.ot||null,fr:m.fr==null?40:m.fr};}
+function unpackMon(o){if(!MON[o.id])return null;const m=newMon(o.id,o.lv);m.exp=o.exp||m.exp;if(Array.isArray(o.moves)&&o.moves.length)m.moves=o.moves.filter(k=>MV[k]).slice(0,4);m.hp=Math.max(0,Math.min(stat(m).hp,o.hp==null?stat(m).hp:o.hp));m.st=o.st||null;if(o.nick)m.nick=o.nick;if(o.ot)m.ot=o.ot;if(o.fr!=null)m.fr=o.fr;return m;}
 function snapshot(){const p=player.grp.position;return {v:1,team:G.team.map(packMon),box:G.box.map(packMon),bag:Object.assign({},G.bag),bagOrder:(G.bagOrder||[]).slice(),money:G.money,flags:G.flags,dex:G.dex,visited:G.visited,playTime:G.playTime,lastHeal:G.lastHeal,
   pos:{map:G.mapName,x:+p.x.toFixed(2),z:+p.z.toFixed(2),r:+player.grp.rotation.y.toFixed(3)},area:areaName(),savedAt:Date.now()};}
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}

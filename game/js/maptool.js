@@ -1,15 +1,15 @@
 // maptool: マップ管理ツール（maptool.html 専用）
 // ゲーム本体のマップ（BUILD）をそのまま組み立てて、3D・真上の図・一覧・ワールドマップで確認する。ゲームのコードを直せばツールにもそのまま反映される。
-const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム'};
+const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム',hsLaugh:'ハナサキ 笑い声の家（交換）',hsFlower:'ハナサキ 花屋の家',hsDex:'ハナサキ ずかんの家',hsNap:'ハナサキ 寝顔の家',hsWood:'ハナサキ 森のそばの家',tatsuya:'タツヤの家'};
 // マップに入っているエリア（ずかん・出現表の名前）。書いていないマップは mp.area を使う
-const MT_AREAS={village:['とよっちょむら','1ばんどうろ'],home:['とよっちょむら'],elder:['とよっちょむら'],route:['1ばんどうろ']};
+const MT_AREAS={village:['とよっちょむら','1ばんどうろ'],home:['とよっちょむら'],elder:['とよっちょむら'],tatsuya:['とよっちょむら'],route:['1ばんどうろ']};
 const MT_KIND={t:['町','#d9822b'],r:['道路','#6a9a3a'],c:['森・洞窟・山','#7a5a9a'],s:['寄り道','#3a8aa8'],w:['海','#2a6ad0']};
 const MT={key:null,mp:null,view:'3d',tx:0,tz:0,yaw:0,pitch:0.95,dist:30,ov3:false,fog:false,anim:true,sel:null,info:{},ovG:null,cardMin:false,
   L:{path:1,grass:1,water:1,block:1,npc:1,door:1,label:1,grid:1},s2:{cx:0,cz:0,sc:8},w:{sel:null},open:{}};
 const mtName=k=>MT_NAMES[k]||k;
 const mtEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f1=v=>(Math.round(v*10)/10).toFixed(1);
-function mtKeys(){const ks=Object.keys(BUILD),pre=['village','home','elder'];return pre.filter(k=>BUILD[k]).concat(ks.filter(k=>!pre.includes(k)&&k!=='route'),BUILD.route?['route']:[]);}
+function mtKeys(){const ks=Object.keys(BUILD),pre=['village','home','elder','tatsuya'];return pre.filter(k=>BUILD[k]).concat(ks.filter(k=>!pre.includes(k)&&k!=='route'),BUILD.route?['route']:[]);}
 function mtTagT(t){if(!t||!TYPES[t])return'';return'<span class="mtTag" style="background:'+TYPES[t][1]+'">'+mtEsc(TYPES[t][0])+'</span>';}
 
 /* ---------- 画面の部品 ---------- */
@@ -37,7 +37,7 @@ function mtLoad(key){if(!BUILD[key])key='village';if(G.map){fieldScene.remove(G.
 function mtInfo(key,mp){const areas=mp.areas||[mp.bounds];const x0=Math.min(...areas.map(a=>a[0])),x1=Math.max(...areas.map(a=>a[1])),z0=Math.min(...areas.map(a=>a[2])),z1=Math.max(...areas.map(a=>a[3]));
   const npcs=mp.npcs.map(n=>{const T=n.trainer;return{x:n.grp.position.x,z:n.grp.position.z,ry:n.trRy!=null?n.trRy:n.grp.rotation.y,
     tr:T?{id:T.id,who:T.cls+'の '+T.name,team:T.team,sight:T.sight,prize:Math.max(...T.team.map(x=>x[1]))*T.rate}:null,lines:Array.isArray(n.lines)?n.lines:null};});
-  const doors=mp.triggers.map(t=>{const s=String(t.go||'');const m=s.match(/goMap\(\s*['"]([^'"]+)['"]\s*(?:,\s*['"]([^'"]*)['"])?/);return{r:t.r,to:m?m[1]:null,sp:m?(m[2]||''):'',label:m?'→ '+mtName(m[1]):'イベント'};});
+  const doors=mp.triggers.map(t=>{const s=String(t.go||'');const m=s.match(/goMap\(\s*['"]([^'"]+)['"]\s*(?:,\s*['"]([^'"]*)['"])?/);const to=t.to||(m?m[1]:null);return{r:t.r,to,sp:t.sp||(m?(m[2]||''):''),label:to?'→ '+mtName(to):'イベント'};});
   const inter=mp.inter.map(o=>{const s=String(o.act||'');const k=/flags\.items/.test(s)?'落ちているアイテム':/openShop/.test(s)?'ショップ':/openBox/.test(s)?'ボックス（パソコン）':/鍵/.test(s)?'鍵のかかった家':/say\(/.test(s)?'看板・調べる所':'調べる所';return{x:o.x,z:o.z,k};});
   const tallA=mp.tall.length?(mp.area||'1ばんどうろ'):null,deepA=mp.deep.length?(mp.deepArea||'まよいの もり'):null;
   return{key,name:mtName(key),areas:MT_AREAS[key]||(mp.area?[mp.area]:[]),interior:!!mp.interior,box:[x0,x1,z0,z1],w:x1-x0,d:z1-z0,npcs,doors,inter,spawns:Object.assign({},mp.spawns||{}),

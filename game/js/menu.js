@@ -71,7 +71,7 @@ function confirmBox(html,yes,no){return new Promise(res=>{$('mnuConfB').innerHTM
 $('cfY').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(true);};$('cfN').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(false);};});}
 // ---------- 画面の組み立て ----------
 function render(){viewStop();const T={home:'メニュー',party:'手持ち',mon:'ステータス',dex:'ずかん',dexd:'ずかん',bag:'バッグ',map:'マップ',report:'レポート',settings:'せってい',box:'ボックス',shop:'ショップ'};
-$('mnuT').textContent=MENU.page==='mon'&&MENU.detail?MON[MENU.detail.id].n:T[MENU.page]||'';if(MENU.page==='shop')$('mnuT').textContent=SHOPS[MENU.shop]?SHOPS[MENU.shop].n:'ショップ';$('mnuBk').style.visibility=(MENU.page==='home'||MENU.direct&&!MENU.stack.length)?'hidden':'visible';
+$('mnuT').textContent=MENU.page==='mon'&&MENU.detail?mName(MENU.detail):T[MENU.page]||'';if(MENU.page==='shop')$('mnuT').textContent=SHOPS[MENU.shop]?SHOPS[MENU.shop].n:'ショップ';$('mnuBk').style.visibility=(MENU.page==='home'||MENU.direct&&!MENU.stack.length)?'hidden':'visible';
 const el=$('mnuB');el.scrollTop=0;({home:pHome,party:pParty,mon:pMon,dex:pDex,dexd:pDexD,bag:pBag,map:pMap,report:pReport,settings:pSettings,box:pBox,shop:pShop})[MENU.page](el);navInit();}
 function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.team.length+'体'+(G.box.length?'　ボックス '+G.box.length+'体':'')],['dex','📖','ずかん','見つけた '+d.s+'　捕まえた '+d.c],['bag','🎒','バッグ',(G.money).toLocaleString()+'円'],['map','🗺️','マップ',areaName()||'—'],['report','📝','レポート',G.savedAt?'前回 '+new Date(G.savedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'まだ書いていない'],['settings','⚙️','せってい','バトル速度 ×'+SET.bspd]];
 el.innerHTML='<div class="tiles">'+it.map(x=>'<button class="tile" data-nav data-go="'+x[0]+'"><span class="ic">'+x[1]+'</span><span class="t">'+x[2]+'</span><span class="s">'+esc(x[3])+'</span></button>').join('')+'</div><div class="row msub" style="justify-content:space-between;margin-top:14px"><span>プレイ時間 '+fmtTime(G.playTime)+'</span><span>'+esc(areaName())+'</span></div>';
@@ -99,7 +99,7 @@ function pMon(el){monDetail(el,MENU.detail);}
 function monDetail(el,m){if(!m){el.innerHTML='';return;}const M0=MON[m.id],s=stat(m),lo=m.lv**3,hi=(m.lv+1)**3,er=m.lv>=100?1:Math.max(0,Math.min(1,(m.exp-lo)/(hi-lo)));
 const sb=(k,v,c)=>'<span>'+k+'</span><b>'+v+'</b><span class="mbar" style="margin:0"><i style="width:'+Math.min(100,v/(m.lv*2.2+30)*100)+'%;background:'+c+'"></i></span>';
 const ev=M0.evo&&MON[M0.evo.to]?'Lv'+M0.evo.lv+'で '+MON[M0.evo.to].n+' に進化':'これ以上進化しない';
-el.innerHTML='<canvas class="view" id="mView"></canvas><div class="row"><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span><span>Lv'+m.lv+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
+el.innerHTML='<canvas class="view" id="mView"></canvas><div class="row"><span style="font-size:18px;font-weight:bold">'+esc(mName(m))+'</span>'+(m.nick?'<span class="msub">'+esc(M0.n)+(m.ot?'・交換':'')+'</span>':'')+'<span>Lv'+m.lv+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
 '<div class="stat">'+sb('HP',s.hp,'#4cd964')+sb('こうげき',s.atk,'#ff7b54')+sb('ぼうぎょ',s.def,'#ffd447')+sb('すばやさ',s.spd,'#5ac8fa')+'</div>'+
 '<div class="msub" style="margin-top:8px">けいけんち　次のレベルまで '+(m.lv>=100?0:Math.max(0,Math.ceil(hi-m.exp)))+'</div><div class="mbar"><i style="width:'+(er*100)+'%;background:#5ac8fa"></i></div>'+
 '<div class="msub" style="margin:6px 0 10px">'+esc(ev)+'</div><div style="font-weight:bold;margin-bottom:6px">わざ</div>'+
@@ -149,11 +149,11 @@ el.innerHTML='<div class="row" style="justify-content:space-between"><b>手持�
 '<div class="row" style="justify-content:space-between;margin-top:14px"><b>ボックス '+G.box.length+'体</b>'+(pages>1?'<span class="row" style="margin:0"><button class="btn g" id="bxPv" data-nav>◀</button><span>'+(pg+1)+' / '+pages+'</span><button class="btn g" id="bxNx" data-nav>▶</button></span>':'')+'</div>'+
 (list.length?'<div class="grid">'+list.map((m,j)=>miniCard(m,'b',pg*BOX_PER+j)).join('')+'</div>':'<div class="note">ボックスは からっぽ。手持ちが6体のときに捕まえたモンスターが、ここに送られる。</div>')+act;
 el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,i=+b.dataset.i;sfx('sel');
-if(MENU.swapMode&&P&&P.where==='b'&&w==='t'){const bm=G.box[P.i];G.box[P.i]=G.team[i];G.team[i]=bm;MENU.swapMode=false;MENU.pick=null;toast(MON[bm.id].n+'を 手持ちに入れた',1400);updHud();render();return;}
+if(MENU.swapMode&&P&&P.where==='b'&&w==='t'){const bm=G.box[P.i];G.box[P.i]=G.team[i];G.team[i]=bm;MENU.swapMode=false;MENU.pick=null;toast(mName(bm)+'を 手持ちに入れた',1400);updHud();render();return;}
 MENU.swapMode=false;MENU.pick=(P&&P.where===w&&P.i===i)?null:{where:w,i};render();});
 if($('bxPv'))$('bxPv').onclick=()=>{MENU.boxPage=(pg-1+pages)%pages;MENU.pick=null;render();};if($('bxNx'))$('bxNx').onclick=()=>{MENU.boxPage=(pg+1)%pages;MENU.pick=null;render();};
-if($('bxDep'))$('bxDep').onclick=()=>{const m=G.team.splice(P.i,1)[0];m.hp=stat(m).hp;m.st=null;G.box.push(m);MENU.pick=null;sfx('sel');toast(MON[m.id].n+'を あずけた（元気になった）',1500);updHud();render();};
-if($('bxTake'))$('bxTake').onclick=()=>{const m=G.box.splice(P.i,1)[0];G.team.push(m);MENU.pick=null;sfx('sel');toast(MON[m.id].n+'を つれていく',1400);updHud();render();};
+if($('bxDep'))$('bxDep').onclick=()=>{const m=G.team.splice(P.i,1)[0];m.hp=stat(m).hp;m.st=null;G.box.push(m);MENU.pick=null;sfx('sel');toast(mName(m)+'を あずけた（元気になった）',1500);updHud();render();};
+if($('bxTake'))$('bxTake').onclick=()=>{const m=G.box.splice(P.i,1)[0];G.team.push(m);MENU.pick=null;sfx('sel');toast(mName(m)+'を つれていく',1400);updHud();render();};
 if($('bxSwap'))$('bxSwap').onclick=()=>{MENU.swapMode=true;render();};
 if($('bxInfo'))$('bxInfo').onclick=()=>{MENU.detail=P.where==='t'?G.team[P.i]:G.box[P.i];menuGo('mon');};
 if($('bxCan'))$('bxCan').onclick=()=>{MENU.pick=null;MENU.swapMode=false;render();};}
@@ -184,7 +184,7 @@ WMAP.forEach((w,i)=>{if(!near(i))return;const v=vis(i),cur=w[0]===here;svg+='<g 
 '<text x="'+(w[1]+4*k)+'" y="'+(w[2]+1.2*k)+'" font-size="'+3.4*k+'" fill="#fff" text-anchor="start" style="paint-order:stroke" stroke="rgba(0,0,0,.6)" stroke-width="'+0.8*k+'">'+(v?esc(w[0]):'？？？')+'</text></g>';});
 svg+='</svg>';el.innerHTML='<div class="row"><span>いまいる場所：<b>'+esc(here)+'</b></span></div>'+svg+'<div class="row msub"><span style="color:#ffd447">■</span>町　<span style="color:#9fd6ff">●</span>道路　<span style="color:#8fe08a">●</span>森・どうくつ・山　<span style="color:#d6a6ff">●</span>寄り道</div><div class="note" id="mapInfo">場所をタップすると説明が出る。</div>';
 el.querySelectorAll('[data-w]').forEach(g=>g.addEventListener('click',()=>{const w=WMAP[+g.dataset.w];$('mapInfo').innerHTML=vis(+g.dataset.w)?'<b>'+esc(w[0])+'</b><br>'+esc(mapNote(w[0])):'まだ行ったことのない場所。';sfx('sel');}));}
-function mapNote(a){const tb=wildTable(a);const names=tb.filter(e=>G.dex.seen[e.id]).map(e=>MON[e.id].n);return (TOWNS[a]?'町。':'')+(tb.length?'野生のモンスター：'+(names.length?names.join('・'):'？？？')+(names.length<tb.length?' ほか':'')+'（Lv'+Math.min(...tb.map(e=>e.lo))+'〜'+Math.max(...tb.map(e=>e.hi))+'）':'');}
+function mapNote(a){const tb=wildTable(a);const names=tb.filter(e=>G.dex.seen[e.id]).map(e=>mName(e));return (TOWNS[a]?'町。':'')+(tb.length?'野生のモンスター：'+(names.length?names.join('・'):'？？？')+(names.length<tb.length?' ほか':'')+'（Lv'+Math.min(...tb.map(e=>e.lo))+'〜'+Math.max(...tb.map(e=>e.hi))+'）':'');}
 // レポート
 function pReport(el){const d=dexCount(),s=readSave();
 el.innerHTML='<div class="note"><div class="row" style="justify-content:space-between;margin:0"><span>場所</span><b>'+esc(areaName())+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>プレイ時間</span><b>'+fmtTime(G.playTime)+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>ずかん</span><b>見つけた '+d.s+'／捕まえた '+d.c+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div></div>'+

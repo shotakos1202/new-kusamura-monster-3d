@@ -1,6 +1,6 @@
 // field
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
-const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym};
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya};
 
 /* ---------- field ---------- */
 const sun=new THREE.DirectionalLight(0xfff4e0,1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-0.0006;fieldScene.add(sun,sun.target);
