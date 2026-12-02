@@ -26,7 +26,7 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu .card{display:flex;align-items:center;gap:10px;width:100%;font:inherit;color:#fff;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:62px}
 #mnu .card.cur{border-color:#ffd447;background:rgba(255,212,71,.12)}
 #mnu .card.pick{border-color:#7fd3ff;background:rgba(127,211,255,.18)}#mnu .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@keyframes mheal{0%{box-shadow:0 0 0 0 rgba(125,255,154,.9);background:rgba(125,255,154,.35)}60%{box-shadow:0 0 18px 6px rgba(125,255,154,.5)}100%{box-shadow:0 0 0 0 rgba(125,255,154,0)}}#mnu .mheal{animation:mheal .9s ease-out}#mnu .card.drag{position:relative;z-index:5;border-color:#ffd447;background:rgba(40,50,80,.97);box-shadow:0 8px 20px rgba(0,0,0,.5);transition:none}#mnu .card.shift{transition:transform .15s}
-#mnu .dot{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+#mnu .dot{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}#mnu .dot.ico{width:54px;height:54px;border-radius:14px;position:relative;overflow:hidden}#mnu .dot.ico img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}#mnu .dot.ico small{position:absolute;right:3px;bottom:1px;font-size:9px;opacity:.85;text-shadow:0 1px 2px #000}#mnu .dot.sil img{filter:brightness(0) opacity(.55)}#mnu .dnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#mnu .dnav .btn{min-height:36px;padding:6px 14px}
 #mnu .cm{flex:1;min-width:0}#mnu .cm .n{font-weight:bold;font-size:16px;display:flex;justify-content:space-between;gap:6px}
 #mnu .mbar{height:7px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden;margin-top:5px}#mnu .mbar i{display:block;height:100%}
 #mnu .tp{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-right:4px;color:#fff}
@@ -65,7 +65,14 @@ function menuBack(){if($('mnuConf').style.display==='flex'){$('mnuConf').style.d
 function wide(){return innerWidth>=760&&innerWidth/innerHeight>0.9;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function tpH(t){return t&&TYPES[t]?'<span class="tp" style="background:'+TYPES[t][1]+'">'+TYPES[t][0]+'</span>':'';}
-function dotH(id,unk){const c=unk?'#445':(TYPES[MON[id].t]||[0,'#888'])[1];return '<span class="dot" style="background:'+c+'">'+(unk?'？':String(MON[id].dex).padStart(3,'0'))+'</span>';}
+// アイコン（モデルから描いた画像）。見ただけのモンスターは影、見ていないものは「？」
+function dotH(id,unk,sil){const c=unk?'#445':(TYPES[MON[id].t]||[0,'#888'])[1];if(unk)return '<span class="dot" style="background:'+c+'">？</span>';
+  return '<span class="dot ico'+(sil?' sil':'')+'" style="background:radial-gradient(circle at 50% 35%,'+c+'cc,'+c+'66)"><img src="icons/mon/'+id+'.png" alt="" loading="lazy" onerror="this.remove()"><small>'+String(MON[id].dex).padStart(3,'0')+'</small></span>';}
+// 詳細を開いたまま、前後のモンスターへ（手持ち・ボックス・図鑑）
+function detailList(){if(MENU.page==='dexd')return DEX.filter(id=>G.dex.seen[id]);const d=MENU.detail;if(G.team.includes(d))return G.team;if(G.box&&G.box.includes(d))return G.box;return [d];}
+function detailNav(dir){const L=detailList();if(L.length<2)return;sfx('sel');if(MENU.page==='dexd'){const i=L.indexOf(MENU.detail.id);MENU.detail={id:L[(i+dir+L.length)%L.length]};}else{const i=L.indexOf(MENU.detail);MENU.detail=L[(i+dir+L.length)%L.length];}render();}
+function dnavH(){const L=detailList();if(L.length<2)return '';const i=MENU.page==='dexd'?L.indexOf(MENU.detail.id):L.indexOf(MENU.detail);return '<div class="dnav"><button class="btn g" data-dn="-1" data-nav>◀ 前</button><span class="msub">'+(i+1)+' / '+L.length+'</span><button class="btn g" data-dn="1" data-nav>次 ▶</button></div>';}
+function dnavBind(el){el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>detailNav(+b.dataset.dn));}
 function hpCol(r){return r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30';}
 function confirmBox(html,yes,no){return new Promise(res=>{$('mnuConfB').innerHTML=html+'<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" id="cfN">'+(no||'やめる')+'</button><button class="btn" id="cfY">'+(yes||'はい')+'</button></div>';$('mnuConf').style.display='flex';
 $('cfY').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(true);};$('cfN').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(false);};});}
@@ -99,7 +106,7 @@ function pMon(el){monDetail(el,MENU.detail);}
 function monDetail(el,m){if(!m){el.innerHTML='';return;}const M0=MON[m.id],s=stat(m),lo=m.lv**3,hi=(m.lv+1)**3,er=m.lv>=100?1:Math.max(0,Math.min(1,(m.exp-lo)/(hi-lo)));
 const sb=(k,v,c)=>'<span>'+k+'</span><b>'+v+'</b><span class="mbar" style="margin:0"><i style="width:'+Math.min(100,v/(m.lv*2.2+30)*100)+'%;background:'+c+'"></i></span>';
 const ev=M0.evo&&MON[M0.evo.to]?'Lv'+M0.evo.lv+'で '+MON[M0.evo.to].n+' に進化':'これ以上進化しない';
-el.innerHTML='<canvas class="view" id="mView"></canvas><div class="row"><span style="font-size:18px;font-weight:bold">'+esc(mName(m))+'</span>'+(m.nick?'<span class="msub">'+esc(M0.n)+(m.ot?'・交換':'')+'</span>':'')+'<span>Lv'+m.lv+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
+el.innerHTML=dnavH()+'<canvas class="view" id="mView"></canvas><div class="row"><span style="font-size:18px;font-weight:bold">'+esc(mName(m))+'</span>'+(m.nick?'<span class="msub">'+esc(M0.n)+(m.ot?'・交換':'')+'</span>':'')+'<span>Lv'+m.lv+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
 '<div class="stat">'+sb('HP',s.hp,'#4cd964')+sb('こうげき',s.atk,'#ff7b54')+sb('ぼうぎょ',s.def,'#ffd447')+sb('すばやさ',s.spd,'#5ac8fa')+'</div>'+
 '<div class="msub" style="margin-top:8px">けいけんち　次のレベルまで '+(m.lv>=100?0:Math.max(0,Math.ceil(hi-m.exp)))+'</div><div class="mbar"><i style="width:'+(er*100)+'%;background:#5ac8fa"></i></div>'+
 '<div class="msub" style="margin:6px 0 10px">'+esc(ev)+'</div><div style="font-weight:bold;margin-bottom:6px">わざ</div>'+
@@ -109,24 +116,24 @@ m.moves.map(k=>{const v=MV[k];return v?'<button class="mv" data-nav data-mv="'+k
 el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const d=b.querySelector('.mvd');d.style.display=d.style.display==='none'?'block':'none';});
 $('mPot').onclick=()=>{sfx('sel');const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].tab==='heal');const box=document.createElement('div');box.innerHTML=ks.length?ks.map(k=>{const why=canUseOn(k,m);return '<button class="card" data-nav data-k="'+k+'"'+(why?' disabled':'')+'><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>×'+G.bag[k]+'</span></span><span class="msub">'+esc(why||ITEMS[k].d)+'</span></span></button>';}).join(''):'<div class="note">使える道具をもっていない。</div>';
 $('mPot').parentNode.after(box);$('mPot').disabled=true;box.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{const r=applyItem(c.dataset.k,m);if(r){sfx('heal');toast(r,1600);updHud();render();menuHealFx(G.team.indexOf(m));setTimeout(()=>{const t=document.querySelector('#mnu .mtop, #mnu .card');if(t){t.classList.remove('mheal');void t.offsetWidth;t.classList.add('mheal');}},40);}});navInit();box.scrollIntoView({behavior:'smooth',block:'nearest'});};if($('mTop'))$('mTop').onclick=()=>{sfx('sel');G.team.splice(G.team.indexOf(m),1);G.team.unshift(m);toast(M0.n+'を先頭にしました',1200);render();};
-viewStart($('mView'),m.id,false);}
+dnavBind(el);viewStart($('mView'),m.id,false);}
 // 図鑑
 function pDex(el){const d=dexCount();const ids=DEX.filter(id=>{const m=MON[id];if(MENU.dexFilter==='caught'&&!G.dex.caught[id])return false;if(MENU.dexFilter==='seen'&&!G.dex.seen[id])return false;if(MENU.dexType&&m.t!==MENU.dexType&&m.t2!==MENU.dexType)return false;
 if(MENU.dexQ){const q=MENU.dexQ;if(!(G.dex.seen[id]&&m.n.includes(q))&&String(m.dex)!==q.replace(/^0+/,''))return false;}return true;});
 const head='<div class="row" style="justify-content:space-between"><span>見つけた <b>'+d.s+'</b>　捕まえた <b>'+d.c+'</b>　／ '+d.all+'</span></div><div class="seg" style="margin-bottom:8px">'+[['all','ぜんぶ'],['seen','見つけた'],['caught','捕まえた']].map(x=>'<button data-f="'+x[0]+'" class="'+(MENU.dexFilter===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="row"><input id="dxQ" placeholder="名前・番号" value="'+esc(MENU.dexQ)+'" style="flex:1;min-width:8em"><select id="dxT"><option value="">全タイプ</option>'+TYPE_ORDER.map(t=>'<option value="'+t+'"'+(t===MENU.dexType?' selected':'')+'>'+TYPES[t][0]+'</option>').join('')+'</select></div>';
-el.innerHTML=head+'<div class="grid">'+ids.map(id=>{const s=G.dex.seen[id],c=G.dex.caught[id];return '<button class="dx'+(c?' c':'')+(s?'':' u')+'" data-nav data-id="'+id+'">'+dotH(id,!s)+'<span>'+(s?esc(MON[id].n):'？？？')+'</span>'+(c?'<span class="msub">●</span>':'')+'</button>';}).join('')+'</div>'+(ids.length?'':'<div class="note">あてはまるモンスターがいません。</div>');
+el.innerHTML=head+'<div class="grid">'+ids.map(id=>{const s=G.dex.seen[id],c=G.dex.caught[id];return '<button class="dx'+(c?' c':'')+(s?'':' u')+'" data-nav data-id="'+id+'">'+dotH(id,!s,s&&!c)+'<span>'+(s?esc(MON[id].n):'？？？')+'</span>'+(c?'<span class="msub">●</span>':'')+'</button>';}).join('')+'</div>'+(ids.length?'':'<div class="note">あてはまるモンスターがいません。</div>');
 el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{MENU.dexFilter=b.dataset.f;render();});$('dxT').onchange=e=>{MENU.dexType=e.target.value;render();};
 $('dxQ').oninput=e=>{MENU.dexQ=e.target.value.trim();const p=e.target.selectionStart;render();const q=$('dxQ');q.focus();try{q.setSelectionRange(p,p);}catch(_){}};
 el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!G.dex.seen[id]){toast('まだ見つけていないモンスターです',1300);return;}sfx('sel');MENU.detail={id};menuGo('dexd');});}
 function habText(id){const h=MON[id].hab||{};const ks=Object.keys(h);return ks.length?ks.map(k=>G.visited[k]?k+'（Lv'+h[k][0]+'〜'+h[k][1]+'）':'？？？').join('、'):'わかっていない';}
 function pDexD(el){const id=MENU.detail.id,M0=MON[id],c=G.dex.caught[id];
-el.innerHTML='<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
+el.innerHTML=dnavH()+'<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
 (c?'<div class="note">'+esc(M0.ds||'説明はまだない。')+'</div>':'<div class="note">捕まえると、くわしい説明がわかる。</div>')+'<div class="msub" style="margin-top:10px">すんでいる場所</div><div style="margin:4px 0 10px">'+esc(habText(id))+'</div>'+
 (M0.evo&&MON[M0.evo.to]&&c?'<div class="msub">進化：Lv'+M0.evo.lv+'で '+(G.dex.seen[M0.evo.to]?esc(MON[M0.evo.to].n):'？？？')+'</div>':'')+
 '<div class="row" style="margin-top:12px"><button class="btn g" id="dPrev" data-nav>← 前</button><button class="btn g" id="dNext" data-nav>次 →</button></div>';
 const seen=DEX.filter(k=>G.dex.seen[k]),i=seen.indexOf(id);const go=d=>{const n=seen[(i+d+seen.length)%seen.length];if(n){MENU.detail={id:n};sfx('sel');render();}};$('dPrev').onclick=()=>go(-1);$('dNext').onclick=()=>go(1);
-viewStart($('dView'),id,!c);}
+dnavBind(el);viewStart($('dView'),id,!c);}
 // バッグ
 function pBag(el){const keys=bagList(MENU.bagTab);
 el.innerHTML='<div class="row" style="justify-content:space-between"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px">'+BAG_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(MENU.bagTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+
@@ -225,5 +232,9 @@ const ok=k==='u'?dy<-4:k==='d'?dy>4:k==='l'?dx<-4:dx>4;if(!ok)return;const d=(k=
 addEventListener('keydown',e=>{if(!MENU.open){if((e.code==='KeyX'||e.code==='Escape')&&canMenu()){e.preventDefault();menuOpen();}return;}
 if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.code==='Escape')document.activeElement.blur();return;}
 const K={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'}[e.code];e.stopImmediatePropagation();e.preventDefault();if(e.repeat&&!K)return;
-if(K)menuKeyNav(K);else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')menuKeyNav('ok');else if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace')menuBack();else if(e.code==='KeyX')menuClose();},true);
+if(K&&(K==='l'||K==='r')&&(MENU.page==='mon'||MENU.page==='dexd')&&!wide()){detailNav(K==='l'?-1:1);return;}if(K)menuKeyNav(K);else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')menuKeyNav('ok');else if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace')menuBack();else if(e.code==='KeyX')menuClose();},true);
 menuUI();
+
+// 詳細ページで左右にスワイプ → 前後のモンスター
+(()=>{let sx=0,sy=0,ok=false;const B=()=>$('mnuB');document.addEventListener('touchstart',e=>{ok=false;if(!MENU.open||!(MENU.page==='mon'||MENU.page==='dexd'))return;if(!B()||!B().contains(e.target)||e.target.closest('canvas,input,select'))return;ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)detailNav(dx<0?1:-1);},{passive:true});})();
