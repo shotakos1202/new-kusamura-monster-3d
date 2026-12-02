@@ -39,32 +39,55 @@ async function evoAnim(p,to){const m0=B.pm,pos=m0.position.clone(),ry=m0.rotatio
   return true;}
 
 /* ---------- ボールで捕まえる ---------- */
-// ふたが開くボール（上半分が後ろの蝶番で開く）
-function makeBall2(){const g=new THREE.Group();const red=M(0xe03030,{flatShading:false,roughness:0.35}),wh=M(0xf4f4f4,{flatShading:false,roughness:0.35}),bk=M(0x222222);
-  const hinge=new THREE.Group();hinge.position.set(0,0,-0.16);g.add(hinge);const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,18,12,0,Math.PI*2,0,Math.PI/2),red);top.position.z=0.16;hinge.add(top);
-  const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,18,12,0,Math.PI*2,Math.PI/2,Math.PI/2),wh);g.add(bot);const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),bk);band.rotation.x=Math.PI/2;g.add(band);
-  const btnM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x000000,emissiveIntensity:1});const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),btnM);btn.rotation.x=Math.PI/2;btn.position.z=0.165;g.add(btn);
-  [top,bot,band,btn].forEach(o=>o.castShadow=true);g.userData={hinge,btnM};return g;}
-async function ballAnim(k,ok,shakes){const ball=makeBall2();const ud=ball.userData;const st=PPOS.clone().add(V(-0.6,1.4,0.8));const eh=Math.max(1,monH(B.em));const en=EPOS.clone().add(V(0,Math.min(0.9,eh*0.4),0));
-  ball.position.copy(st);battleScene.add(ball);camGo(EPOS.clone().add(V(-1.6,1.2+eh*0.3,3.2+eh*0.4)),EPOS.clone().add(V(0,0.5,0)),0.5);
-  // 投げる（回転しながら弧を描く。軌跡つき）
-  await tween(0.62,t=>{ball.position.lerpVectors(st,en,t);ball.position.y+=Math.sin(t*Math.PI)*1.7;ball.rotation.x-=0.45;if(Math.random()<0.7)sp({tex:'glow',color:0xffffff,pos:ball.position.clone(),life:0.25,s0:0.12,s1:0.01,op:0.6});});
-  sfx('hit');ball.rotation.set(0,Math.atan2(PPOS.x-EPOS.x,PPOS.z-EPOS.z),0);flashL(0xffffff,6,en,4);
-  // ふたが開いて、赤い光で吸い込む
-  sfx('open');await tween(0.18,t=>ud.hinge.rotation.x=-t*1.1);const em=B.em;silhouette(em,true,0xff4040);
-  await emit(0.5,40,()=>{const a=rnd(0,6.28),r=rnd(0.3,0.9);sp({tex:'glow',color:0xff5050,pos:em.position.clone().add(V(Math.cos(a)*r,rnd(0.1,eh),Math.sin(a)*r)),vel:en.clone().sub(em.position).multiplyScalar(2.2),life:0.4,s0:0.16,s1:0.02});});
-  const s0=em.scale.x;await tween(0.35,t=>{em.scale.setScalar(s0*(1-t));em.position.lerpVectors(EPOS,en,t);silOpacity(em,1-t*0.5);});em.visible=false;silhouette(em,false);em.scale.setScalar(s0);em.position.copy(EPOS);
-  await tween(0.14,t=>ud.hinge.rotation.x=-1.1*(1-t));sfx('bump');
-  // 落ちて2回はねる
-  const gy=EPOS.y+0.16;await tween(0.38,t=>{ball.position.y=en.y+(gy-en.y)*t*t;});sfx('bump');await tween(0.22,t=>ball.position.y=gy+Math.sin(t*Math.PI)*0.3);sfx('bump');await tween(0.14,t=>ball.position.y=gy+Math.sin(t*Math.PI)*0.1);
-  // ゆれる（ボタンが赤く光る）
-  for(let i=0;i<shakes;i++){await wait(360);sfx('bump');ud.btnM.emissive.setHex(0xff3030);await tween(0.38,t=>ball.rotation.z=Math.sin(t*Math.PI*2)*0.5);ball.rotation.z=0;ud.btnM.emissive.setHex(0x000000);}
-  await wait(400);
-  if(ok){sfx('lock');ud.btnM.emissive.setHex(0xffe060);for(let i=0;i<26;i++)sp({tex:'star',color:0xffe060,pos:ball.position.clone().add(V(0,0.2,0)),vel:V(rnd(-2,2),rnd(1,3),rnd(-2,2)),life:0.8,s0:0.25,s1:0.05,g:-4});groundRing(ball.position,0xffe060,1.4,0.6);
-    await wait(250);sfx('catch');await tween(0.5,t=>ud.btnM.emissive.setHex(t<0.5?0xffe060:0x000000));return ball;}
+// ふたが開くボール（上半分が後ろの蝶番で開く）。種類で見た目が変わる
+// ball：赤と白／ballplus：青に赤い帯2本／ballultra：黒と金。盛り上がった金の飾り・太い金の帯・宝石のボタンで立体的に
+function makeBall2(k){k=k||'ball';const g=new THREE.Group();const R=0.16;
+  const C={ball:{top:0xe03030,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballplus:{top:0x2f6fd8,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballultra:{top:0x1a1a22,bot:0xf2f0ea,band:0xd8a830,btn:0x6ae0ff,met:0.55}}[k]||{};
+  const topM=new THREE.MeshStandardMaterial({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met});const botM=new THREE.MeshStandardMaterial({color:C.bot,roughness:0.35});
+  const gold=new THREE.MeshStandardMaterial({color:0xe0b040,roughness:0.25,metalness:0.85,emissive:0x302000,emissiveIntensity:0.4});const bandM=k==='ballultra'?gold:new THREE.MeshStandardMaterial({color:C.band,roughness:0.5});
+  const hinge=new THREE.Group();hinge.position.set(0,0,-R);g.add(hinge);const topG=new THREE.Group();topG.position.z=R;hinge.add(topG);
+  topG.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI/2),topM));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,Math.PI/2,Math.PI/2),botM));
+  const band=new THREE.Mesh(new THREE.TorusGeometry(R,k==='ballultra'?0.026:0.018,8,32),bandM);band.rotation.x=Math.PI/2;g.add(band);
+  if(k==='ballplus'){[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.TorusGeometry(R*0.995,0.012,6,32,Math.PI),new THREE.MeshStandardMaterial({color:0xe03030,roughness:0.4}));st.rotation.set(0,Math.PI/2,0);st.position.x=sd*0.06;st.scale.set(1,1,0.94);topG.add(st);});}
+  if(k==='ballultra'){
+    // 上半分の左右に盛り上がった金の飾り（H字）と、帯のまわりの鋲
+    [-1,1].forEach(sd=>{const arc=new THREE.Mesh(new THREE.TorusGeometry(R*1.01,0.016,8,24,Math.PI*0.42),gold);arc.rotation.set(0,Math.PI/2,0);arc.position.x=sd*0.075;arc.rotation.z=Math.PI*0.04;topG.add(arc);
+      const fin=new THREE.Mesh(new THREE.BoxGeometry(0.022,0.05,0.07),gold);fin.position.set(sd*0.11,0.1,0);fin.rotation.z=-sd*0.7;topG.add(fin);});
+    const crest=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.016,0.03),gold);crest.position.set(0,R*0.97,0.01);topG.add(crest);
+    for(let i=0;i<10;i++){const a=i/10*Math.PI*2;if(Math.abs(Math.sin(a))>0.9&&Math.cos(a)>0)continue;const rv=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),gold);rv.position.set(Math.sin(a)*(R+0.018),0,Math.cos(a)*(R+0.018));g.add(rv);}}
+  const btnM=new THREE.MeshStandardMaterial({color:C.btn,emissive:k==='ballultra'?0x1a6a80:0x000000,emissiveIntensity:1,roughness:0.2,metalness:k==='ballultra'?0.3:0});
+  let btn;if(k==='ballultra'){const bz=new THREE.Mesh(CY(0.06,0.065,0.03,16),gold);bz.rotation.x=Math.PI/2;bz.position.z=R+0.006;g.add(bz);btn=new THREE.Mesh(new THREE.OctahedronGeometry(0.04,0),btnM);btn.scale.set(1,1,0.55);btn.position.z=R+0.03;}
+  else{btn=new THREE.Mesh(CY(0.045,0.045,0.03,14),btnM);btn.rotation.x=Math.PI/2;btn.position.z=R+0.005;const ring=new THREE.Mesh(new THREE.TorusGeometry(0.048,0.008,6,16),bandM);ring.position.z=R+0.012;g.add(ring);}
+  g.add(btn);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});g.userData={hinge,btnM,btnE:btnM.emissive.getHex()};return g;}
+const ezo=t=>1-Math.pow(1-t,3),ezi=t=>t*t*t;
+async function ballAnim(k,ok,shakes){const ball=makeBall2(k);const ud=ball.userData;const st=PPOS.clone().add(V(-0.6,1.3,0.9));const eh=Math.max(1,monH(B.em));const en=EPOS.clone().add(V(0,Math.min(1.0,eh*0.45),0.15));
+  ball.position.copy(st);battleScene.add(ball);camGo(EPOS.clone().add(V(-1.7,1.25+eh*0.3,3.3+eh*0.4)),EPOS.clone().add(V(0,0.55,0)),0.7);
+  // 投げる：減速しながら回転、なめらかな弧と軌跡
+  let spin=0.55;await tween(0.75,t=>{const e=ezo(t);ball.position.lerpVectors(st,en,e);ball.position.y+=Math.sin(e*Math.PI)*1.5;ball.rotation.x-=spin;spin=0.55*(1-t)+0.05;if(Math.random()<0.8)sp({tex:'glow',color:k==='ballultra'?0xffd860:0xffffff,pos:ball.position.clone(),life:0.3,s0:0.13,s1:0.01,op:0.55});});
+  sfx('hit');flashL(0xffffff,6,en,4);
+  // 当たって少しはね返り、相手の方を向く
+  const face=Math.atan2(PPOS.x-EPOS.x,PPOS.z-EPOS.z),rx0=ball.rotation.x%(Math.PI*2),up=en.clone().add(V(0,0.35,0));
+  await tween(0.32,t=>{const e=ezo(t);ball.position.lerpVectors(en,up,e);ball.rotation.x=rx0*(1-e);ball.rotation.y=face*e;});
+  // ふたが開いて、赤い光の流れで吸い込む
+  sfx('open');await tween(0.25,t=>ud.hinge.rotation.x=-ezo(t)*1.15);const em=B.em;silhouette(em,true,0xff4040);ud.btnM.emissive.setHex(0xff3030);
+  const s0=em.scale.x,p0=em.position.clone();
+  const stream=emit(0.7,60,()=>{const a=rnd(0,6.28),r=rnd(0.2,0.8);const q=em.position.clone().add(V(Math.cos(a)*r*em.scale.x/s0,rnd(0.1,eh)*em.scale.x/s0,Math.sin(a)*r*em.scale.x/s0));sp({tex:'glow',color:0xff5050,pos:q,vel:up.clone().sub(q).multiplyScalar(2.6),life:0.38,s0:0.16,s1:0.02});});
+  await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,up,e);em.rotation.y+=0.05*e;silOpacity(em,1-e*0.4);});await stream;
+  em.visible=false;silhouette(em,false);em.scale.setScalar(s0);em.position.copy(p0);
+  await tween(0.22,t=>ud.hinge.rotation.x=-1.15*(1-ezi(t)));sfx('bump');ud.btnM.emissive.setHex(ud.btnE);await wait(150);
+  // 落ちて、はずみながら止まる
+  const gy=EPOS.y+0.16;await tween(0.42,t=>{ball.position.y=up.y+(gy-up.y)*t*t;});
+  for(const [hh,dd] of [[0.3,0.34],[0.11,0.22],[0.035,0.13]]){sfx('bump');await tween(dd,t=>ball.position.y=gy+Math.sin(t*Math.PI)*hh);}ball.position.y=gy;
+  // ゆれる：ゆっくり傾いて戻る。ボタンが赤く光る
+  for(let i=0;i<shakes;i++){await wait(420);sfx('bump');await tween(0.55,t=>{const env=Math.sin(t*Math.PI);ball.rotation.z=Math.sin(t*Math.PI*2)*0.5*env;ud.btnM.emissive.setHex(env>0.3?0xff3030:ud.btnE);});ball.rotation.z=0;ud.btnM.emissive.setHex(ud.btnE);}
+  await wait(450);
+  if(ok){sfx('lock');ud.btnM.emissive.setHex(0xffe060);for(let i=0;i<28;i++)sp({tex:'star',color:0xffe060,pos:ball.position.clone().add(V(0,0.2,0)),vel:V(rnd(-2,2),rnd(1,3),rnd(-2,2)),life:0.9,s0:0.25,s1:0.05,g:-4});groundRing(ball.position,0xffe060,1.5,0.7);
+    await wait(260);sfx('catch');const c0=new THREE.Color(0xffe060),c1=new THREE.Color(ud.btnE);await tween(0.8,t=>ud.btnM.emissive.copy(c0.clone().lerp(c1,ez(t))));return ball;}
   // 失敗：ふたが勢いよく開いて飛び出す
-  sfx('open');await tween(0.12,t=>ud.hinge.rotation.x=-t*1.4);flashL(0xffffff,5,ball.position,4);sp({tex:'star',color:0xffffff,pos:ball.position.clone().add(V(0,0.2,0)),life:0.3,s0:0.3,s1:2});
-  em.visible=true;silhouette(em,true,0xff6060);await tween(0.3,t=>em.scale.setScalar(s0*Math.sin(t*Math.PI/2)));em.scale.setScalar(s0);await tween(0.25,t=>silOpacity(em,1-t));silhouette(em,false);battleScene.remove(ball);return null;}
+  sfx('open');await tween(0.14,t=>ud.hinge.rotation.x=-ezo(t)*1.4);flashL(0xffffff,5,ball.position,4);sp({tex:'star',color:0xffffff,pos:ball.position.clone().add(V(0,0.2,0)),life:0.35,s0:0.3,s1:2});
+  em.visible=true;silhouette(em,true,0xff6060);em.scale.setScalar(0.01);await tween(0.4,t=>em.scale.setScalar(s0*Math.max(0.01,ezo(t)*(1+Math.sin(t*Math.PI)*0.1))));em.scale.setScalar(s0);await tween(0.3,t=>silOpacity(em,1-t));silhouette(em,false);
+  await tween(0.2,t=>ball.scale.setScalar(1-t));battleScene.remove(ball);return null;}
 
 /* ---------- 回復アイテムを使う ---------- */
 // びんが現れて傾き、しずくが降りかかる → 緑（元気回復は金色）の光がらせんに昇る
