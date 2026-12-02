@@ -11,7 +11,7 @@ const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0
 const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
 const box=(r,top,mat,cap)=>{mp.solids.push({r,top});mk(BX(r[1]-r[0],top,r[3]-r[2]),mat,(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,g);if(cap){const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),cap,(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,g,false);c.rotation.x=-Math.PI/2;}};
 const capM=(w,h)=>{const t=grassTop.clone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
-mp.keep=[[-4,-1.3,-23.5,-20.5],[1.3,4,-61.5,-58.5],[-4,-1.3,-101.5,-98.5]];/* rects kept clear of decoration */
+mp.keep=[[1.3,4,-10.5,-7.5],[-4,-1.3,-23.5,-20.5],[1.3,4,-61.5,-58.5],[-4,-1.3,-101.5,-98.5]];/* rects kept clear of decoration */
 /* road + side trails */
 mp.paths=[[-1.2,1.2,-34.6,merged?0.2:2],[-1.2,1.2,-148,-43.4]];addPaths(mp);
 mp.trails=[C(1.2,-60.5,2.2,-60.5,0.8),C(-1.2,-56.5,-16.5,-57.4,0.8),C(1.2,-121.5,13.5,-121.5,0.8),C(-1.2,-95,-10,-96,0.8),C(-1.2,-20,-8,-24,0.7)];addTrails(mp);
@@ -83,7 +83,7 @@ sign(-2.6,-146.6,0,'この先','ハナサキタウン',['看板に書いてあ�
 for(let x=-26;x<=26;x+=1.5){if(Math.abs(x)<2.4)continue;fenceLine(mp,x,-148.6,Math.min(26,x+1.5),-148.6,0);}mp.blocks.push([-28,-1.8,-150,-148.3],[1.8,28,-150,-148.3]);mp.paths.push([-1.2,1.2,-150,-148]);addPaths(mp,[[-1.2,1.2,-150,-148]]);finishFences(mp,fenceM);
 makeFlowers(g,260,[-26,26,-147,-2],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!onTrail(mp,x,z,0.2)&&!mp.tall.some(r=>inA(r,x,z,0.3))&&!mp.deep.some(d=>inA(d.a,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
 addGrass(mp,[-26,26,-149,1],14000);
-/* npcs */
+/* npcs */ addTrainer(mp,'r1_test',2.6,-9,-Math.PI/2,5);
 addNPC(mp,{style:'short',hair:0x5a3a1e,top:0xe8e0c0,topD:0xc8b890,cap:0x6aa84f},-2.2,-2.6,Math.PI/2,['草むらに入ると、野生のモンスターが飛び出してくるよ！','背の高い草むらには、ふつうより強いモンスターがいるらしい。','しゃがんで歩くと、見つかりにくくなるよ。']);
 addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,cap:0xd8c090},-6,-35.2,Math.PI,['いい川だろう？ 橋の向こうにも、草むらが続いてるぞ。','西の小島には、何か落ちてるって話だ。']);
 addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe080a0,topD:0xc06080},-12,-56.2,0,['この迷路、子供のころはよく迷ったわ。','いちばん奥まで行けたら、いいことがあるかも。']);

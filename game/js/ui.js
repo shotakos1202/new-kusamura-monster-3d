@@ -1,13 +1,13 @@
 // ui
 /* ---------- UI ---------- */
 function updHud(){const h=$('hud');if(!G.team.length||G.mode==='title'){h.style.display='none';return;}h.style.display=$('zone').style.display==='block'?'block':h.style.display;h.innerHTML='';
-G.team.forEach((p,i)=>{const s=stat(p),r=Math.max(0,p.hp/s.hp);const row=document.createElement('div');row.className='nmrow';row.style.fontSize=i?'12px':'15px';row.textContent=mName(p);const lv=document.createElement('span');lv.textContent='Lv'+p.lv+'　'+Math.ceil(p.hp)+'/'+s.hp;row.appendChild(lv);h.appendChild(row);h.insertAdjacentHTML('beforeend','<div class="bar" style="margin-bottom:4px"><i style="width:'+(r*100)+'%;background:'+(r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30')+'"></i></div>');});
+G.team.forEach((p,i)=>{const s=stat(p),r=Math.max(0,p.hp/s.hp);const row=document.createElement('div');row.className='nmrow';row.style.fontSize=i?'12px':'15px';row.textContent=MON[p.id].n;const lv=document.createElement('span');lv.textContent='Lv'+p.lv+'　'+Math.ceil(p.hp)+'/'+s.hp;row.appendChild(lv);h.appendChild(row);h.insertAdjacentHTML('beforeend','<div class="bar" style="margin-bottom:4px"><i style="width:'+(r*100)+'%;background:'+(r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30')+'"></i></div>');});
 h.insertAdjacentHTML('beforeend','<div style="font-size:12px;opacity:.9">ボール×'+G.bag.ball+'　くすり×'+G.bag.potion+'<br>タップで手持ち</div>');}
 async function openBag(){if(G.mode!=='field'||dlg.open||menu||!G.team.length)return;G.mode='trans';const c=await choose(['くすり ×'+G.bag.potion,'ボール ×'+G.bag.ball,'閉じる'].concat(TEST_START?['テスト：好きな相手と戦う','テスト：手持ちのレベル+5','テスト：手持ちを回復']:[]));
 if(c===3){G.mode='field';return testBattleMenu();}
 if(c===4){for(const m of G.team){const b=stat(m);m.lv=Math.min(100,m.lv+5);m.exp=m.lv**3;m.hp+=stat(m).hp-b.hp;for(const [l,id] of MON[m.id].ls)if(l<=m.lv&&!m.moves.includes(id)){if(m.moves.length<4)m.moves.push(id);else{m.moves.shift();m.moves.push(id);}}}updHud();await say(['手持ちのレベルが 5 上がった！（進化は次のバトルの勝利後）']);G.mode='field';return;}
 if(c===5){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});updHud();sfx('heal');await say(['手持ちが 元気になった！']);G.mode='field';return;}
-if(c===0){if(G.bag.potion<=0)await say(['くすりを持っていない。']);else{const t=await choose(G.team.map(m=>mName(m)+'　'+Math.ceil(m.hp)+'/'+stat(m).hp).concat(['やめる']));if(t<G.team.length){const m=G.team[t],mx=stat(m).hp;if(m.hp>=mx)await say([mName(m)+'は元気いっぱいだ。']);else{G.bag.potion--;m.hp=Math.min(mx,m.hp+20);sfx('heal');updHud();await say([mName(m)+'の体力が回復した！']);}}}}
+if(c===0){if(G.bag.potion<=0)await say(['くすりを持っていない。']);else{const t=await choose(G.team.map(m=>MON[m.id].n+'　'+Math.ceil(m.hp)+'/'+stat(m).hp).concat(['やめる']));if(t<G.team.length){const m=G.team[t],mx=stat(m).hp;if(m.hp>=mx)await say([MON[m.id].n+'は元気いっぱいだ。']);else{G.bag.potion--;m.hp=Math.min(mx,m.hp+20);sfx('heal');updHud();await say([MON[m.id].n+'の体力が回復した！']);}}}}
 else if(c===1)await say(['ボールは、バトル中に野生のモンスターに投げて使おう。','弱らせてから投げると、捕まえやすいぞ。']);G.mode='field';}
 $('hud').addEventListener('pointerdown',e=>{e.preventDefault();menuOpen('party');});
 function fade(v){return new Promise(r=>{$('fade').style.opacity=v;setTimeout(r,480);});}

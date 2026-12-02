@@ -25,7 +25,7 @@ function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もって
   if(it.candy){return m.lv>=100?'これ以上上がらない':'';}
   return 'ここでは使えない';}
 // 使う（フィールド用）。戻り値はメッセージ、使えなければ null
-function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=stat(m).hp,nm=mName(m);G.bag[k]--;
+function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=stat(m).hp,nm=MON[m.id].n;G.bag[k]--;
   if(it.heal){const b=m.hp;m.hp=Math.min(mx,m.hp+it.heal);return nm+'の HP が '+Math.ceil(m.hp-b)+' 回復した！';}
   if(it.revive){m.hp=Math.max(1,Math.floor(mx*it.revive));m.st=null;return nm+'は 元気を とりもどした！';}
   if(it.candy){const b=stat(m);m.lv++;m.exp=m.lv**3;const a=stat(m);m.hp=Math.min(a.hp,m.hp+a.hp-b.hp);

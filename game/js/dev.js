@@ -39,7 +39,7 @@ function devUI(){if($('dev'))return;document.head.insertAdjacentHTML('beforeend'
 #devBar{position:fixed;left:8px;right:8px;top:86px;z-index:61;display:none;gap:6px;justify-content:center;flex-wrap:wrap}
 #devBar button{font:inherit;font-size:14px;color:#fff;background:rgba(150,40,40,.85);border:2px solid #fff;border-radius:10px;padding:6px 12px}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<button id="devBtn">開発</button><div id="dev"><div class="dh"><b>開発モード</b><button data-t="team">手持ち</button><button data-t="moves">わざ</button><button data-t="mons">ずかん</button><button data-t="etc">その他</button><button id="devX">✕</button></div><div class="db" id="devB"></div></div><div id="devBar"><button id="dbAgain">もう一度</button><button id="dbDir">向き：味方→相手</button><button id="dbBack">わざ一覧へ</button><button id="dbClose">閉じる</button></div>`);
+document.body.insertAdjacentHTML('beforeend',`<button id="devBtn">開発</button><div id="dev"><div class="dh"><b>開発モード</b><button data-t="team">手持ち</button><button data-t="trainers">トレーナー</button><button data-t="moves">わざ</button><button data-t="mons">ずかん</button><button data-t="etc">その他</button><button id="devX">✕</button></div><div class="db" id="devB"></div></div><div id="devBar"><button id="dbAgain">もう一度</button><button id="dbDir">向き：味方→相手</button><button id="dbBack">わざ一覧へ</button><button id="dbClose">閉じる</button></div>`);
 const stop=e=>e.stopPropagation();['pointerdown','keydown','touchstart'].forEach(ev=>{$('dev').addEventListener(ev,stop);$('devBar').addEventListener(ev,stop);});
 $('devBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();devOpen(DEV.tab);});
 $('devX').onclick=devClose;[...$('dev').querySelectorAll('[data-t]')].forEach(b=>b.onclick=()=>{DEV.pick=null;devRender(b.dataset.t);});
@@ -48,7 +48,28 @@ $('dbDir').onclick=()=>{DEV.dir=DEV.dir==='p'?'e':'p';$('dbDir').textContent='�
 function devOpen(tab){if(G.mode==='title'||G.mode==='narr')return;DEV.open=true;$('devBar').style.display='none';$('devBar').style.display='none';if(!B.on&&G.mode==='field'){DEV.prevMode='field';G.mode='dev';}$('dev').style.display='flex';devRender(tab||DEV.tab);}
 function devClose(){DEV.open=false;$('dev').style.display='none';if(DEV.prevMode&&G.mode==='dev')G.mode=DEV.prevMode;DEV.prevMode=null;updHud();devSave();}
 function devRender(tab){DEV.tab=tab;[...$('dev').querySelectorAll('[data-t]')].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const el=$('devB');
-if(DEV.pick)return devPicker(el);({team:devTeam,moves:devMoves,mons:devMons,etc:devEtc})[tab](el);}
+if(DEV.pick)return devPicker(el);({team:devTeam,trainers:devTrainers,moves:devMoves,mons:devMons,etc:devEtc})[tab](el);}
+// トレーナータブ（手持ちとレベルを変えられる。変えた内容はこの端末に保存され、次回も使われる）
+const DEV_TR_KEY='ksm3d_devtrainers';const TR_DEFAULT={};
+function devTrInit(){if(typeof TRAINERS==='undefined')return;for(const id in TRAINERS)TR_DEFAULT[id]=TRAINERS[id].team.map(x=>x.slice());try{const o=JSON.parse(localStorage.getItem(DEV_TR_KEY)||'{}');for(const id in o)if(TRAINERS[id]&&Array.isArray(o[id])&&o[id].length)TRAINERS[id].team=o[id].filter(x=>MON[x[0]]).map(x=>[x[0],Math.max(1,Math.min(100,x[1]|0))]);}catch(e){}}
+function devTrSave(){const o={};for(const id in TRAINERS)if(JSON.stringify(TRAINERS[id].team)!==JSON.stringify(TR_DEFAULT[id]))o[id]=TRAINERS[id].team;try{localStorage.setItem(DEV_TR_KEY,JSON.stringify(o));}catch(e){}
+  if(G.map)G.map.npcs.forEach(n=>{if(n.trainer&&TRAINERS[n.trainer.id])n.trainer.team=TRAINERS[n.trainer.id].team;});}
+function devTrainers(el){let h='<div class="card sub">モンスター名を押すと変更、Lvは直接入力。変えた内容はこの端末に保存されます。「戦う」はその場ですぐ対戦。</div>';
+  for(const id in TRAINERS){const T=TRAINERS[id],done=trainerDone(id),ch=JSON.stringify(T.team)!==JSON.stringify(TR_DEFAULT[id]);
+    h+='<div class="card"><div class="row"><span class="nm">'+devEsc(T.cls+' '+T.name)+'</span><span class="sub">'+id+(done?'　倒した':'')+(ch?'　変更あり':'')+'</span></div>'+
+    T.team.map(([m,lv],j)=>'<div class="row"><button data-a="trmon" data-id="'+id+'" data-j="'+j+'">'+devEsc(MON[m]?MON[m].n:m)+'</button>'+(MON[m]?devTags(m):'')+' Lv <input type="number" min="1" max="100" value="'+lv+'" data-a="trlv" data-id="'+id+'" data-j="'+j+'"><button data-a="trdel" data-id="'+id+'" data-j="'+j+'"'+(T.team.length<2?' disabled':'')+'>外す</button></div>').join('')+
+    '<div class="row">'+(T.team.length<6?'<button data-a="tradd" data-id="'+id+'">＋追加</button>':'')+'<button data-a="trfight" data-id="'+id+'">戦う</button>'+(done?'<button data-a="trreset" data-id="'+id+'">倒した記録を消す</button>':'')+(ch?'<button data-a="trdef" data-id="'+id+'">元に戻す</button>':'')+'</div></div>';}
+  el.innerHTML=h;
+  el.onchange=e=>{const t=e.target;if(t.dataset.a==='trlv'){TRAINERS[t.dataset.id].team[+t.dataset.j][1]=Math.max(1,Math.min(100,+t.value|0));devTrSave();devRender('trainers');}};
+  el.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;const id=b.dataset.id,T=TRAINERS[id],j=+b.dataset.j;sfx('sel');
+    if(b.dataset.a==='trmon')DEV.pick={title:T.name+'の '+(j+1)+'番目',cb:m=>{T.team[j][0]=m;devTrSave();}};
+    else if(b.dataset.a==='tradd')DEV.pick={title:T.name+'に追加',cb:m=>{T.team.push([m,T.team[T.team.length-1][1]]);devTrSave();}};
+    else if(b.dataset.a==='trdel'){T.team.splice(j,1);devTrSave();}
+    else if(b.dataset.a==='trdef'){T.team=TR_DEFAULT[id].map(x=>x.slice());devTrSave();}
+    else if(b.dataset.a==='trreset'){if(G.flags.trainers)delete G.flags.trainers[id];}
+    else if(b.dataset.a==='trfight'){if(B.on||(G.mode!=='field'&&DEV.prevMode!=='field')){toast('フィールドにいるときに使えます');return;}devClose();const team=T.team.map(([m,lv])=>newMon(m,lv));const who=T.cls+'の '+T.name;G.mode='trans';
+      await say(T.pre,who);const res=await startBattle(team[0],false,{id,who,cls:T.cls,name:T.name,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});if(res==='win'&&T.onWin){G.mode='trans';await T.onWin();G.mode='field';}return;}
+    devRender('trainers');};}
 // 手持ちタブ
 function devTeam(el){const inB=B.on;let h=inB?'<div class="card sub">バトル中は手持ちを変えられません（バトルが終わってから編集してください）。わざ確認は使えます。</div>':'';
 G.team.forEach((m,i)=>{const M0=MON[m.id],s=stat(m),pv=devPrevo(m.id);const lsIds=[...new Set(M0.ls.map(x=>x[1]))];
@@ -117,3 +138,5 @@ if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回�
 if((a==='w1'||a==='w2')&&!B.on){devClose();await fade(1);await goMap(a==='w1'?'village':'home',a==='w1'?'north':'start',true);showField(true);await fade(0);G.mode='field';return;}
 updHud();devRender('etc');};}
 if(TEST_START)devUI();
+
+DATA_READY.then(()=>devTrInit()).catch(()=>{});
