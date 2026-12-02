@@ -27,4 +27,14 @@ for m in M:
 try:ver=subprocess.check_output(['git','-C',R,'rev-parse','--short','HEAD'],text=True).strip()
 except Exception:ver=str(int(time.time()))
 p=os.path.join(OUT,'js','data.js');s=open(p).read().replace("const DATA_V='?v=1';","const DATA_V='?v=%s';"%ver);open(p,'w').write(s)
+# マップ管理ツール（maptool.html）：index.html と同じスクリプトを読み込んで、ゲーム画面の代わりにツールを重ねる
+import re
+h=open(os.path.join(OUT,'index.html')).read()
+h2=re.sub(r'<title>.*?</title>','<title>くさむらモンスター3D マップ管理</title>',h,count=1)
+h2=re.sub(r'<link rel="manifest"[^>]*>\n?','',h2)
+h2=re.sub(r'<script>/\* ホーム画面インストール用.*?</script>\n?','',h2,flags=re.S)
+h2=h2.replace('</head>','<link rel="stylesheet" href="maptool.css?v=%s">\n<script>window.MAPTOOL=1;document.documentElement.classList.add(\'mt\');</script>\n</head>'%ver,1)
+h2=h2.replace('<script src="js/main.js"></script>','<script src="js/main.js"></script>\n<script src="js/maptool.js?v=%s"></script>'%ver,1)
+assert 'js/maptool.js' in h2 and 'window.MAPTOOL' in h2 and 'serviceWorker' not in h2,'maptool.html を作れませんでした'
+open(os.path.join(OUT,'maptool.html'),'w').write(h2)
 print('出力:',OUT,'モデル',n,'体','見つからない:',miss)

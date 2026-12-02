@@ -1,0 +1,47 @@
+/* マップ管理ツール（maptool.html）用。ゲームの画面部品は隠して、3D画面の上にツールを重ねる */
+html.mt body>*:not(#stage):not(#mt){display:none!important}
+html.mt body{font-family:"Hiragino Sans","Noto Sans JP","M PLUS Rounded 1c",sans-serif;user-select:auto;-webkit-user-select:auto}
+#mt{position:fixed;inset:0;z-index:50;pointer-events:none;color:#24302a;font-size:14px}
+#mt *{box-sizing:border-box}
+#mt button,#mt select{font-family:inherit;font-size:14px;color:#24302a}
+#mtH{pointer-events:auto;position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top));background:rgba(255,255,255,.94);border-bottom:1px solid #d5ddcf}
+#mtH h1{font-size:14px;margin:0 2px;white-space:nowrap}
+#mtSel{flex:1 1 160px;max-width:300px;border:1px solid #b9c7b1;border-radius:8px;padding:6px 8px;background:#fff}
+#mtTabs{display:flex;gap:4px}
+.mtTab{border:1px solid #9bb08f;background:#fff;border-radius:9px;padding:6px 11px;cursor:pointer}
+.mtTab.on{background:#4f8a3a;color:#fff!important;border-color:#4f8a3a}
+.mtB{border:1px solid #9bb08f;background:rgba(255,255,255,.92);border-radius:9px;padding:6px 10px;cursor:pointer;min-height:36px;white-space:nowrap}
+.mtB.on{background:#4f8a3a;color:#fff!important;border-color:#4f8a3a}
+#mtTools{pointer-events:auto;position:absolute;right:8px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+#mtLayers{pointer-events:auto;position:absolute;left:8px;right:8px;display:none;gap:5px;flex-wrap:wrap}
+#mtLayers .mtB{min-height:30px;padding:4px 9px;font-size:13px}
+#mt2d{pointer-events:auto;position:absolute;left:0;right:0;bottom:0;display:none;touch-action:none;background:#2c3a2a}
+#mtCard{pointer-events:auto;position:absolute;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));max-height:42vh;overflow:auto;background:rgba(255,255,255,.95);border:1px solid #c9d4c2;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.18);padding:8px 12px;line-height:1.55}
+#mtCard.min .mtBody{display:none}
+#mtCard .mtHd{display:flex;align-items:center;gap:6px;min-height:28px}
+#mtCard .mtHd b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mtCard .mtHd button{border:1px solid #c9d4c2;background:#fff;border-radius:8px;padding:2px 8px;cursor:pointer;min-height:28px}
+.mtK{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:13px}.mtK span:nth-child(odd){opacity:.6;white-space:nowrap}
+.mtLines{margin:4px 0 0;padding-left:18px;font-size:13px}
+.mtTag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;color:#fff;margin:1px 3px 1px 0;vertical-align:1px}
+.mtPanel{pointer-events:auto;position:absolute;left:0;right:0;bottom:0;display:none;overflow:auto;background:#eef3ea;-webkit-overflow-scrolling:touch}
+.mtWrap{padding:10px 12px 40px;max-width:1100px;margin:0 auto}
+.mtWrap h2{font-size:15px;margin:16px 0 6px}
+.mtSum{display:flex;flex-wrap:wrap;gap:6px}.mtSum div{background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:6px 10px;font-size:12px}.mtSum b{display:block;font-size:18px}
+.mtCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.mtC{background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5}
+.mtC h3{margin:0 0 2px;font-size:14px}.mtC small{opacity:.6}
+.mtC .row{display:flex;gap:5px;margin-top:6px}
+.mtTbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}
+.mtTbl th,.mtTbl td{padding:6px 7px;border-bottom:1px solid #e3e8df;text-align:left;vertical-align:top}
+.mtTbl th{background:#f5f8f2;font-weight:600;white-space:nowrap}
+.mtTbl tr.r{cursor:pointer}.mtTbl tr.r:hover{background:#f0f6ea}
+.mtTbl td.det{background:#fafcf8;padding:6px 10px 10px}
+.ok{color:#2f7a34;font-weight:600}.no{opacity:.45}
+#mtWorld canvas{display:block;width:100%;touch-action:none}
+#mtWInfo{margin:0 12px 30px;background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.55}
+.mtHint{font-size:12px;opacity:.65}
+/* 横向き・Fold7を開いた状態：情報カードは右に寄せて地図を広く */
+@media (min-width:700px){#mtCard{left:auto;width:340px;max-height:calc(100% - 120px)}}
+@media (orientation:landscape) and (max-height:540px){#mtH{padding-top:4px;padding-bottom:4px}#mtH h1{display:none}.mtTab{padding:4px 9px}#mtCard{max-height:calc(100% - 70px)}.mtB{min-height:30px;padding:4px 8px}}
+@media (orientation:landscape){#mtWInfo{position:absolute;right:8px;top:8px;width:300px;max-height:calc(100% - 16px);overflow:auto;margin:0}}
