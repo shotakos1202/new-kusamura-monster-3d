@@ -29,10 +29,11 @@ await Promise.all([walkTo(el,3.3,-1.5,1.5),wait(400).then(()=>walkPlayer(0,-0.35
 await say(['この机の上に、3匹のモンスターがおる。','好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');el.talking=false;G.flags.elderMet=true;G.mode='field';};
 mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
 function buildVillage(){const mp=newMap();mp.bounds=[-16,16,-15.2,15];groundPlane(mp,84,214,0,-72);
-mp.paths=[[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,9]];addPaths(mp);
+mp.paths=[[-9.8,-8.2,11.7,13.2],[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,9]];addPaths(mp);
 const h1=makeHouse(6,5,3,0xd04a38);h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
 const h2=makeHouse(6,5,3,0x4a9a5a);h2.position.set(7,0,-1);mp.g.add(h2);mp.blocks.push([3.7,10.3,-3.8,1.6]);
-const h3=makeHouse(5,4,2.8,0x4a6ad0);h3.position.set(-9,0,9.5);mp.g.add(h3);mp.blocks.push([-11.8,-6.2,7.2,11.8]);
+const h3=makeHouse(5,4,2.8,0x4a6ad0);h3.position.set(-9,0,9.5);mp.g.add(h3);mp.blocks.push([-11.8,-6.2,7.2,11.8]);// タツヤの家
+{const ts=makeSign('タツヤの家','');ts.scale.setScalar(0.7);ts.position.set(-6.9,0,11.9);mp.g.add(ts);mp.blocks.push([-7.3,-6.5,11.6,12.2]);mp.inter.push({x:-6.9,z:12.6,fz:11.9,r:1.0,act:()=>say(['表札に 書いてある。','「タツヤの家」'])});}
 const sg=makeSign('とよっちょむら','↑ 1番道路');sg.position.set(2.6,0,-10.5);sg.rotation.y=-0.2;mp.g.add(sg);mp.blocks.push([1.7,3.5,-10.8,-10.2]);mp.inter.push({x:2.6,z:-10,r:1.2,act:()=>say(['看板に書いてある。','「とよっちょむら」 ↑1番道路'])});
 const pond=mk(CY(2.4,2.4,0.06,24),M(0x4a90d9,{roughness:0.15,metalness:0.1,flatShading:false}),8,0.02,9,mp.g,false);mp.circles.push([8,9,2.6]);for(let i=0;i<16;i++){const a=i/16*6.28;mk(new THREE.DodecahedronGeometry(rnd(0.25,0.4),0),M(0x8d8d95),8+Math.cos(a)*2.6,0.12,9+Math.sin(a)*2.6,mp.g);}
 const fm=M(0xa07650);for(let x=-15;x<=15;x+=1.5){if(Math.abs(x)<2.5)continue;mk(BX(0.16,0.9,0.16),fm,x,0.45,-15,mp.g);}mk(BX(12.4,0.1,0.08),fm,-8.6,0.7,-15,mp.g);mk(BX(12.4,0.1,0.08),fm,8.6,0.7,-15,mp.g);mp.blocks.push([-16.6,-2.4,-15.25,-14.75],[2.4,16.6,-15.25,-14.75]);
@@ -43,8 +44,8 @@ addGrass(mp,[-16,16,-15,15],5200);
 const guard=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5aa84a,topD:0x3a8a3a,cap:0x3a6ad0},2.4,-13.1,-Math.PI/2,null,null);guard.onTalk=guardTalk;guard.st.faceT=-Math.PI/2;mp.guard=guard;
 addNPC(mp,{style:'short',hair:0xd8a040,hair2:0xf0c060,top:0xf0a030,topD:0xd08020,scale:0.78},-3,7,0,['ぼく、大きくなったらモンスターマスターになるんだ！','でも、草むらはまだ怖いんだよね……'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.45;const r=1.6;c.grp.position.x=-3.4+Math.cos(c.st.a)*r;c.grp.position.z=7+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=1.6*0.45;});
 addNPC(mp,{style:'bun',hair:0x2a1a12,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8},5.2,8.6,Math.PI/2,['この池の水は、とってもきれいなのよ。','昔はもっと大きな池だったって、長老が言ってたわ。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI/2+Math.sin(t*0.4)*0.4;});
-mp.triggers.push({r:[-7.8,-6.2,1.5,2.2],go:()=>goMap('home','door')},{r:[6.2,7.8,1.5,2.2],go:()=>goMap('elder','door')},{r:[-2.6,2.6,-15.2,-13.4],go:()=>{if(!G.party)blockExit();}});
-mp.spawns={homeDoor:[-7,3,0],elderDoor:[7,3,0],north:[0,-13.6,0],title:[0,5,0]};mp.camOff=[0,11,12];mp.song='village';mergeRoute(mp);// 行商人（ショップ）：町ができるまでのお店
+mp.triggers.push({r:[-7.8,-6.2,1.5,2.2],go:()=>goMap('home','door')},{r:[6.2,7.8,1.5,2.2],go:()=>goMap('elder','door')},{r:[-9.8,-8.2,11.6,12.3],go:()=>goMap('tatsuya','door')},{r:[-2.6,2.6,-15.2,-13.4],go:()=>{if(!G.party)blockExit();}});
+mp.spawns={homeDoor:[-7,3,0],elderDoor:[7,3,0],tatsuDoor:[-9,13.1,0],north:[0,-13.6,0],title:[0,5,0]};mp.camOff=[0,11,12];mp.song='village';mergeRoute(mp);// 行商人（ショップ）：町ができるまでのお店
 {const g=mp.g;const cart=new THREE.Group();mk(BX(1.6,0.7,0.9),M(0x8a5a32),0,0.6,0,cart);mk(BX(1.7,0.08,1.0),M(0x6b4422),0,0.98,0,cart);[[-0.6,0.5],[0.6,0.5],[-0.6,-0.5],[0.6,-0.5]].forEach(([x,z])=>{const w=mk(CY(0.28,0.28,0.08,12),M(0x3a2a1a),x,0.28,z,cart);w.rotation.x=Math.PI/2;});
 [[-0.55,0xd23a3a],[-0.2,0x2f6fd1],[0.15,0x6cc04a],[0.5,0xe6b84a]].forEach(([x,c])=>mk(BX(0.28,0.22,0.28),M(c),x,1.13,0.1,cart));mk(BX(1.9,0.06,1.3),M(0xe8e0d0),0,1.75,0,cart);[[-0.8,-0.5],[0.8,-0.5],[-0.8,0.5],[0.8,0.5]].forEach(([x,z])=>mk(BX(0.06,0.8,0.06),M(0x6b4422),x,1.36,z,cart));
 cart.position.set(12.2,0,5);cart.rotation.y=-Math.PI/2;g.add(cart);mp.blocks.push([11.6,12.8,4,6]);

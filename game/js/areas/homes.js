@@ -7,7 +7,7 @@ function hmBed(mp,x,z,col,ry){const b=new THREE.Group();mk(BX(1.4,0.45,2.2),M(0x
   b.position.set(x,0,z);b.rotation.y=ry||0;mp.g.add(b);const ns=Math.abs(Math.sin(ry||0))>0.5;mp.blocks.push(ns?[x-1.2,x+1.2,z-0.8,z+0.8]:[x-0.8,x+0.8,z-1.2,z+1.2]);return b;}
 function hmTable(mp,x,z,round){const t=new THREE.Group();if(round){mk(CY(0.8,0.8,0.08,12),M(0xa8743f),0,0.8,0,t);mk(CY(0.1,0.16,0.8,6),M(0x7a5232),0,0.4,0,t);}else{mk(BX(1.6,0.08,1.0),M(0xa8743f),0,0.8,0,t);[[-0.7,-0.4],[0.7,-0.4],[-0.7,0.4],[0.7,0.4]].forEach(([a,b])=>mk(BX(0.08,0.8,0.08),M(0x7a5232),a,0.4,b,t));}
   mk(CY(0.1,0.08,0.16,8),M(0xffffff),0.25,0.92,0.1,t);t.position.set(x,0,z);mp.g.add(t);mp.blocks.push([x-0.9,x+0.9,z-0.6,z+0.6]);return t;}
-function hmShelf(mp,x,z,books){const s=new THREE.Group();mk(BX(1.8,2.2,0.6),M(0x8a5a32),0,1.1,0,s);[0.5,1.2,1.9].forEach(y=>{mk(BX(1.7,0.06,0.55),M(0x6b4422),0,y,0.02,s);if(books)for(let i=0;i<6;i++)mk(BX(0.2,0.42,0.4),M([0x8a2a2a,0x2a4a8a,0x3a6a2a,0x8a6a2a,0x6a3a8a,0x2a7a7a][i]),-0.6+i*0.24,y+0.24,0.05,s,false);});
+function hmShelf(mp,x,z,books){const s=new THREE.Group(),wd=M(0x8a5a32);mk(BX(1.8,2.2,0.08),wd,0,1.1,-0.26,s);[-0.86,0.86].forEach(sx=>mk(BX(0.08,2.2,0.6),wd,sx,1.1,0,s));mk(BX(1.8,0.08,0.6),wd,0,2.16,0,s);[0.08,0.5,1.2,1.9].forEach(y=>{mk(BX(1.64,0.06,0.5),M(0x6b4422),0,y,0.02,s);if(books&&y<1.5)for(let i=0;i<6;i++)mk(BX(0.2,0.42,0.4),M([0x8a2a2a,0x2a4a8a,0x3a6a2a,0x8a6a2a,0x6a3a8a,0x2a7a7a][i]),-0.6+i*0.24,y+0.24,0.05,s,false);});
   s.position.set(x,0,z);mp.g.add(s);mp.blocks.push([x-1,x+1,z-0.5,z+0.5]);return s;}
 function hmPlant(mp,x,z,pot){const p=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(pot||0xc87a4a),0,0.25,0,p);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,p);p.position.set(x,0,z);mp.g.add(p);mp.circles.push([x,z,0.45]);return p;}
 function hmKitchen(mp,x,z){const k=new THREE.Group();mk(BX(2.4,0.95,0.7),M(0xe8e0d0),0,0.47,0,k);mk(BX(2.5,0.08,0.8),M(0x9a958a),0,0.98,0,k);mk(CY(0.18,0.15,0.22,10),M(0x555a60,{metalness:0.6}),-0.5,1.12,0,k);k.position.set(x,0,z);mp.g.add(k);mp.blocks.push([x-1.3,x+1.3,z-0.5,z+0.5]);return k;}
@@ -72,7 +72,7 @@ function flowerBedAct(i,bed){const F=G.flags;return async()=>{
 /* ---------- 3. ずかんの家 ---------- */
 const DEX_REWARD=[[10,'ballplus',3],[20,'superpotion',3],[30,'revive',2],[45,'candy',1],[60,'ballultra',5],[80,'maxrevive',1],[100,'candy',3],[130,'candy',5]];
 function buildHsDex(){const mp=hmRoom({wall:0xeef6f4,back:'hanasaki',sp:'dex'});
-  hmShelf(mp,-3.3,-3.7,true);hmShelf(mp,-1.2,-3.7,true);hmShelf(mp,3.3,-3.7,true);hmTable(mp,2.4,-0.6);hmPlant(mp,-4.1,2.9);hmRug(mp,-1.6,1,1.3,0x3a8a9a);
+  hmShelf(mp,-3.3,-3.7,true);hmShelf(mp,3.3,-3.7,true);hmTable(mp,2.4,-0.6);hmPlant(mp,-4.1,2.9);hmRug(mp,-1.6,1,1.3,0x3a8a9a);
   {const bd=new THREE.Group();mk(BX(1.4,1.0,0.06),M(0xf3ecd8),0,0,0,bd);for(let i=0;i<24;i++)mk(CY(0.05,0.05,0.02,8),M([0xd84848,0x3a6ad0,0x4a9a5a,0xe0b030][i%4]),-0.55+(i%8)*0.157,0.32-Math.floor(i/8)*0.3,0.04,bd,false).rotation.x=Math.PI/2;bd.position.set(1.3,1.7,-4.0);mp.g.add(bd);}
   const N='ずかんの お兄さん';const br=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xffffff,topD:0xe8e8e8,apron:0x3a8a9a,pants:0x3b3b5c},0.6,-1.6,0,null,(c,dt)=>turnTo(c,0,dt,3));
   br.onTalk=async()=>{const F=G.flags,d=dexCount();F.dexRw=F.dexRw||0;
@@ -85,7 +85,7 @@ function buildHsDex(){const mp=hmRoom({wall:0xeef6f4,back:'hanasaki',sp:'dex'});
 
 /* ---------- 4. 寝顔の家（なかよし判定） ---------- */
 function buildHsNap(){const mp=hmRoom({wall:0xfbefe4,back:'hanasaki',sp:'nap'});
-  hmSofa(mp,-3.4,-1,Math.PI/2,0xc85a5a);hmTable(mp,2.6,-2.6,true);hmShelf(mp,-1.4,-3.7);hmPlant(mp,4.1,2.9);hmRug(mp,1.4,0.8,1.5,0xe8c8a0);
+  hmSofa(mp,-3.4,-1,Math.PI/2,0xc85a5a);hmTable(mp,2.6,-2.6,true);hmShelf(mp,-3.4,-3.7);hmPlant(mp,4.1,2.9);hmRug(mp,1.4,0.8,1.5,0xe8c8a0);
   // 寝ているユメミ（クッションの上）
   const cu=mk(CY(0.7,0.75,0.2,16),M(0xffb0c0,{flatShading:false}),1.4,0.1,0.8,mp.g);mp.circles.push([1.4,0.8,0.75]);
   const nap=new THREE.Group();nap.position.set(1.4,0.22,0.8);nap.rotation.set(0,-0.6,0);mp.g.add(nap);
@@ -103,7 +103,7 @@ function buildHsNap(){const mp=hmRoom({wall:0xfbefe4,back:'hanasaki',sp:'nap'});
 function buildHsWood(){const mp=hmRoom({wall:0xf0f0ff,back:'hanasaki',sp:'wood'});
   hmTable(mp,2.3,-1.2);hmShelf(mp,3.3,-3.7);hmBed(mp,-3.5,-2.5,0x6a7ad0);hmPlant(mp,4.1,2.9,0x6a7ad0);hmRug(mp,1,1,1.2,0x7a9a5a);
   {const lg=new THREE.Group(),wd=M(0x8a5a32),ct=M(0xd8b07a);for(let i=0;i<5;i++){const y=0.22+(i>2?0.38:0),x=-0.45+(i%3)*0.45+(i>2?0.22:0);const l=mk(CY(0.2,0.2,1.1,10),wd,x,y,0,lg);l.rotation.x=Math.PI/2;mk(CY(0.17,0.17,0.02,10),ct,x,y,0.56,lg,false).rotation.x=Math.PI/2;}lg.position.set(-3.6,0,1.6);lg.rotation.y=Math.PI/2;mp.g.add(lg);mp.blocks.push([-4.4,-2.8,0.9,2.3]);}
-  {const ax=new THREE.Group();mk(BX(0.06,0.9,0.06),M(0x8a5a32),0,0,0,ax);mk(BX(0.3,0.2,0.04),M(0x9aa0a8,{metalness:0.6}),0.14,0.38,0,ax);ax.position.set(-1.2,1.6,-4.0);ax.rotation.z=0.3;mp.g.add(ax);}
+  {const ax=new THREE.Group();mk(BX(0.06,0.9,0.06),M(0x8a5a32),0,0,0,ax);mk(BX(0.3,0.2,0.04),M(0x9aa0a8,{metalness:0.6}),0.14,0.38,0,ax);ax.position.set(1.6,1.6,-4.0);ax.rotation.z=0.3;mp.g.add(ax);}
   const N='きこりの おじさん';const wj=addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x6a7ad0,topD:0x4a5ab0,pants:0x5a4a3a,beard:true},0.6,-2.6,0,null,(c,dt)=>turnTo(c,0,dt,2));
   wj.onTalk=async()=>{const F=G.flags;if(F.woodHeard){await say(['森の 神さまは、きっと 今も 森を 見守って いなさる。','森に 入ったら、わしの 話を 思い出すんじゃぞ。'],N);return;}
     await say(['わしは 北の「まよいの もり」で 木を 切って くらしとる。','森の 道は 入るたびに 変わる。わしも 若いころ、3日 迷ったことが あってな。'],N);

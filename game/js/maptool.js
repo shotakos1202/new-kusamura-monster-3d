@@ -52,7 +52,7 @@ function mtFrame(dt,t){const mp=MT.mp;if(!mp)return;player.grp.visible=false;if(
   if(MT.anim)mp.npcs.forEach(n=>{if(n.behave)try{n.behave(n,dt,t);}catch(e){}});
   if(MT.view!=='3d')return;
   MT.pitch=Math.max(0.12,Math.min(1.52,MT.pitch));MT.dist=Math.max(2.5,Math.min(700,MT.dist));const cp=Math.cos(MT.pitch);
-  cam.near=0.2;cam.far=Math.max(200,MT.dist*4);cam.updateProjectionMatrix();
+  cam.near=Math.max(0.2,MT.dist*0.02);cam.far=Math.max(200,MT.dist*4);cam.updateProjectionMatrix();
   cam.position.set(MT.tx+Math.sin(MT.yaw)*cp*MT.dist,Math.sin(MT.pitch)*MT.dist,MT.tz+Math.cos(MT.yaw)*cp*MT.dist);cam.lookAt(MT.tx,0,MT.tz);
   const sh=Math.max(16,Math.min(90,MT.dist*0.75)),sc=sun.shadow.camera;if(sc.right!==sh){sc.left=-sh;sc.right=sh;sc.top=sh;sc.bottom=-sh;sc.far=sh*5;sc.updateProjectionMatrix();}
   const k=Math.max(1,sh/16);sun.position.set(MT.tx+10*k,18*k,MT.tz+8*k);sun.target.position.set(MT.tx,0,MT.tz);sun.target.updateMatrixWorld();

@@ -54,7 +54,7 @@ function makeTree(s){const g=new THREE.Group();mk(CY(0.25,0.38,1.8,6),trunkM,0,0
 const roofT=tex(32,32,g=>{g.fillStyle='#ffffff';g.fillRect(0,0,32,32);for(let y=0;y<32;y+=4){g.fillStyle='#b9b9b9';g.fillRect(0,y+3,32,1);g.fillStyle='#ffffff';g.fillRect(0,y,32,1);for(let x=(y/4%2)*4;x<32;x+=8){g.fillStyle='#cfcfcf';g.fillRect(x,y,1,3);}}});
 const wallT=tex(64,64,(g,w,h)=>{noise(g,w,h,'#f2e6c9',['#e8dab8','#f7eedb'],0.25);});
 function makeHouse(w,d,h,roofC,wallC){const g=new THREE.Group();const wm=M(wallC||0xffffff,{map:wallT,flatShading:false}),tim=M(0x7a5232),stone=M(0x9a958a);
-mk(BX(w,h,d),wm,0,h/2,0,g);mk(BX(w+0.2,0.35,d+0.2),stone,0,0.17,0,g);
+mk(BX(w,h,d),wm,0,h/2,0,g);mk(BX(w+0.28,0.35,d+0.28),stone,0,0.17,0,g);/* 土台は柱・扉より少し外に（面が重なるとちらつく） */
 [[-w/2,d/2],[w/2,d/2],[-w/2,-d/2],[w/2,-d/2]].forEach(([x,z])=>mk(BX(0.2,h,0.2),tim,x,h/2,z,g));mk(BX(w+0.1,0.16,d+0.1),tim,0,h-0.08,0,g);
 mk(BX(1,1.7,0.12),M(0x8a5a32),0,0.85,d/2+0.04,g);mk(BX(1.2,0.12,0.16),tim,0,1.76,d/2+0.05,g);mk(SP(0.06),M(0xffd447,{metalness:0.6}),0.3,0.85,d/2+0.12,g);
 const win=M(0x9fd8f5,{emissive:0x335566,emissiveIntensity:0.3,roughness:0.2});[-w/2+w*0.22,w/2-w*0.22].forEach(x=>{mk(BX(0.9,0.75,0.1),tim,x,h*0.58,d/2+0.03,g);mk(BX(0.72,0.58,0.12),win,x,h*0.58,d/2+0.04,g);mk(BX(0.9,0.12,0.25),M(0x6aa84f),x,h*0.58-0.44,d/2+0.12,g);});

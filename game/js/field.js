@@ -1,9 +1,13 @@
 // field
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
-const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym};
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya};
 
 /* ---------- field ---------- */
-const sun=new THREE.DirectionalLight(0xfff4e0,1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-0.0006;fieldScene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight(0xfff4e0,1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.02;fieldScene.add(sun,sun.target);
+// 影の格子に合わせて太陽を動かす（なめらかに動かすと、歩くたびに道や建物の影のふちがちらつく）
+const SUN_OFF=new THREE.Vector3(10,18,8),SUN_L=SUN_OFF.clone().normalize(),SUN_R=new THREE.Vector3(0,1,0).cross(SUN_L).normalize(),SUN_U=SUN_L.clone().cross(SUN_R),SUN_P=new THREE.Vector3();
+function sunFollow(c){const sc=sun.shadow.camera,tx=(sc.right-sc.left)/sun.shadow.mapSize.x,q=v=>Math.round(v/tx)*tx;const a=q(c.x*SUN_R.x+c.y*SUN_R.y+c.z*SUN_R.z),b=q(c.x*SUN_U.x+c.y*SUN_U.y+c.z*SUN_U.z),l=c.x*SUN_L.x+c.y*SUN_L.y+c.z*SUN_L.z;
+  SUN_P.copy(SUN_R).multiplyScalar(a).addScaledVector(SUN_U,b).addScaledVector(SUN_L,l);sun.target.position.copy(SUN_P);sun.position.copy(SUN_P).add(SUN_OFF);}
 const hemi=new THREE.HemisphereLight(0xbfe3ff,0x557733,0.7);fieldScene.add(hemi);
 const player=makePerson({cape:true,sword:true,band:true,scarf:true});player.st.v=[0,0];player.st.jy=0;player.st.vy=0;player.st.sq=1;player.st.cr=1;fieldScene.add(player.grp);
 const birds=[];{const bm=M(0xf4f4f0);for(let i=0;i<6;i++){const g=new THREE.Group();const b=mk(CO(0.11,0.55,5),bm,0,0,0,g);b.rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const p=new THREE.Group();mk(BX(0.6,0.02,0.24),bm,s*0.3,0,0,p);p.position.x=s*0.06;g.add(p);return p;});fieldScene.add(g);birds.push({g,ws,ph:i});}}
@@ -52,7 +56,7 @@ G.map.npcs.forEach(n=>npcUpdate(n,dt,t));if(G.map.update)G.map.update(dt,t);
 if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr.r,p.x,p.z);if(now&&!G.lastTrig[i]){G.lastTrig[i]=true;tr.go();}else if(!now)G.lastTrig[i]=false;});}
 const off=G.map.camOff,v=s.v;camT.lerp(new THREE.Vector3(p.x+v[0]*0.25,s.y*0.75,p.z+v[1]*0.25),Math.min(1,dt*4));
 cam.position.set(camT.x+off[0],camT.y+off[1]*camK,camT.z+off[2]*camK);cam.lookAt(camT.x,camT.y+0.8,camT.z);
-sun.position.set(camT.x+10,18,camT.z+8);sun.target.position.copy(camT);
+sunFollow(camT);
 birds.forEach(b=>{const a=t*0.12+b.ph*0.06;b.g.position.set(camT.x+Math.cos(a)*14+(b.ph%3-1)*1.3,9+Math.sin(t*0.8+b.ph)*0.4,camT.z+Math.sin(a)*10+Math.floor(b.ph/3)*1.2);b.g.rotation.y=Math.atan2(-Math.sin(a)*14,Math.cos(a)*10);const f=Math.sin(t*9+b.ph*2)*0.6;b.ws[0].rotation.z=-f;b.ws[1].rotation.z=f;});
 G.map.inter.forEach(o=>{});if(G.mapName==='elder')Object.values(G.map.starters).forEach((m,i)=>idleMon(m,t,i));if(G.map.mons)G.map.mons.forEach((m,i)=>idleMon(m,t,i));}
 function faceAngle(c,v){return Math.atan2(v.x-c.grp.position.x,v.z-c.grp.position.z);}
