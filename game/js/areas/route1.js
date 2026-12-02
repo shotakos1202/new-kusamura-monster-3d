@@ -5,7 +5,7 @@ r.solids.forEach(q=>mp.solids.push(q.c?{c:[q.c[0],q.c[1]+OZ,q.c[2]],top:q.top}:{
 r.triggers.forEach(t=>t.go&&String(t.go).includes('hanasaki')&&mp.triggers.push({r:sh(t.r),go:t.go}));mp.spawns.hanasakiSouth=[0,-148.4+OZ,0];
 r.inter.forEach(o=>mp.inter.push(Object.assign({},o,{z:o.z+OZ,fz:o.fz!=null?o.fz+OZ:undefined})));
 r.npcs.slice().forEach(n=>{r.g.remove(n.grp);n.grp.position.z+=OZ;mp.g.add(n.grp);mp.npcs.push(n);});mp.areas=[mp.bounds,[-28,28,-166.2,-14.6]];}
-function buildRoute(merged){const mp=newMap();mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
+function buildRoute(merged){const mp=newMap();mp.clear=[[-7,7,-9,1],[-7,7,-151,-139]];entranceGate(mp,0,-1.6,0,'1ばんどうろ','ハナサキタウン まで 一本道','とよっちょむら','');entranceGate(mp,0,-147.6,0,'ハナサキタウン','この先','1ばんどうろ','');mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
 const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650),grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4f9a38',['#5fb043','#468a30']),1,1);
 const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
 const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
@@ -79,7 +79,7 @@ sign(-2.6,-58.4,0,'みどりの迷路','いちばん奥に 宝物',['看板に�
 sign(2.6,-63.6,0,'見晴らしの丘','階段・はしごで登れる',['看板に書いてある。','「見晴らしの丘」','「この階段か、東側のはしごで登れます」']);
 sign(-9.5,-93,0.3,'岩の足場','ジャンプで登ろう',['看板に書いてある。','「岩の足場」','「ジャンプで上まで登れるかな？」']);
 sign(8.2,-97.6,0,'段差に注意','飛び降りられます',['看板に書いてある。','「この先、高い段差」','「下からは登れません。北の階段を使おう」']);
-sign(-2.6,-146.6,0,'この先','ハナサキタウン',['看板に書いてある。','「この先 ハナサキタウン」','花の さく 町。']);
+
 for(let x=-26;x<=26;x+=1.5){if(Math.abs(x)<2.4)continue;fenceLine(mp,x,-148.6,Math.min(26,x+1.5),-148.6,0);}mp.blocks.push([-28,-1.8,-150,-148.3],[1.8,28,-150,-148.3]);mp.paths.push([-1.2,1.2,-150,-148]);addPaths(mp,[[-1.2,1.2,-150,-148]]);finishFences(mp,fenceM);
 makeFlowers(g,260,[-26,26,-147,-2],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!onTrail(mp,x,z,0.2)&&!mp.tall.some(r=>inA(r,x,z,0.3))&&!mp.deep.some(d=>inA(d.a,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
 addGrass(mp,[-26,26,-149,1],14000);

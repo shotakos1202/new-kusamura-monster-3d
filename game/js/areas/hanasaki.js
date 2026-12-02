@@ -27,7 +27,7 @@ function flowerBed(mp,r,cols){const g=mp.g;mk(BX(r[1]-r[0],0.28,r[3]-r[2]),M(0x9
 /* ---------- 町 ---------- */
 function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bounds=[-24,24,-48.5,1];groundPlane(mp,80,90,0,-24);const g=mp.g;
   // 道：南北の大通り、南と北の通り、中央の広場
-  paveRect(mp,[-1.4,1.4,-48.5,1]);paveRect(mp,[-19,19,-9.6,-7.4]);paveRect(mp,[-19,19,-31.6,-29.4]);paveRect(mp,[-6.5,6.5,-25.5,-13.5],'#c8bca6');
+  paveRect(mp,[-1.4,1.4,-48.5,1]);paveRect(mp,[-21.6,21.6,-9.6,-7.4]);paveRect(mp,[-19,19,-31.6,-29.4]);paveRect(mp,[-6.5,6.5,-25.5,-13.5],'#c8bca6');
   // 広場の噴水
   {const f=new THREE.Group(),st=M(0xd8d0c0),wt=M(0x5aa8e8,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.2});mk(CY(2.3,2.4,0.55,24),st,0,0.27,0,f);mk(CY(2.05,2.05,0.05,24),wt,0,0.5,0,f,false);mk(CY(0.35,0.5,1.4,10),st,0,1.0,0,f);mk(CY(0.9,0.6,0.25,14),st,0,1.65,0,f);mk(CY(0.75,0.75,0.04,14),wt,0,1.76,0,f,false);mk(SP(0.22,10,8),wt,0,2.0,0,f,false);f.position.set(0,0,-19.5);g.add(f);mp.circles.push([0,-19.5,2.45]);
     mp.fountain=f;}
@@ -38,24 +38,23 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   const GY=townHouse(mp,{x:10,z:-35.6,w:10,d:8,h:4.4,roof:0x7a6450,wall:0xd8cfc0,face:'s',label:'ハナサキジム',label2:'リーダー イワイ',go:()=>goMap('hanasakiG','door')});
   {const rk=M(0x8d8578);[[3.8,-33,0.8],[16.2,-33,0.8],[3.7,-36.6,0.6],[16.3,-36.6,0.6]].forEach(([x,z,s])=>{const r=mk(new THREE.DodecahedronGeometry(s,0),rk,x,s*0.6,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);mp.circles.push([x,z,s*0.9]);});}
   const H=townHouse(mp,{x:-10,z:-34.1,w:6,d:5,h:3,roof:0x4a9a5a,wall:0xfff1dc,face:'s',go:()=>goMap('hanasakiH','door')});
-  const H1=townHouse(mp,{x:-13,z:-2.8,w:5,d:4,h:2.8,roof:0xe09a3a,wall:0xfff4e0,face:'n',go:()=>goMap('hsLaugh','door')});
-  const H2=townHouse(mp,{x:13,z:-2.8,w:5,d:4,h:2.8,roof:0xa05ab0,wall:0xf4ecf8,face:'n',label:'花屋の家',label2:'フラワーショップ',go:()=>goMap('hsFlower','door')});
-  const H3=townHouse(mp,{x:-14.5,z:-20,w:6,d:5,h:3,roof:0x3a8a9a,wall:0xeef6f4,face:'e',go:()=>goMap('hsDex','door')});
-  const H4=townHouse(mp,{x:14.5,z:-20,w:6,d:5,h:3,roof:0xc85a5a,wall:0xfbefe4,face:'w',go:()=>goMap('hsNap','door')});
-  const H5=townHouse(mp,{x:-17,z:-42,w:5,d:4,h:2.8,roof:0x6a7ad0,wall:0xf0f0ff,face:'e',go:()=>goMap('hsWood','door')});
+  const H1=townHouse(mp,{x:-18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xe09a3a,wall:0xfff4e0,face:'s',go:()=>goMap('hsLaugh','door')});
+  const H2=townHouse(mp,{x:18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xa05ab0,wall:0xf4ecf8,face:'s',label:'花屋の家',label2:'フラワーショップ',go:()=>goMap('hsFlower','door')});
+  const H3=townHouse(mp,{x:-14.5,z:-21,w:6,d:5,h:3,roof:0x3a8a9a,wall:0xeef6f4,face:'s',go:()=>goMap('hsDex','door')});
+  const H4=townHouse(mp,{x:14.5,z:-21,w:6,d:5,h:3,roof:0xc85a5a,wall:0xfbefe4,face:'s',go:()=>goMap('hsNap','door')});
+  const H5=townHouse(mp,{x:-15,z:-44.6,w:5,d:4,h:2.8,roof:0x6a7ad0,wall:0xf0f0ff,face:'s',go:()=>goMap('hsWood','door')});
   // 建物から道へのつなぎ
-  paveRect(mp,[-13.6,-12.4,-7.4,-4.8]);paveRect(mp,[12.4,13.6,-7.4,-4.8]);paveRect(mp,[-12,-6.5,-20.6,-19.4]);paveRect(mp,[6.5,12,-20.6,-19.4]);paveRect(mp,[-14.5,-1.4,-42.6,-41.4]);
+  paveRect(mp,[-15.5,-6.5,-18.4,-17.2]);paveRect(mp,[6.5,15.5,-18.4,-17.2]);paveRect(mp,[-15.6,-1.4,-42.6,-41.4]);
   // 花壇・ベンチ・街灯
   const beds=[flowerBed(mp,[-5.8,-3.6,-24.8,-23.2],[0xff6a8a,0xffd84a,0xffffff]),flowerBed(mp,[3.6,5.8,-24.8,-23.2],[0xff9a3a,0xff6a8a,0xc89aff]),flowerBed(mp,[-5.8,-3.6,-15.8,-14.2],[0xffd84a,0xff6a8a]),flowerBed(mp,[3.6,5.8,-15.8,-14.2],[0xffffff,0xc89aff,0xff6a8a]),
   flowerBed(mp,[-4.5,-2,-6.8,-5.6],[0xff6a8a,0xffd84a]),flowerBed(mp,[2,4.5,-6.8,-5.6],[0xffffff,0xff9a3a])];
   // 花壇を調べる（花屋の家の 水やりイベント）。調べる場所は 花壇の 道側の ふち
   beds.forEach((b,i)=>{const r=b.r,F=G.flags;if(F.fwQ&&!F.fwDone&&!(F.fw&(1<<i)))b.wilt();const cx=(r[0]+r[1])/2,cz=(r[2]+r[3])/2;mp.inter.push({x:cx,z:cz,r:Math.max(r[1]-r[0],r[3]-r[2])/2+0.9,act:flowerBedAct(i,b)});});
   bench(mp,-5.6,-17.6,Math.PI/2);bench(mp,5.6,-17.6,-Math.PI/2);bench(mp,-5.6,-21.4,Math.PI/2);bench(mp,5.6,-21.4,-Math.PI/2);bench(mp,-3,-26.3,Math.PI);bench(mp,3,-26.3,Math.PI);
-  [[-2.2,-4],[2.2,-4],[-6.8,-13.2],[6.8,-13.2],[-6.8,-25.8],[6.8,-25.8],[-2.2,-33],[2.2,-33],[-2.2,-45],[2.2,-45],[-17,-8.5],[17,-8.5],[-17,-30.5],[17,-30.5]].forEach(([x,z])=>lampPost(mp,x,z));
+  [[-2.2,-4],[2.2,-4],[-6.8,-13.2],[6.8,-13.2],[-6.8,-25.8],[6.8,-25.8],[-2.2,-33],[2.2,-33],[-2.2,-45],[2.2,-45],[-15.5,-7],[15.5,-7],[-17,-30.5],[17,-30.5]].forEach(([x,z])=>lampPost(mp,x,z));
   // 町の看板
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
   sign(3.2,-1.2,0,'ハナサキタウン','花の さく 町',['看板に書いてある。','「ハナサキタウン」','花の さく 町。']);
-  sign(-3.2,-46.2,0,'この先','まよいの もり',['看板に書いてある。','「この先 まよいの もり」','「森の中では 道に まよわないように」']);
   // 北の出口：森へはまだ行けない（森ができるまで）
   for(let x=-24;x<=24;x+=1.5){if(Math.abs(x)<2.2)continue;fenceLine(mp,x,-48.2,Math.min(24,x+1.5),-48.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-25,-1.8,-49,-48],[1.8,25,-49,-48]);
   const gate=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a6ad0,topD:0x2a4ab0,cap:0x2a3a6a,pants:0x2a2e3a},0,-47.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
@@ -69,8 +68,9 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   // サブイベント：迷子のピヨット
   hanasakiLostPiyo(mp);
   // 木・草・花
-  const tp=[];for(let x=-23;x<=23;x+=2.4){tp.push([x,-50.2+rnd(-0.3,0.3)]);if(Math.abs(x)>3)tp.push([x,2.4+rnd(-0.3,0.3)]);}for(let z=0;z>-50;z-=2.4){tp.push([-25.4+rnd(-0.3,0.3),z]);tp.push([25.4+rnd(-0.3,0.3),z]);}
-  tp.push([-21,-12],[-21,-27],[21,-27],[21,-41],[-6,-38],[-21,-36],[19,-46],[-22,-46],[6,-44],[-6,-44],[-12,-45.6],[-5.4,-46.4],[-13,-38],[-21,-45.5],[15,-44],[11,-45.6],[20,-37],[22,-44],[-21,-4],[21,-14],[-17,-26],[18,-26.4]);tp.forEach(([x,z])=>addTree(mp,x,z,rnd(0.85,1.15)));
+  mp.clear=[[-6,6,-52,-44.5],[-6,6,-2.5,4]];entranceGate(mp,0,0.3,0,'ハナサキタウン','花の さく 町','1ばんどうろ','とよっちょむら へ');entranceGate(mp,0,-48.3,0,'まよいの もり','この先は 森','ハナサキタウン','');
+  const tp=[];for(let x=-23;x<=23;x+=2.4){tp.push([x,-50.2+rnd(-0.3,0.3)]);tp.push([x,2.4+rnd(-0.3,0.3)]);}for(let z=0;z>-50;z-=2.4){tp.push([-25.4+rnd(-0.3,0.3),z]);tp.push([25.4+rnd(-0.3,0.3),z]);}
+  tp.push([-21,-27],[21,-27],[21,-41],[-6,-38],[-21,-36],[19,-46],[-22,-46],[6,-44],[-6,-44],[-5.4,-46.4],[-13,-38],[-21,-45.5],[15,-44],[11,-45.6],[20,-37],[22,-44],[-21,-4],[-17,-26],[18,-26.4]);tp.forEach(([x,z])=>addTree(mp,x,z,rnd(0.85,1.15)));
   mp.blocks.push([-27,-23.6,-51,2],[23.6,27,-51,2],[-27,-1.6,1.6,3],[1.6,27,1.6,3]);
   makeFlowers(g,220,[-23,23,-47,0],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.blocks.some(b=>inR(b,x,z,0.3)));
   addGrass(mp,[-24,24,-48,1],4200);

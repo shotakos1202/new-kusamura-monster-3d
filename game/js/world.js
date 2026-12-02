@@ -30,15 +30,16 @@ Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(it=>{cx+=it.m.elemen
 list.forEach((it,i)=>{I.setMatrixAt(i,it.m.clone().premultiply(off));if(it.c)I.setColorAt(i,it.c);});par.add(I);});}
 const TG={trunk:CY(0.25,0.38,1.8,6).translate(0,0.9,0),can:[[1.6,2.4],[1.25,3.4],[0.85,4.2]].map(([r,y])=>new THREE.IcosahedronGeometry(r,0).translate(0,y,0)),bush:new THREE.IcosahedronGeometry(0.85,0).translate(0,0.45,0),box:BX(1,1,1).translate(0,0.5,0)},canM=M(0xffffff,{roughness:0.9});
 const mtx=(x,y,z,rx,ry,rz,sx,sy,sz)=>{d3.position.set(x,y,z);d3.rotation.set(rx,ry,rz);d3.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);d3.updateMatrix();return d3.matrix.clone();};
-function addForest(mp,trees,collide){const lc=leafMs.map(m=>m.color.clone());const T=[],Cn=[[],[],[]];trees.forEach(([x,z,sc])=>{const k=Math.floor(Math.random()*4);T.push({m:mtx(x,0,z,0,rnd(0,6.28),0,sc)});Cn.forEach((a,j)=>a.push({m:mtx(x,0,z,rnd(-0.3,0.3)*0.3,rnd(0,6.28),rnd(-0.3,0.3)*0.3,sc),c:lc[(k+j)%4]}));if(collide)mp.circles.push([x,z,0.55*sc]);});
+function addForest(mp,trees,collide){trees=trees.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());const T=[],Cn=[[],[],[]];trees.forEach(([x,z,sc])=>{const k=Math.floor(Math.random()*4);T.push({m:mtx(x,0,z,0,rnd(0,6.28),0,sc)});Cn.forEach((a,j)=>a.push({m:mtx(x,0,z,rnd(-0.3,0.3)*0.3,rnd(0,6.28),rnd(-0.3,0.3)*0.3,sc),c:lc[(k+j)%4]}));if(collide)mp.circles.push([x,z,0.55*sc]);});
 chunkInst(mp.g,TG.trunk,trunkM,T,true);Cn.forEach((a,j)=>chunkInst(mp.g,TG.can[j],canM,a,true));}
-function addBushes(mp,list,collide){const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,TG.bush,canM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
+function addBushes(mp,list,collide){list=list.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,TG.bush,canM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
 function fenceLine(mp,x0,z0,x1,z1,y){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.4)),ry=Math.atan2(x1-x0,z1-z0);mp.fp=mp.fp||[];mp.fr=mp.fr||[];for(let i=0;i<=n;i++){const k=i/n;mp.fp.push({m:mtx(x0+(x1-x0)*k,y,z0+(z1-z0)*k,0,ry,0,0.13,0.85,0.13)});}[0.36,0.68].forEach(h=>mp.fr.push({m:mtx((x0+x1)/2,y+h,(z0+z1)/2,0,ry,0,0.07,0.08,L)}));}
 function finishFences(mp,m){if(mp.fp){chunkInst(mp.g,TG.box,m,mp.fp,true,12);chunkInst(mp.g,TG.box,m,mp.fr,true,14);}}
 function fenceRect(mp,r,y,gaps,m){/* gaps: {w:[z0,z1],e:[..],n:[x0,x1],s:[..]} n=min z edge, s=max z edge */const t=0.25;
 const side=(fixed,a0,a1,g,vert,inner)=>{const segs=g?[[a0,g[0]],[g[1],a1]]:[[a0,a1]];segs.forEach(([u0,u1])=>{if(u1-u0<0.2)return;if(vert){fenceLine(mp,fixed,u0,fixed,u1,y);mp.blocks.push(inner>0?[fixed,fixed+t,u0,u1]:[fixed-t,fixed,u0,u1]);}else{fenceLine(mp,u0,fixed,u1,fixed,y);mp.blocks.push(inner>0?[u0,u1,fixed,fixed+t]:[u0,u1,fixed-t,fixed]);}});};
 side(r[0]+0.12,r[2],r[3],gaps.w,true,1);side(r[1]-0.12,r[2],r[3],gaps.e,true,-1);side(r[2]+0.12,r[0],r[1],gaps.n,false,1);side(r[3]-0.12,r[0],r[1],gaps.s,false,-1);}
-function addTree(mp,x,z,s){const t=makeTree(s||rnd(0.8,1.15));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);return t;}
+function inClear(mp,x,z){return !!(mp.clear&&mp.clear.some(r=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]));}
+function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const t=makeTree(s||rnd(0.8,1.15));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);return t;}
 function addNPC(mp,opts,x,z,ry,lines,behave){const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
 function interiorRoom(mp,wallC){mp.interior=true;mp.bounds=[-4.5,4.5,-3.5,3.6];const fl=tex(64,64,(g,w,h)=>{g.fillStyle='#b98a55';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.fillStyle='#a87a48';g.fillRect(0,y,w,1);for(let x=(y/8%2)*16;x<w;x+=32){g.fillRect(x,y,1,8);}}noise(g,w,h,'rgba(0,0,0,0)',['#c49660','#a97b49'],0.08);},3,2.5);
 const f=mk(new THREE.PlaneGeometry(10,8.4),M(0xffffff,{map:fl,flatShading:false}),0,0,0,mp.g,false);f.rotation.x=-Math.PI/2;const wm=M(wallC,{flatShading:false}),tr=M(0x7a5232);
@@ -46,3 +47,12 @@ mk(BX(10.4,3.2,0.3),wm,0,1.6,-4.2,mp.g);mk(BX(0.3,3.2,8.4),wm,-5.1,1.6,0,mp.g);m
 [[-3.1],[3.1]].forEach(([x])=>mk(BX(4,0.5,0.25),wm,x,0.25,4.2,mp.g));mk(BX(1.6,0.05,0.9),M(0xc8412f),0,0.03,3.7,mp.g,false);
 mk(BX(1.8,1.2,0.1),M(0xbfe8ff,{emissive:0x88c8ff,emissiveIntensity:0.6}),-1.2,1.9,-4.04,mp.g,false);mk(BX(2,1.4,0.12),tr,-1.2,1.9,-4.06,mp.g);
 const L=new THREE.PointLight(0xfff0d0,0.8,16,1.6);L.position.set(0,3.2,0.5);mp.g.add(L);}
+
+// 道路・町の出入口の門。表（+z側＝南から来る人に見える）と裏に名前の板。柱の上にランタン
+function entranceGate(mp,x,z,ry,a1,b1,a2,b2){const g=new THREE.Group(),wd=M(0x8a5a32),dk=M(0x5e3a1e);
+  [-2.3,2.3].forEach(s=>{mk(BX(0.34,3.3,0.34),wd,s,1.65,0,g);mk(BX(0.5,0.25,0.5),dk,s,0.12,0,g);mk(BX(0.3,0.36,0.3),M(0xfff0c0,{emissive:0xffc860,emissiveIntensity:0.9}),s,3.55,0,g,false);mk(BX(0.42,0.08,0.42),dk,s,3.78,0,g);});
+  mk(BX(5.4,0.28,0.4),dk,0,3.25,0,g);mk(BX(5.9,0.14,0.62),wd,0,3.45,0,g);
+  const board=(t1,t2,face)=>{if(!t1)return;const tx=tex(512,160,(c,w,h)=>{c.fillStyle='#f6ead0';c.fillRect(0,0,w,h);c.strokeStyle='#6b4422';c.lineWidth=12;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#3a2410';c.textAlign='center';c.textBaseline='middle';c.font='bold '+(t2?64:76)+'px sans-serif';c.fillText(t1,w/2,t2?62:h/2);if(t2){c.font='bold 36px sans-serif';c.fillText(t2,w/2,122);}},1,1);
+    const p=mk(new THREE.PlaneGeometry(3.2,1),M(0xffffff,{map:tx,flatShading:false,roughness:0.9}),0,2.62,face*0.13,g,false);if(face<0)p.rotation.y=Math.PI;};
+  mk(BX(3.4,1.12,0.2),dk,0,2.62,0,g);board(a1,b1,1);board(a2,b2,-1);
+  g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));return g;}
