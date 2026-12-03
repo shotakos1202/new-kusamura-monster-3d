@@ -14,8 +14,8 @@ SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横）
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
-const ONE='button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .btn';
-const ANY=ONE+',#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn';
+const ONE='button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
+const ANY=ONE+',#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
 const lines=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const rows=[];
@@ -43,8 +43,10 @@ async def run(p,W,H):
   async def chk(scene,wait=500):await pg.wait_for_timeout(wait);res.extend(await E(CHECK,scene))
   # タイトル（つづきから あり）→ つづきから
   await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
-  await E("__dbg.G.bag.potion=3;__dbg.G.bag.candy=1;__dbg.G.bag.pocketbox=1;__dbg.G.box=[__dbg.newMon(__dbg.G.team[0].id,8)];__dbg.dexSyncTeam();__dbg.saveGame('manual')")
+  await E("__dbg.G.bag.potion=3;__dbg.G.bag.candy=1;__dbg.G.bag.pocketbox=1;__dbg.G.box=[__dbg.newMon(__dbg.G.team[0].id,8)];__dbg.dexSyncTeam();__dbg.saveGame('manual');__dbg.G.noSuspend=true")
   await pg.reload();await chk('タイトル',1500)
+  await E("document.getElementById('start').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await chk('はじめから：データ選択',600)
+  await E("document.querySelector('#mnuConf [data-pk=\"-1\"]').click()");await pg.wait_for_timeout(300)
   await E("document.getElementById('cont').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await chk('つづきから直後',2500)
   await E("document.getElementById('toast').style.display='none'")
   for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),

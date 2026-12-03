@@ -54,7 +54,7 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu .dx.cur{border-color:#ffd447;background:rgba(255,212,71,.16)}
 #mnu .split>.r{background:rgba(255,255,255,.03);border-radius:16px;padding:10px}#mnu .split>.r .view{max-height:36vh}
 #mnu .rhint{opacity:.6;text-align:center;padding:40px 10px;font-size:14px;line-height:1.7}
-#mnuConf .msel{outline:3px solid #ffd447;outline-offset:1px}#mnuConf .pk{display:flex;flex-direction:column;gap:8px;margin-top:14px}#mnuConf .pk .btn{text-align:left;font-weight:normal;display:flex;justify-content:space-between;gap:8px}
+#mnuConf .msub{font-size:12px;opacity:.75}#mnuConf .msel{outline:3px solid #ffd447;outline-offset:1px}#mnuConf .pk{display:flex;flex-direction:column;gap:8px;margin-top:14px}#mnuConf .pk .btn{text-align:left;font-weight:normal;display:flex;justify-content:space-between;gap:8px}
 #mnuConf input{font:inherit;font-size:17px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;width:100%;box-sizing:border-box;margin-top:12px;text-align:center}
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<button id="mnuBtn" aria-label="メニュー">≡</button><div id="mnu"><div class="mh"><button class="mbk" id="mnuBk">← もどる</button><b id="mnuT">メニュー</b><button class="mx" id="mnuX">とじる</button></div><div class="mb" id="mnuB"></div></div><div id="mnuConf"><div id="mnuConfB"></div></div>');
@@ -235,14 +235,17 @@ if(!L&&!VER.err&&!VER.checking)chk();}
 // レポートを書くか聞く（やめたら false）
 async function askReport(head,verb){const c=await pickBox(head+'<br><span class="msub">レポートに書いていない進み具合は 消えます。</span>',['レポートを書いて '+verb,'書かずに '+verb]);if(c<0)return false;if(c===0&&!saveGame('manual'))return false;if(c===0){sfx('get');toast('レポートに書きこみました！',1200);}return true;}
 // 最新版にする：画面とプログラムの保存分を消して読みこみ直す（3Dモデルの保存分は残す）
-async function verApply(){toast('最新版を 読みこんでいます……',4000);try{const ks=await caches.keys();for(const k of ks){const c=await caches.open(k);for(const q of await c.keys())if(!/\/models\//.test(q.url))await c.delete(q);}}catch(e){}
+async function verApply(){G.noSuspend=true;toast('最新版を 読みこんでいます……',4000);try{const ks=await caches.keys();for(const k of ks){const c=await caches.open(k);for(const q of await c.keys())if(!/\/models\//.test(q.url))await c.delete(q);}}catch(e){}
 try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update();}catch(e){}location.replace(location.pathname+'?u='+Date.now());}
-async function toTitle(){if(!(await askReport('タイトル画面へ もどります。','もどる')))return;menuClose();await fade(1);location.replace(location.pathname);}
+async function toTitle(){if(!(await askReport('タイトル画面へ もどります。','もどる')))return;menuClose();G.noSuspend=true;await fade(1);location.replace(location.pathname);}
 // レポート
-function pReport(el){const d=dexCount(),s=readSave();
+function pReport(el){const d=dexCount(),cur=G.slot==null?0:G.slot,s=readSlot(cur);
 el.innerHTML='<div class="note"><div class="row" style="justify-content:space-between;margin:0"><span>場所</span><b>'+esc(areaName())+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>プレイ時間</span><b>'+fmtTime(G.playTime)+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>ずかん</span><b>見つけた '+d.s+'／捕まえた '+d.c+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div></div>'+
-'<div class="msub" style="margin:10px 0">'+(s?'前回のレポート：'+new Date(s.savedAt).toLocaleString('ja-JP')+'（'+esc(s.area||'')+'）':'まだレポートを書いていない。')+'<br>町に入ったときにも自動でレポートします。</div><button class="btn" id="rpW" data-nav style="width:100%">レポートを書く</button>';
-$('rpW').onclick=async()=>{sfx('sel');if(s&&!(await confirmBox('前のレポートに上書きしますか？','上書きする')))return;if(saveGame('manual')){sfx('get');toast('レポートに書きこみました！',1600);render();}};}
+'<div class="row" style="justify-content:space-between;margin:12px 0 4px"><b>書きこむデータ：データ'+(cur+1)+'</b><button class="btn g" id="rpSl" data-nav style="min-height:36px;padding:6px 12px">変える</button></div>'+
+'<div class="msub" style="margin-bottom:10px">'+(s?'前回：'+esc(slotInfo(s)):'まだ書いていない。')+'<br>町に入ったときにも、このデータに自動でレポートします。</div><button class="btn" id="rpW" data-nav style="width:100%">レポートを書く</button>';
+$('rpW').onclick=async()=>{sfx('sel');if(s&&!(await confirmBox('データ'+(cur+1)+'に 上書きしますか？','上書きする')))return;G.slot=cur;if(saveGame('manual')){sfx('get');toast('データ'+(cur+1)+'に 書きこみました！',1600);render();}};
+$('rpSl').onclick=async()=>{sfx('sel');const sl=[0,1,2].map(readSlot);const c=await pickBox('<b>どのデータに 書きこみますか？</b>',sl.map((x,i)=>slotLine('データ'+(i+1)+(i===cur?'（いま）':''),x)));if(c<0)return;
+if(c!==cur&&sl[c]&&!(await confirmBox('データ'+(c+1)+'の記録に 上書きして、これからは データ'+(c+1)+'で遊びますか？','上書きする')))return;G.slot=c;if(saveGame('manual')){sfx('get');toast('データ'+(c+1)+'に 書きこみました！',1600);}render();};}
 // 設定
 function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><div class="seg" style="margin:6px 0 14px">'+[1,2,3].map(v=>'<button data-sp="'+v+'" class="'+(SET.bspd===v?'on':'')+'">×'+v+'</button>').join('')+'</div>'+
 '<div class="msub">文字の速さ（会話）</div><div class="seg" style="margin:6px 0 14px">'+[['slow','おそい'],['mid','ふつう'],['fast','はやい'],['max','いっしゅん']].map(x=>'<button data-ts="'+x[0]+'" class="'+(SET.tspd===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
@@ -255,8 +258,10 @@ el.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{SET.tspd=b.dataset.ts
 $('stSnd').onclick=()=>{$('mute').onclick();render();};
 $('stEx').onclick=async()=>{sfx('sel');const c=exportCode();$('stCode').innerHTML='<textarea readonly id="stTa">'+esc(c)+'</textarea><div class="row"><button class="btn" id="stCp">コピー</button></div>';$('stCp').onclick=async()=>{try{await navigator.clipboard.writeText(c);toast('コピーしました',1200);}catch(e){$('stTa').select();document.execCommand('copy');toast('コピーしました',1200);}};};
 $('stIm').onclick=()=>{sfx('sel');$('stCode').innerHTML='<textarea id="stTa" placeholder="ここにコードを貼りつけ"></textarea><div class="row"><button class="btn" id="stGo">読み込む</button></div>';$('stGo').onclick=async()=>{const s=importCode($('stTa').value);if(!s){toast('コードが正しくありません',1800);return;}
-if(!(await confirmBox('いまのデータを、このコードのデータに置きかえますか？<br><span class="msub">（'+esc(s.area||'')+'、'+fmtTime(s.playTime||0)+'）</span>','置きかえる')))return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));}catch(e){}menuClose();await fade(1);await loadGame(s);showField(true);updHud();await fade(0);G.mode='field';toast('データを読み込みました',1600);};};
-$('stDel').onclick=async()=>{if(!(await confirmBox('レポートを消しますか？<br>この操作は元にもどせません。','消す')))return;try{localStorage.removeItem(SAVE_KEY);}catch(e){}toast('レポートを消しました',1500);render();};}
+if(!(await confirmBox('データ'+((G.slot==null?0:G.slot)+1)+'を、このコードのデータに置きかえますか？<br><span class="msub">（'+esc(s.area||'')+'、'+fmtTime(s.playTime||0)+'）</span>','置きかえる')))return;if(G.slot==null)G.slot=0;try{localStorage.setItem(SLOT_KEY(G.slot),JSON.stringify(s));}catch(e){}clearSuspend();menuClose();await fade(1);await loadGame(s);showField(true);updHud();await fade(0);G.mode='field';toast('データを読み込みました',1600);};};
+$('stDel').onclick=async()=>{sfx('sel');const sl=[0,1,2].map(readSlot);if(!sl.some(Boolean)){toast('消せるレポートが ありません',1400);return;}
+const ids=[0,1,2].filter(i=>sl[i]);const c=await pickBox('<b>どのデータを 消しますか？</b>',ids.map(i=>slotLine('データ'+(i+1)+(i===G.slot?'（いま遊んでいるデータ）':''),sl[i])));if(c<0)return;const i=ids[c];
+if(!(await confirmBox('データ'+(i+1)+'を 消しますか？<br>この操作は元に もどせません。','消す')))return;deleteSlot(i);toast('データ'+(i+1)+'を 消しました',1500);render();};}
 // 縦に並んだ選択肢（決めた番号、やめたら -1）
 function pickBox(html,opts,cancel){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="pk">'+opts.map((o,i)=>'<button class="btn" data-pk="'+i+'">'+o+'</button>').join('')+'<button class="btn g" data-pk="-1">'+(cancel||'やめる')+'</button></div>';$('mnuConf').style.display='flex';
 $('mnuConfB').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(+b.dataset.pk);});});}

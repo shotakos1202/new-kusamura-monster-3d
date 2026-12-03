@@ -23,7 +23,7 @@ btn($('bA'),()=>{if(menu)menuKey('ok');else pressA();});// B：会話中は文�
 btn($('bB'),()=>{if(menu){menuKey('back');return;}if(dlg.open){dlgNext();return;}inp.dash=!inp.dash;if(inp.dash)inp.crouch=false;refreshPills();});btn($('bJ'),()=>{inp.jumpQ=0.15;});btn($('bC'),()=>{inp.crouch=!inp.crouch;if(inp.crouch)inp.dash=false;refreshPills();});
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 addEventListener('keydown',e=>{if(typeof DEV!=='undefined'&&DEV.open)return;if(e.ctrlKey&&e.key!=='Control')return;const k=KM[e.code];
-if(G.mode==='title'){if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();startGame(hasSave());}return;}
+if(G.mode==='title'){if($('mnuConf')&&$('mnuConf').style.display==='flex'){const d=KM[e.code];e.preventDefault();if(e.repeat)return;if(d)menuKeyNav(d);else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')menuKeyNav('ok');else if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace')menuBack();return;}if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();titleGo(hasSave());}return;}
 if(G.mode==='narr'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')){e.preventDefault();narrNext();}return;}
 if(menu){if(k&&!e.repeat){menuKey(k);e.preventDefault();return;}if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){if(!e.repeat)menuKey('ok');e.preventDefault();return;}if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace'){menuKey('back');e.preventDefault();return;}}
 if(B.on&&B.adv&&(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')){if(!e.repeat)B.adv();e.preventDefault();return;}
