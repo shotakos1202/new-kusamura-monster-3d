@@ -17,8 +17,9 @@ await say(['……あ、そうそう。','おじいちゃんが、あなたを�
 // タイトルのボタン：データを選んでから始める
 let titleBusy=false;
 async function titleGo(cont){if(started||titleBusy)return;titleBusy=true;try{if(cont){const a=await pickContinue();if(a){G.slot=a.slot;startGame(true,a.s);}}else{const i=await pickNew();if(i!=null){G.slot=i;startGame(false);}}}finally{titleBusy=false;}}
-$('start').addEventListener('pointerdown',e=>{e.preventDefault();titleGo(false);});
-$('cont').addEventListener('pointerdown',e=>{e.preventDefault();titleGo(true);});
+// タップを離してから選択画面を開き、同じ操作がセーブ選択に伝わるのを防ぐ。
+$('start').addEventListener('click',()=>titleGo(false));
+$('cont').addEventListener('click',()=>titleGo(true));
 // つづきから：中断データ（あれば）とデータ1〜3から選ぶ。1つしかなければそのまま始める
 async function pickContinue(){const sus=readSuspend(),acts=[],opts=[];
 if(sus){acts.push({s:sus,slot:sus.slot,sus:true});opts.push(slotLine('中断したところから（データ'+(sus.slot+1)+'）',sus));}
