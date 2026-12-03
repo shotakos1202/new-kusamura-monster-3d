@@ -27,6 +27,15 @@ for m in M:
 try:ver=subprocess.check_output(['git','-C',R,'rev-parse','--short','HEAD'],text=True).strip()
 except Exception:ver=str(int(time.time()))
 p=os.path.join(OUT,'js','data.js');s=open(p).read().replace("const DATA_V='?v=1';","const DATA_V='?v=%s';"%ver);open(p,'w').write(s)
+# バージョンアップ用：いまの版（js/version.js）と、最新版の確認用ファイル（version.json）
+try:cd,msg=subprocess.check_output(['git','-C',R,'log','-1','--format=%cI%n%s'],text=True).strip().split('\n',1)
+except Exception:cd,msg=time.strftime('%Y-%m-%dT%H:%M:%S+09:00'),''
+import datetime
+try:cd=datetime.datetime.fromisoformat(cd).astimezone(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y/%m/%d %H:%M')
+except Exception:pass
+VJ={'v':ver,'date':cd,'msg':msg[:200]}
+json.dump(VJ,open(os.path.join(OUT,'version.json'),'w'),ensure_ascii=False)
+open(os.path.join(OUT,'js','version.js'),'w').write('// version：いまの版（ビルド時に自動で書きこみ）\nconst APP_VER='+json.dumps(VJ,ensure_ascii=False)+';\n')
 # マップ管理ツール（maptool.html）：index.html と同じスクリプトを読み込んで、ゲーム画面の代わりにツールを重ねる
 import re
 h=open(os.path.join(OUT,'index.html')).read()
@@ -36,5 +45,8 @@ h2=re.sub(r'<script>/\* ホーム画面インストール用.*?</script>\n?','',
 h2=h2.replace('</head>','<link rel="stylesheet" href="maptool.css?v=%s">\n<script>window.MAPTOOL=1;document.documentElement.classList.add(\'mt\');</script>\n</head>'%ver,1)
 h2=h2.replace('<script src="js/main.js"></script>','<script src="js/main.js"></script>\n<script src="js/maptool.js?v=%s"></script>'%ver,1)
 assert 'js/maptool.js' in h2 and 'window.MAPTOOL' in h2 and 'serviceWorker' not in h2,'maptool.html を作れませんでした'
+# プログラムにも版番号を付けて、古いファイルが残らないようにする
+addv=lambda t:re.sub(r'src="(js/[^"?]+\.js)"',lambda m:'src="%s?v=%s"'%(m.group(1),ver),t)
+h2=addv(h2);open(os.path.join(OUT,'index.html'),'w').write(addv(h))
 open(os.path.join(OUT,'maptool.html'),'w').write(h2)
 print('出力:',OUT,'モデル',n,'体','見つからない:',miss)

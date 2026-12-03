@@ -19,7 +19,7 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu .split{display:flex;gap:12px;height:100%}
 #mnu .split>.l{flex:1;min-width:0;overflow:auto}#mnu .split>.r{flex:1.1;min-width:0;overflow:auto}
 #mnu .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-aspect-ratio:1/1){#mnu .tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-aspect-ratio:1/1){#mnu .tiles{grid-template-columns:repeat(3,1fr)}}@media (min-aspect-ratio:16/10){#mnu .tiles{grid-template-columns:repeat(4,1fr)}#mnu .tile{min-height:76px;padding:10px 12px}}#mnu.fold .tiles{grid-template-columns:repeat(3,1fr)}#mnu.fold .tile{min-height:88px;padding:14px}#mnu .tile.new{border-color:#ffd447;background:rgba(255,212,71,.14)}#mnu .tile.new .s{color:#ffd447;opacity:1;font-weight:bold}
 #mnu .tile{font:inherit;color:#fff;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;min-height:88px;display:flex;flex-direction:column;gap:4px}
 #mnu .tile .ic{font-size:26px}#mnu .tile .t{font-size:17px;font-weight:bold}#mnu .tile .s{font-size:12px;opacity:.75}
 #mnu [data-nav].msel,#mnu [data-nav]:focus-visible{outline:3px solid #ffd447;outline-offset:1px}
@@ -71,7 +71,11 @@ function menuClose(){MENU.direct=false;MENU.pick=null;if(!MENU.open)return;viewS
 function menuShowCaught(m,isNew){return new Promise(res=>{Object.assign(MENU,{detail:m,caughtView:true,caughtNew:!!isNew,ret:G.mode,onClose:res,open:true,direct:true,stack:[],sel:0,pick:null,page:'mon'});G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;$('mnu').classList.add('show','caught');render();});}
 function menuGo(page,root){if(!root)MENU.stack.push({page:MENU.page,detail:MENU.detail});MENU.page=page;MENU.sel=0;render();}
 function menuBack(){if($('mnuConf').style.display==='flex'){const c=$('mnuConf').querySelector('#cfN,[data-pk="-1"]');if(c)c.click();else $('mnuConf').style.display='none';return;}if(MENU.swapFrom!=null){MENU.swapFrom=null;render();return;}if(!MENU.stack.length){menuClose();return;}const s=MENU.stack.pop();MENU.page=s.page;MENU.detail=s.detail;MENU.sel=0;render();}
-function wide(){return innerWidth>=760&&innerWidth/innerHeight>0.9;}
+// Fold7を開いた画面：縦でも横でもほぼ正方形なので、どちらの向きでも同じ見た目にそろえる
+function fold(){const w=innerWidth,h=innerHeight;return Math.min(w,h)>=700&&w/h>=0.8&&w/h<=1.25;}
+function wide(){return fold()||(innerWidth>=760&&innerWidth/innerHeight>0.9);}
+// 向きを変えたとき：2列かどうかが変わったら描き直す
+addEventListener('resize',()=>{if(!MENU.open)return;const k=fold()+'/'+wide();if(k!==MENU._lay)render();});
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function tpH(t){return t&&TYPES[t]?'<span class="tp" style="background:'+TYPES[t][1]+'">'+TYPES[t][0]+'</span>':'';}
 // アイコン（モデルから描いた画像）。見ただけのモンスターは影、見ていないものは「？」
@@ -86,12 +90,12 @@ function hpCol(r){return r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30';}
 function confirmBox(html,yes,no){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" id="cfN">'+(no||'やめる')+'</button><button class="btn" id="cfY">'+(yes||'はい')+'</button></div>';$('mnuConf').style.display='flex';
 $('cfY').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(true);};$('cfN').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(false);};});}
 // ---------- 画面の組み立て ----------
-function render(){viewStop();const T={home:'メニュー',party:'手持ち',mon:'ステータス',dex:'ずかん',dexd:'ずかん',bag:'バッグ',map:'マップ',report:'レポート',settings:'せってい',box:'ボックス',shop:'ショップ'};
+function render(){viewStop();$('mnu').classList.toggle('fold',fold());MENU._lay=fold()+'/'+wide();const T={ver:'バージョンアップ',home:'メニュー',party:'手持ち',mon:'ステータス',dex:'ずかん',dexd:'ずかん',bag:'バッグ',map:'マップ',report:'レポート',settings:'せってい',box:'ボックス',shop:'ショップ'};
 $('mnuT').textContent=MENU.page==='mon'&&MENU.detail?mName(MENU.detail):T[MENU.page]||'';if(MENU.page==='shop')$('mnuT').textContent=SHOPS[MENU.shop]?SHOPS[MENU.shop].n:'ショップ';$('mnuBk').style.visibility=(MENU.page==='home'||MENU.direct&&!MENU.stack.length)?'hidden':'visible';
-const el=$('mnuB'),oL=el.querySelector('.split>.l'),keepL=oL&&MENU._rp===MENU.page?oL.scrollTop:0;MENU._rp=MENU.page;el.scrollTop=0;({home:pHome,party:pParty,mon:pMon,dex:pDex,dexd:pDexD,bag:pBag,map:pMap,report:pReport,settings:pSettings,box:pBox,shop:pShop})[MENU.page](el);const nL=el.querySelector('.split>.l');if(nL&&keepL)nL.scrollTop=keepL;navInit();}
-function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.team.length+'体'+(G.box.length?'　ボックス '+G.box.length+'体':'')],['dex','📖','ずかん','見つけた '+d.s+'　捕まえた '+d.c],['bag','🎒','バッグ',(G.money).toLocaleString()+'円'],['map','🗺️','マップ',areaName()||'—'],['report','📝','レポート',G.savedAt?'前回 '+new Date(G.savedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'まだ書いていない'],['settings','⚙️','せってい','バトル ×'+SET.bspd+'　文字 '+({slow:'おそい',mid:'ふつう',fast:'はやい',max:'いっしゅん'}[SET.tspd]||'ふつう')]];
-el.innerHTML='<div class="tiles">'+it.map(x=>'<button class="tile" data-nav data-go="'+x[0]+'"><span class="ic">'+x[1]+'</span><span class="t">'+x[2]+'</span><span class="s">'+esc(x[3])+'</span></button>').join('')+'</div><div class="row msub" style="justify-content:space-between;margin-top:14px"><span>プレイ時間 '+fmtTime(G.playTime)+'</span><span>'+esc(areaName())+'</span></div>';
-el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('sel');menuGo(b.dataset.go);});}
+const el=$('mnuB'),oL=el.querySelector('.split>.l'),keepL=oL&&MENU._rp===MENU.page?oL.scrollTop:0;MENU._rp=MENU.page;el.scrollTop=0;({home:pHome,party:pParty,mon:pMon,dex:pDex,dexd:pDexD,bag:pBag,map:pMap,report:pReport,settings:pSettings,box:pBox,shop:pShop,ver:pVer})[MENU.page](el);const nL=el.querySelector('.split>.l');if(nL&&keepL)nL.scrollTop=keepL;navInit();}
+function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.team.length+'体'+(G.box.length?'　ボックス '+G.box.length+'体':'')],['dex','📖','ずかん','見つけた '+d.s+'　捕まえた '+d.c],['bag','🎒','バッグ',(G.money).toLocaleString()+'円'],['map','🗺️','マップ',areaName()||'—'],['report','📝','レポート',G.savedAt?'前回 '+new Date(G.savedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'まだ書いていない'],['settings','⚙️','せってい','バトル ×'+SET.bspd+'　文字 '+({slow:'おそい',mid:'ふつう',fast:'はやい',max:'いっしゅん'}[SET.tspd]||'ふつう')],['ver','🔄','バージョンアップ',VER.latest&&VER.latest.v!==APP_VER.v?'新しい版があります！':'いまの版 '+APP_VER.v],['title','🏠','タイトルへ もどる','']];
+el.innerHTML='<div class="tiles">'+it.map(x=>'<button class="tile'+(x[0]==='ver'&&VER.latest&&VER.latest.v!==APP_VER.v?' new':'')+'" data-nav data-go="'+x[0]+'"><span class="ic">'+x[1]+'</span><span class="t">'+x[2]+'</span><span class="s">'+esc(x[3])+'</span></button>').join('')+'</div><div class="row msub" style="justify-content:space-between;margin-top:14px"><span>プレイ時間 '+fmtTime(G.playTime)+'</span><span>'+esc(areaName())+'</span></div>';
+el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('sel');if(b.dataset.go==='title')toTitle();else menuGo(b.dataset.go);});verCheck().then(()=>{if(MENU.open&&MENU.page==='home'&&VER.latest&&VER.latest.v!==APP_VER.v&&!el.querySelector('.tile.new'))render();});}
 // 手持ち
 // ---------- 長押しで並べ替え（手持ち・バッグ共通） ----------
 // cards：並べ替える要素、done(from,to)：放した位置で呼ばれる。長押し0.35秒で持ち上がり、上下に動かして離す
@@ -216,6 +220,24 @@ WMAP.forEach((w,i)=>{if(!near(i))return;const v=vis(i),cur=w[0]===here;svg+='<g 
 svg+='</svg>';el.innerHTML='<div class="row"><span>いまいる場所：<b>'+esc(here)+'</b></span></div>'+svg+'<div class="row msub"><span style="color:#ffd447">■</span>町　<span style="color:#9fd6ff">●</span>道路　<span style="color:#8fe08a">●</span>森・どうくつ・山　<span style="color:#d6a6ff">●</span>寄り道</div><div class="note" id="mapInfo">場所をタップすると説明が出る。</div>';
 el.querySelectorAll('[data-w]').forEach(g=>g.addEventListener('click',()=>{const w=WMAP[+g.dataset.w];$('mapInfo').innerHTML=vis(+g.dataset.w)?'<b>'+esc(w[0])+'</b><br>'+esc(mapNote(w[0])):'まだ行ったことのない場所。';sfx('sel');}));}
 function mapNote(a){const tb=wildTable(a);const names=tb.filter(e=>G.dex.seen[e.id]).map(e=>mName(e));return (TOWNS[a]?'町。':'')+(tb.length?'野生のモンスター：'+(names.length?names.join('・'):'？？？')+(names.length<tb.length?' ほか':'')+'（Lv'+Math.min(...tb.map(e=>e.lo))+'〜'+Math.max(...tb.map(e=>e.hi))+'）':'');}
+// ---------- バージョンアップ・タイトルへ ----------
+const VER={latest:null,checked:0,err:false};
+// 公開サイトの version.json を見て最新版を調べる（1分に1回まで）
+async function verCheck(force){if(!force&&Date.now()-VER.checked<60000)return VER.latest;VER.checked=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;VER.latest=await r.json();VER.err=false;}catch(e){VER.err=true;}return VER.latest;}
+function pVer(el){const L=VER.latest,newer=L&&L.v!==APP_VER.v;
+el.innerHTML='<div class="note"><div class="row" style="justify-content:space-between;margin:0"><span>いまの版</span><b>'+esc(APP_VER.v)+'</b></div>'+(APP_VER.date?'<div class="msub" style="text-align:right">'+esc(APP_VER.date)+'</div>':'')+'</div>'+
+'<div id="verSt" style="margin:12px 0">'+(VER.checking?'<div class="msub">最新版を 調べています……</div>':newer?'<div class="note" style="border:1px solid #ffd447;background:rgba(255,212,71,.12)"><b>新しい版が あります！</b><div class="row" style="justify-content:space-between;margin:6px 0 0"><span>最新版</span><b>'+esc(L.v)+'</b></div>'+(L.date?'<div class="msub" style="text-align:right">'+esc(L.date)+'</div>':'')+(L.msg?'<div class="msub" style="margin-top:6px">更新内容：'+esc(L.msg)+'</div>':'')+'</div>':L?'<div class="note">いまの版が 最新版です。</div>':VER.err?'<div class="note">最新版を 調べられませんでした。<br><span class="msub">インターネットに つながっているか 確かめてください。</span></div>':'')+'</div>'+
+'<button class="btn" id="verGo" data-nav style="width:100%"'+(VER.checking?' disabled':'')+'>'+(newer?'最新版にする':'読みこみ直す')+'</button><button class="btn g" id="verRe" data-nav style="width:100%;margin-top:8px"'+(VER.checking?' disabled':'')+'>もう一度 調べる</button>'+
+'<div class="msub" style="margin-top:12px">最新版にすると、タイトル画面から 始まります。<br>レポートに書いていない進み具合は 消えるので、先にレポートを書けます。</div>';
+const chk=async()=>{VER.checking=true;render();await verCheck(true);VER.checking=false;if(MENU.open&&MENU.page==='ver')render();};
+$('verRe').onclick=()=>{sfx('sel');chk();};$('verGo').onclick=async()=>{sfx('sel');if(!(await askReport(newer?'最新版にします。':'ゲームを 読みこみ直します。','更新')))return;verApply();};
+if(!L&&!VER.err&&!VER.checking)chk();}
+// レポートを書くか聞く（やめたら false）
+async function askReport(head,verb){const c=await pickBox(head+'<br><span class="msub">レポートに書いていない進み具合は 消えます。</span>',['レポートを書いて '+verb,'書かずに '+verb]);if(c<0)return false;if(c===0&&!saveGame('manual'))return false;if(c===0){sfx('get');toast('レポートに書きこみました！',1200);}return true;}
+// 最新版にする：画面とプログラムの保存分を消して読みこみ直す（3Dモデルの保存分は残す）
+async function verApply(){toast('最新版を 読みこんでいます……',4000);try{const ks=await caches.keys();for(const k of ks){const c=await caches.open(k);for(const q of await c.keys())if(!/\/models\//.test(q.url))await c.delete(q);}}catch(e){}
+try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update();}catch(e){}location.replace(location.pathname+'?u='+Date.now());}
+async function toTitle(){if(!(await askReport('タイトル画面へ もどります。','もどる')))return;menuClose();await fade(1);location.replace(location.pathname);}
 // レポート
 function pReport(el){const d=dexCount(),s=readSave();
 el.innerHTML='<div class="note"><div class="row" style="justify-content:space-between;margin:0"><span>場所</span><b>'+esc(areaName())+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>プレイ時間</span><b>'+fmtTime(G.playTime)+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>ずかん</span><b>見つけた '+d.s+'／捕まえた '+d.c+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div></div>'+
