@@ -28,10 +28,13 @@ let set;
 if(named.length>=2)set=named;
 else{set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
   if(set.length<2&&wide.length){const w=wide.reduce((a,b)=>b.c.y>a.c.y?b:a,wide[0]);const off=Math.max(w.h*0.5,w.w/2-w.h/2);set=[-1,1].map(k=>({o:w.o,c:w.c.clone().add(new THREE.Vector3(k*off,0,0)),s:w.h,d:w.d}));}}
+// 目の中心は親ノード基準。左右の判定だけはモンスター共通の座標にそろえる。
+m.updateWorldMatrix(true,true);
+set.forEach(e=>{e.modelX=m.worldToLocal(e.o.parent.localToWorld(e.c.clone())).x;});
 if(named.length>=2)set.forEach(e=>{e.hl=nlights.map(l=>l.o);});else set.forEach(e=>{e.hl=lights.filter(l=>l.o.parent===e.o.parent&&l.c.distanceTo(e.c)<Math.max(0.1,e.s*0.9)).map(l=>l.o);});m.userData.eyeSet=set;return set;}
 function painFace(m,dur){const set=findEyes(m);if(!set.length)return;if(m.userData.painT)clearTimeout(m.userData.painT);
-if(!m.userData.painOv){const mat=M(0x1a1410),ov=[];set.forEach(e=>{const g=new THREE.Group(),L=e.s*1.15,w=Math.max(0.02,e.s*0.24);[1,-1].forEach(k=>{const b=mk(BX(L,w,0.02),mat,0,k*L*0.24,0,g,false);b.rotation.z=-k*0.5;});g.position.set(e.c.x,e.c.y,e.c.z+e.d/2+0.012);g.scale.x=e.c.x>0?-1:1;e.o.parent.add(g);ov.push(g);});
-const r=set.reduce((a,e)=>e.c.x>a.c.x?e:a,set[0]);const sw=mk(SP(0.05,8,6),M(0x9ad8ff,{transparent:true,opacity:0.85,flatShading:false,roughness:0.1}),r.c.x+r.s*1.6,r.c.y+r.s*1.4,r.c.z,r.o.parent,false);sw.scale.set(0.8,1.25,0.8);ov.push(sw);m.userData.painOv=ov;}
+if(!m.userData.painOv){const mat=M(0x1a1410),ov=[];set.forEach(e=>{const g=new THREE.Group(),L=e.s*1.15,w=Math.max(0.02,e.s*0.24);[1,-1].forEach(k=>{const b=mk(BX(L,w,0.02),mat,0,k*L*0.24,0,g,false);b.rotation.z=-k*0.5;});g.position.set(e.c.x,e.c.y,e.c.z+e.d/2+0.012);g.scale.x=e.modelX>0?-1:1;e.o.parent.add(g);ov.push(g);});
+const r=set.reduce((a,e)=>e.modelX>a.modelX?e:a,set[0]);const sw=mk(SP(0.05,8,6),M(0x9ad8ff,{transparent:true,opacity:0.85,flatShading:false,roughness:0.1}),r.c.x+r.s*1.6,r.c.y+r.s*1.4,r.c.z,r.o.parent,false);sw.scale.set(0.8,1.25,0.8);ov.push(sw);m.userData.painOv=ov;}
 const on=v=>{set.forEach(e=>{e.o.visible=!v;(e.hl||[]).forEach(h=>h.visible=!v);});m.userData.painOv.forEach(o=>o.visible=v);};on(true);m.userData.painT=setTimeout(()=>{on(false);m.userData.painT=null;},(dur||0.7)*1000);}
 function knock(m,n,dist){const base=(m===B.em?EPOS:PPOS).clone();tween(0.08,k=>m.position.copy(base).addScaledVector(n,dist*k)).then(()=>tween(0.3,k=>m.position.copy(base).addScaledVector(n,dist*(1-ez(k)))));}
 function groundRing(pos,col,size,life){const m=new THREE.Mesh(new THREE.RingGeometry(0.8,1,48),new THREE.MeshBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;meshP(m,{pos:pos.clone().add(V(0,0.16,0)),life,s0:0.2,s1:size});}
