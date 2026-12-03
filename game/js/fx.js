@@ -17,11 +17,18 @@ const h=monH(m),k=Math.min(2.6,Math.max(1,h/1.3));if(k<=1.01)return [pos,look];c
 function camGo(pos,look,dur){[pos,look]=camFit(pos,look);const c=B.cam;c.tp.copy(pos);c.tl.copy(look);if(c.w<0.02){c.pos.copy(B.lastPos);c.look.copy(B.lastLook);}const w0=c.w;return tween(dur,k=>{c.w=w0+(1-w0)*ez(k);});}
 function camBack(dur){const c=B.cam,w0=c.w;return tween(dur,k=>{c.w=w0*(1-ez(k));});}
 function flashMon(m,col,dur){m.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){const mt=o.material;if(!mt.userData.e0)mt.userData.e0={c:mt.emissive.clone(),i:mt.emissiveIntensity};mt.emissive.set(col);mt.emissiveIntensity=1.1;}});setTimeout(()=>m.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.e0){const e=o.material.userData.e0;o.material.emissive.copy(e.c);o.material.emissiveIntensity=e.i;}}),dur*1000);}
-function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
-m.traverse(o=>{if(!o.isMesh||!o.geometry||!o.material||!o.material.color)return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox);bb.getCenter(c);bb.getSize(sz);c.multiply(o.scale).add(o.position);sz.multiply(o.scale);const mx=Math.max(sz.x,sz.y),col=o.material.color,lum=(col.r+col.g+col.b)/3;
-if(lum<0.15&&mx>0.02&&mx<0.24&&Math.abs(c.x)>0.04)eyes.push({o,c:c.clone(),s:mx,d:sz.z});else if(lum>0.8&&mx<0.08)lights.push({o,c:c.clone()});});
-const set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
-set.forEach(e=>{e.hl=lights.filter(l=>l.o.parent===e.o.parent&&l.c.distanceTo(e.c)<e.s*0.9).map(l=>l.o);});m.userData.eyeSet=set;return set;}
+// 目を探す（痛がる顔・まばたき用）。①名前に Eye が付いた部品 ②左右対称の黒い小さな部品 ③両目が1つにまとまった横長の黒い部品、の順で探す
+function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],named=[],nlights=[],wide=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
+const nameOf=o=>((o.name||'')+' '+((o.parent&&o.parent.name)||'')).toLowerCase();
+m.traverse(o=>{if(!o.isMesh||!o.geometry||!o.material||!o.material.color)return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox);bb.getCenter(c);bb.getSize(sz);c.multiply(o.scale).add(o.position);sz.multiply(o.scale);const mx=Math.max(sz.x,sz.y),col=o.material.color,lum=(col.r+col.g+col.b)/3,nm=nameOf(o);
+if(/eye/.test(nm)&&/highlight|shine|glint/.test(nm))nlights.push({o,c:c.clone()});else if(/eye/.test(nm)&&!/brow|lid|lash|socket|mask/.test(nm)&&mx<0.4)named.push({o,c:c.clone(),s:mx,d:sz.z});
+if(lum<0.15&&mx>0.02&&mx<0.24&&Math.abs(c.x)>0.04)eyes.push({o,c:c.clone(),s:mx,d:sz.z});else if(lum>0.8&&mx<0.08)lights.push({o,c:c.clone()});
+if(lum<0.15&&(Math.abs(c.x)<0.04||(/head/.test(nm)&&Math.abs(c.x)<0.25))&&sz.y>0.03&&sz.y<0.3&&sz.x>sz.y*1.35&&sz.x<0.7)wide.push({o,c:c.clone(),w:sz.x,h:sz.y,d:sz.z});});
+let set;
+if(named.length>=2)set=named;
+else{set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
+  if(set.length<2&&wide.length){const w=wide.reduce((a,b)=>b.c.y>a.c.y?b:a,wide[0]);const off=Math.max(w.h*0.5,w.w/2-w.h/2);set=[-1,1].map(k=>({o:w.o,c:w.c.clone().add(new THREE.Vector3(k*off,0,0)),s:w.h,d:w.d}));}}
+if(named.length>=2)set.forEach(e=>{e.hl=nlights.map(l=>l.o);});else set.forEach(e=>{e.hl=lights.filter(l=>l.o.parent===e.o.parent&&l.c.distanceTo(e.c)<Math.max(0.1,e.s*0.9)).map(l=>l.o);});m.userData.eyeSet=set;return set;}
 function painFace(m,dur){const set=findEyes(m);if(!set.length)return;if(m.userData.painT)clearTimeout(m.userData.painT);
 if(!m.userData.painOv){const mat=M(0x1a1410),ov=[];set.forEach(e=>{const g=new THREE.Group(),L=e.s*1.15,w=Math.max(0.02,e.s*0.24);[1,-1].forEach(k=>{const b=mk(BX(L,w,0.02),mat,0,k*L*0.24,0,g,false);b.rotation.z=-k*0.5;});g.position.set(e.c.x,e.c.y,e.c.z+e.d/2+0.012);g.scale.x=e.c.x>0?-1:1;e.o.parent.add(g);ov.push(g);});
 const r=set.reduce((a,e)=>e.c.x>a.c.x?e:a,set[0]);const sw=mk(SP(0.05,8,6),M(0x9ad8ff,{transparent:true,opacity:0.85,flatShading:false,roughness:0.1}),r.c.x+r.s*1.6,r.c.y+r.s*1.4,r.c.z,r.o.parent,false);sw.scale.set(0.8,1.25,0.8);ov.push(sw);m.userData.painOv=ov;}
