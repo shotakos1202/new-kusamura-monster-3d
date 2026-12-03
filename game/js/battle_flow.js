@@ -87,8 +87,8 @@ const mi=await showMenu($('moves'),opts,2,B.p.lastMv||0);if(mi===opts.length-1)c
 const emv=pick(B.e);const pp=MV[pmv].pri||0,ep=MV[emv].pri||0;const pf=pp!==ep?pp>ep:(spdOf('p')===spdOf('e')?Math.random()<0.5:spdOf('p')>spdOf('e'));const order=pf?[['p',pmv],['e',emv]]:[['e',emv],['p',pmv]];let sw=false;
 for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='switched'){sw=true;break;}if(r){result=r;break;}}
 if(!result&&!sw){await endTurn();const r=await settle();if(r&&r!=='switched')result=r;}}
-if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);sfx('win');await gainExp();}
-if(result==='win'&&B.tr){const tr=B.tr;bgm('');sfx('win');await bmsg(tr.who+'との 勝負に 勝った！',1400);await bmsg('「'+tr.win+'」',1500);G.money+=tr.prize;await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);G.flags.trainers=G.flags.trainers||{};G.flags.trainers[tr.id]=1;}
+if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);sfx('win');await gainExp();await benchEvolve();}
+if(result==='win'&&B.tr){await benchEvolve();const tr=B.tr;bgm('');sfx('win');await bmsg(tr.who+'との 勝負に 勝った！',1400);await bmsg('「'+tr.win+'」',1500);G.money+=tr.prize;await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);G.flags.trainers=G.flags.trainers||{};G.flags.trainers[tr.id]=1;}
 if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);const lost=losePenalty();if(lost>0)await bmsg('あわてて '+lost.toLocaleString()+'円を 落としてしまった……',1500);}
 await fade(1);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;B.on=false;$('bui').style.display='none';
 if(result==='lose'&&G.lastHeal&&G.lastHeal.map!=='home'&&BUILD[G.lastHeal.map]){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});B.tr=null;await goMap(G.lastHeal.map,G.lastHeal.spawn,true);G.mode='trans';showField(true);await fade(0);await say(['……','目を 覚ますと、かいふくセンターに いた。','モンスターたちは、すっかり 元気に なっている。']);G.mode='field';return result;}
@@ -134,10 +134,18 @@ if(!ok){await bmsg('あれ……？ '+oldN+'の 変化が 止まった！',1500)
 const before=stat(p);p.id=to;dexCaught(to);const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);updB();
 await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);await camBack(0.4);bgm('battle');
 for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
-// 経験値の倍率：前作（くさモン）はどちらも1.5で多めだったので、野生は3分の2に。トレーナー戦は前作どおり（戦う価値を残す）
-const EXP_RATE={wild:1.0,trainer:1.5};
-async function gainExp(evo){const p=B.p,e=B.e;const g=Math.max(1,Math.floor(MON[e.id].x*e.lv/7*(B.tr?EXP_RATE.trainer:EXP_RATE.wild)*(p.ot?1.5:1)));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
+// 経験値：戦ったモンスター（先頭）は今まで通り。ほかの手持ち（元気で、戦っていない仲間）は先頭の6分の1
+// （前作のくさモンは仲間に3分の1入って多かったので、その半分）
+const EXP_RATE=1.5,EXP_SHARE=1/6;
+async function gainExp(evo){const p=B.p,e=B.e;const g0=MON[e.id].x*e.lv/7*EXP_RATE;const g=Math.max(1,Math.floor(g0*(p.ot?1.5:1)));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
 while(p.exp<target&&p.lv<100){const hi=(p.lv+1)**3,step=Math.min(target,hi);const from=p.exp;await tween(0.5,k=>{p.exp=from+(step-from)*k;updB();});p.exp=step;
 if(p.exp>=hi){const before=stat(p);p.lv++;p.fr=Math.min(255,(p.fr==null?40:p.fr)+2);const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await bmsg(mName(p)+'は レベル'+p.lv+'に上がった！',1300);
 for(const [l,id] of MON[p.id].ls)if(l===p.lv)await learnMove(p,id);}}
-if(evo!==false)await evolveMon(p);}
+await shareExp(g0);if(evo!==false)await evolveMon(p);}
+async function shareExp(g0){const os=G.team.filter(o=>o!==B.p&&o.hp>0&&o.lv<100);if(!os.length)return;const amt=o=>Math.max(1,Math.floor(g0*EXP_SHARE*(o.ot?1.5:1)));
+await bmsg('手持ちの 仲間も '+amt(os[0])+' の 経験値を もらった！',1000);
+for(const o of os){o.exp+=amt(o);while(o.lv<100&&o.exp>=(o.lv+1)**3){const b=stat(o);o.lv++;const a=stat(o);o.hp+=a.hp-b.hp;o.fr=Math.min(255,(o.fr==null?40:o.fr)+1);sfx('lvl');await bmsg(mName(o)+'は レベル'+o.lv+'に上がった！',1100);
+for(const [l,id] of MON[o.id].ls)if(l===o.lv)await learnMove(o,id);const M0=MON[o.id];if(M0.evo&&o.lv>=M0.evo.lv)o._evoP=1;}}}
+// 仲間の進化：勝負のあと、その仲間を場に出して進化させる
+async function benchEvolve(){if(!B.pm)return;for(const o of G.team){if(o===B.p||!o._evoP)continue;delete o._evoP;const M0=MON[o.id];if(o.hp<=0||!M0.evo||o.lv<M0.evo.lv||!MON[M0.evo.to])continue;
+const keep=B.p,km=B.pm,pos=km.position.clone(),ry=km.rotation.y;km.visible=false;B.pm=await sendOutSilent(o,pos,ry);B.p=o;updB();await evolveMon(o);battleScene.remove(B.pm);B.pm=km;km.visible=true;B.p=keep;updB();}}
