@@ -53,13 +53,18 @@ function heroMerge(R,skip){const bones=[R.head,R.upper,R.armL,R.armR,R.elbowL,R.
 const heroFootZ=(a,k)=>HERO.LT*Math.sin(a)+HERO.LS*Math.sin(a-k);
 const heroFootDrop=(a,k)=>HERO.LT*Math.cos(a)+HERO.LS*Math.cos(a-k);
 function heroSolveA(z,k){let a=Math.asin(Math.max(-0.95,Math.min(0.95,z/(HERO.LT+HERO.LS))))+k*0.45;for(let i=0;i<6;i++){const f=heroFootZ(a,k)-z,d=HERO.LT*Math.cos(a)+HERO.LS*Math.cos(a-k);a-=f/Math.max(0.2,d);}return a;}
-// u：0〜1（足ごとの周期）。β までが接地、残りが振り出し。
-// 接地中は「実際に進んだ距離」だけ足を後ろへ送る（速さが変わっても足が地面に止まったまま）。振り出しは離れた角度から前の A へ。
-// 振り出しの足の前後は3次曲線（離れる時と着く時の速さを接地中と同じにして、着く瞬間に地面に対して止まるように）
-function heroLeg(g,u,A,beta,kb,dz,m){const zmax=0.95*(HERO.LT+HERO.LS);
-  if(u<beta){if(!g.inSt){g.inSt=true;g.z=heroFootZ(A,kb);}else g.z=Math.max(-zmax,g.z-dz);const a=heroSolveA(g.z,kb);g.a=a;return{a,k:kb,st:true,s:u/beta};}
-  if(g.inSt||g.z0==null){g.inSt=false;g.z0=g.z==null?heroFootZ(-A,kb):g.z;}const s=(u-beta)/(1-beta),z1=heroFootZ(A,kb),s2=s*s,s3=s2*s;
-  const m1=Math.max(m,-2.5*Math.max(0.05,z1-g.z0));/* 離れる時は0、着く時は接地中と同じ速さで後ろへ（少し前へ出してから引き戻して着く） */const z=(2*s3-3*s2+1)*g.z0+(-2*s3+3*s2)*z1+(s3-s2)*m1;g.z=z;const a=heroSolveA(Math.max(-zmax,Math.min(zmax,z)),kb);g.a=a;return{a,k:kb,st:false,s};}
+// 2本の骨（腿・すね）の逆運動学：腰から見た足首の位置（前 z・下 h）→ 腿の角度 a（前がプラス）と膝の曲げ k
+function heroIK(z,h){const Lt=HERO.LT,Ls=HERO.LS,d=Math.min(Math.hypot(z,h),0.999*(Lt+Ls)),ck=Math.max(-1,Math.min(1,(Lt*Lt+Ls*Ls-d*d)/(2*Lt*Ls))),k=Math.PI-Math.acos(ck),
+  ca=Math.max(-1,Math.min(1,(Lt*Lt+d*d-Ls*Ls)/(2*Lt*Math.max(1e-4,d))));return{a:Math.atan2(z,h)+Math.acos(ca),k};}
+// u：0〜1（足ごとの周期）。β までが接地、残りが振り出し。腰の高さ H はほぼ一定（上下のブレを小さく）にして、足の位置から膝と腿を決める。
+// 接地中は「実際に進んだ距離」だけ足を後ろへ送る（足が地面に止まったまま）。振り出しは3次曲線で前へ（着く時は接地中と同じ速さで後ろへ動き、地面に対して止まる）
+function heroLeg(g,u,beta,z0,dz,m,H,hc){const zmax=0.9*Math.sqrt(Math.max(0.01,(0.999*(HERO.LT+HERO.LS))**2-H*H));
+  if(u<beta){g.lock=false;if(!g.inSt){g.inSt=true;g.z=z0;}else g.z=Math.max(-zmax,g.z-dz);const q=heroIK(g.z,H);return{a:q.a,k:q.k,st:true,s:u/beta};}
+  // 振り出しの最後で足が地面に着いたら、そこで止める（その後は接地と同じに後ろへ送る）
+  if(g.lock){g.z=Math.max(-zmax,g.z-dz);const q=heroIK(g.z,H);return{a:q.a,k:q.k,st:true,s:0};}
+  if(g.inSt||g.z0==null){g.inSt=false;g.z0=g.z==null?-z0:g.z;}const s=(u-beta)/(1-beta),s2=s*s,s3=s2*s,m1=Math.max(m,-2.5*Math.max(0.05,z0-g.z0));
+  const z=(2*s3-3*s2+1)*g.z0+(-2*s3+3*s2)*z0+(s3-s2)*m1;g.z=z;const lift=hc*Math.pow(Math.sin(Math.PI*s),0.7);
+  if(s>0.75&&lift<0.006){g.lock=true;g.inSt=true;}const q=heroIK(Math.max(-zmax,Math.min(zmax,z)),H-lift);return{a:q.a,k:q.k,st:g.lock,s};}
 const heroMix=(a,b,w)=>a+(b-a)*w;
 
 /* ---------- 毎フレームの動き（field.js の animRig のかわり） ---------- */
@@ -68,19 +73,18 @@ function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.
   // 着地：空中→地面になった瞬間、落ちる速さで膝を沈める
   if(st.wasAir&&!air){st.landK=Math.min(1,Math.max(0,(-st.vyPrev-2)/12));st.land=st.landK>0.02?1:0;}st.wasAir=air;st.vyPrev=s.vy||0;st.land=Math.max(0,st.land-dt/0.32);
   st.airW+=((air?1:0)-st.airW)*Math.min(1,dt*(air?16:22));st.gw+=((v>0.25?1:0)-st.gw)*Math.min(1,dt*10);
-  // 歩幅と足の回転：歩数（周期/秒）と接地の割合から、接地中の足の移動量がちょうど進んだ距離になる腿の振り幅 A を決める
-  const kb=0.10+0.14*runF+0.95*cw,K=0.55+0.85*runF;let cad=0.95+0.17*v,beta=v<2?0.62:heroMix(0.62,0.34,Math.min(1,(v-2)/4.2)),A=0;
-  if(v>0.05){const z0=v*beta/cad/S/2;A=heroSolveA(z0,kb);const Amax=0.9;if(A>Amax){A=Amax;cad=v*beta/(2*heroFootZ(A,kb)*S);}st.ph=(st.ph+cad*dt)%1;}
-  // 歩き出し：左足は体の真下で接地の途中、右足は振り出しの始めから（最初の一歩が大股にならない）
-  if(v>0.25&&!st.moving){st.moving=true;st.ph=beta*0.5;st.gL={inSt:true,z:heroFootZ(0.04,kb)};st.gR={inSt:false,z0:heroFootZ(0.04,kb),z:heroFootZ(0.04,kb)};}
+  // 歩幅と足の回転：接地中に足が動く範囲（±z0）を小さめにおさえ、そのぶん歩数で速さを出す（大股だと腰が上下に大きく揺れる）
+  let beta=v<1.6?0.6:heroMix(0.6,0.36,Math.min(1,(v-1.6)/1.8));if(v>3.4)beta=heroMix(0.36,0.3,Math.min(1,(v-3.4)/2.8));
+  let cad=0.95+0.17*v,z0=0;const z0max=0.32+0.03*v;
+  if(v>0.05){z0=v*beta/cad/S/2;if(z0>z0max){z0=z0max;cad=v*beta/(2*z0*S);}st.ph=(st.ph+cad*dt)%1;}
+  // 腰の高さ：接地の端（足がいちばん前・後ろ）でも足が届く高さ。速さが変わってもなめらかに変える。上下の揺れはごく小さく
+  const L0=0.985*(HERO.LT+HERO.LS),Ht=Math.sqrt(Math.max(0.2,L0*L0-z0*z0))-0.2*cw;st.H=st.H==null?Ht:st.H+(Ht-st.H)*Math.min(1,dt*5);
+  const Hg=st.H-(0.006+0.006*runF)/S*(0.5-0.5*Math.cos(st.ph*Math.PI*4));// 1歩ごとに少しだけ沈む（約1cm）
+  const hc=(0.05+0.04*runF+0.02*cw)/S;
+  if(v>0.25&&!st.moving){st.moving=true;st.ph=beta*0.5;st.gL={inSt:true,z:0};st.gR={inSt:false,z0:0,z:0};}
   if(v<0.05){st.stopT=(st.stopT||0)+dt;if(st.stopT>0.25)st.moving=false;}else st.stopT=0;
-  st.gL=st.gL||{};st.gR=st.gR||{};const dz=v*dt/S,mz=-(v/S)*(1-beta)/Math.max(0.1,cad);const L=heroLeg(st.gL,st.ph,A,beta,kb,dz,mz),Rr=heroLeg(st.gR,(st.ph+0.5)%1,A,beta,kb,dz,mz),gw=st.gw;
-  // 腰の高さ（歩き/走り）：接地している足の長さ。両足が浮く瞬間は、離れる時と着く時の高さをつないで少し弧を描く
-  let gd;if(L.st||Rr.st)gd=Math.max(L.st?heroFootDrop(L.a,kb):0,Rr.st?heroFootDrop(Rr.a,kb):0);
-  else{const f=Math.max(0,Math.min(1,((st.ph%0.5)-beta)/Math.max(0.01,0.5-beta))),tf=(0.5-beta)/Math.max(0.1,cad);gd=heroMix(heroFootDrop(-A,kb),heroFootDrop(A,kb),f)+Math.min(0.06,4.9*tf*tf*0.5)/S*Math.sin(Math.PI*f);}
-  // 振り出す足：地面から一定の高さだけ上げるように膝の曲げを決める（つま先が地面をこすらない・着く直前に滑らない）
-  const hc=(0.05+0.05*runF+0.03*cw)/S,swingK=lg=>{if(lg.st)return;const tgt=gd-hc*Math.pow(Math.sin(Math.PI*lg.s),0.7),x=Math.max(-1,Math.min(1,(tgt-HERO.LT*Math.cos(lg.a))/HERO.LS));/* 膝を曲げるほど足が上がるのは、すねが後ろへ倒れる向きのときだけ。前へ振り出している足は膝を kb のまま（体の高さの方で地面より上に保つ） */lg.k=(lg.a-kb<=0.02||heroFootDrop(lg.a,kb)<=tgt)?Math.max(kb,lg.a+Math.acos(x)):kb;if(heroFootDrop(lg.a,kb)<=tgt)lg.k=kb;};
-  swingK(L);swingK(Rr);
+  st.gL=st.gL||{};st.gR=st.gR||{};const dz=v*dt/S,mz=-(v/S)*(1-beta)/Math.max(0.1,cad);
+  const L=heroLeg(st.gL,st.ph,beta,z0,dz,mz,Hg,hc),Rr=heroLeg(st.gR,(st.ph+0.5)%1,beta,z0,dz,mz,Hg,hc),gw=st.gw,kb=0.12+0.95*cw;
   // 待機（止まっている）：重心を少し動かし、呼吸する
   st.idleT=v>0.25?0:st.idleT+dt;const br=Math.sin(t*2.1),idleA=0.03*Math.sin(t*0.6),ck=0.12+0.95*cw;
   let aL=heroMix(0.45*cw,L.a,gw),kL=heroMix(ck,L.k,gw),aR=heroMix(0.45*cw,Rr.a,gw),kR=heroMix(ck,Rr.k,gw);// 待機中の脚は動かさない（足が地面からずれない）
@@ -90,13 +94,13 @@ function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.
   const le=st.land>0?Math.sin(Math.min(1,st.land*1.15)*Math.PI*0.5)*st.landK:0;aL+=0.42*le;aR+=0.42*le;kL+=0.95*le;kR+=0.95*le;
   // 脚へ反映（腿は前がマイナス、膝は後ろへ曲がるのがプラス、足首は足裏を地面と平行に）
   R.legL.rotation.x=-aL;R.kneeL.rotation.x=kL;R.legR.rotation.x=-aR;R.kneeR.rotation.x=kR;
-  // 振り出しの終わりはつま先を少し上げる（かかとから着く。つま先を下げると地面をこする）
-  const toeL=(!L.st&&gw>0.5&&aw<0.5)?-0.18*L.s*L.s:0,toeR=(!Rr.st&&gw>0.5&&aw<0.5)?-0.18*Rr.s*Rr.s:0;
+  // 振り出しの後半はつま先を少し上げる（つま先を下げると地面をこする）
+  const toeL=(!L.st&&gw>0.5&&aw<0.5)?-0.14*Math.sin(Math.PI*L.s)*L.s:0,toeR=(!Rr.st&&gw>0.5&&aw<0.5)?-0.14*Math.sin(Math.PI*Rr.s)*Rr.s:0;// 着く瞬間には足裏が平らに戻る
   R.ankleL.rotation.x=(aL-kL)*(1-aw*0.6)+toeL+aw*0.35;R.ankleR.rotation.x=(aR-kR)*(1-aw*0.6)+toeR+aw*0.35;
   // 体の高さ：接地している足が地面にのるように（腰を下げる）
-  let drop=0.84;if(aw<0.99){const dl=heroFootDrop(aL,kL),dr=heroFootDrop(aR,kR);const sl=gw>0.5?(L.st?1:0):1,sr=gw>0.5?(Rr.st?1:0):1;
-    // どちらの足も地面より下に行かない高さ（接地中の足がいちばん長い）。両足が浮いている走りの一瞬は少し上へ
-    drop=Math.max(dl,dr);if(gw>0.5&&!L.st&&!Rr.st)drop=Math.max(drop,heroMix(drop,gd,1-aw));}
+  let drop=0.84;if(aw<0.99){const dl=heroFootDrop(aL,kL),dr=heroFootDrop(aR,kR),fk=Math.max(dl,dr);
+    // 歩き・走りは一定に近い腰の高さ（Hg）。止まる・着地は脚の形から（どちらの足も地面より下に行かない高さ）
+    drop=heroMix(fk,Hg,Math.max(0,Math.min(1,gw*1.2-0.2))*(1-le));}
   const bodyY=heroMix(drop-0.84,0,aw);
   // 上半身：走ると前傾、しゃがむと前かがみ、加速・急停止で少し前後へ
   const accF=H.cape.accF||0;st.lean+=((0.04+0.2*runF+0.32*cw+Math.max(-0.12,Math.min(0.12,accF*0.012)))-st.lean)*k;
@@ -104,7 +108,7 @@ function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.
   R.head.rotation.x=-st.lean*0.55;R.head.rotation.y+=(0-R.head.rotation.y)*k;
   // 腕：反対の脚と逆に振る。走るほど肘を曲げる。空中は少し広げる
   const swing=0.85+0.5*runF,fL=heroMix(0.02*br,-Rr.a*swing*0.9,gw)*(1-aw),fR=heroMix(-0.02*br,-L.a*swing*0.9,gw)*(1-aw);
-  const ex=0.22+1.0*runF+0.3*cw,bk=0.4;/* 腕を後ろへ振りすぎると肩口がマントを突き抜けるので、後ろは bk まで */R.armL.rotation.x=Math.min(bk,heroMix(-fL,up?-0.55:-0.25,aw)-0.1*le);R.armR.rotation.x=Math.min(bk,heroMix(-fR,up?0.15:-0.2,aw)-0.1*le);
+  const ex=0.22+1.0*runF+0.3*cw,bk=0.32;/* 腕を後ろへ振りすぎると肩口がマントを突き抜けるので、後ろは bk まで */R.armL.rotation.x=Math.min(bk,heroMix(-fL,up?-0.55:-0.25,aw)-0.1*le);R.armR.rotation.x=Math.min(bk,heroMix(-fR,up?0.15:-0.2,aw)-0.1*le);
   R.armL.rotation.z=-(0.07+0.05*runF+aw*(up?0.32:0.55)+0.15*le);R.armR.rotation.z=(0.07+0.05*runF+aw*(up?0.32:0.55)+0.15*le);
   R.elbowL.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fL)*0.5,up?0.9:0.55,aw));R.elbowR.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fR)*0.5,up?0.9:0.55,aw));
   heroCape(c,dt,t,v);}
