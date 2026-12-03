@@ -7,7 +7,7 @@ function devTags(id){const m=MON[id];return tpTag(m.t)+tpTag(m.t2);}
 function mvDesc(mv){const a=[];const pc=c=>c!=null&&c<1?' '+Math.round(c*100)+'%':'';const sg=v=>(v>0?'+':'')+v;
 if(mv.p>0)a.push('威力 '+mv.p+(mv.hits?' ×'+mv.hits[0]+'〜'+mv.hits[1]+'回':''));else a.push('変化');
 a.push('命中 '+(mv.sure?'必中':(mv.acc||100)));if(mv.pri)a.push('先制'+sg(mv.pri));if(mv.crit)a.push('急所に当たりやすい');if(mv.drain)a.push('与えたダメージの半分を回復');if(mv.recharge)a.push('次のターン動けない');
-if(mv.status)a.push((STATUS_NM[mv.status]||[mv.status])[0]+pc(mv.chance));if(mv.stat)a.push((mv.self?'自分':'相手')+'の'+STN[mv.stat]+sg(mv.st));
+if(mv.status)a.push((STATUS_NM[mv.status]||[mv.status])[0]+pc(mv.chance));if(mv.conf)a.push('こんらん'+pc(mv.conf));if(mv.stat)a.push((mv.self?'自分':'相手')+'の'+STN[mv.stat]+sg(mv.st));
 if(mv.stats)a.push((mv.self===false?'相手':'自分')+'の'+mv.stats.map(([k,v])=>STN[k]+sg(v)).join('・'));if(mv.hitStat)a.push('相手の'+STN[mv.hitStat.stat]+sg(mv.hitStat.st)+pc(mv.hitStat.chance));
 if(mv.selfHit)a.push('自分の'+STN[mv.selfHit.stat]+sg(mv.selfHit.st));if(mv.flinch)a.push('ひるみ'+pc(mv.flinch));if(mv.heal)a.push('HPを'+Math.round(mv.heal*100)+'%回復');if(mv.cure)a.push('状態異常を治す');
 if(mv.selfSleep)a.push('眠って全回復');if(mv.trap)a.push('数ターンしめつける');if(mv.seed)a.push('毎ターン体力を吸う');if(mv.stackP)a.push('使うたび威力+'+mv.stackP);return a.join(' / ');}

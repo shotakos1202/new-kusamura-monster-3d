@@ -82,6 +82,9 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #ebox .nmrow>span:first-child,#pbox .nmrow>span:first-child{overflow:hidden;text-overflow:ellipsis}
 /* 野生バトル：捕まえたことのあるモンスターの名前の前に小さなボール */
 .cgt{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:linear-gradient(#e03030 0 44%,#222 44% 56%,#f4f4f4 56%);border:1px solid #111;box-sizing:border-box;margin-right:4px;vertical-align:-1px;flex:none}
+/* 状態異常・こんらんの印は名前と別にして、名前が長くても隠れないように */
+#ebox,#pbox{width:max-content!important;min-width:min(48vw,200px);max-width:calc(100vw - 20px);box-sizing:border-box}
+.stw{flex:none;display:inline-flex;gap:2px}.stw:empty{display:none}.stw .tp{margin-left:0!important}
 #ebox .tp,#pbox .tp{font-size:9px;padding:0 4px;margin-left:3px;vertical-align:1px}
 .lvhp{display:flex;gap:6px;align-items:baseline}#pbox .hpn{font-size:11px;margin:0;opacity:.9}
 #ebox .bar,#pbox .bar{height:5px;margin-top:2px;border-radius:3px}#pbox .xbar{height:3px;margin-top:2px}#cmd button{white-space:nowrap}
@@ -117,8 +120,8 @@ body{text-wrap:pretty}
 <button id="bB" class="ab sm" style="right:88px;bottom:22px">B</button>
 <button id="bA" class="ab" style="right:14px;bottom:60px">A</button>
 <div id="bui">
- <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
- <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
+ <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
+ <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pS" class="stw"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
  <div id="bmsg" class="box"><span id="bmT"></span></div>
  <div id="cmd" class="box"></div>
  <div id="moves" class="box"></div>

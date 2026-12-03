@@ -2,7 +2,7 @@
 const DATA_V='?v=1';
 let TYPES={},EFF={},MV={},MV_NEW={},MON={},DEX=[],TYPE_ORDER=[];
 const TYPE_COL={normal:'#a8a878',fire:'#f08030',water:'#6890f0',grass:'#78c850',elec:'#e0c020',ice:'#78c8d8',fighting:'#c03028',poison:'#a040a0',flying:'#a890f0',psychic:'#f85888',bug:'#a8b820',rock:'#b8a038',ghost:'#705898',dragon:'#7038f8',dark:'#705848'};
-const STATUS_NM={brn:['やけど','#f08030'],par:['まひ','#d8b820'],psn:['どく','#a040a0'],slp:['ねむり','#8890a8']};
+const STATUS_NM={brn:['やけど','#f08030'],par:['まひ','#d8b820'],psn:['どく','#a040a0'],slp:['ねむり','#8890a8'],frz:['こおり','#58b8e8']};
 async function loadData(){
   const j=u=>fetch(u+DATA_V).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
   const [md,mv,ty]=await Promise.all([j('data/monsters.json'),j('data/moves.json'),j('data/types.json')]);

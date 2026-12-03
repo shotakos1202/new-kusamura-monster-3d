@@ -11,9 +11,10 @@ const B={on:false,e:null,p:null,em:null,pm:null,es:{},ps:{},parts:[],ems:[],shak
 const EPOS=new THREE.Vector3(1.9,0.12,-1.9),PPOS=new THREE.Vector3(-1.7,0.12,1.7);
 function bmsg(t,ms){$('bmT').textContent=t;return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;$('bmsg').onpointerdown=null;B.adv=null;res();};B.adv=fin;$('bmsg').onpointerdown=e=>{e.preventDefault();fin();};setTimeout(fin,(ms||1100)/bspd());});}
 function tpTag(t){if(!t||!TYPES[t])return '';return '<span class="tp" style="background:'+TYPES[t][1]+'">'+TYPES[t][0]+'</span>';}
+function confTag(S){return S&&S.conf>0?'<span class="tp" style="background:#c070d0;border:1px solid #fff">こんらん</span>':'';}
 function stTag(m){return m.st&&STATUS_NM[m.st]?'<span class="tp" style="background:'+STATUS_NM[m.st][1]+';border:1px solid #fff">'+STATUS_NM[m.st][0]+'</span>':'';}
-function updB(anim){const e=B.e,p=B.p,es=stat(e),ps=stat(p);$('eN').innerHTML=(!B.tr&&G.dex.caught[e.id])?'<span class="cgt" title="捕まえたことがある"></span>':'';$('eN').append(mName(e));$('eN').insertAdjacentHTML('beforeend',tpTag(MON[e.id].t)+tpTag(MON[e.id].t2)+stTag(e));$('eL').textContent='Lv'+e.lv;
-$('pN').innerHTML='';$('pN').append(mName(p));$('pN').insertAdjacentHTML('beforeend',tpTag(MON[p.id].t)+tpTag(MON[p.id].t2)+stTag(p));$('pL').textContent='Lv'+p.lv;
+function updB(anim){const e=B.e,p=B.p,es=stat(e),ps=stat(p);$('eN').innerHTML=(!B.tr&&G.dex.caught[e.id])?'<span class="cgt" title="捕まえたことがある"></span>':'';$('eN').append(mName(e));$('eN').insertAdjacentHTML('beforeend',tpTag(MON[e.id].t)+tpTag(MON[e.id].t2));$('eS').innerHTML=stTag(e)+confTag(B.es);$('eL').textContent='Lv'+e.lv;
+$('pN').innerHTML='';$('pN').append(mName(p));$('pN').insertAdjacentHTML('beforeend',tpTag(MON[p.id].t)+tpTag(MON[p.id].t2));$('pS').innerHTML=stTag(p)+confTag(B.ps);$('pL').textContent='Lv'+p.lv;
 const hb=(el,hp,mx)=>{const r=Math.max(0,hp/mx);el.style.width=(r*100)+'%';el.style.background=r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30';};hb($('eH'),e.hp,es.hp);hb($('pH'),p.hp,ps.hp);$('pHn').textContent=Math.max(0,Math.ceil(p.hp))+' / '+ps.hp;
 const lo=p.lv**3,hi=(p.lv+1)**3;$('pX').style.width=Math.min(100,(p.exp-lo)/(hi-lo)*100)+'%';}
 function mult(s){return s>=0?(2+s)/2:2/(2-s);}

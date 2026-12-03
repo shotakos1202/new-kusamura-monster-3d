@@ -816,7 +816,7 @@
     "60": "jihibiki",
     "63": "dosukoi"
    },
-   "desc": "",
+   "desc": "9本の しっぽに 福を ためこむ 白い きつね。なでると その日は いいことが 起きると 言われ、旅人に 大切にされる。",
    "habitat": {},
    "model": "N50-fortune-foxhare",
    "forms": [],
@@ -1234,7 +1234,7 @@
     "48": "toppu",
     "53": "shinennohane"
    },
-   "desc": "",
+   "desc": "山の がけに 巣を つくる わしの ひな。まだ うまく 飛べないが、するどい 目で 遠くの えものを 見つける。",
    "habitat": {},
    "model": "N44-eaglet",
    "forms": [],
@@ -1277,7 +1277,7 @@
     "48": "toppu",
     "53": "shinennohane"
    },
-   "desc": "",
+   "desc": "白い 頭が 目印の 大わし。高い 空から 一気に 急降下し、つばさの ひと打ちで 岩も くだく。空の 王者と 呼ばれる。",
    "habitat": {},
    "model": "N45-whitecrest-eagle",
    "forms": [],
@@ -1324,7 +1324,7 @@
     "51": "toppu",
     "54": "shinennohane"
    },
-   "desc": "",
+   "desc": "水辺で 生まれる つるの ひな。ふわふわの 羽毛で 寒さに 強く、親の まねを して 片足で 立つ 練習を している。",
    "habitat": {},
    "model": "N46-crane-chick",
    "forms": [],
@@ -1368,7 +1368,7 @@
     "51": "toppu",
     "54": "shinennohane"
    },
-   "desc": "",
+   "desc": "長い 首と 大きな つばさで 舞うように 飛ぶ つる。その 舞を 見た 人には 長生きの 幸運が 訪れると いう。",
    "habitat": {},
    "model": "N47-redcrest-crane",
    "forms": [],
@@ -1509,7 +1509,7 @@
     "38": "kazenoyaiba",
     "42": "toppu"
    },
-   "desc": "",
+   "desc": "新芽の 季節に 生まれる いもむし。若葉を 食べるほど 体の 緑が あざやかに なり、葉っぱに まぎれて 身を 守る。",
    "habitat": {},
    "model": "N26-sprout-caterpillar",
    "forms": [],
@@ -1554,7 +1554,7 @@
     "38": "kazenoyaiba",
     "42": "toppu"
    },
-   "desc": "",
+   "desc": "葉っぱを 糸で 巻きつけた まゆ。中で 体を 作りかえている あいだは ほとんど 動かず、かたい 葉で 身を 守る。",
    "habitat": {},
    "model": "N27-leaf-cocoon",
    "forms": [],
@@ -1596,7 +1596,7 @@
     "38": "kazenoyaiba",
     "42": "toppu"
    },
-   "desc": "",
+   "desc": "夕焼けの 空を 飛ぶ ガ。むらさきの はねは 光の 当たり方で 色が 変わり、夕日が しずむころに いちばん 美しく かがやく。",
    "habitat": {},
    "model": "N28-sunset-butterfly",
    "forms": [],
@@ -1641,7 +1641,7 @@
     "44": "semishigure",
     "49": "kabutowari"
    },
-   "desc": "",
+   "desc": "自分の 体より 大きな 荷物を 運ぶ はたらきもの。仲間と 列を つくって 一日中 巣と えさ場を 行き来する。",
    "habitat": {},
    "model": "N32-leafworker",
    "forms": [],
@@ -1683,7 +1683,7 @@
     "44": "semishigure",
     "49": "kabutowari"
    },
-   "desc": "",
+   "desc": "大きな あごを もつ 兵隊アリ。何百匹もの 群れを ひきいて 進み、通ったあとには 草一本 残らないと いう。",
    "habitat": {},
    "model": "N33-ant-guard",
    "forms": [],
@@ -1731,7 +1731,7 @@
     "49": "gansaiken",
     "53": "kabutowari"
    },
-   "desc": "",
+   "desc": "土の 中で くらす カブトムシの 幼虫。落ち葉や くさった 木を 食べて 育ち、雨の 日だけ 顔を 出す。",
    "habitat": {},
    "model": "N29-burrow-grub",
    "forms": [],
@@ -1779,7 +1779,7 @@
     "49": "gansaiken",
     "53": "kabutowari"
    },
-   "desc": "",
+   "desc": "小さな ツノが 生えた さなぎの すがた。土の 中で じっと 力を ため、ツノで 土を 押しのける 練習を している。",
    "habitat": {},
    "model": "N30-horn-beetle",
    "forms": [],
@@ -1824,7 +1824,7 @@
     "49": "gansaiken",
     "53": "kabutowari"
    },
-   "desc": "",
+   "desc": "よろいの ような かたい 殻と 立派な ツノを もつ 武者。ツノで 相手を 投げ飛ばす 技は、大木すら 根こそぎ ひっくり返す。",
    "habitat": {},
    "model": "N31-kabuto-champion",
    "forms": [],
@@ -1870,7 +1870,7 @@
     "50": "semishigure",
     "53": "kabutowari"
    },
-   "desc": "",
+   "desc": "ふわふわの 毛に おおわれた 小さな クモ。おとなしく 人なつっこいが、おどろくと ねばねばの 糸を ふき出す。",
    "habitat": {},
    "model": "N34-fuzz-spider",
    "forms": [],
@@ -1913,7 +1913,7 @@
     "50": "semishigure",
     "53": "kabutowari"
    },
-   "desc": "",
+   "desc": "自分で 編んだ 糸の マントを まとう クモ。マントは 刃物も 通さない じょうぶさで、その 糸は 高い 値で 取り引きされる。",
    "habitat": {},
    "model": "N35-silk-mantle-spider",
    "forms": [],
@@ -3400,7 +3400,7 @@
     "52": "raimei",
     "55": "inazumanoya"
    },
-   "desc": "",
+   "desc": "川の 底に ひそむ 電気を おびた うなぎ。体を 小さく 光らせて 仲間と 合図を 送りあう。さわると ビリッと しびれる。",
    "habitat": {},
    "model": "N48-volt-eel",
    "forms": [],
@@ -3443,7 +3443,7 @@
     "52": "raimei",
     "55": "inazumanoya"
    },
-   "desc": "",
+   "desc": "雷雲の 下を およぐ 大うなぎ。ためこんだ 電気を 一度に はなつと、川じゅうが 青白く 光り、雷鳴の ような 音が 響く。",
    "habitat": {},
    "model": "N49-thunder-eel",
    "forms": [],
@@ -3588,7 +3588,7 @@
     "50": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "雪の 森で くらす リス。ほおぶくろに こおった 木の実を ためこみ、冬じゅう 少しずつ 食べて すごす。",
    "habitat": {},
    "model": "N04-frost-squirrel",
    "forms": [],
@@ -3631,7 +3631,7 @@
     "50": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "しっぽが 氷の 結晶に なった リス。木から 木へ 目に もとまらぬ 速さで 飛びうつり、通った あとには 雪の 花が 舞う。",
    "habitat": {},
    "model": "N05-crystal-squirrel",
    "forms": [],
@@ -3677,7 +3677,7 @@
     "51": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "よちよち 歩く ペンギンの ひな。転んでも すぐ 起き上がる がんばりや。氷の 上を おなかで すべるのが 得意。",
    "habitat": {},
    "model": "N06-penguin-chick",
    "forms": [],
@@ -3720,7 +3720,7 @@
     "51": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "氷の 冠を いただく ペンギンの 皇帝。群れを 寒さから 守るため、ふぶきの 中でも 一歩も 動かず 立ち続ける。",
    "habitat": {},
    "model": "N07-glacier-penguin",
    "forms": [],
@@ -3752,14 +3752,14 @@
    "final": false,
    "single": false,
    "moves": [
-    "ishinage",
-    "kuchibashi"
+    "shimofuri",
+    "ishinage"
    ],
    "learn": {
-    "22": "ayashiikaze",
-    "26": "iwanoame",
-    "30": "kyuketsu",
-    "33": "kiramekiishi"
+    "22": "tsumetaimanazashi",
+    "26": "koorinotsubu",
+    "30": "kiramekiishi",
+    "33": "tsuraranage"
    },
    "desc": "てんじょうに さかさまに ぶらさがる。 からだは つららいしで できている。",
    "habitat": {
@@ -3803,19 +3803,19 @@
    "final": true,
    "single": false,
    "moves": [
-    "ishinage",
-    "kuchibashi"
+    "shimofuri",
+    "ishinage"
    ],
    "learn": {
-    "22": "ayashiikaze",
-    "26": "iwanoame",
-    "30": "kyuketsu",
-    "33": "kiramekiishi",
-    "36": "ishinoyari",
-    "40": "kyukoka",
+    "22": "tsumetaimanazashi",
+    "26": "koorinotsubu",
+    "30": "kiramekiishi",
+    "33": "tsuraranage",
+    "36": "hyouheki",
+    "40": "yukinadare",
     "44": "kagenotsubasa",
     "50": "ooiwaotoshi",
-    "58": "daichiware"
+    "56": "gokkannoibuki"
    },
    "desc": "つばさの ふちに いしの とげが ならぶ。 くらやみを おとも なく とびまわる。",
    "habitat": {
@@ -3873,7 +3873,7 @@
     "51": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "初雪の 日に 生まれる 小さな 雪だるま。子どもたちと 遊ぶのが 大好きで、春が 近づくと 少し 小さくなる。",
    "habitat": {},
    "model": "N01-snow-sprite",
    "forms": [],
@@ -3920,7 +3920,7 @@
     "51": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "バケツの 帽子と マフラーが 自慢の 雪だるま。冷たい 息で 雪を 集め、どんどん 体を 大きく していく。",
    "habitat": {},
    "model": "N02-snow-scout",
    "forms": [],
@@ -3964,7 +3964,7 @@
     "51": "yukinadare",
     "54": "gokkannoibuki"
    },
-   "desc": "",
+   "desc": "氷河が 意思を もった と 言われる 巨大な 雪の 巨人。一歩 歩くたびに 地面が こおりつき、まわりの 気温が 下がる。",
    "habitat": {},
    "model": "N03-glacier-giant",
    "forms": [],
@@ -4012,7 +4012,7 @@
     "50": "ooiwaotoshi",
     "53": "hissatsu"
    },
-   "desc": "",
+   "desc": "こぶしを にぎって はなさない 子ザル。木の実を 割る ために パンチを きたえるうちに、すっかり 格闘が 好きに なった。",
    "habitat": {},
    "model": "N08-dojo-macaque",
    "forms": [],
@@ -4060,7 +4060,7 @@
     "50": "ooiwaotoshi",
     "53": "hissatsu"
    },
-   "desc": "",
+   "desc": "道着を まとって 修行に はげむ サル。毎朝 滝に 打たれて 心を きたえ、師匠を さがして 山から 山へ 旅を する。",
    "habitat": {},
    "model": "N09-gi-macaque",
    "forms": [],
@@ -4105,7 +4105,7 @@
     "50": "ooiwaotoshi",
     "53": "hissatsu"
    },
-   "desc": "",
+   "desc": "岩の 拳を もつ 格闘の 王。長い 修行の すえ 拳が 岩と 同じ かたさに なり、その 一撃は 山の 形を 変えると いう。",
    "habitat": {},
    "model": "N10-stone-fist-macaque",
    "forms": [],
@@ -4152,7 +4152,7 @@
     "50": "gansaiken",
     "54": "hissatsu"
    },
-   "desc": "",
+   "desc": "大きな 手袋を はめた 子グマ。じゃれて 手を 振りまわすうちに、いつのまにか 立派な パンチを おぼえる。",
    "habitat": {},
    "model": "N11-glove-cub",
    "forms": [],
@@ -4199,7 +4199,7 @@
     "50": "gansaiken",
     "54": "hissatsu"
    },
-   "desc": "",
+   "desc": "胸に 月の もようを もつ クマ。満月の 夜には 力が みなぎり、ふだんの 何倍もの 力で 大岩を 持ち上げる。",
    "habitat": {},
    "model": "N12-crescent-bear",
    "forms": [],
@@ -4243,7 +4243,7 @@
     "50": "gansaiken",
     "54": "hissatsu"
    },
-   "desc": "",
+   "desc": "山から 吹きおろす 風の ように あらあらしい 大グマ。ひと吠えで 森の 木々が ざわめき、その 突進は だれにも 止められない。",
    "habitat": {},
    "model": "N13-veteran-bear",
    "forms": [],
@@ -4289,7 +4289,7 @@
     "50": "gansaiken",
     "53": "hissatsu"
    },
-   "desc": "",
+   "desc": "おなかの ふくろに 宝物を しまう 子ども。ふくろの 中は いつも 木の実や きれいな 石で いっぱい。",
    "habitat": {},
    "model": "N14-pouch-joey",
    "forms": [],
@@ -4332,7 +4332,7 @@
     "50": "gansaiken",
     "53": "hissatsu"
    },
-   "desc": "",
+   "desc": "強い 足と 拳で 戦う ボクサー。しっぽで 体を ささえて 両足で けりを 放つ 技は、プロの 格闘家も 一目置く。",
    "habitat": {},
    "model": "N15-ring-kangaroo",
    "forms": [],
@@ -4376,7 +4376,7 @@
     "64": "gansaiken",
     "67": "hissatsu"
    },
-   "desc": "",
+   "desc": "袴を 身に つけた 武道の 達人。どっしりと 構えた すがたは 獅子の ようで、礼に はじまり 礼に 終わる 戦いを 重んじる。",
    "habitat": {},
    "model": "N16-dojo-lion",
    "forms": [],
@@ -4424,7 +4424,7 @@
     "49": "gekkanotsume",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "しましまの もようで 毒を もつことを 知らせる ヘビ。草むらの 中を 音も なく 進み、近づく ものを じっと 見つめる。",
    "habitat": {},
    "model": "N17-banded-viper",
    "forms": [],
@@ -4472,7 +4472,7 @@
     "49": "gekkanotsume",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "首の まわりの えりを 広げて 相手を おどかす ヘビ。えりの もようが 目玉に 見えて、大きな 鳥も 逃げ出す。",
    "habitat": {},
    "model": "N18-frill-viper",
    "forms": [],
@@ -4517,7 +4517,7 @@
     "49": "gekkanotsume",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "闇に まぎれて 獲物を ねらう 黒い ヘビ。月の ない 夜に 動きまわり、その 毒の 牙は 一度 かまれると 一晩 しびれが 取れない。",
    "habitat": {},
    "model": "N19-dusk-cobra",
    "forms": [],
@@ -4563,7 +4563,7 @@
     "48": "dokunonuma",
     "52": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "雨上がりに ぽつんと 生える 赤い キノコ。かさを ゆらすと 毒の 胞子が 飛ぶので、見つけても さわっては いけない。",
    "habitat": {},
    "model": "N23-spored-button",
    "forms": [],
@@ -4606,7 +4606,7 @@
     "48": "dokunonuma",
     "52": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "かさを 大きく 広げた キノコ。雨の 日は かさの 下に 小さな モンスターたちが 雨やどりに 集まってくる。",
    "habitat": {},
    "model": "N24-spore-parasol",
    "forms": [],
@@ -4652,7 +4652,7 @@
     "48": "dokunonuma",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "毒の ある 皮ふを もつ 小さな カエル。あざやかな 青い 色は「食べると 危ない」という しるし。",
    "habitat": {},
    "model": "N20-dart-frog",
    "forms": [],
@@ -4698,7 +4698,7 @@
     "48": "dokunonuma",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "のどの ふくろに 毒を ためこむ カエル。ふくろを ふくらませて 鳴くと、低い 声が 沼じゅうに 響きわたる。",
    "habitat": {},
    "model": "N21-venom-frog",
    "forms": [],
@@ -4741,7 +4741,7 @@
     "48": "dokunonuma",
     "53": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "頭に 冠の ような とさかを もつ 沼の 王さま。毒の 沼に どっしりと 座り、まわりの カエルたちを 従えている。",
    "habitat": {},
    "model": "N22-toxin-king",
    "forms": [],
@@ -4785,7 +4785,7 @@
     "54": "honryu",
     "57": "dokunotaihou"
    },
-   "desc": "",
+   "desc": "すみれ色の かさを もつ クラゲ。海を ただよいながら 長い 触手で 獲物を つかまえる。夜の 海では ぼんやりと 光る。",
    "habitat": {},
    "model": "N25-violet-drifter",
    "forms": [],
@@ -5495,6 +5495,7 @@
     "14": "mayoibi",
     "17": "kamitsuku",
     "20": "kagenotsubasa",
+    "22": "madowashi",
     "24": "yaminohado",
     "27": "urameshiya",
     "30": "kyukoka",
@@ -5547,6 +5548,7 @@
     "14": "mayoibi",
     "17": "kamitsuku",
     "20": "kagenotsubasa",
+    "22": "madowashi",
     "24": "yaminohado",
     "27": "urameshiya",
     "30": "kyukoka",
@@ -5667,6 +5669,7 @@
     "20": "kagetsunagi",
     "23": "kamitsuku",
     "24": "kitsunebi",
+    "26": "madowashi",
     "28": "ayakashinote",
     "32": "yominokaze",
     "37": "tomoshibi",
@@ -5711,7 +5714,8 @@
    "learn": {
     "31": "mayoibi",
     "34": "kagetsunagi",
-    "37": "ayakashinote"
+    "37": "ayakashinote",
+    "39": "madowashi"
    },
    "desc": "ひとの かたちに きった かみに たましいが やどった。 かぜが ふくと ひらひら まいあがる。",
    "habitat": {
@@ -5758,6 +5762,7 @@
     "31": "mayoibi",
     "34": "kagetsunagi",
     "37": "ayakashinote",
+    "39": "madowashi",
     "40": "yominokaze",
     "44": "meisou",
     "48": "tamayura",
@@ -5800,12 +5805,13 @@
     "38": "urameshiya",
     "41": "yamishio",
     "44": "kagetsunagi",
+    "46": "madowashi",
     "48": "psybeam",
     "52": "ayakashinote",
     "55": "yaminohado",
     "58": "tamayura"
    },
-   "desc": "",
+   "desc": "だれかが 大切に していた 人形に 魂が 宿った すがた。夜中に そっと 髪が のびると いう うわさが ある。",
    "habitat": {},
    "model": "N51-kimono-doll",
    "forms": [],
@@ -6218,6 +6224,7 @@
    "learn": {
     "44": "psybeam",
     "48": "meisou",
+    "50": "madowashi",
     "52": "yumekui",
     "56": "tsukinohikari",
     "60": "psychokinesis",
@@ -6271,6 +6278,7 @@
    "learn": {
     "44": "psybeam",
     "48": "meisou",
+    "50": "madowashi",
     "52": "yumekui",
     "56": "tsukinohikari",
     "60": "psychokinesis",
@@ -6327,7 +6335,7 @@
     "50": "toppu",
     "53": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "小石を 集めるのが 好きな カラスの ひな。光る ものを 見つけると 持ち帰り、巣の 中に 大事に しまっておく。",
    "habitat": {},
    "model": "N36-pebble-crow",
    "forms": [],
@@ -6375,7 +6383,7 @@
     "50": "toppu",
     "53": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "白い えりの ような 羽が 目立つ カラス。とても かしこく、人の 言葉を まねて いたずらを することも ある。",
    "habitat": {},
    "model": "N37-ruff-crow",
    "forms": [],
@@ -6420,7 +6428,7 @@
     "50": "toppu",
     "53": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "黒曜石の ように かがやく 羽を もつ カラスの 王。その 羽は 刃物の ように するどく、羽ばたくと 夜空が 割れる。",
    "habitat": {},
    "model": "N38-dusk-raven",
    "forms": [],
@@ -6466,7 +6474,7 @@
     "50": "gekkanotsume",
     "53": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "風呂敷を 背負った 小さな どろぼう。人の 家から 食べ物を こっそり 持ち出すが、どこか 憎めない。",
    "habitat": {},
    "model": "N41-bundle-weasel",
    "forms": [],
@@ -6509,7 +6517,7 @@
     "50": "gekkanotsume",
     "53": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "辻に 立って 通りかかる ものを おどかす 大ネコ。カマの ような 爪で 風を 切り、気づいた ときには もう いない。",
    "habitat": {},
    "model": "N42-sickle-weasel",
    "forms": [],
@@ -6555,7 +6563,7 @@
     "50": "gekkanotsume",
     "54": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "背中に トゲの 生えた 子犬。気が 強く、自分より 大きな 相手にも 平気で 吠えかかる。",
    "habitat": {},
    "model": "N39-collar-pup",
    "forms": [],
@@ -6598,7 +6606,7 @@
     "50": "gekkanotsume",
     "54": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "よろいの ような 毛皮を もつ 番犬。主人と 決めた 相手を 命がけで 守り、どんな 攻撃にも ひるまない。",
    "habitat": {},
    "model": "N40-armored-hound",
    "forms": [],
@@ -6641,7 +6649,7 @@
     "69": "gekkanotsume",
     "72": "shikkokunoarashi"
    },
-   "desc": "",
+   "desc": "月の 光の 下でだけ すがたを 見せる 黒ひょう。足音を まったく 立てず、その 牙は 闇夜でも 決して 獲物を 逃さない。",
    "habitat": {},
    "model": "N43-kiyoshi-panther",
    "forms": [],
@@ -7275,7 +7283,7 @@
     "60": "pixelnova",
     "62": "tenryuuzan"
    },
-   "desc": "ひびきの どうくつの おくで ねむっていた なぞの モンスター。 からだの なかを ひかる データが ながれている。",
+   "desc": "ひびきの どうくつの 奥で ねむっていた なぞの モンスター。体の 中を 光の データが 流れており、どこから 来たのかは だれも 知らない。",
    "habitat": {},
    "model": "092-shounon",
    "forms": [],
@@ -7310,7 +7318,7 @@
     "hinatabokko"
    ],
    "learn": {},
-   "desc": "まよいの もりを まもる かみさま。 その すがたを みた ものは すくない。",
+   "desc": "迷いの森を 守る 森の神。三神の ひとり。訪れた ものの 心の 奥を 見つめ、清らかな 心を もつ ものにだけ すがたを 見せる。その 羽ばたきは 森に 新しい 芽吹きを 呼ぶ。",
    "habitat": {},
    "model": "093-uppy",
    "forms": [],
@@ -7347,7 +7355,7 @@
     "50": "tenkuuzan",
     "58": "kokuenha"
    },
-   "desc": "そらの かみ。 くろい ほのおを まとう ふしちょう。 むかしは ひかり かがやく とりだったと いう。",
+   "desc": "三神の ひとり、空の神。かつては 光り かがやく 鳥として 空を 自由に 飛び、その 炎の あとから 温泉が わいたと いう。今は 黒い 炎を まとっている。",
    "habitat": {},
    "model": "094-minezou",
    "forms": [
@@ -7386,7 +7394,7 @@
     "50": "tenkuuzan",
     "58": "oounabara"
    },
-   "desc": "うみの かみ。 ふかい うみの そこで ねむり、 せかいの うみを みまもる。 その こころを みとめた ものだけを せなかに のせる。",
+   "desc": "三神の ひとり、海の神。深い 海の 底で ねむり、世界じゅうの 海を 見守っている。心を 認めた ものだけを 背中に 乗せ、空と 海の あいだを 飛ぶ。",
    "habitat": {},
    "model": "095-sazanami",
    "forms": [],
@@ -7421,7 +7429,7 @@
     "65": "tenryuuzan",
     "70": "hyakkiyakou"
    },
-   "desc": "胸の 紅い核が からっぽの 鎧を 動かしている 伝説の 竜。",
+   "desc": "胸の 紅い 核だけが からっぽの 鎧を 動かしている 伝説の 竜。遠い むかし、主を 失ってからも ずっと 戦い続けていると いう。その 咆哮は 大地の 奥まで 響く。",
    "habitat": {},
    "model": "R1-voidrem",
    "forms": [],
@@ -7458,7 +7466,7 @@
     "65": "ryuujinha",
     "70": "shinennohane"
    },
-   "desc": "金の 光輪を 背負う 幻獣。白い たてがみを なびかせ 姿を 見せることは めったにない。",
+   "desc": "金の 光輪を 背負う 幻の 獣。白い たてがみを なびかせ、すがたを 見せるのは 百年に 一度とも 言われる。その 光に ふれた ものは、心の 迷いが 晴れると いう。",
    "habitat": {},
    "model": "R2-rinshion",
    "forms": [],
@@ -7496,7 +7504,7 @@
     "60": "reboot",
     "65": "hyakkiyakou"
    },
-   "desc": "青い 霊火の ランタンで 魂を 導く 霊王。浮かぶ 冠と 仮面の 下から 霊気が のびる。",
+   "desc": "青い 霊火の ランタンで 迷える 魂を あの世へ 導く 霊の 王。浮かぶ 冠と 仮面の 下の 素顔を 見た ものは いない。満月の 夜、どこからか 鈴の 音が 聞こえたら 近くに いる しるし。",
    "habitat": {},
    "model": "R3-reiou",
    "forms": [],

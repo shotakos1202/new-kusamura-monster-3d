@@ -6,15 +6,21 @@ function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?(B.tr?'相手
 async function changeStat(side,k,dv){const S=side==='p'?B.ps:B.es,cur=S[k]||0;if((dv>0&&cur>=6)||(dv<0&&cur<=-6)){await bmsg(bName(side)+'の '+STN[k]+'は もう '+(dv>0?'上がらない！':'下がらない！'),900);return;}
 S[k]=Math.max(-6,Math.min(6,cur+dv));await bmsg(bName(side)+'の '+STN[k]+'が '+(Math.abs(dv)>1?'ぐーんと ':'')+(dv>0?'上がった！':'下がった！'),1000);}
 async function inflict(side,st,quiet){const m=side==='p'?B.p:B.e;if(m.hp<=0)return false;if(m.st){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
-const imm={brn:'fire',par:'elec',psn:'poison'}[st];if(imm&&hasType(m.id,imm)){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
+const imm={brn:'fire',par:'elec',psn:'poison',frz:'ice'}[st];if(imm&&hasType(m.id,imm)){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
 m.st=st;if(st==='slp')m.slp=1+Math.floor(Math.random()*3);const mm=side==='p'?B.pm:B.em;flashMon(mm,new THREE.Color(STATUS_NM[st][1]).getHex(),0.35);updB();
-await bmsg(bName(side)+'は '+{brn:'やけどを 負った！',par:'まひして 技が出にくくなった！',psn:'毒に おかされた！',slp:'眠ってしまった！'}[st],1100);return true;}
+await bmsg(bName(side)+'は '+{brn:'やけどを 負った！',par:'まひして 技が出にくくなった！',psn:'毒に おかされた！',slp:'眠ってしまった！',frz:'凍りついた！'}[st],1100);return true;}
+// こんらん：2〜5ターン。自分を攻撃してしまうことがある（交代すると治る）
+async function confuse(side,quiet){const m=side==='p'?B.p:B.e,S=side==='p'?B.ps:B.es;if(m.hp<=0)return false;if(S.conf>0){if(!quiet)await bmsg(bName(side)+'は すでに 混乱している！',900);return false;}
+S.conf=2+Math.floor(Math.random()*4);flashMon(side==='p'?B.pm:B.em,0xd080e0,0.35);updB();await bmsg(bName(side)+'は 混乱した！',1000);return true;}
 async function healSide(side,amt,msg){const m=side==='p'?B.p:B.e,mx=stat(m).hp;if(m.hp>=mx){if(msg)await bmsg(bName(side)+'の 体力は 満タンだ！',900);return;}sfx('heal');await hpTo(m,Math.min(mx,m.hp+Math.max(1,Math.floor(amt))));if(msg)await bmsg(bName(side)+'は 体力を 回復した！',900);}
 async function useMove(side,mvId){const o=side==='p'?'e':'p',att=side==='p'?B.p:B.e,def=side==='p'?B.e:B.p,aS=side==='p'?B.ps:B.es,dS=side==='p'?B.es:B.ps,aM=side==='p'?B.pm:B.em,dM=side==='p'?B.em:B.pm;const mv=MV[mvId];if(!mv)return;const who=bName(side);
 aS.acted=true;
 if(aS.recharge){aS.recharge=false;await bmsg(who+'は 反動で 動けない！',1000);return;}
 if(aS.flinch){aS.flinch=false;await bmsg(who+'は ひるんで 技が出せない！',1000);return;}
 if(att.st==='slp'){att.slp=(att.slp||1)-1;if(att.slp>0){for(let i=0;i<5;i++)sp({tex:'glow',color:0xc8d0ff,pos:aM.position.clone().add(V(0.2+i*0.12,1+i*0.18,0)),vel:V(0.2,0.4,0),life:0.8,s0:0.12+i*0.03,s1:0.02});await bmsg(who+'は ぐうぐう 眠っている。',1000);return;}att.st=null;updB();await bmsg(who+'は 目を覚ました！',900);}
+// こおり：毎ターン 1/4 で とける。ほのおの技を使うと とける
+if(att.st==='frz'){if(mv.t==='fire'||Math.random()<0.25){att.st=null;updB();await bmsg(who+'の 氷が とけた！',900);}else{flashMon(aM,0x9ad8f8,0.3);await bmsg(who+'は 凍って 動けない！',1000);return;}}
+if(aS.conf>0){if(--aS.conf<=0){updB();await bmsg(who+'の 混乱が 解けた！',900);}else{await bmsg(who+'は 混乱している！',800);if(Math.random()<1/3){const s=stat(att),d=Math.max(1,Math.floor((((2*att.lv/5+2)*40*s.atk*mult(aS.atk||0)/(s.def*mult(aS.def||0)))/50+2)*rnd(0.85,1)));painFace(aM,0.6);sfx('hit');flashMon(aM,0xffffff,0.2);await hpTo(att,Math.max(0,att.hp-d));await bmsg('わけも わからず 自分を 攻撃した！',1000);return;}}}
 if(att.st==='par'&&Math.random()<0.25){flashMon(aM,0xffe040,0.3);await bmsg(who+'は 体が しびれて 動けない！',1000);return;}
 await bmsg(who+'の '+mv.n+'！',700);
 const selfOnly=mv.p===0&&(mv.self||mv.heal);
@@ -27,7 +33,9 @@ if(h>0){painFace(dM,0.5);sfx('hit');flashMon(dM,0xffffff,0.15);}await hpTo(def,M
 if(nh>1)await bmsg(n+'回 当たった！',800);if(anyCrit)await bmsg('急所に当たった！',800);if(eff>=4)await bmsg('効果は ばつぐんだ！！',1000);else if(eff>1)await bmsg('効果は抜群だ！',900);else if(eff<1)await bmsg('効果は今ひとつのようだ……',900);
 if(mv.drain&&att.hp>0){await hpTo(att,Math.min(as.hp,att.hp+Math.max(1,Math.floor(total/2))));await bmsg(mName(def)+'から 体力を 吸い取った！',900);}
 if(mv.stackP)aS.stack=(aS.stack||0)+1;
-if(def.hp>0){if(mv.status&&Math.random()<(mv.chance==null?1:mv.chance))await inflict(o,mv.status,true);
+if(def.hp>0){if(def.st==='frz'&&mv.t==='fire'){def.st=null;updB();await bmsg(bName(o)+'の 氷が とけた！',900);}
+if(mv.status&&Math.random()<(mv.chance==null?1:mv.chance))await inflict(o,mv.status,true);
+if(mv.conf&&Math.random()<mv.conf)await confuse(o,true);
 if(mv.hitStat&&Math.random()<(mv.hitStat.chance==null?1:mv.hitStat.chance))await changeStat(o,mv.hitStat.stat,mv.hitStat.st);
 if(mv.flinch&&!dS.acted&&Math.random()<mv.flinch)dS.flinch=true;
 if(mv.trap&&!dS.trap){dS.trap={n:2+Math.floor(Math.random()*3),nm:mv.trapNm||mv.n};await bmsg(bName(o)+'は '+dS.trap.nm+'に とらわれた！',1000);}}
@@ -38,6 +46,7 @@ let did=false;
 if(mv.stat){await changeStat(mv.self?side:o,mv.stat,mv.st);did=true;}
 if(mv.stats){for(const [k,dv] of mv.stats)await changeStat(mv.self===false?o:side,k,dv);did=true;}
 if(mv.status){await inflict(o,mv.status,false);did=true;}
+if(mv.conf){await confuse(o,false);did=true;}
 if(mv.selfSleep){att.st=null;await healSide(side,stat(att).hp,false);att.st='slp';att.slp=3;updB();await bmsg(who+'は 眠って 体力を 回復した！',1100);did=true;}
 else if(mv.heal){await healSide(side,stat(att).hp*mv.heal,true);did=true;}
 if(mv.cure&&att.st){att.st=null;updB();await bmsg(who+'の 状態異常が 治った！',900);did=true;}
@@ -96,7 +105,7 @@ const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';co
 if(m===B.p&&msg){m.hp=before;await itemAnim(k,B.pm);await hpTo(m,after);}
 updB();await bmsg(msg||'しかし、効果がなかった……',1000);if(G.learnQ)for(const q of G.learnQ.splice(0))await learnMove(q.m,q.id);return 'used';}
 async function throwBall(k){k=k||'ball';G.bag[k]--;await bmsg('きみは '+ITEMS[k].n+'を 投げた！',500);
-const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*(ITEMS[k].ball||1)*({slp:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
+const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*(ITEMS[k].ball||1)*({slp:2,frz:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
 const ball=await ballAnim(k,ok,shakes);
 if(ok){await bmsg('やった！ '+mName(B.e)+'を 捕まえた！',1600);
 const caught=B.e;caught.lastMv=0;const isNew=!G.dex.caught[caught.id];dexCaught(caught.id);if(G.team.length<6){G.team.push(caught);await bmsg(mName(caught)+'は 手持ちに 加わった！',1200);}else{caught.hp=stat(caught).hp;caught.st=null;G.box.push(caught);await bmsg('手持ちが いっぱいなので、'+mName(caught)+'は ボックスに 送られた。',1400);}if(ball)battleScene.remove(ball);await menuShowCaught(caught,isNew);await camBack(0.3);return 'caught';}
@@ -125,7 +134,9 @@ if(!ok){await bmsg('あれ……？ '+oldN+'の 変化が 止まった！',1500)
 const before=stat(p);p.id=to;dexCaught(to);const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);updB();
 await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);await camBack(0.4);bgm('battle');
 for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
-async function gainExp(evo){const p=B.p,e=B.e;const g=Math.floor(MON[e.id].x*e.lv/7*1.5*(p.ot?1.5:1));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
+// 経験値の倍率：前作（くさモン）はどちらも1.5で多めだったので、野生は3分の2に。トレーナー戦は前作どおり（戦う価値を残す）
+const EXP_RATE={wild:1.0,trainer:1.5};
+async function gainExp(evo){const p=B.p,e=B.e;const g=Math.max(1,Math.floor(MON[e.id].x*e.lv/7*(B.tr?EXP_RATE.trainer:EXP_RATE.wild)*(p.ot?1.5:1)));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
 while(p.exp<target&&p.lv<100){const hi=(p.lv+1)**3,step=Math.min(target,hi);const from=p.exp;await tween(0.5,k=>{p.exp=from+(step-from)*k;updB();});p.exp=step;
 if(p.exp>=hi){const before=stat(p);p.lv++;p.fr=Math.min(255,(p.fr==null?40:p.fr)+2);const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await bmsg(mName(p)+'は レベル'+p.lv+'に上がった！',1300);
 for(const [l,id] of MON[p.id].ls)if(l===p.lv)await learnMove(p,id);}}

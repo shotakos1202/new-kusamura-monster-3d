@@ -15,7 +15,7 @@ MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
 const ONE='button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
-const ANY=ONE+',#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
+const ANY=ONE+',#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
 const lines=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const rows=[];
@@ -54,6 +54,15 @@ async def run(p,W,H):
                ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')")]:
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
   await E("__dbg.menuClose();__dbg.G.mode='field';void __dbg.say(['テスト用の会話です。長めの文章が入ったときに、文字がはみ出さないか、変なところで改行されないかを確認します。'],'おかあさん')");await chk('会話',2000)
+  # バトル：コマンド・状態異常の表示・技選択
+  await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
+  await E("SET.bspd=3;void __dbg.startBattle(__dbg.newMon('koroishi',5))")
+  for _ in range(60):
+    await pg.wait_for_timeout(300)
+    if await E("getComputedStyle(document.getElementById('cmd')).display!=='none'"):break
+  await chk('バトル：コマンド',300)
+  await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
+  await E("document.querySelector('#cmd button').click()");await chk('バトル：技',600)
   await b.close();return res,errs
 async def main():
   srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT)],cwd=GD,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
