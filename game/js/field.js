@@ -28,6 +28,11 @@ function isWater(x,z){return inWaterM(G.map,x,z)&&solidTop(G.map,x,z)<0.05;}
 function canStand(x,z,self,y,air){if(!walkable(x,z,self))return false;const g=groundAt(x,z);if(g>y+0.42)return false;if(!air&&isWater(x,z))return false;return true;}
 function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||1400);}
 function climbPose(c,ph){const r=c.rig;r.armL.rotation.x=-2.7+Math.sin(ph)*0.35;r.armR.rotation.x=-2.7-Math.sin(ph)*0.35;r.legL.rotation.x=-0.4+Math.sin(ph)*0.4;r.legR.rotation.x=-0.4-Math.sin(ph)*0.4;}
+// 草むらの押し分け：主人公・連れ歩きの今の位置と、通ったあとの4か所（揺れ戻し）を草のシェーダーへ渡す
+const GPUSH={last:null,i:0};
+function grassPushTick(t){const P=gUni.gpt.value,p=player.grp.position,v=player.st.v||[0,0],sp=Math.hypot(v[0],v[1]),R=0.9+Math.min(0.35,sp*0.06);gUni.gpon.value=1;P[0].set(p.x,p.z,R,-1);
+  if(FOL.g&&FOL.g.visible){const q=FOL.g.position;P[1].set(q.x,q.z,0.6,-1);}else P[1].z=0;
+  if(!GPUSH.last||Math.hypot(p.x-GPUSH.last[0],p.z-GPUSH.last[1])>0.45){GPUSH.last=[p.x,p.z];P[2+GPUSH.i].set(p.x,p.z,R*1.1,t);GPUSH.i=(GPUSH.i+1)%4;}}
 function fieldUpdate(dt,t){const c=player,s=c.st,canMove=G.mode==='field'&&!dlg.open,p=c.grp.position;
 if(s.y==null){s.y=groundAt(p.x,p.z);s.vy=0;s.safe=[p.x,p.z];}
 const g0=groundAt(p.x,p.z);let grounded=s.y<=g0+0.03&&s.vy<=0;const lad=G.map.ladders.find(l=>inR(l.r,p.x,p.z));
