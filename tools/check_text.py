@@ -1,0 +1,68 @@
+"""文字の表示くずれチェック：スマホ縦・スマホ横・Fold7（開いた状態）で主な画面を開き、
+・1行におさまるはずのボタン・見出しが2行になっていないか
+・最後の行が1〜2文字だけになっていないか（「…メニュ／ー」のような変な改行）
+・行の頭に「ー」「）」「、」「。」や小さい「ゃゅょっ」が来ていないか
+・文字が枠からはみ出していないか
+を調べて一覧にする。3Dは描かない（モック）。
+使い方: python3 tools/check_text.py [ゲームのフォルダ（既定: dist/game。先に build_game.py を実行）]
+画面に手を入れたら screens.py（見た目）とあわせて実行する。"""
+import asyncio,sys,os,subprocess,time
+from playwright.async_api import async_playwright
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GD=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.join(R,'dist','game'))
+SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横）',874,787),('Fold7 開く（縦）',787,874)]
+MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
+PORT=8795
+CHECK=r"""(scene)=>{
+const ONE='button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .btn';
+const ANY=ONE+',#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn';
+const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
+const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
+const lines=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const rows=[];
+ while(n=w.nextNode()){for(let i=0;i<n.length;i++){rg.setStart(n,i);rg.setEnd(n,i+1);const b=rg.getClientRects()[0];if(!b||!b.width)continue;
+  let row=rows.find(x=>Math.abs(x.y-b.top)<b.height*0.5);if(!row){row={y:b.top,s:''};rows.push(row);}row.s+=n.data[i];}}
+ rows.sort((a,b)=>a.y-b.y);return rows.map(x=>x.s.replace(/\s+/g,' ').trim()).filter(Boolean);};
+const out=[];const seen=new Set();
+document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;seen.add(el);
+ // 子に同じチェック対象があるなら、いちばん内側だけを見る
+ if([...el.querySelectorAll(ANY)].some(c=>vis(c)))return;
+ const L=lines(el);if(!L.length)return;const nm=(el.id?'#'+el.id:el.className?'.'+String(el.className).split(' ')[0]:el.tagName.toLowerCase());
+ const txt=L.join('／');
+ if(el.matches(ONE)&&L.length>1)out.push(scene+'｜'+nm+'｜1行のはずが'+L.length+'行：'+txt);
+ else if(L.length>1&&L[L.length-1].replace(/[）)」。！？]/g,'').length<=2)out.push(scene+'｜'+nm+'｜最後の行が短い：'+txt);
+ for(let i=1;i<L.length;i++)if(BAD_HEAD.includes(L[i][0])){out.push(scene+'｜'+nm+'｜行の頭が「'+L[i][0]+'」：'+txt);break;}
+ if(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflowX!=='auto')out.push(scene+'｜'+nm+'｜横にはみ出し：'+txt);
+});return out;}"""
+async def run(p,W,H):
+  b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+  ctx=await b.new_context(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);pg=await ctx.new_page();errs=[];res=[]
+  pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
+  await pg.route('**/three.min.js',lambda r:r.fulfill(body=MOCK,content_type='application/javascript'))
+  await pg.route('**/cdn.jsdelivr.net/**',lambda r:r.abort());await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
+  E=pg.evaluate
+  async def chk(scene,wait=500):await pg.wait_for_timeout(wait);res.extend(await E(CHECK,scene))
+  # タイトル（つづきから あり）→ つづきから
+  await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
+  await E("__dbg.G.bag.potion=3;__dbg.G.bag.candy=1;__dbg.G.bag.pocketbox=1;__dbg.G.box=[__dbg.newMon(__dbg.G.team[0].id,8)];__dbg.dexSyncTeam();__dbg.saveGame('manual')")
+  await pg.reload();await chk('タイトル',1500)
+  await E("document.getElementById('cont').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await chk('つづきから直後',2500)
+  await E("document.getElementById('toast').style.display='none'")
+  for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),
+               ('マップ',"__dbg.menuOpenAt('map')"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
+               ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')")]:
+    await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
+  await E("__dbg.menuClose();__dbg.G.mode='field';void __dbg.say(['テスト用の会話です。長めの文章が入ったときに、文字がはみ出さないか、変なところで改行されないかを確認します。'],'おかあさん')");await chk('会話',2000)
+  await b.close();return res,errs
+async def main():
+  srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT)],cwd=GD,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+  total=0
+  try:
+    async with async_playwright() as p:
+      for n,W,H in SIZES:
+        res,errs=await run(p,W,H);total+=len(res)
+        print('■',n,'（%dx%d）'%(W,H),'問題なし' if not res else '%d件'%len(res))
+        for r in dict.fromkeys(res):print('  ',r)
+        for e in errs:print('   エラー:',e)
+  finally:srv.terminate()
+  print('合計',total,'件')
+asyncio.run(main())

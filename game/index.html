@@ -72,7 +72,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #moves button small{display:block;font-size:12px;opacity:.85}
 #dmg{position:fixed;z-index:16;font-size:28px;color:#fff;text-shadow:2px 2px 0 #c02020,-2px 2px 0 #c02020,0 -2px 0 #c02020;pointer-events:none;display:none}
 #wipe{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent var(--r,150%),#000 var(--r,150%))}
-#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;display:none;padding:12px 20px;font-size:18px;text-align:center}
+#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;display:none;padding:12px 20px;font-size:18px;text-align:center;width:max-content;max-width:min(88vw,560px);box-sizing:border-box;white-space:pre-line;line-break:strict}
 #bmsg{background:rgba(16,20,40,.82)}
 #cmd{width:min(60vw,250px)}
 /* バトルのHP・経験値欄はできるだけ小さく */
@@ -94,6 +94,8 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
  #moves{left:auto;right:8px;bottom:8px;width:min(62vw,470px)}#moves button{padding:5px 6px 5px 24px;font-size:15px;min-height:0}#moves button small{font-size:11px}
  #pbox{bottom:118px;right:8px}#ebox{top:8px;left:8px}
 }
+/* 文章の最後の行が1〜2文字だけにならないように（対応ブラウザのみ） */
+body{text-wrap:pretty}
 /* 操作説明：スマホ（タッチ）とPC（マウス）で出し分け */
 .opPC{display:none}@media (pointer:fine){.opPC{display:inline}.opSP{display:none}}
 </style>
