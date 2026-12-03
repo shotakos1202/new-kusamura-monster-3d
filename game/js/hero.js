@@ -104,16 +104,21 @@ function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.
   const bodyY=heroMix(drop-0.84,0,aw);
   // 上半身：走ると前傾、しゃがむと前かがみ、加速・急停止で少し前後へ
   const accF=H.cape.accF||0;st.lean+=((0.04+0.2*runF+0.32*cw+Math.max(-0.12,Math.min(0.12,accF*0.012)))-st.lean)*k;
-  R.body.position.y=bodyY;R.upper.rotation.x=st.lean+(air?(up?-0.06:0.05):0);R.upper.rotation.y=gw*0.1*runF*Math.sin(st.ph*Math.PI*2);R.upper.position.y=HERO.HIP+(1-gw)*br*0.006*(1-aw);
-  R.head.rotation.x=-st.lean*0.55;R.head.rotation.y+=(0-R.head.rotation.y)*k;
-  // 腕：反対の脚と逆に振る。走るほど肘を曲げる。空中は少し広げる
-  const swing=0.85+0.5*runF,fL=heroMix(0.02*br,-Rr.a*swing*0.9,gw)*(1-aw),fR=heroMix(-0.02*br,-L.a*swing*0.9,gw)*(1-aw);
-  const ex=0.22+1.0*runF+0.3*cw,bk=0.32;/* 腕を後ろへ振りすぎると肩口がマントを突き抜けるので、後ろは bk まで */R.armL.rotation.x=Math.min(bk,heroMix(-fL,up?-0.55:-0.25,aw)-0.1*le);R.armR.rotation.x=Math.min(bk,heroMix(-fR,up?0.15:-0.2,aw)-0.1*le);
-  R.armL.rotation.z=-(0.07+0.05*runF+aw*(up?0.32:0.55)+0.15*le);R.armR.rotation.z=(0.07+0.05*runF+aw*(up?0.32:0.55)+0.15*le);
-  R.elbowL.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fL)*0.5,up?0.9:0.55,aw));R.elbowR.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fR)*0.5,up?0.9:0.55,aw));
+  R.body.position.y=bodyY;R.upper.rotation.x=st.lean+(air?(up?-0.06:0.05):0);R.upper.rotation.y=-gw*(0.03+0.06*runF)*Math.cos(st.ph*Math.PI*2);/* 前へ出た腕の側の肩が少し前へ */R.upper.position.y=HERO.HIP+(1-gw)*br*0.006*(1-aw);
+  R.head.rotation.x=-st.lean*0.55;R.head.rotation.y+=(-R.upper.rotation.y-R.head.rotation.y)*k;
+  // 腕：歩く周期に合わせてなめらかに振る（右脚が前に出たとき左腕が前）。前へは大きく、後ろへは小さく（肩口がマントを突き抜けない）。
+  // 走るほど振りを大きく・肘を深く。前へ振るときに肘を少し曲げ、腕を少し内へ。速さが変わっても振り幅はなめらかに変える
+  const armA=(st.armA=(st.armA||0)+(((v>0.25?0.28+0.1*Math.min(v,3.4)+0.12*runF:0)*(1-0.5*cw))-(st.armA||0))*Math.min(1,dt*6));
+  const cyc=Math.cos(Math.PI*2*st.ph),cL=-cyc,cR=cyc,fw=c=>0.75*c+0.25*c*c;// fw：前は1、後ろは半分（つなぎ目もなめらか）
+  const fL=(armA*fw(cL)+0.02*br*(1-gw))*(1-aw),fR=(armA*fw(cR)-0.02*br*(1-gw))*(1-aw);
+  const ex=0.18+0.25*Math.min(1,v/3.4)+0.75*runF+0.3*cw;
+  R.armL.rotation.x=heroMix(-fL,up?-0.55:-0.25,aw)-0.1*le;R.armR.rotation.x=heroMix(-fR,up?0.15:-0.2,aw)-0.1*le;
+  R.armL.rotation.y=0.25*Math.max(0,fL)*(1-aw);R.armR.rotation.y=-0.25*Math.max(0,fR)*(1-aw);
+  R.armL.rotation.z=-(0.06+0.04*runF+aw*(up?0.32:0.55)+0.15*le);R.armR.rotation.z=(0.06+0.04*runF+aw*(up?0.32:0.55)+0.15*le);
+  R.elbowL.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fL)*0.45,up?0.9:0.55,aw));R.elbowR.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fR)*0.45,up?0.9:0.55,aw));
   heroCape(c,dt,t,v);}
 // はしご：手を交互に上へ、膝を曲げて足をかける
-function heroClimb(c,dt,ph){const R=c.hero.rig,sn=Math.sin(ph);R.legL.rotation.x=-(0.55+sn*0.4);R.legR.rotation.x=-(0.55-sn*0.4);R.kneeL.rotation.x=0.95+sn*0.45;R.kneeR.rotation.x=0.95-sn*0.45;
+function heroClimb(c,dt,ph){const R=c.hero.rig,sn=Math.sin(ph);R.armL.rotation.y=R.armR.rotation.y=0;R.legL.rotation.x=-(0.55+sn*0.4);R.legR.rotation.x=-(0.55-sn*0.4);R.kneeL.rotation.x=0.95+sn*0.45;R.kneeR.rotation.x=0.95-sn*0.45;
   R.ankleL.rotation.x=0.3;R.ankleR.rotation.x=0.3;R.armL.rotation.x=-(2.55+sn*0.3);R.armR.rotation.x=-(2.55-sn*0.3);R.armL.rotation.z=-0.12;R.armR.rotation.z=0.12;R.elbowL.rotation.x=-(0.45-sn*0.3);R.elbowR.rotation.x=-(0.45+sn*0.3);
   R.upper.rotation.set(0,0,0);R.upper.position.y=HERO.HIP;R.body.position.y=heroFootDrop(0.55,0.95)-0.84;R.head.rotation.x=-0.25;heroCape(c,dt,0,0);}
 

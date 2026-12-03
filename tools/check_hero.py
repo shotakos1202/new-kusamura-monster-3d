@@ -30,7 +30,7 @@ window.__h={D,pl,H,LOG,
    const fl=foot(soles.L),fr=foot(soles.R);fl.y-=g;fr.y-=g;
    const cm=capeM[0],pos=cm.geometry.attributes.position,idx=H.cape.maps[0].idx,fw=new THREE.Vector3(Math.sin(pl.grp.rotation.y),0,Math.cos(pl.grp.rotation.y));let hz=0,hy=0,c=0;
    for(let k=0;k<idx.length;k++){if(Math.floor(idx[k]/23)===14&&Math.abs(idx[k]%23-11)<=2){v.fromBufferAttribute(pos,k);cm.localToWorld(v);v.sub(pl.grp.position);hz+=v.dot(fw);hy+=v.y;c++;}}
-   LOG.push({ph,px:pl.grp.position.x,pz:pl.grp.position.z,fl,fr,air:pl.st.y>g+0.03,hemF:hz/c,hemY:hy/c,spd:Math.hypot(pl.st.v[0],pl.st.v[1]),gph:H.st.ph,gL:[H.st.gL&&H.st.gL.inSt,H.st.gL&&H.st.gL.z],gR:[H.st.gR&&H.st.gR.inSt,H.st.gR&&H.st.gR.z],gw:H.st.gw,by:H.rig.body.position.y*HERO.S});}},
+   LOG.push({ph,px:pl.grp.position.x,pz:pl.grp.position.z,fl,fr,air:pl.st.y>g+0.03,hemF:hz/c,hemY:hy/c,spd:Math.hypot(pl.st.v[0],pl.st.v[1]),gph:H.st.ph,gL:[H.st.gL&&H.st.gL.inSt,H.st.gL&&H.st.gL.z],gR:[H.st.gR&&H.st.gR.inSt,H.st.gR&&H.st.gR.z],gw:H.st.gw,by:H.rig.body.position.y*HERO.S,aL:H.rig.armL.rotation.x,aR:H.rig.armR.rotation.x,eL:H.rig.elbowL.rotation.x});}},
  render(){R.render(fieldScene,cam);},
  close(side){const p=pl.grp.position,r=pl.grp.rotation.y+(side||0),c0=cam.position.clone(),q0=cam.quaternion.clone();cam.position.set(p.x+Math.sin(r)*4.4,p.y+1.3,p.z+Math.cos(r)*4.4);cam.lookAt(p.x,p.y+0.8,p.z);R.render(fieldScene,cam);cam.position.copy(c0);cam.quaternion.copy(q0);},
  behindCape(){pl.grp.updateMatrixWorld(true);const fw=new THREE.Vector3(Math.sin(pl.grp.rotation.y),0,Math.cos(pl.grp.rotation.y));let n=0,tot=0;
@@ -90,6 +90,10 @@ async def main():
   for ph in['walk','jog','dash','crouch']:
     rows=[r for r in L if r['ph']==ph][30:]
     if rows:ys=[r['by'] for r in rows];print(f'  {ph:6s} {(max(ys)-min(ys))*100:.1f}cm（{min(ys)*100:+.1f}〜{max(ys)*100:+.1f}cm）')
+  print('■ 腕の振り（肩の角度：前がマイナス。範囲と1フレームの最大変化）')
+  for ph in['walk','jog','dash']:
+    rows=[r for r in L if r['ph']==ph][30:]
+    if rows:a=[r['aL'] for r in rows];e=[r['eL'] for r in rows];dmax=max(abs(x-y) for x,y in zip(a,a[1:]));dd=max(abs((a[i+1]-a[i])-(a[i]-a[i-1])) for i in range(1,len(a)-1));print(f'  {ph:6s} 前 {math.degrees(-min(a)):.0f}° 後ろ {math.degrees(max(a)):.0f}°  1フレーム最大 {math.degrees(dmax):.1f}°  急な変化 {math.degrees(dd):.2f}°  肘 {math.degrees(-max(e)):.0f}〜{math.degrees(-min(e)):.0f}°')
   print('■ マントの肩口：腕・肩の頂点のうちマントの外に出た数');[print(f'  {k}: {v["n"]} / {v["tot"]} {v.get("by","")}') for k,v in chk.items() if k.startswith('arm')]
   print('■ 襟足とスカーフ：めり込んだ頂点');[print(f'  {k}: {v["n"]} / {v["tot"]}') for k,v in chk.items() if k.startswith(('lock','scarf'))]
   print('■ マントが体（上着・ズボン・首）にめり込んだ頂点');[print(f'  {k}: {v["n"]} / {v["tot"]}') for k,v in chk.items() if k.startswith('capeIn')]
