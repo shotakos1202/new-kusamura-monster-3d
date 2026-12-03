@@ -25,6 +25,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;b
 h2{font-size:15px;margin:14px 0 6px}.small{font-size:12px;opacity:.7}
 .warn{color:#b0451e}.ok{color:#2f7a34}
 @media (max-width:700px){#pDex{flex-direction:column}#side{width:auto;height:38%;border-right:none;border-bottom:1px solid #d5ddcf}#view{height:260px}}
+details.mvx{border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:4px 8px;margin:3px 0}details.mvx summary{cursor:pointer}details.mvx[open]{background:rgba(127,127,127,.08)}details.mvx>div{margin-top:4px;line-height:1.5}
 </style></head><body>
 <div id="app"><header><h1>くさモン3D 管理</h1><button class="tab on" data-p="pDex">ずかん</button><button class="tab" data-p="pTable">一覧表</button><button class="tab" data-p="pBal">バランス</button><span id="sync">読み込み中…</span></header>
 <main>
@@ -36,7 +37,7 @@ h2{font-size:15px;margin:14px 0 6px}.small{font-size:12px;opacity:.7}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
-const BUILD='1796265533';const $=i=>document.getElementById(i);
+const BUILD='1796289053';const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TCOL={normal:'#9a9a88',fire:'#e2622b',water:'#3f86d8',grass:'#4d9a37',elec:'#d8a90f',ice:'#5cc0d6',fighting:'#b8432f',poison:'#8d4cae',flying:'#7f95e0',psychic:'#e0548a',bug:'#8aa221',rock:'#a88a4a',ghost:'#5e5296',dragon:'#5a3fd0',dark:'#4a3a33'};
 const STATUSES=['未依頼','依頼中','届いた','差し替え待ち','完成','予備'];
@@ -61,15 +62,21 @@ function renderList(){const l=filt(ALL(),$('q').value,$('fType').value,$('fStat'
 $('list').onclick=e=>{const d=e.target.closest('.li');if(d)select(d.dataset.c);};['q','fType','fStat'].forEach(i=>$(i).oninput=renderList);
 function select(code){sel=code;formIdx=0;renderList();renderForm();showModel();}
 function opts(arr,v,blank){return (blank?'<option value=""></option>':'')+arr.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');}
+const STNV={atk:'こうげき',def:'ぼうぎょ',spd:'すばやさ',acc:'命中',eva:'回避'},STV={psn:'どく',brn:'やけど',par:'まひ',slp:'ねむり',frz:'こおり'};
+function mvDescV(mv){const a=[];const pc=c=>c!=null&&c<1?' '+Math.round(c*100)+'%':'';const sg=v=>(v>0?'+':'')+v;const N=k=>STNV[k]||k;
+if(mv.p>0)a.push('威力 '+mv.p+(mv.hits?' ×'+mv.hits[0]+'〜'+mv.hits[1]+'回':''));else a.push('変化');a.push('命中 '+(mv.sure?'必中':(mv.acc||100)));if(mv.pri)a.push('先制'+sg(mv.pri));if(mv.crit)a.push('急所に当たりやすい');if(mv.drain)a.push('与えたダメージの半分を回復');if(mv.recharge)a.push('次のターン動けない');
+if(mv.status)a.push((STV[mv.status]||mv.status)+pc(mv.chance));if(mv.conf)a.push('こんらん'+pc(mv.conf));if(mv.stat)a.push((mv.self?'自分':'相手')+'の'+N(mv.stat)+sg(mv.st));if(mv.stats)a.push((mv.self===false?'相手':'自分')+'の'+mv.stats.map(([k,v])=>N(k)+sg(v)).join('・'));
+if(mv.hitStat)a.push('相手の'+N(mv.hitStat.stat)+sg(mv.hitStat.st)+pc(mv.hitStat.chance));if(mv.selfHit)a.push('自分の'+N(mv.selfHit.stat)+sg(mv.selfHit.st));if(mv.flinch)a.push('ひるみ'+pc(mv.flinch));if(mv.heal)a.push('HPを'+Math.round(mv.heal*100)+'%回復');if(mv.cure)a.push('状態異常を治す');
+if(mv.selfSleep)a.push('眠って全回復');if(mv.trap)a.push('数ターンしめつける');if(mv.seed)a.push('毎ターン体力を吸う');if(mv.stackP)a.push('使うたび威力+'+mv.stackP);return a.join(' / ');}
 function renderForm(){const m=merged(BASE.find(x=>x.code===sel));const T=Object.keys(TN).map(t=>[t,TN[t]]);const all=ALL();
-const evoT=all.filter(x=>x.code!==m.code).map(x=>[x.id||x.code,x.code+' '+x.name]);const mv=id=>MOVES[id]?esc(MOVES[id].n)+' <span class="small">'+esc(tname(MOVES[id].t))+(MOVES[id].p?' 威力'+MOVES[id].p:'')+'</span>':esc(id);
-const learn=Object.entries(m.learn||{}).sort((a,b)=>a[0]-b[0]).map(([lv,id])=>'Lv'+lv+' '+mv(id)).join('<br>')||'—';const hab=Object.entries(m.habitat||{}).map(([a,[l1,l2]])=>esc(a)+'（Lv'+l1+(l2!==l1?'〜'+l2:'')+'）').join('、')||'—';
+const evoT=all.filter(x=>x.code!==m.code).map(x=>[x.id||x.code,x.code+' '+x.name]);const mv=(id,pre)=>MOVES[id]?'<details class="mvx"><summary>'+(pre?'<b class="small">'+pre+'</b> ':'')+esc(MOVES[id].n)+' <span class="small">'+esc(tname(MOVES[id].t))+(MOVES[id].p?' 威力'+MOVES[id].p:' 変化')+'</span></summary><div class="small">'+esc(mvDescV(MOVES[id]))+(MOVES[id].d?'<br>'+esc(MOVES[id].d):'')+'</div></details>':esc(id);
+const learn=Object.entries(m.learn||{}).sort((a,b)=>a[0]-b[0]).map(([lv,id])=>mv(id,'Lv'+lv)).join('')||'—';const hab=Object.entries(m.habitat||{}).map(([a,[l1,l2]])=>esc(a)+'（Lv'+l1+(l2!==l1?'〜'+l2:'')+'）').join('、')||'—';
 const f=(lab,html,cls)=>'<div class="f '+(cls||'')+'"><label>'+lab+'</label>'+html+'</div>';const inp=(k,v,type)=>'<input data-k="'+k+'" value="'+esc(v==null?'':v)+'"'+(type?' type="'+type+'" inputmode="numeric"':'')+'>';
 $('form').innerHTML=f('No. ／ 出典','<div style="padding:6px 0">No.'+dexs(m)+'　<span class="small">（'+esc(m.code)+'）</span>　'+esc(m.origin||'')+(m.line?'　'+esc(m.line):'')+'</div>')+f('名前',inp('name',m.name))+f('タイプ1','<select data-k="type">'+opts(T,m.type,true)+'</select>')+f('タイプ2','<select data-k="type2">'+opts(T,m.type2,true)+'</select>')+
 ['hp','atk','def','spd'].map((s,i)=>f(['HP','攻撃','防御','素早さ'][i],inp('b.'+s,m.b?m.b[s]:'','number'))).join('')+
 f('能力の合計','<div id="bstv" style="padding:4px 0"></div>','wide')+f('進化レベル',inp('evo.lv',m.evo?m.evo.lv:'','number'))+f('進化先','<select data-k="evo.to">'+opts(evoT,m.evo?m.evo.to:'',true)+'</select>')+f('段階',inp('stage',m.stage,'number'))+
 f('モデルの状態','<select data-k="status">'+opts(STATUSES.map(s=>[s,s]),m.status)+'</select>')+f('捕まえやすさ',inp('cr',m.cr,'number'))+f('ずかんの説明','<textarea data-k="desc" rows="2">'+esc(m.desc)+'</textarea>','wide')+
-f('出現場所（前作）','<div class="small" style="padding:4px 0">'+hab+'</div>','wide')+f('最初の技','<div style="padding:4px 0">'+((m.moves||[]).map(mv).join('、')||'—')+'</div>','wide')+f('覚える技','<div style="padding:4px 0;line-height:1.7">'+learn+'</div>','wide')+f('メモ','<textarea data-k="note" rows="2">'+esc(m.note)+'</textarea>','wide');
+f('出現場所（前作）','<div class="small" style="padding:4px 0">'+hab+'</div>','wide')+f('最初の技','<div style="padding:4px 0">'+((m.moves||[]).map(id=>mv(id)).join('')||'—')+'</div>','wide')+f('覚える技','<div style="padding:4px 0;line-height:1.7">'+learn+'</div>','wide')+f('メモ','<textarea data-k="note" rows="2">'+esc(m.note)+'</textarea>','wide');
 updStatsView();}
 $('form').addEventListener('focusin',()=>editing=true);$('form').addEventListener('focusout',()=>editing=false);
 $('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setField(sel,k,e.target.value);if(k==='name')renderList();});
