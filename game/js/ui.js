@@ -1,5 +1,9 @@
 // ui
 /* ---------- UI ---------- */
+// 操作説明（スマホとPCで出し分け。タイトル画面と設定で使う）
+const OP_HELP={sp:['移動：左下をスライド','話す・決める：A','ダッシュ：B','ジャンプ：J','しゃがむ：C（見つかりにくい）','メニュー：≡'],
+ pc:['移動：矢印／WASD','話す・決める：E／Enter','ダッシュ：Shift','ジャンプ：Space','しゃがむ：Ctrl（見つかりにくい）','メニュー：X／Esc','バッグ：M','もどる：Q／Esc']};
+function opHelpHTML(sep){const j=a=>a.map(t=>'<span style="white-space:nowrap">'+t+'</span>').join(sep);return '<span class="opSP">'+j(OP_HELP.sp)+'</span><span class="opPC">'+j(OP_HELP.pc)+'</span>';}
 function updHud(){const h=$('hud');if(!G.team.length||G.mode==='title'){h.style.display='none';return;}h.style.display=$('zone').style.display==='block'?'block':h.style.display;h.innerHTML='';
 G.team.forEach((p,i)=>{const s=stat(p),r=Math.max(0,p.hp/s.hp);const row=document.createElement('div');row.className='nmrow';row.style.fontSize=i?'12px':'15px';row.textContent=mName(p);const lv=document.createElement('span');lv.textContent='Lv'+p.lv+'　'+Math.ceil(p.hp)+'/'+s.hp;row.appendChild(lv);h.appendChild(row);h.insertAdjacentHTML('beforeend','<div class="bar" style="margin-bottom:4px"><i style="width:'+(r*100)+'%;background:'+(r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30')+'"></i></div>');});
 h.insertAdjacentHTML('beforeend','<div style="font-size:12px;opacity:.9">ボール×'+G.bag.ball+'　くすり×'+G.bag.potion+'<br>タップで手持ち</div>');}

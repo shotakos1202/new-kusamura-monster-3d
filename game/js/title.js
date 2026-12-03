@@ -21,5 +21,5 @@ async function continueGame(){$('title').style.display='none';await fade(1);cons
 function titleConfirm(){return new Promise(res=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center';
 d.innerHTML='<div style="background:#16213f;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:18px;max-width:86vw;font-size:15px;line-height:1.6">はじめから遊ぶと、レポートに書いた続きは<br>次にレポートを書いたときに上書きされます。<br>はじめからにしますか？<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="big" style="font-size:15px;padding:8px 14px" id="tcN">やめる</button><button class="big" style="font-size:15px;padding:8px 14px" id="tcY">はじめから</button></div></div>';
 document.body.appendChild(d);d.addEventListener('pointerdown',e=>e.stopPropagation());d.querySelector('#tcY').onclick=()=>{d.remove();res(true);};d.querySelector('#tcN').onclick=()=>{d.remove();res(false);};});}
-function titleRefresh(){$('cont').style.display=hasSave()?'':'none';const s=readSave();if(s)$('cont').textContent='つづきから（'+(s.area||'')+'・'+fmtTime(s.playTime||0)+'）';}
+function titleRefresh(){$('cont').style.display=hasSave()?'':'none';$('opHelp').innerHTML=opHelpHTML('　');}
 titleRefresh();

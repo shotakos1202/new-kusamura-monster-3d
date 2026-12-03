@@ -248,7 +248,7 @@ function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><
 '<div class="msub">文字の速さ（会話）</div><div class="seg" style="margin:6px 0 14px">'+[['slow','おそい'],['mid','ふつう'],['fast','はやい'],['max','いっしゅん']].map(x=>'<button data-ts="'+x[0]+'" class="'+(SET.tspd===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="msub">音</div><div class="row"><button class="btn g" id="stSnd" data-nav>BGM・効果音：'+(muted?'OFF':'ON')+'</button></div>'+
 '<div class="msub" style="margin-top:14px">引き継ぎコード（ほかの端末やブラウザへデータを移す）</div><div class="row"><button class="btn g" id="stEx" data-nav>コードを書き出す</button><button class="btn g" id="stIm" data-nav>コードを読み込む</button></div><div id="stCode"></div>'+
-'<div class="msub" style="margin-top:14px">そうさ</div><div class="note">移動：左下をスライド／矢印・WASD<br>話す・決める：A／E　もどる：Q／Esc<br>ダッシュ：B／Shift　ジャンプ：J／Space　しゃがむ：C／Ctrl<br>メニュー：≡ボタン／X</div>'+
+'<div class="msub" style="margin-top:14px">そうさ</div><div class="note">'+opHelpHTML('<br>')+'</div>'+
 '<div class="row" style="margin-top:14px"><button class="btn w" id="stDel" data-nav>レポートを消す</button></div>';
 el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();sfx('sel');render();});
 el.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{SET.tspd=b.dataset.ts;saveSettings();sfx('sel');render();});
