@@ -43,11 +43,14 @@ async function evoAnim(p,to){const m0=B.pm,pos=m0.position.clone(),ry=m0.rotatio
 // ball：赤と白／ballplus：青に赤い帯2本／ballultra：黒と金。盛り上がった金の飾り・太い金の帯・宝石のボタンで立体的に
 function makeBall2(k){k=k||'ball';const g=new THREE.Group();const R=0.16;
   const C={ball:{top:0xe03030,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballplus:{top:0x2f6fd8,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballultra:{top:0x1a1a22,bot:0xf2f0ea,band:0xd8a830,btn:0x6ae0ff,met:0.55}}[k]||{};
-  const topM=new THREE.MeshStandardMaterial({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met});const botM=new THREE.MeshStandardMaterial({color:C.bot,roughness:0.35});
+  // ふたが開いたとき内側が透けないよう、殻は両面を描き、切り口に内側のふたをつける
+  const topM=new THREE.MeshStandardMaterial({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met,side:THREE.DoubleSide});const botM=new THREE.MeshStandardMaterial({color:C.bot,roughness:0.35,side:THREE.DoubleSide});
+  const inM=new THREE.MeshStandardMaterial({color:0x2a2a32,roughness:0.6,side:THREE.DoubleSide});
   const gold=new THREE.MeshStandardMaterial({color:0xe0b040,roughness:0.25,metalness:0.85,emissive:0x302000,emissiveIntensity:0.4});const bandM=k==='ballultra'?gold:new THREE.MeshStandardMaterial({color:C.band,roughness:0.5});
   const hinge=new THREE.Group();hinge.position.set(0,0,-R);g.add(hinge);const topG=new THREE.Group();topG.position.z=R;hinge.add(topG);
   topG.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI/2),topM));
   g.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,Math.PI/2,Math.PI/2),botM));
+  [g,topG].forEach(o=>{const d=new THREE.Mesh(new THREE.CircleGeometry(R*0.99,24),inM);d.rotation.x=-Math.PI/2;o.add(d);});
   const band=new THREE.Mesh(new THREE.TorusGeometry(R,k==='ballultra'?0.026:0.018,8,32),bandM);band.rotation.x=Math.PI/2;g.add(band);
   if(k==='ballplus'){[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.TorusGeometry(R*0.995,0.012,6,32,Math.PI),new THREE.MeshStandardMaterial({color:0xe03030,roughness:0.4}));st.rotation.set(0,Math.PI/2,0);st.position.x=sd*0.06;st.scale.set(1,1,0.94);topG.add(st);});}
   if(k==='ballultra'){
@@ -73,7 +76,7 @@ async function ballAnim(k,ok,shakes){const ball=makeBall2(k);const ud=ball.userD
   sfx('open');await tween(0.25,t=>ud.hinge.rotation.x=-ezo(t)*1.15);const em=B.em;silhouette(em,true,0xff4040);ud.btnM.emissive.setHex(0xff3030);
   const s0=em.scale.x,p0=em.position.clone();
   const stream=emit(0.7,60,()=>{const a=rnd(0,6.28),r=rnd(0.2,0.8);const q=em.position.clone().add(V(Math.cos(a)*r*em.scale.x/s0,rnd(0.1,eh)*em.scale.x/s0,Math.sin(a)*r*em.scale.x/s0));sp({tex:'glow',color:0xff5050,pos:q,vel:up.clone().sub(q).multiplyScalar(2.6),life:0.38,s0:0.16,s1:0.02});});
-  await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,up,e);em.rotation.y+=0.05*e;silOpacity(em,1-e*0.4);});await stream;
+  const mouth=up.clone().add(V(0,0.1,0));await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,mouth,e);em.rotation.y+=0.05*e;silOpacity(em,1-e*0.4);});await stream;
   em.visible=false;silhouette(em,false);em.scale.setScalar(s0);em.position.copy(p0);
   await tween(0.22,t=>ud.hinge.rotation.x=-1.15*(1-ezi(t)));sfx('bump');ud.btnM.emissive.setHex(ud.btnE);await wait(150);
   // 落ちて、はずみながら止まる
