@@ -23,6 +23,33 @@ for m in M:
   cache=os.path.join(R,'dist','hqcache');os.makedirs(cache,exist_ok=True);hq=os.path.join(cache,k+'.glb')
   if not os.path.exists(hq) or os.path.getmtime(hq)<max(os.path.getmtime(src),os.path.getmtime(os.path.join(R,'tools','hq_pass.py'))):hq_run(src,hq)
   glb_to_gltf(hq,os.path.join(OUT,'models',k+'.gltf.json'));n+=1
+# 主人公（assets/models/hero）：確認用デモの動きとマントの焼き込み変形（モーフ）を外し、使うデータだけに詰めて変換する
+def hero_gltf(src,dst):
+  b=open(src,'rb').read();cl,_=struct.unpack('<I4s',b[12:20]);j=json.loads(b[20:20+cl]);o=20+cl;bl,_=struct.unpack('<I4s',b[o:o+8]);bb=b[o+8:o+8+bl]
+  j.pop('animations',None)
+  for m in j['meshes']:
+    m.pop('weights',None);(m.get('extras') or {}).pop('targetNames',None)
+    for pr in m['primitives']:pr.pop('targets',None)
+  used=sorted({a for m in j['meshes'] for pr in m['primitives'] for a in list(pr['attributes'].values())+([pr['indices']] if 'indices' in pr else [])})
+  amap={a:i for i,a in enumerate(used)};acc=[j['accessors'][a] for a in used]
+  bvs=sorted({x['bufferView'] for x in acc});out=bytearray();nb=[]
+  for v in bvs:
+    bv=dict(j['bufferViews'][v]);d=bb[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']]
+    while len(out)%4:out.append(0)
+    bv['byteOffset']=len(out);out+=d;nb.append(bv)
+  vmap={v:i for i,v in enumerate(bvs)}
+  for x in acc:x['bufferView']=vmap[x['bufferView']]
+  for m in j['meshes']:
+    for pr in m['primitives']:
+      pr['attributes']={k:amap[v] for k,v in pr['attributes'].items()}
+      if 'indices' in pr:pr['indices']=amap[pr['indices']]
+  j['accessors']=acc;j['bufferViews']=nb
+  j['buffers']=[{'byteLength':len(out),'uri':'data:application/octet-stream;base64,'+base64.b64encode(bytes(out)).decode()}]
+  json.dump(j,open(dst,'w'),separators=(',',':'))
+HD=os.path.join(R,'assets','models','hero')
+if os.path.exists(os.path.join(HD,'kusamon2-hero-motion.glb')):
+  hero_gltf(os.path.join(HD,'kusamon2-hero-motion.glb'),os.path.join(OUT,'models','hero.gltf.json'))
+  shutil.copy(os.path.join(HD,'cape-input.json'),os.path.join(OUT,'models','hero-cape.json'))
 # キャッシュ対策：データとモデルの読み込みに版番号を付ける
 try:ver=subprocess.check_output(['git','-C',R,'rev-parse','--short','HEAD'],text=True).strip()
 except Exception:ver=str(int(time.time()))

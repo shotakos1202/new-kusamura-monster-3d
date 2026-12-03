@@ -9,7 +9,7 @@ const SUN_OFF=new THREE.Vector3(10,18,8),SUN_L=SUN_OFF.clone().normalize(),SUN_R
 function sunFollow(c){const sc=sun.shadow.camera,tx=(sc.right-sc.left)/sun.shadow.mapSize.x,q=v=>Math.round(v/tx)*tx;const a=q(c.x*SUN_R.x+c.y*SUN_R.y+c.z*SUN_R.z),b=q(c.x*SUN_U.x+c.y*SUN_U.y+c.z*SUN_U.z),l=c.x*SUN_L.x+c.y*SUN_L.y+c.z*SUN_L.z;
   SUN_P.copy(SUN_R).multiplyScalar(a).addScaledVector(SUN_U,b).addScaledVector(SUN_L,l);sun.target.position.copy(SUN_P);sun.position.copy(SUN_P).add(SUN_OFF);}
 const hemi=new THREE.HemisphereLight(0xbfe3ff,0x557733,0.7);fieldScene.add(hemi);
-const player=makePerson({cape:true,sword:true,band:true,scarf:true});player.st.v=[0,0];player.st.jy=0;player.st.vy=0;player.st.sq=1;player.st.cr=1;fieldScene.add(player.grp);
+const player=makeHero();player.st.v=[0,0];player.st.jy=0;player.st.vy=0;player.st.sq=1;player.st.cr=1;fieldScene.add(player.grp);
 const birds=[];{const bm=M(0xf4f4f0);for(let i=0;i<6;i++){const g=new THREE.Group();const b=mk(CO(0.11,0.55,5),bm,0,0,0,g);b.rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const p=new THREE.Group();mk(BX(0.6,0.02,0.24),bm,s*0.3,0,0,p);p.position.x=s*0.06;g.add(p);return p;});fieldScene.add(g);birds.push({g,ws,ph:i});}}
 async function goMap(name,spawn,noFade){G.mode='trans';if(!noFade)await fade(1);if(G.map){fieldScene.remove(G.map.g);G.map.g.traverse(o=>{if(o.geometry&&o.geometry!==shortBlade&&o.geometry!==tallBlade&&o.geometry!==deepBlade)o.geometry.dispose();});}
 const mp=BUILD[name]();G.map=mp;G.mapName=name;player.st.y=null;player.st.climb=false;player.st.vy=0;fieldScene.add(mp.g);const sp=mp.spawns[spawn]||Object.values(mp.spawns)[0];player.grp.position.set(sp[0],0,sp[1]);player.grp.rotation.y=sp[2];player.st.v=[0,0];
@@ -42,7 +42,7 @@ const mag=Math.min(1,Math.hypot(ix,iz));const ox=p.x,oz=p.z;
 if(lad&&!au){const dot=ix*lad.dir[0]+iz*lad.dir[1];if(!s.climb&&grounded&&dot>0.5&&s.y<lad.top-0.3){s.climb=true;if(lad.dir[0]===0)p.x=(lad.r[0]+lad.r[1])/2;else p.z=(lad.r[2]+lad.r[3])/2;}}else s.climb=false;
 if(s.climb){const dot=ix*lad.dir[0]+iz*lad.dir[1];s.vy=0;s.v=[0,0];s.y+=dot*2.3*dt;turnTo(c,Math.atan2(lad.dir[0],lad.dir[1]),dt,14);
 if(s.y>=lad.top){s.y=lad.top;s.climb=false;p.x+=lad.dir[0]*1.0;p.z+=lad.dir[1]*1.0;}else if(dot<0&&s.y<=groundAt(p.x,p.z)){s.y=groundAt(p.x,p.z);s.climb=false;}
-s.cph=(s.cph||0)+Math.abs(dot)*dt*8;animRig(c,dt,t,0,false,false,false);climbPose(c,s.cph);c.inner.scale.set(1,1,1);}
+s.cph=(s.cph||0)+Math.abs(dot)*dt*8;if(c.hero)heroClimb(c,dt,s.cph);else{animRig(c,dt,t,0,false,false,false);climbPose(c,s.cph);}c.inner.scale.set(1,1,1);}
 else{const air=!grounded,cr=inp.crouch&&!au;const bs=au?3.4:(cr?1.5:(inp.dash?6.2:3.4)),sp=bs*mag,tx=mag>0?ix/Math.hypot(ix,iz)*sp:0,tz=mag>0?iz/Math.hypot(ix,iz)*sp:0;
 const a=Math.min(1,dt*(air?(mag>0?5:2):(mag>0?14:18)));s.v[0]+=(tx-s.v[0])*a;s.v[1]+=(tz-s.v[1])*a;
 let nx=p.x+s.v[0]*dt,nz=p.z+s.v[1]*dt;const ok=(x,z)=>canStand(x,z,c,s.y,air);
@@ -51,9 +51,9 @@ const g=groundAt(p.x,p.z);
 if(grounded&&g<=s.y+0.43&&g>=s.y-0.45){s.y+=(g-s.y)*Math.min(1,dt*22);s.vy=0;}
 else{s.vy-=20*dt;s.y+=s.vy*dt;if(s.y<=g){if(s.vy<-7)s.sq=0.72;else if(s.vy<-2)s.sq=0.84;s.y=g;s.vy=0;if(isWater(p.x,p.z)){sfx('bump');toast('ザブン！ 水に落ちてしまった……');p.x=s.safe[0];p.z=s.safe[1];s.y=groundAt(p.x,p.z);s.v=[0,0];}}}
 const onG=s.y<=g+0.03;if(onG&&!isWater(p.x,p.z))s.safe=[p.x,p.z];
-s.sq+=(1-s.sq)*Math.min(1,dt*10);s.cr+=((cr&&onG?0.7:1)-s.cr)*Math.min(1,dt*12);c.inner.scale.set(1+(1-s.sq)*0.5+(1-s.cr)*0.2,s.sq*s.cr+(!onG?Math.max(0,s.vy)*0.012:0),1+(1-s.sq)*0.5+(1-s.cr)*0.2);
+s.sq+=(1-s.sq)*Math.min(1,dt*10);s.cr+=((cr&&onG?0.7:1)-s.cr)*Math.min(1,dt*12);if(c.hero)c.inner.scale.set(1+(1-s.sq)*0.12,1-(1-s.sq)*0.2,1+(1-s.sq)*0.12);/* 新しい主人公は膝の沈み込みで着地を見せるので、つぶれは控えめ */else c.inner.scale.set(1+(1-s.sq)*0.5+(1-s.cr)*0.2,s.sq*s.cr+(!onG?Math.max(0,s.vy)*0.012:0),1+(1-s.sq)*0.5+(1-s.cr)*0.2);
 const spd=Math.hypot(s.v[0],s.v[1]);if(mag>0.05){s.faceT=null;turnTo(c,Math.atan2(ix,iz),dt,16);}else if(s.faceT!=null)turnTo(c,s.faceT,dt,9);
-animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
+if(c.hero)heroAnim(c,dt,t,spd,!onG,cr,inp.dash&&!au);else animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
 if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=!onRoad(G.map,p.x,p.z,0.1)&&(deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z))));
 if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}}}
 p.y=s.y;
