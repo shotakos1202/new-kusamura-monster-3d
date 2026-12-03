@@ -29,8 +29,9 @@ function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=
   if(it.heal){const b=m.hp;m.hp=Math.min(mx,m.hp+it.heal);return nm+'の HP が '+Math.ceil(m.hp-b)+' 回復した！';}
   if(it.revive){m.hp=Math.max(1,Math.floor(mx*it.revive));m.st=null;return nm+'は 元気を とりもどした！';}
   if(it.candy){const b=stat(m);m.lv++;m.exp=m.lv**3;const a=stat(m);m.hp=Math.min(a.hp,m.hp+a.hp-b.hp);
-    for(const [l,id] of MON[m.id].ls)if(l===m.lv&&!m.moves.includes(id)){if(m.moves.length<4)m.moves.push(id);}
-    return nm+'は レベル'+m.lv+'に 上がった！'+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
+    // 新しい技：空きがあれば覚える。4つ埋まっていれば G.learnQ に積み、あとで「どれを忘れさせるか」を選ぶ
+    let lm='';for(const [l,id] of MON[m.id].ls)if(l===m.lv&&!m.moves.includes(id)&&MV[id]){if(m.moves.length<4){m.moves.push(id);lm+='　'+nm+'は '+MV[id].n+'を 覚えた！';}else (G.learnQ=G.learnQ||[]).push({m,id});}
+    return nm+'は レベル'+m.lv+'に 上がった！'+lm+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
   return null;}
 // 回復（ママ・回復施設）
 async function healAll(where){await fade(1);G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});sfx('heal');updHud();await wait(600);await fade(0);if(where)G.lastHeal=where;}

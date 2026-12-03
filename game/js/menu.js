@@ -49,7 +49,13 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu .note{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
 #mnu .map{width:100%;max-height:68vh;max-width:68vh;margin:0 auto;display:block;background:radial-gradient(circle at 30% 70%,#2f6d4a,#1d4a5e 70%);border-radius:16px}
 #mnu.caught{background:rgba(10,14,30,.97)!important}#mnuConf{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center}
-#mnuConf>div{background:#16213f;border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:20px 18px 16px;width:min(340px,86vw);color:#fff;font-size:16px;line-height:1.6;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}#mnuConf .row{display:flex;gap:10px;justify-content:stretch!important;margin-top:18px!important}#mnuConf .btn{flex:1;font:inherit;font-size:15px;font-weight:bold;color:#fff;border-radius:12px;padding:11px 8px;min-height:46px;background:#2c4a8a;border:1px solid #6f95dd}#mnuConf .btn.g{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);font-weight:normal}
+#mnuConf>div{background:#16213f;border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:20px 18px 16px;width:min(340px,86vw);max-height:92vh;overflow:auto;box-sizing:border-box;color:#fff;font-size:16px;line-height:1.6;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}#mnuConf .row{display:flex;gap:10px;justify-content:stretch!important;margin-top:18px!important}#mnuConf .btn{flex:1;font:inherit;font-size:15px;font-weight:bold;color:#fff;border-radius:12px;padding:11px 8px;min-height:46px;background:#2c4a8a;border:1px solid #6f95dd}#mnuConf .btn.g{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);font-weight:normal}
+#mnu .mv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#mnu .mv.drag{position:relative;z-index:5;border-color:#ffd447;background:rgba(40,50,80,.97);box-shadow:0 8px 20px rgba(0,0,0,.5);transition:none}#mnu .mv.shift{transition:transform .15s}
+#mnu .dx.cur{border-color:#ffd447;background:rgba(255,212,71,.16)}
+#mnu .split>.r{background:rgba(255,255,255,.03);border-radius:16px;padding:10px}#mnu .split>.r .view{max-height:36vh}
+#mnu .rhint{opacity:.6;text-align:center;padding:40px 10px;font-size:14px;line-height:1.7}
+#mnuConf .msel{outline:3px solid #ffd447;outline-offset:1px}#mnuConf .pk{display:flex;flex-direction:column;gap:8px;margin-top:14px}#mnuConf .pk .btn{text-align:left;font-weight:normal;display:flex;justify-content:space-between;gap:8px}
+#mnuConf input{font:inherit;font-size:17px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;width:100%;box-sizing:border-box;margin-top:12px;text-align:center}
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<button id="mnuBtn" aria-label="メニュー">≡</button><div id="mnu"><div class="mh"><button class="mbk" id="mnuBk">← もどる</button><b id="mnuT">メニュー</b><button class="mx" id="mnuX">とじる</button></div><div class="mb" id="mnuB"></div></div><div id="mnuConf"><div id="mnuConfB"></div></div>');
 const stop=e=>e.stopPropagation();['pointerdown','touchstart'].forEach(ev=>{$('mnu').addEventListener(ev,stop);$('mnuConf').addEventListener(ev,stop);});
@@ -57,14 +63,14 @@ const b=$('mnuBtn');b.addEventListener('pointerdown',e=>{e.preventDefault();e.st
 $('mnuBk').onclick=()=>{sfx('sel');menuBack();};
 $('mnuX').onclick=()=>{sfx('sel');menuClose();};}
 function canMenu(){return G.mode==='field'&&!dlg.open&&!menu&&!B.on&&G.team.length&&!(typeof DEV!=='undefined'&&DEV.open);}
-function menuOpen(page){if(MENU.open||!canMenu())return;MENU.open=true;MENU.direct=false;MENU.prev=G.mode;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];menuGo(page||'home',true);}
-function menuOpenAt(page,o){if(MENU.open||!canMenu())return;Object.assign(MENU,o||{});MENU.open=true;MENU.direct=true;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];MENU.sel=0;MENU.pick=null;MENU.page=page;render();}
+function menuOpen(page){if(MENU.open||!canMenu())return;MENU.atPC=false;MENU.open=true;MENU.direct=false;MENU.prev=G.mode;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];menuGo(page||'home',true);}
+function menuOpenAt(page,o){if(MENU.open||!canMenu())return;MENU.atPC=false;Object.assign(MENU,o||{});MENU.open=true;MENU.direct=true;G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;sfx('sel');$('mnu').classList.add('show');MENU.stack=[];MENU.sel=0;MENU.pick=null;MENU.page=page;render();}
 function menuClose(){MENU.direct=false;MENU.pick=null;if(!MENU.open)return;viewStop();MENU.open=false;$('mnu').classList.remove('show');$('mnuConf').style.display='none';
   if(MENU.caughtView){MENU.caughtView=false;$('mnu').classList.remove('caught');G.mode=MENU.ret||'battle';const f=MENU.onClose;MENU.onClose=null;if(f)f();return;}G.mode='field';updHud();}
 // 捕まえた直後に、そのモンスターの詳細を見せる（とじるとバトルの続きへ）
 function menuShowCaught(m,isNew){return new Promise(res=>{Object.assign(MENU,{detail:m,caughtView:true,caughtNew:!!isNew,ret:G.mode,onClose:res,open:true,direct:true,stack:[],sel:0,pick:null,page:'mon'});G.mode='menu';inp.keys.clear();inp.jx=inp.jz=0;$('mnu').classList.add('show','caught');render();});}
 function menuGo(page,root){if(!root)MENU.stack.push({page:MENU.page,detail:MENU.detail});MENU.page=page;MENU.sel=0;render();}
-function menuBack(){if($('mnuConf').style.display==='flex'){$('mnuConf').style.display='none';return;}if(MENU.swapFrom!=null){MENU.swapFrom=null;render();return;}if(!MENU.stack.length){menuClose();return;}const s=MENU.stack.pop();MENU.page=s.page;MENU.detail=s.detail;MENU.sel=0;render();}
+function menuBack(){if($('mnuConf').style.display==='flex'){const c=$('mnuConf').querySelector('#cfN,[data-pk="-1"]');if(c)c.click();else $('mnuConf').style.display='none';return;}if(MENU.swapFrom!=null){MENU.swapFrom=null;render();return;}if(!MENU.stack.length){menuClose();return;}const s=MENU.stack.pop();MENU.page=s.page;MENU.detail=s.detail;MENU.sel=0;render();}
 function wide(){return innerWidth>=760&&innerWidth/innerHeight>0.9;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function tpH(t){return t&&TYPES[t]?'<span class="tp" style="background:'+TYPES[t][1]+'">'+TYPES[t][0]+'</span>':'';}
@@ -74,16 +80,16 @@ function dotH(id,unk,sil){const c=unk?'#445':(TYPES[MON[id].t]||[0,'#888'])[1];i
 // 詳細を開いたまま、前後のモンスターへ（手持ち・ボックス・図鑑）
 function detailList(){if(MENU.page==='dexd')return DEX.filter(id=>G.dex.seen[id]);const d=MENU.detail;if(G.team.includes(d))return G.team;if(G.box&&G.box.includes(d))return G.box;return [d];}
 function detailNav(dir){if(MENU.caughtView)return;const L=detailList();if(L.length<2)return;sfx('sel');if(MENU.page==='dexd'){const i=L.indexOf(MENU.detail.id);MENU.detail={id:L[(i+dir+L.length)%L.length]};}else{const i=L.indexOf(MENU.detail);MENU.detail=L[(i+dir+L.length)%L.length];}render();}
-function dnavH(){if(MENU.caughtView)return '<div class="note" style="text-align:center;border-color:#ffd447;background:rgba(255,212,71,.12)"><b style="font-size:17px">ゲット！</b>'+(MENU.caughtNew?'<br><span class="msub">ずかんに 登録しました</span>':'')+'</div>';const L=detailList();if(L.length<2)return '';const i=MENU.page==='dexd'?L.indexOf(MENU.detail.id):L.indexOf(MENU.detail);return '<div class="dnav"><button class="btn g" data-dn="-1" data-nav>◀ 前</button><span class="msub">'+(i+1)+' / '+L.length+'</span><button class="btn g" data-dn="1" data-nav>次 ▶</button></div>';}
+function dnavH(){if(MENU.caughtView)return '<div class="note" style="text-align:center;border-color:#ffd447;background:rgba(255,212,71,.12)"><b style="font-size:17px">ゲット！</b>'+(MENU.caughtNew?'<br><span class="msub">ずかんに 登録しました</span>':'')+'</div>';const L=detailList();if(L.length<2||(MENU.page==='party'&&wide()))return '';const i=MENU.page==='dexd'?L.indexOf(MENU.detail.id):L.indexOf(MENU.detail);return '<div class="dnav"><button class="btn g" data-dn="-1" data-nav>◀ 前</button><span class="msub">'+(i+1)+' / '+L.length+'</span><button class="btn g" data-dn="1" data-nav>次 ▶</button></div>';}
 function dnavBind(el){el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>detailNav(+b.dataset.dn));}
 function hpCol(r){return r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30';}
-function confirmBox(html,yes,no){return new Promise(res=>{$('mnuConfB').innerHTML=html+'<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" id="cfN">'+(no||'やめる')+'</button><button class="btn" id="cfY">'+(yes||'はい')+'</button></div>';$('mnuConf').style.display='flex';
+function confirmBox(html,yes,no){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" id="cfN">'+(no||'やめる')+'</button><button class="btn" id="cfY">'+(yes||'はい')+'</button></div>';$('mnuConf').style.display='flex';
 $('cfY').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(true);};$('cfN').onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(false);};});}
 // ---------- 画面の組み立て ----------
 function render(){viewStop();const T={home:'メニュー',party:'手持ち',mon:'ステータス',dex:'ずかん',dexd:'ずかん',bag:'バッグ',map:'マップ',report:'レポート',settings:'せってい',box:'ボックス',shop:'ショップ'};
 $('mnuT').textContent=MENU.page==='mon'&&MENU.detail?mName(MENU.detail):T[MENU.page]||'';if(MENU.page==='shop')$('mnuT').textContent=SHOPS[MENU.shop]?SHOPS[MENU.shop].n:'ショップ';$('mnuBk').style.visibility=(MENU.page==='home'||MENU.direct&&!MENU.stack.length)?'hidden':'visible';
-const el=$('mnuB');el.scrollTop=0;({home:pHome,party:pParty,mon:pMon,dex:pDex,dexd:pDexD,bag:pBag,map:pMap,report:pReport,settings:pSettings,box:pBox,shop:pShop})[MENU.page](el);navInit();}
-function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.team.length+'体'+(G.box.length?'　ボックス '+G.box.length+'体':'')],['dex','📖','ずかん','見つけた '+d.s+'　捕まえた '+d.c],['bag','🎒','バッグ',(G.money).toLocaleString()+'円'],['map','🗺️','マップ',areaName()||'—'],['report','📝','レポート',G.savedAt?'前回 '+new Date(G.savedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'まだ書いていない'],['settings','⚙️','せってい','バトル速度 ×'+SET.bspd]];
+const el=$('mnuB'),oL=el.querySelector('.split>.l'),keepL=oL&&MENU._rp===MENU.page?oL.scrollTop:0;MENU._rp=MENU.page;el.scrollTop=0;({home:pHome,party:pParty,mon:pMon,dex:pDex,dexd:pDexD,bag:pBag,map:pMap,report:pReport,settings:pSettings,box:pBox,shop:pShop})[MENU.page](el);const nL=el.querySelector('.split>.l');if(nL&&keepL)nL.scrollTop=keepL;navInit();}
+function pHome(el){const d=dexCount();const it=[['party','🐾','手持ち',G.team.length+'体'+(G.box.length?'　ボックス '+G.box.length+'体':'')],['dex','📖','ずかん','見つけた '+d.s+'　捕まえた '+d.c],['bag','🎒','バッグ',(G.money).toLocaleString()+'円'],['map','🗺️','マップ',areaName()||'—'],['report','📝','レポート',G.savedAt?'前回 '+new Date(G.savedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'まだ書いていない'],['settings','⚙️','せってい','バトル ×'+SET.bspd+'　文字 '+({slow:'おそい',mid:'ふつう',fast:'はやい',max:'いっしゅん'}[SET.tspd]||'ふつう')]];
 el.innerHTML='<div class="tiles">'+it.map(x=>'<button class="tile" data-nav data-go="'+x[0]+'"><span class="ic">'+x[1]+'</span><span class="t">'+x[2]+'</span><span class="s">'+esc(x[3])+'</span></button>').join('')+'</div><div class="row msub" style="justify-content:space-between;margin-top:14px"><span>プレイ時間 '+fmtTime(G.playTime)+'</span><span>'+esc(areaName())+'</span></div>';
 el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('sel');menuGo(b.dataset.go);});}
 // 手持ち
@@ -108,56 +114,70 @@ $('pSw').onclick=()=>{sfx('sel');MENU.swapFrom=MENU.swapFrom==null?(wide()?G.tea
 function pMon(el){monDetail(el,MENU.detail);}
 function monDetail(el,m){if(!m){el.innerHTML='';return;}const M0=MON[m.id],s=stat(m),lo=m.lv**3,hi=(m.lv+1)**3,er=m.lv>=100?1:Math.max(0,Math.min(1,(m.exp-lo)/(hi-lo)));
 const sb=(k,v,c)=>'<span>'+k+'</span><b>'+v+'</b><span class="mbar" style="margin:0"><i style="width:'+Math.min(100,v/(m.lv*2.2+30)*100)+'%;background:'+c+'"></i></span>';
-const ev=M0.evo&&MON[M0.evo.to]?'Lv'+M0.evo.lv+'で '+MON[M0.evo.to].n+' に進化':'これ以上進化しない';
+const canSort=G.team.includes(m)&&!MENU.caughtView&&m.moves.length>1;const ev=M0.evo&&MON[M0.evo.to]?'Lv'+M0.evo.lv+'で '+MON[M0.evo.to].n+' に進化':'これ以上進化しない';
 el.innerHTML=dnavH()+'<canvas class="view" id="mView"></canvas><div class="row"><span style="font-size:18px;font-weight:bold">'+esc(mName(m))+'</span>'+(m.nick?'<span class="msub">'+esc(M0.n)+(m.ot?'・交換':'')+'</span>':'')+'<span>Lv'+m.lv+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
 '<div class="stat">'+sb('HP',s.hp,'#4cd964')+sb('こうげき',s.atk,'#ff7b54')+sb('ぼうぎょ',s.def,'#ffd447')+sb('すばやさ',s.spd,'#5ac8fa')+'</div>'+
 '<div class="msub" style="margin-top:8px">けいけんち　次のレベルまで '+(m.lv>=100?0:Math.max(0,Math.ceil(hi-m.exp)))+'</div><div class="mbar"><i style="width:'+(er*100)+'%;background:#5ac8fa"></i></div>'+
-'<div class="msub" style="margin:6px 0 10px">'+esc(ev)+'</div><div style="font-weight:bold;margin-bottom:6px">わざ</div>'+
+'<div class="msub" style="margin:6px 0 10px">'+esc(ev)+'</div><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>わざ</b>'+(canSort?'<span class="msub">長押しで並べ替え</span>':'')+'</div>'+
 m.moves.map(k=>{const v=MV[k];return v?'<button class="mv" data-nav data-mv="'+k+'"><div class="row" style="margin:0;justify-content:space-between"><span><b>'+esc(v.n)+'</b> '+tpH(v.t)+'</span><span class="msub">'+(v.p?'威力 '+v.p:'変化')+'</span></div><div class="msub mvd" style="display:none;margin-top:4px">'+esc(mvDesc(v))+(v.d?'<br>'+esc(v.d):'')+'</div></button>':'';}).join('')+
 (M0.ds?'<div class="note" style="margin-top:8px">'+esc(M0.ds)+'</div>':'')+
 '<div class="row" style="margin-top:10px'+(MENU.caughtView?';display:none':'')+'"><button class="btn" id="mPot" data-nav>道具を使う</button>'+(G.team.indexOf(m)>0&&!MENU.caughtView?'<button class="btn g" id="mTop" data-nav>先頭にする</button>':'')+'</div>'+(MENU.caughtView?'<button class="btn" id="mCaughtOk" data-nav style="width:100%;margin-top:12px">とじる</button>':'');
 el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const d=b.querySelector('.mvd');d.style.display=d.style.display==='none'?'block':'none';});
+if(canSort)dragSort(el.querySelectorAll('[data-mv]'),(a,b)=>{const t=m.moves.splice(a,1)[0];m.moves.splice(b,0,t);m.lastMv=0;render();});
 $('mPot').onclick=()=>{sfx('sel');const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].tab==='heal');const box=document.createElement('div');box.innerHTML=ks.length?ks.map(k=>{const why=canUseOn(k,m);return '<button class="card" data-nav data-k="'+k+'"'+(why?' disabled':'')+'><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>×'+G.bag[k]+'</span></span><span class="msub">'+esc(why||ITEMS[k].d)+'</span></span></button>';}).join(''):'<div class="note">使える道具をもっていない。</div>';
-$('mPot').parentNode.after(box);$('mPot').disabled=true;box.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{const r=applyItem(c.dataset.k,m);if(r){sfx('heal');toast(r,1600);updHud();render();menuHealFx(G.team.indexOf(m));setTimeout(()=>{const t=document.querySelector('#mnu .mtop, #mnu .card');if(t){t.classList.remove('mheal');void t.offsetWidth;t.classList.add('mheal');}},40);}});navInit();box.scrollIntoView({behavior:'smooth',block:'nearest'});};if($('mTop'))$('mTop').onclick=()=>{sfx('sel');G.team.splice(G.team.indexOf(m),1);G.team.unshift(m);toast(M0.n+'を先頭にしました',1200);render();};
+$('mPot').parentNode.after(box);$('mPot').disabled=true;box.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{const r=applyItem(c.dataset.k,m);if(r){sfx('heal');toast(r,1600);updHud();render();menuHealFx(G.team.indexOf(m));setTimeout(menuLearnQ,600);setTimeout(()=>{const t=document.querySelector('#mnu .mtop, #mnu .card');if(t){t.classList.remove('mheal');void t.offsetWidth;t.classList.add('mheal');}},40);}});navInit();box.scrollIntoView({behavior:'smooth',block:'nearest'});};if($('mTop'))$('mTop').onclick=()=>{sfx('sel');G.team.splice(G.team.indexOf(m),1);G.team.unshift(m);toast(M0.n+'を先頭にしました',1200);render();};
 dnavBind(el);if($('mCaughtOk'))$('mCaughtOk').onclick=()=>{sfx('sel');menuClose();};viewStart($('mView'),m.id,false);}
 // 図鑑
 function pDex(el){const d=dexCount();const ids=DEX.filter(id=>{const m=MON[id];if(MENU.dexFilter==='caught'&&!G.dex.caught[id])return false;if(MENU.dexFilter==='seen'&&!G.dex.seen[id])return false;if(MENU.dexType&&m.t!==MENU.dexType&&m.t2!==MENU.dexType)return false;
 if(MENU.dexQ){const q=MENU.dexQ;if(!(G.dex.seen[id]&&m.n.includes(q))&&String(m.dex)!==q.replace(/^0+/,''))return false;}return true;});
 const head='<div class="row" style="justify-content:space-between"><span>見つけた <b>'+d.s+'</b>　捕まえた <b>'+d.c+'</b>　／ '+d.all+'</span></div><div class="seg" style="margin-bottom:8px">'+[['all','ぜんぶ'],['seen','見つけた'],['caught','捕まえた']].map(x=>'<button data-f="'+x[0]+'" class="'+(MENU.dexFilter===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="row"><input id="dxQ" placeholder="名前・番号" value="'+esc(MENU.dexQ)+'" style="flex:1;min-width:8em"><select id="dxT"><option value="">全タイプ</option>'+TYPE_ORDER.map(t=>'<option value="'+t+'"'+(t===MENU.dexType?' selected':'')+'>'+TYPES[t][0]+'</option>').join('')+'</select></div>';
-el.innerHTML=head+'<div class="grid">'+ids.map(id=>{const s=G.dex.seen[id],c=G.dex.caught[id];return '<button class="dx'+(c?' c':'')+(s?'':' u')+'" data-nav data-id="'+id+'">'+dotH(id,!s,s&&!c)+'<span>'+(s?esc(MON[id].n):'？？？')+'</span>'+(c?'<span class="msub">●</span>':'')+'</button>';}).join('')+'</div>'+(ids.length?'':'<div class="note">あてはまるモンスターがいません。</div>');
+const W=wide();if(W&&!(MENU.detail&&MENU.detail.id&&G.dex.seen[MENU.detail.id])){const f=ids.find(id=>G.dex.seen[id]);MENU.detail=f?{id:f}:null;}const cur=W&&MENU.detail?MENU.detail.id:null;
+const list=head+'<div class="grid">'+ids.map(id=>{const s=G.dex.seen[id],c=G.dex.caught[id];return '<button class="dx'+(c?' c':'')+(s?'':' u')+(id===cur?' cur':'')+'" data-nav data-id="'+id+'">'+dotH(id,!s,s&&!c)+'<span>'+(s?esc(MON[id].n):'？？？')+'</span>'+(c?'<span class="msub">●</span>':'')+'</button>';}).join('')+'</div>'+(ids.length?'':'<div class="note">あてはまるモンスターがいません。</div>');
+if(W){el.innerHTML='<div class="split"><div class="l">'+list+'</div><div class="r" id="dxR"></div></div>';if(cur)dexDetail($('dxR'),cur,false);else $('dxR').innerHTML='<div class="rhint">モンスターを タップすると<br>ここに くわしく出ます</div>';}else el.innerHTML=list;
 el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{MENU.dexFilter=b.dataset.f;render();});$('dxT').onchange=e=>{MENU.dexType=e.target.value;render();};
 $('dxQ').oninput=e=>{MENU.dexQ=e.target.value.trim();const p=e.target.selectionStart;render();const q=$('dxQ');q.focus();try{q.setSelectionRange(p,p);}catch(_){}};
-el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!G.dex.seen[id]){toast('まだ見つけていないモンスターです',1300);return;}sfx('sel');MENU.detail={id};menuGo('dexd');});}
+el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!G.dex.seen[id]){toast('まだ見つけていないモンスターです',1300);return;}sfx('sel');MENU.detail={id};if(wide())render();else menuGo('dexd');});}
 function habText(id){const h=MON[id].hab||{};const ks=Object.keys(h);return ks.length?ks.map(k=>G.visited[k]?k+'（Lv'+h[k][0]+'〜'+h[k][1]+'）':'？？？').join('、'):'わかっていない';}
-function pDexD(el){const id=MENU.detail.id,M0=MON[id],c=G.dex.caught[id];
-el.innerHTML=dnavH()+'<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
+function pDexD(el){dexDetail(el,MENU.detail.id,true);}
+function dexDetail(el,id,nav){const M0=MON[id],c=G.dex.caught[id];
+el.innerHTML=(nav?dnavH():'')+'<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
 (c?'<div class="note">'+esc(M0.ds||'説明はまだない。')+'</div>':'<div class="note">捕まえると、くわしい説明がわかる。</div>')+'<div class="msub" style="margin-top:10px">すんでいる場所</div><div style="margin:4px 0 10px">'+esc(habText(id))+'</div>'+
-(M0.evo&&MON[M0.evo.to]&&c?'<div class="msub">進化：Lv'+M0.evo.lv+'で '+(G.dex.seen[M0.evo.to]?esc(MON[M0.evo.to].n):'？？？')+'</div>':'')+
-'<div class="row" style="margin-top:12px"><button class="btn g" id="dPrev" data-nav>← 前</button><button class="btn g" id="dNext" data-nav>次 →</button></div>';
-const seen=DEX.filter(k=>G.dex.seen[k]),i=seen.indexOf(id);const go=d=>{const n=seen[(i+d+seen.length)%seen.length];if(n){MENU.detail={id:n};sfx('sel');render();}};$('dPrev').onclick=()=>go(-1);$('dNext').onclick=()=>go(1);
-dnavBind(el);viewStart($('dView'),id,!c);}
+(M0.evo&&MON[M0.evo.to]&&c?'<div class="msub">進化：Lv'+M0.evo.lv+'で '+(G.dex.seen[M0.evo.to]?esc(MON[M0.evo.to].n):'？？？')+'</div>':'');
+if(nav)dnavBind(el);viewStart($('dView'),id,!c);}
 // バッグ
-function pBag(el){const keys=bagList(MENU.bagTab);
-el.innerHTML='<div class="row" style="justify-content:space-between"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px">'+BAG_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(MENU.bagTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+
-(keys.length?keys.map(k=>'<button class="card" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+(ITEMS[k].key?'':'×'+G.bag[k])+'</span></span><span class="msub">'+esc(ITEMS[k].d)+'</span></span></button>').join(''):'<div class="note">このポケットには何も入っていない。</div>')+'<div id="bagUse"></div>';
-el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{MENU.bagTab=b.dataset.t;sfx('sel');render();});
+function pBag(el){const keys=bagList(MENU.bagTab),W=wide();if(W&&!keys.includes(MENU.bagSel))MENU.bagSel=null;
+const list='<div class="row" style="justify-content:space-between"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px">'+BAG_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(MENU.bagTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+
+(keys.length?keys.map(k=>'<button class="card'+(W&&MENU.bagSel===k?' cur':'')+'" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+(ITEMS[k].key?'':'×'+G.bag[k])+'</span></span><span class="msub">'+esc(ITEMS[k].d)+'</span></span></button>').join(''):'<div class="note">このポケットには何も入っていない。</div>')+(W&&keys.length>1?'<div class="msub" style="margin-top:4px">長押しで並べ替え</div>':'');
+// 2列（Fold7を開いたとき・横長）：左に道具、右に選んだ道具と使う相手
+if(W)el.innerHTML='<div class="split"><div class="l">'+list+'</div><div class="r" id="bagUse"></div></div>';else el.innerHTML=list+'<div id="bagUse"></div>';
+el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{MENU.bagTab=b.dataset.t;MENU.bagSel=null;sfx('sel');render();});
 if(keys.length>1)dragSort(el.querySelectorAll('[data-k]'),(a,b)=>{const ks=keys.slice(),t=ks.splice(a,1)[0];ks.splice(b,0,t);bagSetOrder(ks);render();});
+const use=k=>{const it=ITEMS[k],u=$('bagUse');let h=W?'<div class="row" style="margin:0 0 4px;justify-content:space-between"><b style="font-size:18px">'+it.n+'</b><span>'+(it.key?'':'×'+(G.bag[k]||0))+'</span></div><div class="note" style="margin-bottom:10px">'+esc(it.d)+'</div>':'';
+if(k==='pocketbox')h+='<button class="btn" id="bagBox" data-nav style="width:100%">ボックスを ひらく</button>';
+else if(it.ball)h+='<div class="msub">バトル中に、野生のモンスターに 投げて使う。</div>';
+else if(it.key)h+='<div class="msub">大事なもの。</div>';
+else h+='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace(' cur"','"').replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
+u.innerHTML=h;if($('bagBox'))$('bagBox').onclick=()=>{sfx('sel');MENU.pick=null;menuGo('box');};
+u.querySelectorAll('[data-i]').forEach(c=>c.onclick=()=>{const i=+c.dataset.i,r=applyItem(k,G.team[i]);if(r){sfx('heal');toast(r,1600);updHud();render();menuHealFx(i);setTimeout(menuLearnQ,600);}});navInit();if(!W)u.scrollIntoView({behavior:'smooth',block:'start'});};
 el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,it=ITEMS[k];sfx('sel');
-if(k==='pocketbox'){MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}
-$('bagUse').innerHTML='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
-$('bagUse').querySelectorAll('[data-i]').forEach(c=>c.onclick=()=>{const i=+c.dataset.i,r=applyItem(k,G.team[i]);if(r){sfx('heal');toast(r,1600);updHud();render();menuHealFx(i);}});navInit();$('bagUse').scrollIntoView({behavior:'smooth',block:'start'});});}
-// ボックス（回復施設のパソコン／どこでもボックス）
+if(W){MENU.bagSel=k;el.querySelectorAll('[data-k]').forEach(c=>c.classList.toggle('cur',c===b));use(k);return;}
+if(k==='pocketbox'){MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}if(it.key)return;use(k);});
+if(W){if(MENU.bagSel)use(MENU.bagSel);else $('bagUse').innerHTML='<div class="rhint">道具を タップすると<br>ここに くわしく出ます</div>';}}
+
 const BOX_PER=30;
-function miniCard(m,where,i){const M0=MON[m.id],sel=MENU.pick&&MENU.pick.where===where&&MENU.pick.i===i;return '<button class="dx'+(sel?' c':'')+'" style="'+(sel?'background:rgba(255,212,71,.18)':'')+'" data-nav data-w="'+where+'" data-i="'+i+'">'+dotH(m.id)+'<span>'+esc(M0.n)+'</span><span class="msub">Lv'+m.lv+(m.hp<=0?' ひんし':'')+'</span></button>';}
-function pBox(el){const pages=Math.max(1,Math.ceil(G.box.length/BOX_PER));MENU.boxPage=Math.min(MENU.boxPage||0,pages-1);const pg=MENU.boxPage,list=G.box.slice(pg*BOX_PER,pg*BOX_PER+BOX_PER);const P=MENU.pick;
-let act='';if(P){const m=P.where==='t'?G.team[P.i]:G.box[P.i];const M0=MON[m.id];const alive=G.team.filter(x=>x.hp>0&&x!==m).length;
-act='<div class="note" style="position:sticky;bottom:0;margin-top:10px;background:#1c2a52;border:1px solid #6f95dd"><div class="row" style="margin:0 0 6px"><b>'+esc(M0.n)+'</b> Lv'+m.lv+' '+tpH(M0.t)+tpH(M0.t2)+'</div><div class="row" style="margin:0">'+
+function miniCard(m,where,i){const M0=MON[m.id],sel=MENU.pick&&MENU.pick.where===where&&MENU.pick.i===i;return '<button class="dx'+(sel?' c':'')+'" style="'+(sel?'background:rgba(255,212,71,.18)':'')+'" data-nav data-w="'+where+'" data-i="'+i+'">'+dotH(m.id)+'<span>'+esc(mName(m))+'</span><span class="msub">Lv'+m.lv+(m.hp<=0?' ひんし':'')+'</span></button>';}
+function pBox(el){const W=wide(),pages=Math.max(1,Math.ceil(G.box.length/BOX_PER));MENU.boxPage=Math.min(MENU.boxPage||0,pages-1);const pg=MENU.boxPage,list=G.box.slice(pg*BOX_PER,pg*BOX_PER+BOX_PER);const P=MENU.pick;
+let act='',extra='';if(P){const m=P.where==='t'?G.team[P.i]:G.box[P.i];const M0=MON[m.id];const alive=G.team.filter(x=>x.hp>0&&x!==m).length;
+act='<div class="note" style="'+(W?'':'position:sticky;bottom:0;margin-top:10px;')+'background:#1c2a52;border:1px solid #6f95dd"><div class="row" style="margin:0 0 6px"><b>'+esc(mName(m))+'</b>'+(m.nick?'<span class="msub">'+esc(M0.n)+'</span>':'')+' Lv'+m.lv+' '+tpH(M0.t)+tpH(M0.t2)+'</div><div class="row" style="margin:0">'+
 (P.where==='t'?'<button class="btn" id="bxDep" data-nav'+(G.team.length<=1||alive<1?' disabled':'')+'>あずける</button>':'<button class="btn" id="bxTake" data-nav'+(G.team.length>=6?' disabled':'')+'>つれていく</button>'+(G.team.length>=6?'<button class="btn" id="bxSwap" data-nav>手持ちと入れかえ</button>':''))+
-'<button class="btn g" id="bxInfo" data-nav>くわしく</button><button class="btn g" id="bxCan" data-nav>やめる</button></div>'+(P.where==='t'&&alive<1?'<div class="msub" style="margin-top:6px">戦えるモンスターが手持ちにいなくなるので、あずけられない。</div>':'')+(MENU.swapMode?'<div class="msub" style="margin-top:6px">入れかえる手持ちのモンスターをタップ</div>':'')+'</div>';}
-el.innerHTML='<div class="row" style="justify-content:space-between"><b>手持ち '+G.team.length+'/6</b></div><div class="grid">'+G.team.map((m,i)=>miniCard(m,'t',i)).join('')+'</div>'+
+(MENU.atPC?'<button class="btn g" id="bxNick" data-nav>なまえを つける</button>':'')+'<button class="btn g" id="bxInfo" data-nav>くわしく</button><button class="btn g" id="bxCan" data-nav>やめる</button></div>'+(P.where==='t'&&alive<1?'<div class="msub" style="margin-top:6px">戦えるモンスターが手持ちにいなくなるので、あずけられない。</div>':'')+(MENU.swapMode?'<div class="msub" style="margin-top:6px">入れかえる手持ちのモンスターをタップ</div>':'')+'</div>';
+if(W){const st=stat(m),r=Math.max(0,m.hp/st.hp);extra='<div class="msub" style="margin-top:10px">HP '+Math.ceil(m.hp)+' / '+st.hp+'</div><div class="mbar"><i style="width:'+(r*100)+'%;background:'+hpCol(r)+'"></i></div><div class="msub" style="margin:10px 0 6px">わざ</div>'+m.moves.map(k=>MV[k]?'<div class="mv" style="margin-bottom:4px"><b>'+esc(MV[k].n)+'</b> '+tpH(MV[k].t)+'<span class="msub" style="float:right">'+(MV[k].p?'威力 '+MV[k].p:'変化')+'</span></div>':'').join('');}}
+const L='<div class="row" style="justify-content:space-between"><b>手持ち '+G.team.length+'/6</b></div><div class="grid">'+G.team.map((m,i)=>miniCard(m,'t',i)).join('')+'</div>'+
 '<div class="row" style="justify-content:space-between;margin-top:14px"><b>ボックス '+G.box.length+'体</b>'+(pages>1?'<span class="row" style="margin:0"><button class="btn g" id="bxPv" data-nav>◀</button><span>'+(pg+1)+' / '+pages+'</span><button class="btn g" id="bxNx" data-nav>▶</button></span>':'')+'</div>'+
-(list.length?'<div class="grid">'+list.map((m,j)=>miniCard(m,'b',pg*BOX_PER+j)).join('')+'</div>':'<div class="note">ボックスは からっぽ。手持ちが6体のときに捕まえたモンスターが、ここに送られる。</div>')+act;
+(list.length?'<div class="grid">'+list.map((m,j)=>miniCard(m,'b',pg*BOX_PER+j)).join('')+'</div>':'<div class="note">ボックスは からっぽ。手持ちが6体のときに捕まえたモンスターが、ここに送られる。</div>');
+// 2列（Fold7を開いたとき・横長）：左に手持ちとボックス、右に選んだモンスターと操作
+el.innerHTML=W?'<div class="split"><div class="l">'+L+'</div><div class="r">'+(act?act+extra:'<div class="rhint">モンスターを タップすると<br>ここで あずける・つれていく'+(MENU.atPC?'・なまえを つける':'')+'が できます</div>')+'</div></div>':L+act;
 el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w,i=+b.dataset.i;sfx('sel');
 if(MENU.swapMode&&P&&P.where==='b'&&w==='t'){const bm=G.box[P.i];G.box[P.i]=G.team[i];G.team[i]=bm;MENU.swapMode=false;MENU.pick=null;toast(mName(bm)+'を 手持ちに入れた',1400);updHud();render();return;}
 MENU.swapMode=false;MENU.pick=(P&&P.where===w&&P.i===i)?null:{where:w,i};render();});
@@ -165,9 +185,10 @@ if($('bxPv'))$('bxPv').onclick=()=>{MENU.boxPage=(pg-1+pages)%pages;MENU.pick=nu
 if($('bxDep'))$('bxDep').onclick=()=>{const m=G.team.splice(P.i,1)[0];m.hp=stat(m).hp;m.st=null;G.box.push(m);MENU.pick=null;sfx('sel');toast(mName(m)+'を あずけた（元気になった）',1500);updHud();render();};
 if($('bxTake'))$('bxTake').onclick=()=>{const m=G.box.splice(P.i,1)[0];G.team.push(m);MENU.pick=null;sfx('sel');toast(mName(m)+'を つれていく',1400);updHud();render();};
 if($('bxSwap'))$('bxSwap').onclick=()=>{MENU.swapMode=true;render();};
+if($('bxNick'))$('bxNick').onclick=()=>{sfx('sel');nickEdit(P.where==='t'?G.team[P.i]:G.box[P.i]);};
 if($('bxInfo'))$('bxInfo').onclick=()=>{MENU.detail=P.where==='t'?G.team[P.i]:G.box[P.i];menuGo('mon');};
 if($('bxCan'))$('bxCan').onclick=()=>{MENU.pick=null;MENU.swapMode=false;render();};}
-function openBox(){menuOpenAt('box',{boxPage:0,swapMode:false});}
+function openBox(){menuOpenAt('box',{boxPage:0,swapMode:false,atPC:true,pick:null});}
 // ショップ
 function shopItems(){return ITEM_ORDER.filter(k=>ITEMS[k].price>0&&(ITEMS[k].badge||0)<=badgeCount());}
 function pShop(el){MENU.shopTab=MENU.shopTab||'buy';const buy=MENU.shopTab==='buy';const keys=buy?shopItems():ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].price>0);const P=MENU.pick;
@@ -202,16 +223,29 @@ el.innerHTML='<div class="note"><div class="row" style="justify-content:space-be
 $('rpW').onclick=async()=>{sfx('sel');if(s&&!(await confirmBox('前のレポートに上書きしますか？','上書きする')))return;if(saveGame('manual')){sfx('get');toast('レポートに書きこみました！',1600);render();}};}
 // 設定
 function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><div class="seg" style="margin:6px 0 14px">'+[1,2,3].map(v=>'<button data-sp="'+v+'" class="'+(SET.bspd===v?'on':'')+'">×'+v+'</button>').join('')+'</div>'+
+'<div class="msub">文字の速さ（会話）</div><div class="seg" style="margin:6px 0 14px">'+[['slow','おそい'],['mid','ふつう'],['fast','はやい'],['max','いっしゅん']].map(x=>'<button data-ts="'+x[0]+'" class="'+(SET.tspd===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="msub">音</div><div class="row"><button class="btn g" id="stSnd" data-nav>BGM・効果音：'+(muted?'OFF':'ON')+'</button></div>'+
 '<div class="msub" style="margin-top:14px">引き継ぎコード（ほかの端末やブラウザへデータを移す）</div><div class="row"><button class="btn g" id="stEx" data-nav>コードを書き出す</button><button class="btn g" id="stIm" data-nav>コードを読み込む</button></div><div id="stCode"></div>'+
 '<div class="msub" style="margin-top:14px">そうさ</div><div class="note">移動：左下をスライド／矢印・WASD<br>話す・決める：A／E　もどる：Q／Esc<br>ダッシュ：B／Shift　ジャンプ：J／Space　しゃがむ：C／Ctrl<br>メニュー：≡ボタン／X</div>'+
 '<div class="row" style="margin-top:14px"><button class="btn w" id="stDel" data-nav>レポートを消す</button></div>';
 el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();sfx('sel');render();});
+el.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{SET.tspd=b.dataset.ts;saveSettings();sfx('sel');render();});
 $('stSnd').onclick=()=>{$('mute').onclick();render();};
 $('stEx').onclick=async()=>{sfx('sel');const c=exportCode();$('stCode').innerHTML='<textarea readonly id="stTa">'+esc(c)+'</textarea><div class="row"><button class="btn" id="stCp">コピー</button></div>';$('stCp').onclick=async()=>{try{await navigator.clipboard.writeText(c);toast('コピーしました',1200);}catch(e){$('stTa').select();document.execCommand('copy');toast('コピーしました',1200);}};};
 $('stIm').onclick=()=>{sfx('sel');$('stCode').innerHTML='<textarea id="stTa" placeholder="ここにコードを貼りつけ"></textarea><div class="row"><button class="btn" id="stGo">読み込む</button></div>';$('stGo').onclick=async()=>{const s=importCode($('stTa').value);if(!s){toast('コードが正しくありません',1800);return;}
 if(!(await confirmBox('いまのデータを、このコードのデータに置きかえますか？<br><span class="msub">（'+esc(s.area||'')+'、'+fmtTime(s.playTime||0)+'）</span>','置きかえる')))return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));}catch(e){}menuClose();await fade(1);await loadGame(s);showField(true);updHud();await fade(0);G.mode='field';toast('データを読み込みました',1600);};};
 $('stDel').onclick=async()=>{if(!(await confirmBox('レポートを消しますか？<br>この操作は元にもどせません。','消す')))return;try{localStorage.removeItem(SAVE_KEY);}catch(e){}toast('レポートを消しました',1500);render();};}
+// 縦に並んだ選択肢（決めた番号、やめたら -1）
+function pickBox(html,opts,cancel){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="pk">'+opts.map((o,i)=>'<button class="btn" data-pk="'+i+'">'+o+'</button>').join('')+'<button class="btn g" data-pk="-1">'+(cancel||'やめる')+'</button></div>';$('mnuConf').style.display='flex';
+$('mnuConfB').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(+b.dataset.pk);});});}
+// レベルが上がって技が4つ埋まっているとき：どれを忘れさせるか選ぶ（ふしぎなキャンディなど）
+async function menuLearnQ(){while(G.learnQ&&G.learnQ.length){const {m,id}=G.learnQ.shift();if(!MV[id]||m.moves.includes(id))continue;const nm=mName(m),nv=MV[id];
+const c=await pickBox(esc(nm)+'は <b>'+esc(nv.n)+'</b>を 覚えたい……<br><span class="msub">'+(TYPES[nv.t]?TYPES[nv.t][0]:'')+(nv.p?'　威力 '+nv.p:'　変化')+'</span><br>技が 4つ あるので、どれか 忘れさせますか？',m.moves.map(k=>'<span>'+esc(MV[k].n)+'</span><span class="msub">'+(TYPES[MV[k].t]?TYPES[MV[k].t][0]:'')+(MV[k].p?'　威力 '+MV[k].p:'　変化')+'</span>'),esc(nv.n)+'を あきらめる');
+if(c<0){toast(nm+'は '+nv.n+'を 覚えずに 終わった。',1800);continue;}const old=m.moves[c];m.moves[c]=id;m.lastMv=0;sfx('lvl');toast('1、2の…… ポカン！ '+nm+'は '+MV[old].n+'を 忘れて、'+nv.n+'を 覚えた！',2400);}
+if(MENU.open)render();}
+// ニックネーム（回復施設のパソコンで）
+async function nickEdit(m){const M0=MON[m.id];const ok=await confirmBox('<b>'+esc(M0.n)+'</b>の なまえ<input id="nkIn" maxlength="6" placeholder="'+esc(M0.n)+'" value="'+esc(m.nick||'')+'"><div class="msub" style="margin-top:6px">6文字まで。からっぽにすると元の名前に もどる。</div>','決める');
+const v=(($('nkIn')||{}).value||'').trim().slice(0,6);if(!ok)return;if(!v||v===M0.n){delete m.nick;toast(M0.n+'の なまえを 元に もどした',1500);}else{m.nick=v;toast(M0.n+'の なまえを 「'+v+'」に した',1500);}updHud();render();}
 // ---------- 3Dの小窓（指で回せる） ----------
 function viewStart(cv,id,sil){viewStop();if(!cv||typeof THREE==='undefined')return;let R2;try{R2=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
 const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x445566,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(2,4,3);sc.add(dl);const cam2=new THREE.PerspectiveCamera(30,1,0.05,50);
@@ -226,14 +260,14 @@ const tick=()=>{if(!V2.alive)return;const now=performance.now(),dt=Math.min(0.05
 if(V2.obj){V2.obj.rotation.y=V2.yaw;if(V2.mon)idleMon(V2.mon,V2.t,3);}if(cv.clientWidth&&Math.abs(cv.clientWidth-cv.width/R2.getPixelRatio())>2)size();R2.render(sc,cam2);V2.raf=requestAnimationFrame(tick);};tick();}
 function viewStop(){const V2=MENU.view;if(!V2)return;V2.alive=false;cancelAnimationFrame(V2.raf);try{V2.R.dispose();V2.R.forceContextLoss&&V2.R.forceContextLoss();}catch(e){}MENU.view=null;}
 // ---------- キーボード操作 ----------
-function navEls(){return [...$('mnu').querySelectorAll('[data-nav]')].filter(e=>!e.disabled&&e.offsetParent);}
+function navEls(){const cf=$('mnuConf').style.display==='flex';return [...$(cf?'mnuConf':'mnu').querySelectorAll(cf?'button':'[data-nav]')].filter(e=>!e.disabled&&e.offsetParent);}
 function navInit(){MENU.sel=Math.min(MENU.sel,Math.max(0,navEls().length-1));navPaint(false);}
 function navPaint(scroll){const els=navEls();els.forEach((e,i)=>e.classList.toggle('msel',!!MENU.kb&&i===MENU.sel));if(scroll&&els[MENU.sel])els[MENU.sel].scrollIntoView({block:'nearest'});}
 function menuKeyNav(k){const els=navEls();if(!els.length)return;MENU.kb=true;if(k==='ok'){els[MENU.sel]&&els[MENU.sel].click();return;}
 const cur=els[MENU.sel].getBoundingClientRect();let best=-1,bd=1e9;els.forEach((e,i)=>{if(i===MENU.sel)return;const r=e.getBoundingClientRect(),dx=(r.left+r.width/2)-(cur.left+cur.width/2),dy=(r.top+r.height/2)-(cur.top+cur.height/2);
 const ok=k==='u'?dy<-4:k==='d'?dy>4:k==='l'?dx<-4:dx>4;if(!ok)return;const d=(k==='u'||k==='d')?Math.abs(dy)+Math.abs(dx)*2:Math.abs(dx)+Math.abs(dy)*2;if(d<bd){bd=d;best=i;}});if(best>=0){MENU.sel=best;sfx('sel');}navPaint(true);}
 addEventListener('keydown',e=>{if(!MENU.open){if((e.code==='KeyX'||e.code==='Escape')&&canMenu()){e.preventDefault();menuOpen();}return;}
-if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.code==='Escape')document.activeElement.blur();return;}
+if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.stopImmediatePropagation();if(e.code==='Escape')document.activeElement.blur();return;}
 const K={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'}[e.code];e.stopImmediatePropagation();e.preventDefault();if(e.repeat&&!K)return;
 if(K&&(K==='l'||K==='r')&&(MENU.page==='mon'||MENU.page==='dexd')&&!wide()){detailNav(K==='l'?-1:1);return;}if(K)menuKeyNav(K);else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')menuKeyNav('ok');else if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace')menuBack();else if(e.code==='KeyX')menuClose();},true);
 menuUI();

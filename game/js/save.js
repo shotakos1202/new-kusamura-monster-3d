@@ -2,7 +2,9 @@
 const SAVE_KEY='ksm3d_save_v1';
 // ゲーム状態の追加分（お金・図鑑・ボックス・訪れた場所・設定）
 Object.assign(G,{money:3000,dex:{seen:{},caught:{}},box:[],visited:{},playTime:0,savedAt:0,lastHeal:{map:'home',spawn:'mom'},area:''});
-const SET={bspd:1,se:true,bgm:true};
+const SET={bspd:1,se:true,bgm:true,tspd:'mid'};
+// 文字の速さ（会話の1コマ＝28ミリ秒あたりに出す文字数）
+const TEXT_SPD={slow:1,mid:2,fast:4,max:999};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('ksm3d_settings')||'{}'));}catch(e){}
 function saveSettings(){try{localStorage.setItem('ksm3d_settings',JSON.stringify(SET));}catch(e){}}
 // 図鑑

@@ -94,7 +94,7 @@ const its=G.team.map(m=>({label:mName(m),sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).h
 if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
 const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],before=m.hp;await bmsg(it.n+'を 使った！',600);const msg=applyItem(k,m);if(!(m===B.p&&msg))sfx('heal');const after=m.hp;
 if(m===B.p&&msg){m.hp=before;await itemAnim(k,B.pm);await hpTo(m,after);}
-updB();await bmsg(msg||'しかし、効果がなかった……',1000);return 'used';}
+updB();await bmsg(msg||'しかし、効果がなかった……',1000);if(G.learnQ)for(const q of G.learnQ.splice(0))await learnMove(q.m,q.id);return 'used';}
 async function throwBall(k){k=k||'ball';G.bag[k]--;await bmsg('きみは '+ITEMS[k].n+'を 投げた！',500);
 const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*(ITEMS[k].ball||1)*({slp:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
 const ball=await ballAnim(k,ok,shakes);
