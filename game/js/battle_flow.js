@@ -82,7 +82,7 @@ const mi=await showMenu($('moves'),ids.map(k=>({label:MV_NEW[k].n,sub:MV_NEW[k].
 if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
 if(c===1){const r=await bagMenu();if(r==='back')continue;if(r==='caught'){result='catch';break;}result=await enemyOnly();continue;}
 if(c===2){const r=await switchMenu(false);if(r==='back')continue;result=await enemyOnly();continue;}
-const opts=B.p.moves.map(id=>({label:MV[id].n,sub:TYPES[MV[id].t][0]+(MV[id].p?'　威力 '+MV[id].p:'　変化'),info:mvInfoH(id)})).concat([{label:'戻る',back:true}]);
+const opts=B.p.moves.map(id=>({label:MV[id].n,sub:mvSub(MV[id]),info:mvInfoH(id)})).concat([{label:'戻る',back:true}]);
 const mi=await showMenu($('moves'),opts,2,B.p.lastMv||0);if(mi===opts.length-1)continue;B.p.lastMv=mi;pmv=B.p.moves[mi];}
 const emv=pick(B.e);const pp=MV[pmv].pri||0,ep=MV[emv].pri||0;const pf=pp!==ep?pp>ep:(spdOf('p')===spdOf('e')?Math.random()<0.5:spdOf('p')>spdOf('e'));const order=pf?[['p',pmv],['e',emv]]:[['e',emv],['p',pmv]];let sw=false;
 for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='switched'){sw=true;break;}if(r){result=r;break;}}
@@ -125,7 +125,7 @@ tr.i++;battleScene.remove(B.em);const nx=tr.team[tr.i];B.e=nx;B.es={};dexSeen(nx
 async function learnMove(p,id){if(p.moves.includes(id)||!MV[id])return;const nm=mName(p);
 if(p.moves.length<4){p.moves.push(id);sfx('lvl');await bmsg(nm+'は 新しく '+MV[id].n+'を 覚えた！',1400);return;}
 await bmsg(nm+'は '+MV[id].n+'を 覚えたい……',1300);await bmsg('しかし、技を 4つ 覚えているので、どれか 忘れさせますか？',1600);
-$('bmT').textContent='どの技を 忘れさせる？';const c=await showMenu($('moves'),p.moves.map(k=>({label:MV[k].n,sub:TYPES[MV[k].t][0]+(MV[k].p?'　威力 '+MV[k].p:'　変化'),info:mvInfoH(k)})).concat([{label:MV[id].n+'を あきらめる',back:true,info:'<div class="mi-h">新しい技</div>'+mvInfoH(id)}]),2,0);
+$('bmT').textContent='どの技を 忘れさせる？';const c=await showMenu($('moves'),p.moves.map(k=>({label:MV[k].n,sub:mvSub(MV[k]),info:mvInfoH(k)})).concat([{label:MV[id].n+'を あきらめる',back:true,info:'<div class="mi-h">新しい技</div>'+mvInfoH(id)}]),2,0);
 if(c>=4){await bmsg(nm+'は '+MV[id].n+'を 覚えずに 終わった。',1300);return;}const old=p.moves[c];p.moves[c]=id;p.lastMv=0;await bmsg('1、2の…… ポカン！',900);await bmsg(nm+'は '+MV[old].n+'を きれいに 忘れて、'+MV[id].n+'を 覚えた！',1700);}
 async function evolveMon(p){const M0=MON[p.id];if(!M0.evo||p.lv<M0.evo.lv||!MON[M0.evo.to])return;const to=M0.evo.to,oldN=M0.n;
 await bmsg('おや！？ '+oldN+'の 様子が……！',1600);bgm('');
