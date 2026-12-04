@@ -105,10 +105,12 @@ async function ballAnim(k,ok,shakes){
   await tween(0.25,t=>ud.hinge.rotation.x=-ezo(t)*1.15);
   silhouette(em,true,0xff4040);
   ud.btnM.emissive.setHex(0xff3030);
-  const s0=em.scale.x,p0=em.position.clone();
+  const s0=em.scale.x,p0=em.position.clone(),facing=em.rotation.y;
   const stream=emit(0.7,60,()=>{const a=rnd(0,6.28),r=rnd(0.2,0.8);const q=em.position.clone().add(V(Math.cos(a)*r*em.scale.x/s0,rnd(0.1,eh)*em.scale.x/s0,Math.sin(a)*r*em.scale.x/s0));sp({tex:'glow',color:0xff5050,pos:q,vel:up.clone().sub(q).multiplyScalar(2.6),life:0.38,s0:0.16,s1:0.02});});
-  const mouth=up.clone().add(V(0,0.1,0));await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,mouth,e);em.rotation.y+=0.05*e;silOpacity(em,1-e*0.4);});await stream;
+  const mouth=up.clone().add(V(0,0.1,0));await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,mouth,e);em.rotation.y=facing+e;silOpacity(em,1-e*0.4);});await stream;
   em.visible=false;silhouette(em,false);em.scale.setScalar(s0);em.position.copy(p0);
+  // 捕獲に失敗して再表示する前に、対戦時の向きへ戻す。
+  em.rotation.y=facing;
   await tween(0.22,t=>ud.hinge.rotation.x=-1.15*(1-ezi(t)));sfx('bump');ud.btnM.emissive.setHex(ud.btnE);await wait(150);
   // 落ちて、はずみながら止まる
   const gy=EPOS.y+0.16;await tween(0.42,t=>{ball.position.y=up.y+(gy-up.y)*t*t;});
