@@ -78,6 +78,8 @@ async function ballAnim(k,ok,shakes){
   const surface=ray.intersectObject(em,true).find(hit=>hit.object.isMesh&&hit.object.visible);
   const contact=(surface?surface.point:center).clone().addScaledVector(away,0.16);
   ball.position.copy(st);
+  ball.rotation.order='YXZ';
+  const cameraFacing=()=>Math.atan2(bcam.position.x-ball.position.x,bcam.position.z-ball.position.z);
   battleScene.add(ball);
   camGo(EPOS.clone().add(V(-1.7,1.25+eh*0.3,3.3+eh*0.4)),EPOS.clone().add(V(0,0.55,0)),0.7);
   // 投げる弧と回転を時間で決め、端末の描画速度による差を抑える。
@@ -86,19 +88,21 @@ async function ballAnim(k,ok,shakes){
     ball.position.lerpVectors(st,contact,e);
     ball.position.y+=Math.sin(e*Math.PI)*1.5;
     ball.rotation.x=-Math.PI*4*e;
+    // 飛んでいる間に正面を合わせ、当たる瞬間にボタンを画面側へ向ける。
+    ball.rotation.y=cameraFacing()*ezo(t);
     if(Math.random()<0.8)sp({tex:'glow',color:k==='ballultra'?0xffd860:0xffffff,pos:ball.position.clone(),life:0.3,s0:0.13,s1:0.01,op:0.55});
   });
+  ball.rotation.x=0;
+  ball.rotation.y=cameraFacing();
   sfx('hit');
   flashL(0xffffff,4,contact,3);
   // 一度だけ投げ手側へはね返り、弧の頂点を過ぎてからふたを開く。
   const up=contact.clone().addScaledVector(away,0.42).add(V(0,0.08,0));
-  const face=Math.atan2(center.x-up.x,center.z-up.z);
-  const rx=ball.rotation.x;
   await tween(0.32,t=>{
     ball.position.lerpVectors(contact,up,t*(2-t));
     ball.position.y+=4*t*(1-t)*0.28;
-    ball.rotation.x=rx+Math.sin(Math.PI*t)*0.55;
-    ball.rotation.y=face*ezo(t);
+    ball.rotation.x=-Math.sin(Math.PI*t)*0.24;
+    ball.rotation.y=cameraFacing();
   });
   // ふたが開いて、赤い光の流れで吸い込む。
   sfx('open');
