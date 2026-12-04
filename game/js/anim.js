@@ -64,16 +64,47 @@ function makeBall2(k){k=k||'ball';const g=new THREE.Group();const R=0.16;
   else{btn=new THREE.Mesh(CY(0.045,0.045,0.03,14),btnM);btn.rotation.x=Math.PI/2;btn.position.z=R+0.005;const ring=new THREE.Mesh(new THREE.TorusGeometry(0.048,0.008,6,16),bandM);ring.position.z=R+0.012;g.add(ring);}
   g.add(btn);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});g.userData={hinge,btnM,btnE:btnM.emissive.getHex()};return g;}
 const ezo=t=>1-Math.pow(1-t,3),ezi=t=>t*t*t;
-async function ballAnim(k,ok,shakes){const ball=makeBall2(k);const ud=ball.userData;const st=PPOS.clone().add(V(-0.6,1.3,0.9));const eh=Math.max(1,monH(B.em));const en=EPOS.clone().add(V(0,Math.min(1.0,eh*0.45),0.15));
-  ball.position.copy(st);battleScene.add(ball);camGo(EPOS.clone().add(V(-1.7,1.25+eh*0.3,3.3+eh*0.4)),EPOS.clone().add(V(0,0.55,0)),0.7);
-  // 投げる：減速しながら回転、なめらかな弧と軌跡
-  let spin=0.55;await tween(0.75,t=>{const e=ezo(t);ball.position.lerpVectors(st,en,e);ball.position.y+=Math.sin(e*Math.PI)*1.5;ball.rotation.x-=spin;spin=0.55*(1-t)+0.05;if(Math.random()<0.8)sp({tex:'glow',color:k==='ballultra'?0xffd860:0xffffff,pos:ball.position.clone(),life:0.3,s0:0.13,s1:0.01,op:0.55});});
-  sfx('hit');flashL(0xffffff,6,en,4);
-  // 当たって少しはね返り、相手の方を向く
-  const face=Math.atan2(PPOS.x-EPOS.x,PPOS.z-EPOS.z),rx0=ball.rotation.x%(Math.PI*2),up=en.clone().add(V(0,0.35,0));
-  await tween(0.32,t=>{const e=ezo(t);ball.position.lerpVectors(en,up,e);ball.rotation.x=rx0*(1-e);ball.rotation.y=face*e;});
-  // ふたが開いて、赤い光の流れで吸い込む
-  sfx('open');await tween(0.25,t=>ud.hinge.rotation.x=-ezo(t)*1.15);const em=B.em;silhouette(em,true,0xff4040);ud.btnM.emissive.setHex(0xff3030);
+async function ballAnim(k,ok,shakes){
+  const ball=makeBall2(k),ud=ball.userData,em=B.em;
+  const st=PPOS.clone().add(V(-0.6,1.3,0.9)),height=monH(em),eh=Math.max(1,height);
+  const center=em.position.clone().add(V(0,Math.min(1,height*0.45),0));
+  const away=st.clone().sub(center);
+  away.y=0;
+  away.normalize();
+
+  // 投げ手側の表面を調べ、ボールの外側が触れる位置を狙う。
+  em.updateWorldMatrix(true,true);
+  const ray=new THREE.Raycaster(center.clone().addScaledVector(away,Math.max(4,eh*2)),away.clone().negate());
+  const surface=ray.intersectObject(em,true).find(hit=>hit.object.isMesh&&hit.object.visible);
+  const contact=(surface?surface.point:center).clone().addScaledVector(away,0.16);
+  ball.position.copy(st);
+  battleScene.add(ball);
+  camGo(EPOS.clone().add(V(-1.7,1.25+eh*0.3,3.3+eh*0.4)),EPOS.clone().add(V(0,0.55,0)),0.7);
+  // 投げる弧と回転を時間で決め、端末の描画速度による差を抑える。
+  await tween(0.75,t=>{
+    const e=t*(2-t);
+    ball.position.lerpVectors(st,contact,e);
+    ball.position.y+=Math.sin(e*Math.PI)*1.5;
+    ball.rotation.x=-Math.PI*4*e;
+    if(Math.random()<0.8)sp({tex:'glow',color:k==='ballultra'?0xffd860:0xffffff,pos:ball.position.clone(),life:0.3,s0:0.13,s1:0.01,op:0.55});
+  });
+  sfx('hit');
+  flashL(0xffffff,4,contact,3);
+  // 一度だけ投げ手側へはね返り、弧の頂点を過ぎてからふたを開く。
+  const up=contact.clone().addScaledVector(away,0.42).add(V(0,0.08,0));
+  const face=Math.atan2(center.x-up.x,center.z-up.z);
+  const rx=ball.rotation.x;
+  await tween(0.32,t=>{
+    ball.position.lerpVectors(contact,up,t*(2-t));
+    ball.position.y+=4*t*(1-t)*0.28;
+    ball.rotation.x=rx+Math.sin(Math.PI*t)*0.55;
+    ball.rotation.y=face*ezo(t);
+  });
+  // ふたが開いて、赤い光の流れで吸い込む。
+  sfx('open');
+  await tween(0.25,t=>ud.hinge.rotation.x=-ezo(t)*1.15);
+  silhouette(em,true,0xff4040);
+  ud.btnM.emissive.setHex(0xff3030);
   const s0=em.scale.x,p0=em.position.clone();
   const stream=emit(0.7,60,()=>{const a=rnd(0,6.28),r=rnd(0.2,0.8);const q=em.position.clone().add(V(Math.cos(a)*r*em.scale.x/s0,rnd(0.1,eh)*em.scale.x/s0,Math.sin(a)*r*em.scale.x/s0));sp({tex:'glow',color:0xff5050,pos:q,vel:up.clone().sub(q).multiplyScalar(2.6),life:0.38,s0:0.16,s1:0.02});});
   const mouth=up.clone().add(V(0,0.1,0));await tween(0.7,t=>{const e=ez(t);em.scale.setScalar(s0*(1-e));em.position.lerpVectors(p0,mouth,e);em.rotation.y+=0.05*e;silOpacity(em,1-e*0.4);});await stream;
