@@ -1,7 +1,7 @@
 """ゲーム本体（game/）を公開用にまとめる。モデルには高品質化パス（tools/hq_pass.py）をかけてから変換する。
 game/ のファイル、data/*.json、assets/models/monsters/*.glb（Web用の .gltf.json に変換）を出力先にコピーする。
 使い方: python3 tools/build_game.py [出力先]   （既定: dist/game）"""
-import os,sys,json,shutil,struct,base64,subprocess,time
+import os,sys,json,shutil,struct,base64,subprocess,time,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from hq_pass import run as hq_run
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.path.join(R,'dist','game')
@@ -12,6 +12,17 @@ def glb_to_gltf(src,dst):
   json.dump(j,open(dst,'w'),separators=(',',':'))
 if os.path.exists(OUT):shutil.rmtree(OUT)
 shutil.copytree(os.path.join(R,'game'),OUT)
+# 公開時だけ元の動画に戻す。欠損や順序違いがあれば公開を止める。
+os.makedirs(os.path.join(OUT,'video'),exist_ok=True)
+digest=hashlib.sha256()
+with open(os.path.join(OUT,'video','kusamon3d-opening-v8.mp4'),'wb') as video:
+  for i in range(10):
+    with open(os.path.join(R,'assets','video',f'opening-v8.part{i:02d}'),'rb') as part:
+      buf=part.read()
+      digest.update(buf)
+      video.write(buf)
+if digest.hexdigest()!='30e1d2fa075f606ebe33809a32aa53100b61cf5099f8777d44d1e2377eecf1e4':
+  raise ValueError('オープニング動画の内容が元ファイルと一致しません')
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
 for f in ['monsters.json','moves.json','types.json']:shutil.copy(os.path.join(R,'data',f),os.path.join(OUT,'data',f))
 M=json.load(open(os.path.join(R,'data','monsters.json')))['monsters'];n=0;miss=[]

@@ -6,7 +6,7 @@
 を調べて一覧にする。3Dは描かない（モック）。
 使い方: python3 tools/check_text.py [ゲームのフォルダ（既定: dist/game。先に build_game.py を実行）]
 画面に手を入れたら screens.py（見た目）とあわせて実行する。"""
-import asyncio,sys,os,subprocess,time
+import asyncio,sys,os,subprocess,time,shutil
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GD=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.join(R,'dist','game'))
@@ -14,7 +14,7 @@ SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横）
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
-const ONE='button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
+const ONE='#opening button,button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
 const ANY=ONE+',#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
@@ -34,7 +34,7 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
  if(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflowX!=='auto')out.push(scene+'｜'+nm+'｜横にはみ出し：'+txt);
 });return out;}"""
 async def run(p,W,H):
-  b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+  b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'))
   ctx=await b.new_context(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);pg=await ctx.new_page();errs=[];res=[]
   pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
   await pg.route('**/three.min.js',lambda r:r.fulfill(body=MOCK,content_type='application/javascript'))
@@ -42,12 +42,14 @@ async def run(p,W,H):
   E=pg.evaluate
   async def chk(scene,wait=500):await pg.wait_for_timeout(wait);res.extend(await E(CHECK,scene))
   # タイトル（つづきから あり）→ つづきから
-  await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
+  await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await E("__dbg.G.bag.potion=3;__dbg.G.bag.candy=1;__dbg.G.bag.pocketbox=1;__dbg.G.box=[__dbg.newMon(__dbg.G.team[0].id,8)];__dbg.dexSyncTeam();__dbg.saveGame('manual');__dbg.G.noSuspend=true")
   await pg.reload();await chk('タイトル',1500)
-  await E("document.getElementById('start').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await chk('はじめから：データ選択',600)
+  await E("document.getElementById('start').click()");await chk('はじめから：データ選択',600)
   await E("document.querySelector('#mnuConf [data-pk=\"-1\"]').click()");await pg.wait_for_timeout(300)
-  await E("document.getElementById('cont').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await chk('つづきから直後',2500)
+  await E("void playOpening()");await pg.locator('#opening button').wait_for();await chk('オープニング',0)
+  await pg.locator('#opening button').click()
+  await E("document.getElementById('cont').click()");await chk('つづきから直後',2500)
   await E("document.getElementById('toast').style.display='none'")
   for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),
                ('マップ',"__dbg.menuOpenAt('map')"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
@@ -55,7 +57,7 @@ async def run(p,W,H):
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
   await E("__dbg.menuClose();__dbg.G.mode='field';void __dbg.say(['テスト用の会話です。長めの文章が入ったときに、文字がはみ出さないか、変なところで改行されないかを確認します。'],'おかあさん')");await chk('会話',2000)
   # バトル：コマンド・状態異常の表示・技選択
-  await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
+  await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await E("SET.bspd=3;void __dbg.startBattle(__dbg.newMon('koroishi',5))")
   for _ in range(60):
     await pg.wait_for_timeout(300)

@@ -15,6 +15,7 @@ function pickPlayerName(){
       if(!value){input.setCustomValidity('名前を入力してください。');input.reportValidity();return;}
       name=value;
       dialog.close();
+      resolve(name);
     });
     input.addEventListener('input',()=>input.setCustomValidity(''));
     dialog.addEventListener('close',()=>{dialog.remove();resolve(name);},{once:true});
@@ -24,11 +25,71 @@ function pickPlayerName(){
   });
 }
 
+function playOpening(){
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    dialog.id='opening';
+    dialog.setAttribute('aria-label','オープニング');
+    dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:hidden';
+    const video=document.createElement('video');
+    video.playsInline=true;
+    video.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
+    const skip=document.createElement('button');
+    skip.type='button';
+    skip.textContent='スキップ';
+    skip.style.cssText='position:absolute;inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;padding:10px 16px;border:1px solid #fff;border-radius:8px;background:#222;color:#fff;font:inherit';
+    let timeout, finished=false;
+    function finish(){
+      if(finished)return;
+      finished=true;
+      clearTimeout(timeout);
+      video.removeEventListener('timeupdate',resetTimeout);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      dialog.remove();
+      resolve();
+    }
+    function resetTimeout(){
+      clearTimeout(timeout);
+      timeout=setTimeout(finish,15000);
+    }
+    skip.addEventListener('click',finish);
+    dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
+    video.addEventListener('ended',finish);
+    video.addEventListener('error',finish);
+    video.addEventListener('timeupdate',resetTimeout);
+    dialog.append(video,skip);
+    document.body.append(dialog);
+    dialog.showModal();
+    resetTimeout();
+    video.src='video/kusamon3d-opening-v8.mp4';
+    // 音声付きの自動再生を端末が止めた場合は、手動再生を選べるようにする。
+    video.play().catch(err=>{
+      if(finished)return;
+      if(err.name!=='NotAllowedError')return finish();
+      clearTimeout(timeout);
+      const play=document.createElement('button');
+      play.type='button';
+      play.textContent='再生';
+      play.style.cssText=skip.style.cssText+';inset:50% auto auto 50%;transform:translate(-50%,-50%)';
+      play.addEventListener('click',()=>{
+        play.remove();
+        resetTimeout();
+        video.play().catch(finish);
+      },{once:true});
+      dialog.append(play);
+      play.focus();
+    });
+  });
+}
+
 // 開発用の技テストは通常プレイでは無効。
 const TEST_START=false;
 let started=false;
 async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}sfx('get');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
 $('title').style.display='none';G.mode='trans';
+await playOpening();
 await fade(1);await goMap('home','start',true);showField(true);bgm('inside');await fade(0);G.mode='trans';
 const mom=G.map.mom;await wait(600);mom.talking=true;await say([G.playerName+'、起きなさーい！ 朝ごはんできるわよー！'],'ママ');await wait(200);await walkPlayer(0.35,-1.55,0.55);lookAt(player,mom);await wait(250);
 await say(['おはよう！ よく眠れた？','ちょっと待っててね、いま目玉焼き焼いてるところだから。'],'ママ');mom.style='face';await wait(600);

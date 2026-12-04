@@ -28,3 +28,7 @@
 
 - tools/hq_pass.py：高品質化パス（なめらか法線・目の分離・光沢調整）
 - tools/preview.py：陰影つきプレビュー
+
+## オープニング動画
+
+- `assets/video/opening-v8.part00〜09`（公開時に `video/kusamon3d-opening-v8.mp4` に結合） — プロジェクトオーナー提供の v8。公開ゲームへの組み込み用。

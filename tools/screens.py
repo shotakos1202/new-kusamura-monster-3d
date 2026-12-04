@@ -1,24 +1,26 @@
 """スマホ縦・スマホ横・Fold7（開いた状態・縦横）で主な画面のスクリーンショットを撮って1枚にまとめる。
 3Dは描かれない（three.jsを差し替えたモック）ので、文字・ボタン・枠の配置の確認用。
 使い方: python3 tools/screens.py [出力.png] [ゲームのフォルダ（既定: dist/game。先に build_game.py を実行）]"""
-import asyncio,sys,os,subprocess,time
+import asyncio,sys,os,subprocess,time,shutil
 from playwright.async_api import async_playwright
 from PIL import Image,ImageDraw,ImageFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/screens.png';GD=os.path.abspath(sys.argv[2] if len(sys.argv)>2 else os.path.join(R,'dist','game'))
 SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横長）',874,787),('Fold7 開く（縦長）',787,874)]
-SCENES=['フィールド','メニュー','手持ち','図鑑','バッグ','会話','バトル','わざ選択']
+SCENES=['オープニング','フィールド','メニュー','手持ち','図鑑','バッグ','会話','バトル','わざ選択']
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 async def shoot(p,W,H,tag):
-  b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':W,'height':H},has_touch=True,is_mobile=True);errs=[]
+  b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'));pg=await b.new_page(viewport={'width':W,'height':H},has_touch=True,is_mobile=True);errs=[]
   pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
   await pg.route('**/three.min.js',lambda r:r.fulfill(body=MOCK,content_type='application/javascript'))
   await pg.route('**/cdn.jsdelivr.net/**',lambda r:r.abort());await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-  await pg.goto('http://localhost:8790/index.html');await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.clear()");await pg.keyboard.press('Enter');await pg.wait_for_timeout(3500)
+  await pg.goto('http://localhost:8790/index.html');await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await pg.evaluate("document.body.style.background='#6a9';document.querySelectorAll('#toast').forEach(e=>e.style.display='none')")
   shots=[]
   async def s(n):f=f'/tmp/_sc_{tag}_{len(shots)}.png';await pg.screenshot(path=f);shots.append(f)
-  await s(0)
+  await pg.evaluate("void playOpening()");await pg.locator('#opening button').wait_for();await pg.wait_for_function("document.querySelector('#opening video')?.currentTime > 0");await s(0)
+  await pg.locator('#opening button').click()
+  await s(1)
   await pg.evaluate("__dbg.G.bag.potion=3;__dbg.G.bag.ball=5")
   for js in ("__dbg.menuOpen()","__dbg.menuOpenAt('party')","__dbg.dexSyncTeam();__dbg.menuOpenAt('dex')","__dbg.menuOpenAt('bag')"):
     await pg.evaluate("try{__dbg.menuClose()}catch(e){};"+js);await pg.wait_for_timeout(500);await s(len(shots))
