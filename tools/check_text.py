@@ -15,7 +15,7 @@ MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
 const ONE='#devBtn,#dev .dh b,#dev button,#opening button,button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
-const ANY=ONE+',#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
+const ANY=ONE+',#bSpeaker,.learn-card .mi-t,.learn-card .mi-s,.learn-card .mi-d,#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
 const lines=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const rows=[];
@@ -69,6 +69,15 @@ async def run(p,W,H):
   await chk('バトル：コマンド',300)
   await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
   await E("document.querySelector('#cmd button').click()");await chk('バトル：技',600)
+  await E("menu.close(menu.items.length-1);G.team[0].moves=['butsukaru','hinoiki','niramitsukeru','kamitsuku'];void learnMove(G.team[0],'moeagaru')")
+  await pg.locator('#learnInfo').wait_for()
+  await pg.locator('#moves button',has_text='覚えない').wait_for()
+  await chk('新しい技：技を選ぶ',0)
+  await E("menuKey('r')")
+  await chk('新しい技：別の技を選ぶ',0)
+  await E("menuKey('back')")
+  await E("bmsg('みずや くさの 仲間がいると 心強いぞ！',4000,'しょうねんの タクミ');void showBattleTrainer(TRAINERS.r1_takumi)")
+  await chk('対戦トレーナーのコメント',0)
   await pg.goto(f'http://localhost:{PORT}/index.html')
   await E("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
   await pg.locator('#devBtn').tap()

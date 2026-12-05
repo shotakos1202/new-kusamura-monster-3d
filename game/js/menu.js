@@ -269,11 +269,36 @@ if(!(await confirmBox('データ'+(i+1)+'を 消しますか？<br>この操作�
 // 縦に並んだ選択肢（決めた番号、やめたら -1）
 function pickBox(html,opts,cancel){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="pk">'+opts.map((o,i)=>'<button class="btn" data-pk="'+i+'">'+o+'</button>').join('')+'<button class="btn g" data-pk="-1">'+(cancel||'やめる')+'</button></div>';$('mnuConf').style.display='flex';
 $('mnuConfB').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(+b.dataset.pk);});});}
-// レベルが上がって技が4つ埋まっているとき：どれを忘れさせるか選ぶ（ふしぎなキャンディなど）
-async function menuLearnQ(){while(G.learnQ&&G.learnQ.length){const {m,id}=G.learnQ.shift();if(!MV[id]||m.moves.includes(id))continue;const nm=mName(m),nv=MV[id];
-const c=await pickBox(esc(nm)+'は <b>'+esc(nv.n)+'</b>を 覚えたい……<br><span class="msub">'+(TYPES[nv.t]?TYPES[nv.t][0]:'')+(nv.p?'　威力 '+nv.p:'　変化')+'</span><br>技が 4つ あるので、どれか 忘れさせますか？',m.moves.map(k=>'<span>'+esc(MV[k].n)+'</span><span class="msub">'+(TYPES[MV[k].t]?TYPES[MV[k].t][0]:'')+(MV[k].p?'　威力 '+MV[k].p:'　変化')+'</span>'),esc(nv.n)+'を あきらめる');
-if(c<0){toast(nm+'は '+nv.n+'を 覚えずに 終わった。',1800);continue;}const old=m.moves[c];m.moves[c]=id;m.lastMv=0;sfx('lvl');toast('1、2の…… ポカン！ '+nm+'は '+MV[old].n+'を 忘れて、'+nv.n+'を 覚えた！',2400);}
-if(MENU.open)render();}
+// フィールドでレベルが上がったときも、覚える技の情報を表示する。
+let menuLearning=false;
+async function menuLearnQ(){
+  if(menuLearning)return;
+  menuLearning=true;
+  try{
+    while(G.learnQ&&G.learnQ.length){
+      const {m,id,learned}=G.learnQ.shift();
+      if(!MV[id]||(!learned&&m.moves.includes(id)))continue;
+      const nm=mName(m),nv=MV[id],info='<section class="learn-card">'+learnMoveInfo(id)+'</section>';
+      if(learned||m.moves.length<4){
+        if(!learned)m.moves.push(id);
+        sfx('lvl');
+        await pickBox(esc(nm)+'は '+esc(nv.n)+'を 覚えた！'+info,[],'とじる');
+        continue;
+      }
+      const known=m.moves.map(k=>'<span>'+esc(MV[k].n)+'</span><span class="msub">'+(TYPES[MV[k].t]?TYPES[MV[k].t][0]:'')+(MV[k].p?'　威力 '+MV[k].p:'　変化')+'</span>');
+      const c=await pickBox(info+'どの技を 忘れさせますか？',known,'覚えない');
+      if(c<0){toast(nm+'は '+nv.n+'を 覚えずに 終わった。',1800);continue;}
+      const old=m.moves[c];
+      m.moves[c]=id;
+      m.lastMv=0;
+      sfx('lvl');
+      toast(nm+'は '+MV[old].n+'を 忘れて、'+nv.n+'を 覚えた！',2400);
+    }
+  }finally{
+    menuLearning=false;
+    if(MENU.open)render();
+  }
+}
 // ニックネーム（回復施設のパソコンで）
 async function nickEdit(m){const M0=MON[m.id];const ok=await confirmBox('<b>'+esc(M0.n)+'</b>の なまえ<input id="nkIn" maxlength="6" placeholder="'+esc(M0.n)+'" value="'+esc(m.nick||'')+'"><div class="msub" style="margin-top:6px">6文字まで。からっぽにすると元の名前に もどる。</div>','決める');
 const v=(($('nkIn')||{}).value||'').trim().slice(0,6);if(!ok)return;if(!v||v===M0.n){delete m.nick;toast(M0.n+'の なまえを 元に もどした',1500);}else{m.nick=v;toast(M0.n+'の なまえを 「'+v+'」に した',1500);}updHud();render();}

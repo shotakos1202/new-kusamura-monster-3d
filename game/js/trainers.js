@@ -32,6 +32,6 @@ function trainerSight(){if(G.mode!=='field'||dlg.open||!G.map||!G.team.some(m=>m
 async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;const ex=exclaim(c);sfx('enc');await wait(700);c.grp.remove(ex);
   const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);if(d>1.3){c.trWalking=true;const k=(d-1.1)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
   lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;}
-async function trainerBattle(c){const T=c.trainer;G.mode='trans';await say(T.pre,T.cls+'の '+T.name);
-  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=T.cls+'の '+T.name;const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
+async function trainerBattle(c){const T=c.trainer;G.mode='trans';
+  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=T.cls+'の '+T.name;const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,pre:T.pre,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
   if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}}

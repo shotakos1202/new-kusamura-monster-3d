@@ -17,6 +17,8 @@ function choose(opts){$('choice').style.flexDirection='column';return showMenu($
 
 function mvInfoH(k){const v=MV[k];if(!v)return '';const T=TYPES[v.t]||['?','#888'];return '<div class="mi-t"><b>'+v.n+'</b><span class="mi-tp" style="background:'+T[1]+'">'+T[0]+'</span></div><div class="mi-s">'+(typeof mvDesc==='function'?mvDesc(v):'')+'</div>'+(v.d?'<div class="mi-d">'+v.d+'</div>':'');}
 
+function learnMoveInfo(id){return '<div class="learn-label">新しい技</div>'+mvInfoH(id);}
+
 // バトルの技ボタンに出す短い目印（大事な特徴だけ）
 function mvTags(v){const t=[];if(v.pri>0)t.push('先制');if(v.pri<0)t.push('後攻');if(v.hits)t.push(v.hits[0]+'〜'+v.hits[1]+'回');if(v.sure)t.push('必中');else if(v.acc&&v.acc<100)t.push('命中'+v.acc);
   if(v.crit)t.push('急所↑');if(v.drain)t.push('吸収');if(v.heal)t.push('回復');if(v.recharge)t.push('次は休み');if(v.selfSleep)t.push('眠る');if(v.trap)t.push('しめつけ');if(v.seed)t.push('吸い取り');if(v.stackP)t.push('威力上昇');if(v.selfHit)t.push('自分の能力↓');return t;}

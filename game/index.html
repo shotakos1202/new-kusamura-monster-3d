@@ -104,6 +104,17 @@ body{text-wrap:pretty}
 /* 操作説明：スマホ（タッチ）とPC（マウス）で出し分け */
 .opPC{display:none}@media (pointer:fine){.opPC{display:inline}.opSP{display:none}}
 #mvInfo{position:fixed;z-index:30;display:none;background:rgba(14,18,36,.94);border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;color:#fff;font-size:14px;line-height:1.55;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}#mvInfo .mi-t{display:flex;align-items:center;gap:8px;font-size:16px}#mvInfo .mi-tp{font-size:11px;padding:1px 7px;border-radius:9px}#mvInfo .mi-s{opacity:.92}#mvInfo .mi-d{opacity:.8;font-size:13px;margin-top:2px}#mvInfo .mi-h{opacity:.7;font-size:12px}
+#bSpeaker{display:block;margin-bottom:3px;font-size:.78em;font-weight:700;color:#ffd589}
+#bSpeaker:empty{display:none}
+#learnInfo{position:absolute;top:52px;left:10px;right:10px;padding:8px 12px;max-width:520px;color:#fff;font-size:14px;line-height:1.5}
+#bui.learning #ebox,#bui.learning #pbox{visibility:hidden!important}
+.learn-card .learn-label{font-size:12px;font-weight:700;color:#ffd589}
+.learn-card .mi-t{display:flex;align-items:center;gap:8px;font-size:16px}
+.learn-card .mi-tp{font-size:11px;padding:1px 7px;border-radius:9px}
+.learn-card .mi-d{opacity:.85;font-size:13px}
+#mnuConfB .learn-card{margin:6px 0 8px;padding:7px 9px;border-left:3px solid #ffd589;background:#19243c}
+@media (min-width:700px){#learnInfo{right:auto;width:min(38vw,390px);top:12px}#bui.learning #bmsg{right:min(64vw,495px)}}
+
 </style>
 </head>
 <body>
@@ -123,7 +134,8 @@ body{text-wrap:pretty}
 <div id="bui">
  <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
  <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pS" class="stw"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
- <div id="bmsg" class="box"><span id="bmT"></span></div>
+ <div id="learnInfo" class="box learn-card" aria-live="polite" hidden></div>
+ <div id="bmsg" class="box"><span id="bSpeaker"></span><span id="bmT"></span></div>
  <div id="cmd" class="box"></div>
  <div id="moves" class="box"></div>
 </div>
