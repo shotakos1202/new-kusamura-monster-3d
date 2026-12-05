@@ -134,10 +134,9 @@ if(!ok){await bmsg('あれ……？ '+oldN+'の 変化が 止まった！',1500)
 const before=stat(p);p.id=to;dexCaught(to);const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);updB();
 await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);await camBack(0.4);bgm('battle');
 for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
-// 経験値：戦ったモンスター（先頭）は今まで通り。ほかの手持ち（元気で、戦っていない仲間）は先頭の6分の1
-// （前作のくさモンは仲間に3分の1入って多かったので、その半分）
+// 経験値：戦ったモンスター（先頭）は今まで通り。ほかの手持ち（元気で、戦っていない仲間）は基本経験値の3分の1（前作と同じ）
 // トレーナー戦は さらに1.5倍（前作どおり。仲間の分にもかかる）
-const EXP_RATE=1.5,EXP_SHARE=1/6,EXP_TRAINER=1.5;
+const EXP_RATE=1.5,EXP_SHARE=1/3,EXP_TRAINER=1.5;
 async function gainExp(evo){const p=B.p,e=B.e;const g0=MON[e.id].x*e.lv/7*EXP_RATE*(B.tr?EXP_TRAINER:1);const g=Math.max(1,Math.floor(g0*(p.ot?1.5:1)));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
 while(p.exp<target&&p.lv<100){const hi=(p.lv+1)**3,step=Math.min(target,hi);const from=p.exp;await tween(0.5,k=>{p.exp=from+(step-from)*k;updB();});p.exp=step;
 if(p.exp>=hi){const before=stat(p);p.lv++;p.fr=Math.min(255,(p.fr==null?40:p.fr)+2);const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await bmsg(mName(p)+'は レベル'+p.lv+'に上がった！',1300);

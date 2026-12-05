@@ -3,8 +3,8 @@
 const TRAINERS={
   r1_kenta:{cls:'むしとり',name:'ケンタ',rate:20,team:[['denmushi',3],['piyotto',3]],look:{style:'short',hair:0x3a2a1a,top:0x8ad04a,topD:0x6ab03a,pants:0x6a5a3a,cap:0xf0c040},
     pre:['あ！ きみ、トレーナーだね！','つかまえたばかりの むしモンスターで 勝負だ！'],win:'うわー！ まけちゃった！',after:['むしモンスターは 進化すると すごいんだぞ。','もっと 草むらで さがしてみよう！']},
-  r1_takumi:{cls:'しょうねん',name:'タクミ',rate:30,team:[['piyotto',4],['koroishi',4]],look:{style:'spiky',hair:0x2a2a2a,top:0x2f6fd1,topD:0x2457a8,pants:0x3b3b5c},
-    pre:['目と目が あったら 勝負の 合図！','いくぞ！'],win:'くっそー、きみ 強いな！',after:['タイプの 相性を 考えて 戦うと いいよ。','ほのおは くさに、みずは ほのおに 強いんだ。']},
+  r1_takumi:{cls:'しょうねん',name:'タクミ',rate:30,team:[['piyotto',6],['koroishi',7]],look:{style:'spiky',hair:0x2a2a2a,top:0x2f6fd1,topD:0x2457a8,pants:0x3b3b5c},
+    pre:['町に 着く前に、ひと勝負 どうだい？'],win:'くっそー、きみ 強いな！',after:['ハナサキジムも いわタイプだよ。','みずや くさの 仲間がいると 心強いぞ！']},
   r1_miho:{cls:'おねえさん',name:'ミホ',rate:40,team:[['mizutama',5],['happaru',5]],look:{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,pants:0xffd2a8,boot:0x8a5a32},
     pre:['あら、かわいい モンスターね。','わたしの 子たちと 勝負しましょ！'],win:'まあ、お見事！',after:['この先は ハナサキタウン。','町には モンスターを 回復できる 施設が あるのよ。']},
   r1_test:{cls:'テスト用',name:'トレーナー',rate:20,team:[['piyotto',4],['denmushi',4]],look:{style:'short',hair:0x2a2a2a,top:0xff8a3a,topD:0xe06a1a,pants:0x3b3b5c,cap:0xff8a3a},
