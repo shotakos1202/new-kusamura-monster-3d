@@ -33,15 +33,21 @@ function playOpening(){
     dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:hidden';
     const video=document.createElement('video');
     video.playsInline=true;
+    video.muted=muted;
     video.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
     const skip=document.createElement('button');
     skip.type='button';
     skip.textContent='スキップ';
     skip.style.cssText='position:absolute;inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;padding:10px 16px;border:1px solid #fff;border-radius:8px;background:#222;color:#fff;font:inherit';
-    let timeout, finished=false;
+    const play=document.createElement('button');
+    play.type='button';
+    play.textContent='再生';
+    play.style.cssText=skip.style.cssText+';inset:50% auto auto 50%;transform:translate(-50%,-50%)';
+    let timeout,finished=false,attempt=0;
     function finish(){
       if(finished)return;
       finished=true;
+      stopWatching();
       clearTimeout(timeout);
       video.removeEventListener('timeupdate',resetTimeout);
       video.pause();
@@ -52,8 +58,32 @@ function playOpening(){
     }
     function resetTimeout(){
       clearTimeout(timeout);
-      timeout=setTimeout(finish,15000);
+      if(!audioPageHidden&&!play.isConnected)timeout=setTimeout(finish,15000);
     }
+    function startPlayback(){
+      if(finished||audioPageHidden)return;
+      const current=++attempt;
+      play.remove();
+      resetTimeout();
+      video.play().catch(err=>{
+        if(finished||current!==attempt)return;
+        if(err.name!=='NotAllowedError')return finish();
+        clearTimeout(timeout);
+        dialog.append(play);
+        play.focus();
+      });
+    }
+    const stopWatching=watchPageVisibility(hidden=>{
+      if(hidden){
+        // バックグラウンドへの移行で中断された再生要求と待ち時間を無効にする。
+        attempt++;
+        clearTimeout(timeout);
+        video.pause();
+      }else if(!play.isConnected&&!finished&&video.paused){
+        startPlayback();
+      }
+    });
+    play.addEventListener('click',startPlayback);
     skip.addEventListener('click',finish);
     dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
     video.addEventListener('ended',finish);
@@ -62,30 +92,13 @@ function playOpening(){
     dialog.append(video,skip);
     document.body.append(dialog);
     dialog.showModal();
-    resetTimeout();
     video.src='video/kusamon3d-opening-v8.mp4';
-    // 音声付きの自動再生を端末が止めた場合は、手動再生を選べるようにする。
-    video.play().catch(err=>{
-      if(finished)return;
-      if(err.name!=='NotAllowedError')return finish();
-      clearTimeout(timeout);
-      const play=document.createElement('button');
-      play.type='button';
-      play.textContent='再生';
-      play.style.cssText=skip.style.cssText+';inset:50% auto auto 50%;transform:translate(-50%,-50%)';
-      play.addEventListener('click',()=>{
-        play.remove();
-        resetTimeout();
-        video.play().catch(finish);
-      },{once:true});
-      dialog.append(play);
-      play.focus();
-    });
+    startPlayback();
   });
 }
 
 let started=false;
-async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}sfx('get');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
+async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();if(audioPageHidden)syncAudioVisibility();}catch(e){}sfx('get');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
 $('title').style.display='none';G.mode='trans';
 await playOpening();
 await fade(1);await goMap('home','start',true);showField(true);bgm('inside');await fade(0);G.mode='trans';
