@@ -36,7 +36,7 @@ function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=
       if(learned)m.moves.push(id);
       (G.learnQ=G.learnQ||[]).push({m,id,learned});
     }
-    return nm+'は レベル'+m.lv+'に 上がった！'+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
+    return nm+'は レベル'+m.lv+'に 上がった！ '+levelStatText(b,a)+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
   return null;}
 // 回復（ママ・回復施設）
 async function healAll(where){await fade(1);G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});sfx('heal');updHud();await wait(600);await fade(0);if(where)G.lastHeal=where;}

@@ -301,7 +301,11 @@ async function ballAnim(k,ok,shakes){
   em.rotation.y=facing;
   await tween(0.22,t=>ud.hinge.rotation.x=-1.15*(1-ezi(t)));sfx('bump');ud.btnM.emissive.setHex(ud.btnE);await wait(150);
   // 落ちて、はずみながら止まる
-  const gy=EPOS.y+0.16;await tween(0.42,t=>{ball.position.y=up.y+(gy-up.y)*t*t;});
+  const gy=EPOS.y+0.16;
+  // 着地点にカメラを向け、跳ね返りで生じた画面左右のずれを解消する。
+  const landing=up.clone();landing.y=gy;
+  camGo(B.cam.tp.clone(),landing.clone(),0.42,false);
+  await tween(0.42,t=>{ball.position.y=up.y+(gy-up.y)*t*t;});
   for(const [hh,dd] of [[0.3,0.34],[0.11,0.22],[0.035,0.13]]){sfx('bump');await tween(dd,t=>ball.position.y=gy+Math.sin(t*Math.PI)*hh);}ball.position.y=gy;
   // ゆれる：ゆっくり傾いて戻る。ボタンが赤く光る
   for(let i=0;i<shakes;i++){await wait(420);sfx('bump');await tween(0.55,t=>{const env=Math.sin(t*Math.PI);ball.rotation.z=Math.sin(t*Math.PI*2)*0.5*env;ud.btnM.emissive.setHex(env>0.3?0xff3030:ud.btnE);});ball.rotation.z=0;ud.btnM.emissive.setHex(ud.btnE);}
