@@ -30,8 +30,53 @@ Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(it=>{cx+=it.m.elemen
 list.forEach((it,i)=>{I.setMatrixAt(i,it.m.clone().premultiply(off));if(it.c)I.setColorAt(i,it.c);});par.add(I);});}
 const TG={trunk:CY(0.25,0.38,1.8,6).translate(0,0.9,0),can:[[1.6,2.4],[1.25,3.4],[0.85,4.2]].map(([r,y])=>new THREE.IcosahedronGeometry(r,0).translate(0,y,0)),bush:new THREE.IcosahedronGeometry(0.85,0).translate(0,0.45,0),box:BX(1,1,1).translate(0,0.5,0)},canM=M(0xffffff,{roughness:0.9});
 const mtx=(x,y,z,rx,ry,rz,sx,sy,sz)=>{d3.position.set(x,y,z);d3.rotation.set(rx,ry,rz);d3.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);d3.updateMatrix();return d3.matrix.clone();};
-function addForest(mp,trees,collide){trees=trees.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());const T=[],Cn=[[],[],[]];trees.forEach(([x,z,sc])=>{const k=Math.floor(Math.random()*4);T.push({m:mtx(x,0,z,0,rnd(0,6.28),0,sc)});Cn.forEach((a,j)=>a.push({m:mtx(x,0,z,rnd(-0.3,0.3)*0.3,rnd(0,6.28),rnd(-0.3,0.3)*0.3,sc),c:lc[(k+j)%4]}));if(collide)mp.circles.push([x,z,0.55*sc]);});
-chunkInst(mp.g,TG.trunk,trunkM,T,true);Cn.forEach((a,j)=>chunkInst(mp.g,TG.can[j],canM,a,true));}
+// Optional Quaternius tree trial: retain the original geometry until the model loads.
+let natureTreePromise=null;
+function natureTreeEnabled(){return new URLSearchParams(location.search).get('nature')!=='0';}
+function natureTreeParts(){
+  if(!natureTreePromise)natureTreePromise=new Promise(resolve=>{
+    if(typeof THREE.GLTFLoader!=='function'){resolve(null);return;}
+    try{new THREE.GLTFLoader().load('props/CommonTree_1.glb'+DATA_V,gl=>{
+      try{const parts=[];gl.scene.updateMatrixWorld(true);
+        gl.scene.traverse(o=>{if(o.isMesh&&o.geometry&&!Array.isArray(o.material)){
+          parts.push({geo:o.geometry.clone().applyMatrix4(o.matrixWorld),mat:o.material});
+        }});
+        resolve(parts.length?parts:null);
+      }catch(e){console.warn('Nature tree: using original',e);resolve(null);}
+    },undefined,()=>resolve(null));}catch(e){resolve(null);}
+  });
+  return natureTreePromise;
+}
+function queueNatureTrees(mp,fallback,points){
+  if(!points.length||!natureTreeEnabled())return;
+  natureTreeParts().then(parts=>{
+    if(!parts)return;
+    let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}
+    if(!attached||fallback.parent!==mp.g)return;
+    const alt=new THREE.Group();
+    try{
+      const items=points.map(([x,z,sc,ry])=>({m:mtx(x,0,z,0,ry,0,sc*1.55,sc*1.85,sc*1.08)}));
+      parts.forEach(p=>chunkInst(alt,p.geo,p.mat,items,true,20));
+      mp.g.add(alt);fallback.visible=false;
+    }catch(e){alt.traverse(o=>{if(o.geometry)o.geometry.dispose();});console.warn('Nature tree: using original',e);}
+  }).catch(e=>console.warn('Nature tree: using original',e));
+}
+function addForest(mp,trees,collide){
+  trees=trees.filter(t=>!inClear(mp,t[0],t[1]));
+  const lc=leafMs.map(m=>m.color.clone()),normal={T:[],Cn:[[],[],[]]},trial={T:[],Cn:[[],[],[]]},points=[];
+  const cap=mp.natureTrial==='village'?4:collide?6:8;
+  trees.forEach(([x,z,sc],i)=>{
+    const pick=!!mp.natureTrial&&natureTreeEnabled()&&i%17===5&&points.length<cap;
+    const dst=pick?trial:normal,k=Math.floor(Math.random()*4),ry=rnd(0,6.28);
+    dst.T.push({m:mtx(x,0,z,0,ry,0,sc)});
+    dst.Cn.forEach((a,j)=>a.push({m:mtx(x,0,z,rnd(-0.3,0.3)*0.3,rnd(0,6.28),rnd(-0.3,0.3)*0.3,sc),c:lc[(k+j)%4]}));
+    if(pick)points.push([x,z,sc,ry]);
+    if(collide)mp.circles.push([x,z,0.55*sc]);
+  });
+  const draw=(par,b)=>{chunkInst(par,TG.trunk,trunkM,b.T,true);b.Cn.forEach((a,j)=>chunkInst(par,TG.can[j],canM,a,true));};
+  draw(mp.g,normal);
+  if(points.length){const fallback=new THREE.Group();draw(fallback,trial);mp.g.add(fallback);queueNatureTrees(mp,fallback,points);}
+}
 function addBushes(mp,list,collide){list=list.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,TG.bush,canM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
 function fenceLine(mp,x0,z0,x1,z1,y){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.4)),ry=Math.atan2(x1-x0,z1-z0);mp.fp=mp.fp||[];mp.fr=mp.fr||[];for(let i=0;i<=n;i++){const k=i/n;mp.fp.push({m:mtx(x0+(x1-x0)*k,y,z0+(z1-z0)*k,0,ry,0,0.13,0.85,0.13)});}[0.36,0.68].forEach(h=>mp.fr.push({m:mtx((x0+x1)/2,y+h,(z0+z1)/2,0,ry,0,0.07,0.08,L)}));}
 function finishFences(mp,m){if(mp.fp){chunkInst(mp.g,TG.box,m,mp.fp,true,12);chunkInst(mp.g,TG.box,m,mp.fr,true,14);}}
@@ -39,7 +84,7 @@ function fenceRect(mp,r,y,gaps,m){/* gaps: {w:[z0,z1],e:[..],n:[x0,x1],s:[..]} n
 const side=(fixed,a0,a1,g,vert,inner)=>{const segs=g?[[a0,g[0]],[g[1],a1]]:[[a0,a1]];segs.forEach(([u0,u1])=>{if(u1-u0<0.2)return;if(vert){fenceLine(mp,fixed,u0,fixed,u1,y);mp.blocks.push(inner>0?[fixed,fixed+t,u0,u1]:[fixed-t,fixed,u0,u1]);}else{fenceLine(mp,u0,fixed,u1,fixed,y);mp.blocks.push(inner>0?[u0,u1,fixed,fixed+t]:[u0,u1,fixed-t,fixed]);}});};
 side(r[0]+0.12,r[2],r[3],gaps.w,true,1);side(r[1]-0.12,r[2],r[3],gaps.e,true,-1);side(r[2]+0.12,r[0],r[1],gaps.n,false,1);side(r[3]-0.12,r[0],r[1],gaps.s,false,-1);}
 function inClear(mp,x,z){return !!(mp.clear&&mp.clear.some(r=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]));}
-function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const t=makeTree(s||rnd(0.8,1.15));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);return t;}
+function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const sc=s||rnd(0.8,1.15),t=makeTree(sc);t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);if(mp.natureTrial==='village'&&[[-20,-9],[21,-4],[-21,9],[10,22]].some(p=>p[0]===x&&p[1]===z))queueNatureTrees(mp,t,[[x,z,sc,t.rotation.y]]);return t;}
 function addNPC(mp,opts,x,z,ry,lines,behave){const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
 function interiorRoom(mp,wallC){mp.interior=true;mp.bounds=[-4.5,4.5,-3.5,3.6];const fl=tex(64,64,(g,w,h)=>{g.fillStyle='#b98a55';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.fillStyle='#a87a48';g.fillRect(0,y,w,1);for(let x=(y/8%2)*16;x<w;x+=32){g.fillRect(x,y,1,8);}}noise(g,w,h,'rgba(0,0,0,0)',['#c49660','#a97b49'],0.08);},3,2.5);
 const f=mk(new THREE.PlaneGeometry(10,8.4),M(0xffffff,{map:fl,flatShading:false}),0,0,0,mp.g,false);f.rotation.x=-Math.PI/2;const wm=M(wallC,{flatShading:false}),tr=M(0x7a5232);

@@ -28,7 +28,7 @@ await say(['おお、来たか。','そろそろ、おまえも旅に出る年�
 await Promise.all([walkTo(el,3.3,-1.5,1.5),wait(400).then(()=>walkPlayer(0,-0.35))]);el.st.faceT=-Math.PI/2;player.st.faceT=Math.PI;await wait(350);el.talking=true;
 await say(['この机の上に、3匹のモンスターがおる。','好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');el.talking=false;G.flags.elderMet=true;G.mode='field';};
 mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
-function buildVillage(){const mp=newMap();mp.bounds=[-25,25,-15.2,26];groundPlane(mp,84,226,0,-67);
+function buildVillage(){const mp=newMap();mp.natureTrial='village';mp.bounds=[-25,25,-15.2,26];groundPlane(mp,84,226,0,-67);
 mp.paths=[[-10.25,-7.75,11.45,17.2],[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,19],[-19,19,15.5,17.2],[-19,-17.3,3.6,15.5],[17.3,19,3.6,15.5],[-19,-9,1.6,3.6],[9,19,1.6,3.6],[13.8,16.2,-5.1,1.6]];addPaths(mp);
 const h1=makeHouse(6,5,3,0xd04a38);h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
 const h2=makeHouse(6,5,3,0x4a9a5a);h2.position.set(7,0,-1);mp.g.add(h2);mp.blocks.push([3.7,10.3,-3.8,1.6]);
