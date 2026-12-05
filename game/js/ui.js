@@ -7,7 +7,7 @@ function opHelpHTML(sep){const j=a=>a.map(t=>'<span style="white-space:nowrap">'
 function updHud(){const h=$('hud');if(!G.team.length||G.mode==='title'){h.style.display='none';return;}h.style.display=$('zone').style.display==='block'?'block':h.style.display;h.innerHTML='';
 G.team.forEach((p,i)=>{const s=stat(p),r=Math.max(0,p.hp/s.hp);const row=document.createElement('div');row.className='nmrow';row.style.fontSize=i?'12px':'15px';row.textContent=mName(p);const lv=document.createElement('span');lv.textContent='Lv'+p.lv+'　'+Math.ceil(p.hp)+'/'+s.hp;row.appendChild(lv);h.appendChild(row);h.insertAdjacentHTML('beforeend','<div class="bar" style="margin-bottom:4px"><i style="width:'+(r*100)+'%;background:'+(r>0.5?'#4cd964':r>0.2?'#ffcc00':'#ff3b30')+'"></i></div>');});
 h.insertAdjacentHTML('beforeend','<div style="font-size:12px;opacity:.9">ボール×'+G.bag.ball+'　くすり×'+G.bag.potion+'<br>タップで手持ち</div>');}
-$('hud').addEventListener('pointerdown',e=>{e.preventDefault();menuOpen('party');});
+$('hud').addEventListener('click',()=>menuOpen('party'));
 function fade(v){return new Promise(r=>{$('fade').style.opacity=v;setTimeout(r,480);});}
 const ctrls=['zone','base','bA','bB','bJ','bC'];
 function showField(on){ctrls.forEach(id=>$(id).style.display=on?'block':'none');if($('mnuBtn'))$('mnuBtn').style.display=on?'block':'none';$('pills').style.display=on?'flex':'none';$('hud').style.display=on&&G.party?'block':'none';if(on)homeBase();}

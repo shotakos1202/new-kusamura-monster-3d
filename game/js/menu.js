@@ -59,7 +59,11 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<button id="mnuBtn" aria-label="メニュー">≡</button><div id="mnu"><div class="mh"><button class="mbk" id="mnuBk">← もどる</button><b id="mnuT">メニュー</b><button class="mx" id="mnuX">とじる</button></div><div class="mb" id="mnuB"></div></div><div id="mnuConf"><div id="mnuConfB"></div></div>');
 const stop=e=>e.stopPropagation();['pointerdown','touchstart'].forEach(ev=>{$('mnu').addEventListener(ev,stop);$('mnuConf').addEventListener(ev,stop);});
-const b=$('mnuBtn');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');menuOpen();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('on')));
+const b=$('mnuBtn');
+// 指を離してから開き、同じタップがメニュー内のボタンに伝わるのを防ぐ。
+b.addEventListener('pointerdown',()=>b.classList.add('on'));
+['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('on')));
+b.addEventListener('click',()=>menuOpen());
 $('mnuBk').onclick=()=>{sfx('sel');menuBack();};
 $('mnuX').onclick=()=>{sfx('sel');menuClose();};}
 function canMenu(){return G.mode==='field'&&!dlg.open&&!menu&&!B.on&&G.team.length&&!(typeof DEV!=='undefined'&&DEV.open);}
