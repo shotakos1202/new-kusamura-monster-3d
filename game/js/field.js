@@ -25,7 +25,8 @@ function turnTo(c,ang,dt,s){let d=ang-c.grp.rotation.y;d=Math.atan2(Math.sin(d),
 let encDist=0;
 function groundAt(x,z){return Math.max(onPath(x,z)?0.08:0,solidTop(G.map,x,z));}
 function isWater(x,z){return inWaterM(G.map,x,z)&&solidTop(G.map,x,z)<0.05;}
-function canStand(x,z,self,y,air){if(!walkable(x,z,self))return false;const g=groundAt(x,z);if(g>y+0.42)return false;if(!air&&isWater(x,z))return false;return true;}
+function inLowPassage(x,z){return !!G.map?.lowPassages?.some(r=>inR(r,x,z));}
+function canStand(x,z,self,y,air){if(self===player&&(!inp.crouch||air)&&inLowPassage(x,z))return false;if(!walkable(x,z,self))return false;const g=groundAt(x,z);if(g>y+0.42)return false;if(!air&&isWater(x,z))return false;return true;}
 function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||1400);}
 function climbPose(c,ph){const r=c.rig;r.armL.rotation.x=-2.7+Math.sin(ph)*0.35;r.armR.rotation.x=-2.7-Math.sin(ph)*0.35;r.legL.rotation.x=-0.4+Math.sin(ph)*0.4;r.legR.rotation.x=-0.4-Math.sin(ph)*0.4;}
 // 草むらの押し分け：主人公・連れ歩きの今の位置と、通ったあとの4か所（揺れ戻し）を草のシェーダーへ渡す
@@ -36,6 +37,10 @@ function grassPushTick(t){const P=gUni.gpt.value,p=player.grp.position,v=player.
 function fieldUpdate(dt,t){const c=player,s=c.st,canMove=G.mode==='field'&&!dlg.open,p=c.grp.position;
 if(s.y==null){s.y=groundAt(p.x,p.z);s.vy=0;s.safe=[p.x,p.z];}
 const g0=groundAt(p.x,p.z);let grounded=s.y<=g0+0.03&&s.vy<=0;const lad=G.map.ladders.find(l=>inR(l.r,p.x,p.z));
+if(inLowPassage(p.x,p.z)){
+  if(!inp.crouch||inp.dash){inp.crouch=true;inp.dash=false;refreshPills();}
+  inp.jumpQ=0;
+}
 if(inp.jumpQ>0){inp.jumpQ-=dt;if((grounded||s.climb)&&canMove){if(inp.crouch){inp.crouch=false;refreshPills();}s.vy=7.2;s.climb=false;inp.jumpQ=0;s.sq=0.82;grounded=false;}}
 let ix=0,iz=0;const au=s.auto;if(au){au.t+=dt;const dx=au.x-p.x,dz=au.z-p.z,dd=Math.hypot(dx,dz);if(dd<0.12||au.t>5){s.auto=null;au.res();}else{ix=dx/dd*au.s;iz=dz/dd*au.s;}}else if(canMove){[ix,iz]=inputVec();}
 const mag=Math.min(1,Math.hypot(ix,iz));const ox=p.x,oz=p.z;

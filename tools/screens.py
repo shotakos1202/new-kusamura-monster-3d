@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/screens.png';GD=os.path.abspath(sys.argv[2] if len(sys.argv)>2 else os.path.join(R,'dist','game'))
 SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横長）',874,787),('Fold7 開く（縦長）',787,874)]
-SCENES=['オープニング','フィールド','メニュー','手持ち','図鑑','バッグ','会話','バトル','わざ選択','新しい技','対戦トレーナー','進化','開発モード']
+SCENES=['オープニング','フィールド','メニュー','手持ち','図鑑','バッグ','回復アイテム','会話','バトル','わざ選択','新しい技','対戦トレーナー','進化','開発モード']
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 async def shoot(p,W,H,tag):
   b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'));pg=await b.new_page(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);errs=[]
@@ -24,6 +24,8 @@ async def shoot(p,W,H,tag):
   await pg.evaluate("__dbg.G.bag.potion=3;__dbg.G.bag.ball=5")
   for js in ("__dbg.menuOpen()","__dbg.menuOpenAt('party')","__dbg.dexSyncTeam();__dbg.menuOpenAt('dex')","__dbg.menuOpenAt('bag')"):
     await pg.evaluate("try{__dbg.menuClose()}catch(e){};"+js);await pg.wait_for_timeout(500);await s(len(shots))
+  await pg.evaluate("G.team[0].hp=1;document.querySelector('#mnu [data-k=potion]').click();document.querySelector('#bagUse [data-i]').click()")
+  await s(len(shots))
   await pg.evaluate("__dbg.menuClose()");await pg.wait_for_timeout(300)
   await pg.evaluate("void __dbg.say(['テスト用の会話です。長めの文章が入ったときに、文字がはみ出さないか、視界をふさぎすぎないかを確認します。'],'おかあさん')");await pg.wait_for_timeout(1500);await s(5)
   await pg.keyboard.press('KeyE');await pg.wait_for_timeout(600)

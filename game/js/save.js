@@ -16,7 +16,7 @@ function dexCaught(id){if(id&&MON[id]){G.dex.seen[id]=1;G.dex.caught[id]=1;}}
 function dexSyncTeam(){G.team.concat(G.box).forEach(m=>dexCaught(m.id));}
 function dexCount(){const s=DEX.filter(id=>G.dex.seen[id]).length,c=DEX.filter(id=>G.dex.caught[id]).length;return {s,c,all:DEX.length};}
 // いまいるエリアの名前（村の地図の北側は1ばんどうろ）
-function areaName(){const n=G.mapName;if(n==='home'||n==='elder')return 'とよっちょむら';if(n==='village')return player.grp.position.z<-15.2?'1ばんどうろ':'とよっちょむら';if(n==='route')return '1ばんどうろ';return (G.map&&G.map.area)||'';}
+function areaName(){const p=player.grp.position,sub=G.map?.subareas?.find(a=>inR(a.r,p.x,p.z));if(sub)return sub.name;const n=G.mapName;if(n==='home'||n==='elder')return 'とよっちょむら';if(n==='village')return player.grp.position.z<-15.2?'1ばんどうろ':'とよっちょむら';if(n==='route')return '1ばんどうろ';return (G.map&&G.map.area)||'';}
 const TOWNS={'とよっちょむら':1,'ハナサキタウン':1,'セセラギシティ':1,'ミライポート':1,'ユノハマシティ':1,'タカネシティ':1,'オオアミシティ':1,'ぼうそうむら':1,'カモガワシティ':1};
 function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h+'時間'+String(m).padStart(2,'0')+'分';}
 // セーブデータ

@@ -55,11 +55,16 @@ async def run(p,W,H):
                ('マップ',"__dbg.menuOpenAt('map')"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
                ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')")]:
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
+    if n=='バッグ':
+      await E("G.team[0].hp=1;document.querySelector('#mnu [data-k=potion]').click();document.querySelector('#bagUse [data-i]').click()")
+      await chk('バッグ：道具を続けて使う',0)
   await E("__dbg.menuClose();__dbg.G.mode='field';void __dbg.say(['テスト用の会話です。長めの文章が入ったときに、文字がはみ出さないか、変なところで改行されないかを確認します。'],'おかあさん')");await chk('会話',2000)
   await E("dlg.typing=false;dlgNext();void say(TRAINERS.r1_takumi.pre,'しょうねんの タクミ')")
   await chk('1ばんどうろ：タクミの 挑戦',1800)
   await E("dlg.typing=false;dlgNext();void say(TRAINERS.r1_takumi.after,'しょうねんの タクミ')")
   await chk('1ばんどうろ：タクミの 助言',1800)
+  await E("dlg.typing=false;dlgNext();void say(['足元に 低い岩の すきまがある。','しゃがんで 進めば、奥まで 行けそうだ。'])")
+  await chk('1ばんどうろ：岩の すきま',1200)
   # バトル：コマンド・状態異常の表示・技選択
   await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await E("SET.bspd=3;void __dbg.startBattle(__dbg.newMon('koroishi',5))")

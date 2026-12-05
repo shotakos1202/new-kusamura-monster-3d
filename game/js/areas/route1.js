@@ -1,5 +1,6 @@
 // areas/route1
 function mergeRoute(mp){const OZ=-15.2,r=buildRoute(true);r.g.position.z=OZ;mp.g.add(r.g);const sh=a=>[a[0],a[1],a[2]+OZ,a[3]+OZ];
+r.lowPassages.forEach(pass=>mp.lowPassages.push(sh(pass)));r.subareas.forEach(a=>mp.subareas.push({name:a.name,r:sh(a.r)}));
 r.blocks.forEach(b=>mp.blocks.push(sh(b)));r.circles.forEach(([x,z,q])=>mp.circles.push([x,z+OZ,q]));r.tall.forEach(t=>mp.tall.push(shA(t,OZ)));r.deep.forEach(d=>mp.deep.push({a:shA(d.a,OZ),y:d.y}));r.walk.forEach(w=>mp.walk.push(shA(w,OZ)));r.trails.forEach(w=>mp.trails.push(shA(w,OZ)));if(mp.walk.length)mp.walk.push({r:mp.bounds});r.paths.forEach(t=>mp.paths.push(sh(t)));
 r.solids.forEach(q=>mp.solids.push(q.c?{c:[q.c[0],q.c[1]+OZ,q.c[2]],top:q.top}:{r:sh(q.r),top:q.top}));r.water.forEach(w=>mp.water.push(w.e?{e:[w.e[0],w.e[1]+OZ,w.e[2],w.e[3]]}:{r:sh(w.r)}));r.ladders.forEach(l=>mp.ladders.push({r:sh(l.r),dir:l.dir,top:l.top}));
 r.triggers.forEach(t=>t.go&&String(t.go).includes('hanasaki')&&mp.triggers.push({r:sh(t.r),go:t.go}));mp.spawns.hanasakiSouth=[0,-148.4+OZ,0];
@@ -14,7 +15,7 @@ const capM=(w,h)=>{const t=grassTop.clone();t.needsUpdate=true;t.repeat.set(w/4,
 mp.keep=[[1.3,4,-10.5,-7.5],[-4,-1.3,-23.5,-20.5],[1.3,4,-61.5,-58.5],[-4,-1.3,-101.5,-98.5],[-4,0,-143,-140]];/* rects kept clear of decoration */
 /* road + side trails */
 mp.paths=[[-1.2,1.2,-34.6,merged?0.2:2],[-1.2,1.2,-148,-43.4]];addPaths(mp);
-mp.trails=[C(1.2,-60.5,2.2,-60.5,0.8),C(-1.2,-56.5,-16.5,-57.4,0.8),C(1.2,-121.5,13.5,-121.5,0.8),C(-1.2,-95,-10,-96,0.8),C(-1.2,-20,-8,-24,0.7)];addTrails(mp);
+mp.trails=[C(1.2,-60.5,2.2,-60.5,0.8),C(-1.2,-56.5,-16.5,-57.4,0.8),C(1.2,-121.5,13.5,-121.5,0.8),C(-1.2,-134.6,-8.2,-134.6,0.78),C(-1.2,-95,-10,-96,0.8),C(-1.2,-20,-8,-24,0.7)];addTrails(mp);
 /* river, lake, bridge, stepping stones, island */
 mp.water.push({r:[-28,28,-41.5,-36.5]},{e:[-17,-40,9,7]});
 mk(BX(56,0.04,5),water,0,0.03,-39,g,false);const lk=mk(CY(1,1,0.04,40),water,-17,0.035,-40,g,false);lk.scale.set(9,1,7);
@@ -54,6 +55,34 @@ const mzItem=[X(far[0])+CS/2,Z(far[1])-CS/2];mp.keep.push([MX-1.5,X(NW)+1.5,Z(NH
 mp.solids.push({r:[-15,-8.5,-29.3,-28.7],top:0.6});const lg=mk(CY(0.32,0.34,6.5,10),woodD,-11.75,0.3,-29,g);lg.rotation.z=Math.PI/2;
 const rocks=[[-20,-8,1.1],[17,-6,0.9],[22,-30,1.2],[-23,-50,1.0],[14,-48,0.8],[-4,-78,0.9],[24,-92,1.1],[-24,-88,1.0],[3,-112,0.9],[-6,-140,1.1],[22,-143,1.0],[-26,-120,1.2]];
 rocks.forEach(([x,z,sc])=>{const r=mk(new THREE.DodecahedronGeometry(sc,0),rockM,x,sc*0.55,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);r.scale.y=0.75;mp.circles.push([x,z,sc*0.95]);});
+/* しゃがみでくぐる岩の割れ目と、奥の小さな空き地 */
+mp.subareas.push({name:'こもれびの くぼみ',r:[-13,-5.2,-138.9,-130.1]});
+mp.keep.push([-15,-2.1,-141.5,-129.2]);
+mp.clear.push([-14,-3,-139.8,-129.8]);
+const ledges=[
+  [-13.7,-12.9,-139.3,-130],[-13.7,-4.3,-139.3,-138.6],
+  [-13.7,-4.3,-130.5,-129.8],[-5.2,-3.6,-139.3,-135.7],
+  [-5.2,-3.6,-133.5,-129.8]
+];
+for(const r of ledges){
+  mp.blocks.push(r);
+  mk(BX(r[1]-r[0],1.95,r[3]-r[2]),rockM,(r[0]+r[1])/2,0.98,(r[2]+r[3])/2,g);
+}
+mp.lowPassages.push([-5.2,-3.6,-135.7,-133.5]);
+mk(BX(1.6,0.58,2.3),rockM,-4.4,1.27,-134.6,g);
+for(const [x,z,scale] of [[-4.4,-135.5,0.72],[-4.5,-133.8,0.66],[-4.4,-134.65,0.57],[-6,-138.8,0.71],[-9.1,-130.2,0.64]]){
+  const cap=mk(new THREE.DodecahedronGeometry(1,0),rockM,x,1.75,z,g);
+  cap.scale.set(scale,scale*0.40,scale*0.74);
+  cap.rotation.y=x*0.4;
+}
+
+const moss=M(0x658c42),flowers=M(0xffdb95);
+for(let i=0;i<8;i++){
+  const x=-12+i%4*1.75,z=i<4?-138:-131.2;
+  const plant=mk(new THREE.DodecahedronGeometry(0.39,0),moss,x,0.13,z,g,false);
+  plant.scale.set(1.25,0.45,0.75);
+  mk(SP(0.10,6,4),flowers,x+0.13,0.28,z-0.04,g,false);
+}
 /* grass */
 mp.tall=[E(-6,-6,3.5,2.5),E(6.5,-12,4,3),E(-14,-17,5,3.5),E(16,-22,6,4),E(-4.5,-25,2.6,1.8),E(8,-46,5,2.4),E(-6,-50,4,2.4),E(19,-90,5,3),E(-6,-88,4,3),E(-16,-80,6,3.5),E(4,-132,5,3.5),E(18,-138,6,4),E(-20,-139,5,3.5),E(-2.8,-104,1.6,3)];
 mp.deep=[{a:E(16,-70,6,8),y:2.4},{a:E(18,-109,5.5,5.5),y:1.8},{a:E(-14,-127,7,4.5),y:0}];
@@ -61,7 +90,7 @@ mp.deep=[{a:E(16,-70,6,8),y:2.4},{a:E(18,-109,5.5,5.5),y:1.8},{a:E(-14,-127,7,4.
 mp.tall.push([X(0)+0.5,X(1)-0.5,Z(2)+0.5,Z(1)-0.5],[X(4)+0.5,X(5)-0.5,Z(3)+0.5,Z(2)-0.5]);
 addTall(mp,null,18);addDeep(mp);
 /* items */
-const items=[['r1',-19.5,-40.2,0.18,'potion',2],['r2',22,-58.4,2.4,'ball',3],['r3',-21.8,-105,2.4,'ball',2],['r4',-21.2,-107,2.4,'potion',1],['r5',mzItem[0],mzItem[1],0,'potion',2],['r6',23.5,-102.5,1.8,'ball',3]];
+const items=[['r1',-19.5,-40.2,0.18,'potion',2],['r2',22,-58.4,2.4,'ball',3],['r3',-21.8,-105,2.4,'ball',2],['r4',-21.2,-107,2.4,'potion',1],['r5',mzItem[0],mzItem[1],0,'potion',2],['r6',23.5,-102.5,1.8,'ball',3],['r7',-10.9,-134.6,0,'revive',1]];
 items.forEach(([id,x,z,y,kind,n])=>{if(G.flags.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(G.flags.items[id])return;G.flags.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
 /* forest: border rows + clusters in the open field */
 const border=[];for(let z=-0.5;z>-152;z-=2.1){[-27.4,-29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)+k,rnd(0.95,1.3)]));[27.4,29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)-k,rnd(0.95,1.3)]));}
@@ -74,6 +103,7 @@ mp.circles=mp.circles.filter(c=>!inner.some(t=>t[0]===c[0]&&t[1]===c[1]));addFor
 /* signs */
 const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
 sign(2.8,-1.6,0,'1番道路','↑ ハナサキタウン',['看板に書いてある。','「1番道路」 ↑ハナサキタウン']);
+sign(-2.25,-132.9,0,'岩の すきま','しゃがんで くぐろう',['足元に 低い岩の すきまがある。','しゃがんで 進めば、奥まで 行けそうだ。']);
 sign(-3,-32.5,0,'この先 川','西の小島へは 飛び石で',['看板に書いてある。','「この先 川あり。橋をわたろう」','「西の小島へは、飛び石をジャンプで」']);
 sign(-2.6,-58.4,0,'みどりの迷路','いちばん奥に 宝物',['看板に書いてある。','「みどりの迷路」','「いちばん奥に、宝物があるらしい」']);
 sign(2.6,-63.6,0,'見晴らしの丘','階段・はしごで登れる',['看板に書いてある。','「見晴らしの丘」','「この階段か、東側のはしごで登れます」']);

@@ -53,7 +53,7 @@ const dx=tx-g.position.x,dz=tz-g.position.z,dd=Math.hypot(dx,dz);
 if(dd>8){folPlace();return;}
 // なめらかに追う：目標までの距離に比例した速さ（最低速度なし・小さな遊び）を、速度ベクトルごと少しずつ変える
 const want=dd<0.05?0:Math.min(9,dd*5),vx=dd>1e-6?dx/dd*want:0,vz=dd>1e-6?dz/dd*want:0,ka=1-Math.exp(-dt*10);
-FOL.vx=(FOL.vx||0)+(vx-(FOL.vx||0))*ka;FOL.vz=(FOL.vz||0)+(vz-(FOL.vz||0))*ka;g.position.x+=FOL.vx*dt;g.position.z+=FOL.vz*dt;
+FOL.vx=(FOL.vx||0)+(vx-(FOL.vx||0))*ka;FOL.vz=(FOL.vz||0)+(vz-(FOL.vz||0))*ka;g.position.x+=FOL.vx*dt;g.position.z+=FOL.vz*dt;g.visible=!inLowPassage(g.position.x,g.position.z);
 const spd=Math.hypot(FOL.vx,FOL.vz);FOL.mv=(FOL.mv||0)+(Math.min(1,spd/1.5)-(FOL.mv||0))*(1-Math.exp(-dt*6));
 // 向き：歩いているときは進む向き、止まっているときはゆっくりプレイヤーの方
 const ang=spd>0.3?Math.atan2(FOL.vx,FOL.vz):Math.atan2(p.x-g.position.x,p.z-g.position.z);let da=ang-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));

@@ -25,11 +25,12 @@ if(att.st==='par'&&Math.random()<0.25){flashMon(aM,0xffe040,0.3);await bmsg(who+
 await bmsg(who+'の '+mv.n+'！',700);
 const selfOnly=mv.p===0&&(mv.self||mv.heal);
 if(!selfOnly&&!mv.sure){const acc=(mv.acc||100)/100*mult(aS.acc||0)/mult(dS.eva||0);if(Math.random()>acc){await bmsg('しかし、攻撃は外れた！',900);return;}}
-await fxPlay(fxOf(mv),aM,dM,mv.col);
-if(mv.p>0){const as=stat(att),ds=stat(def);const A=as.atk*mult(aS.atk||0)*(att.st==='brn'?0.5:1),D=ds.def*mult(dS.def||0);const eff=effOf(mv.t,def.id),stab=hasType(att.id,mv.t)?1.5:1;
+const eff=mv.p>0?effOf(mv.t,def.id):1;
+await fxPlay(fxOf(mv),aM,dM,mv.col,eff);
+if(mv.p>0){const as=stat(att),ds=stat(def);const A=as.atk*mult(aS.atk||0)*(att.st==='brn'?0.5:1),D=ds.def*mult(dS.def||0);const stab=hasType(att.id,mv.t)?1.5:1;
 const P=mv.p+(mv.stackP?mv.stackP*(aS.stack||0):0);const nh=mv.hits?mv.hits[0]+Math.floor(Math.random()*(mv.hits[1]-mv.hits[0]+1)):1;let total=0,anyCrit=false,n=0;
 for(let h=0;h<nh&&def.hp>0;h++){const crit=Math.random()<(mv.crit?0.25:1/16)?1.5:1;anyCrit=anyCrit||crit>1;let dmg=Math.floor((((2*att.lv/5+2)*P*A/D)/50+2)*stab*eff*crit*rnd(0.85,1));dmg=Math.max(1,dmg);total+=dmg;n++;
-if(h>0){painFace(dM,0.5);sfx('hit');flashMon(dM,0xffffff,0.15);}await hpTo(def,Math.max(0,def.hp-dmg));if(nh>1&&h<nh-1)await wait(120);}
+if(h>0){painFace(dM,0.5);battleImpactSound(eff);flashMon(dM,0xffffff,0.15);}await hpTo(def,Math.max(0,def.hp-dmg));if(nh>1&&h<nh-1)await wait(120);}
 if(nh>1)await bmsg(n+'回 当たった！',800);if(anyCrit)await bmsg('急所に当たった！',800);if(eff>=4)await bmsg('効果は ばつぐんだ！！',1000);else if(eff>1)await bmsg('効果は抜群だ！',900);else if(eff<1)await bmsg('効果は今ひとつのようだ……',900);
 if(mv.drain&&att.hp>0){await hpTo(att,Math.min(as.hp,att.hp+Math.max(1,Math.floor(total/2))));await bmsg(mName(def)+'から 体力を 吸い取った！',900);}
 if(mv.stackP)aS.stack=(aS.stack||0)+1;

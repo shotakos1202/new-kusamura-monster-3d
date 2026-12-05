@@ -2,7 +2,7 @@
 /* ---------- maps ---------- */
 const outdoorGround=tex(32,32,(g,w,h)=>noise(g,w,h,'#4f9a38',['#5fb043','#468a30','#3f7f2a']),1,1);
 const cobM=M(0xffffff,{roughness:0.95}),cobCols=[0xbfb6a6,0xa9a294,0xcfc6b2,0x9a958a,0xb8ab92];
-function newMap(){return{g:new THREE.Group(),blocks:[],circles:[],triggers:[],npcs:[],tall:[],deep:[],paths:[],solids:[],water:[],ladders:[],bounds:[-20,20,-20,20],interior:false,inter:[],walk:[],trails:[]};}
+function newMap(){return{g:new THREE.Group(),blocks:[],circles:[],triggers:[],npcs:[],tall:[],deep:[],paths:[],solids:[],water:[],ladders:[],lowPassages:[],subareas:[],bounds:[-20,20,-20,20],interior:false,inter:[],walk:[],trails:[]};}
 function inR(r,x,z,m){m=m||0;return x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m;}
 function inA(a,x,z,m){m=m||0;if(Array.isArray(a))return inR(a,x,z,m);if(a.e)return((x-a.e[0])/Math.max(0.1,a.e[2]+m))**2+((z-a.e[1])/Math.max(0.1,a.e[3]+m))**2<1;if(a.r)return inR(a.r,x,z,m);if(a.a){const dx=a.b[0]-a.a[0],dz=a.b[1]-a.a[1],L=dx*dx+dz*dz||1;let t=((x-a.a[0])*dx+(z-a.a[1])*dz)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(x-a.a[0]-dx*t,z-a.a[1]-dz*t)<a.w+m;}return false;}
 function shA(a,OZ){if(Array.isArray(a))return[a[0],a[1],a[2]+OZ,a[3]+OZ];if(a.e)return{e:[a.e[0],a.e[1]+OZ,a.e[2],a.e[3]]};if(a.r)return{r:shA(a.r,OZ)};return{a:[a.a[0],a.a[1]+OZ],b:[a.b[0],a.b[1]+OZ],w:a.w};}

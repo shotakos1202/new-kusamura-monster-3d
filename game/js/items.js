@@ -20,7 +20,7 @@ function bagList(tab){return ITEM_ORDER.filter(k=>ITEMS[k].tab===tab&&(G.bag[k]|
 function bagSetOrder(ks){const all=ITEM_ORDER.slice().sort((a,b)=>bagRank(a)-bagRank(b));const rest=all.filter(k=>!ks.includes(k));const first=all.findIndex(k=>ks.includes(k));G.bagOrder=rest.slice(0,first).concat(ks,rest.slice(first));}
 // 使えるかどうか（理由つき）
 function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
-  if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx&&!m.st)return '元気いっぱい';return '';}
+  if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx)return '元気いっぱい';return '';}
   if(it.revive){return m.hp>0?'ひんしではない':'';}
   if(it.candy){return m.lv>=100?'これ以上上がらない':'';}
   return 'ここでは使えない';}
