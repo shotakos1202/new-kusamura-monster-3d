@@ -136,3 +136,37 @@ function buildTatsuya(){const mp=hmRoom({wall:0xe8eefc,back:'village',sp:'tatsuD
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0xff8a4a,topD:0xe06a2a,dress:true,pants:0xffd2a8,scale:0.7},1.8,0.8,-Math.PI/2,null,(c,dt,t)=>{c.grp.rotation.y=-Math.PI/2+Math.sin(t*0.8)*0.6;}).onTalk=async()=>{
     await say(G.party?(badgeCount()?['おにいちゃん、バッジ いっぱい あつめてるかな？','「さいきょー！」って いつも 言ってるけど、ほんとに さいきょーなのかなあ。']:['おにいちゃん、行っちゃった……。','ねえ、おにいちゃんに 会ったら、「ちゃんと ごはん 食べて」って 言っといて！']):['おにいちゃん、ゆうべ ワクワクして ねむれなかったんだって。','だから 今 ぐっすり なの。'],'タツヤの いもうと');};
   return mp;}
+
+// とよっちょむら：案内の家（何度でも聞ける任意のチュートリアル）
+function buildVillageGuide(){
+  const mp=hmRoom({wall:0xffedcf,back:'village',sp:'guideDoor',area:'とよっちょむら'});
+  hmShelf(mp,-3.2,-3.2,true);hmShelf(mp,3.2,-3.2,true);hmPlant(mp,-3.8,2.6);hmPlant(mp,3.8,2.6);
+  hmTable(mp,2.9,-.8);hmRug(mp,0,.5,1.35,0xc6934c);
+  const N='案内人のおじさん';
+  const guide=addNPC(mp,{style:'short',hair:0x696057,top:0x8b784b,topD:0x665633,pants:0x454034,beard:true},0,-1.6,0,null,null);
+  guide.onTalk=async()=>{
+    await say(['ようこそ、案内の家へ。','旅の 役に立つ 話を しよう。'],N);
+    const topics=[
+      ['基本操作',[
+        'スマホなら 左下を スライドして 移動。Aで 話したり 決めたり できるぞ。',
+        'Bで ダッシュ、Jで ジャンプ、Cで しゃがむ。≡で メニューを 開けるぞ。',
+        'パソコンなら 矢印キーか WASDで 移動。Eか Enterで 決定じゃ。',
+        'Shiftで ダッシュ、Spaceで ジャンプ、Ctrlで しゃがむ。Xで メニュー、Qか Escで 戻れるぞ。',
+        '低い 岩のすきまは しゃがんで、段差や 飛び石は ジャンプして 進んでみよう。']],
+      ['村の歴史',[
+        'とよっちょむらは、昔から モンスターと 人が ともに 暮らしてきた 小さな村じゃ。',
+        '村の池は 昔は もっと 大きかったと 伝えられておる。',
+        '旅立つ 若者は 長老のもとを 訪ね、最初の 相棒と 出会うのじゃ。',
+        '北の 1番道路を 進めば、花の町 ハナサキタウンに たどり着くぞ。']],
+      ['モンスターについて',[
+        '草むらには 野生の モンスターが いる。背の高い 草むらには 強い 仲間が いることも あるぞ。',
+        '相手の HPを 減らし、ボールを 投げると 仲間に できる。眠りや まひも 捕獲の 助けに なるぞ。',
+        'ほのおは くさに、くさは みずに、みずは ほのおに 強い。技の タイプを よく 見るのじゃ。',
+        '戦って 経験値を 得ると レベルが 上がり、技を 覚えたり 進化したり するぞ。',
+        '手持ちは 6体まで。入りきらない 仲間は ボックスに 送られるぞ。']]
+    ];
+    while(true){const c=await choose(topics.map(t=>t[0]).concat(['また今度']));if(c>=topics.length)break;await say(topics[c][1],N);await say(['ほかにも 聞きたいことは あるかの？'],N);}
+    await say(['気をつけて 旅を するんじゃぞ。'],N);
+  };
+  return mp;
+}
