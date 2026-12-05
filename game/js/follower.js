@@ -16,9 +16,29 @@ m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
 const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1),k=folHeight(id)/h;w.scale.setScalar(k);
 const r=Math.max(0.25,Math.max(sz.x||1,sz.z||1)*k*0.55);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:folShadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(r*2/k,r*2/k,1);sh.position.y=0.02/k;sh.renderOrder=1;w.add(sh);return w;}
 function folPlace(){const p=player.grp.position,r=player.grp.rotation.y,y=player.st.y!=null?player.st.y:groundAt(p.x,p.z);FOL.g.position.set(p.x-Math.sin(r)*FOL_GAP,y,p.z-Math.cos(r)*FOL_GAP);FOL.g.rotation.y=r;FOL.trail=[[p.x,y,p.z]];FOL.last=[p.x,p.z];FOL.vx=FOL.vz=0;FOL.by=y;}
-function folSync(){const lead=FOL.on&&G.team.length&&G.mode!=='title'&&G.mode!=='narr'?G.team[0].id:null;
-if(!lead){if(FOL.g)folRemove();FOL.want=null;return;}if(lead===FOL.id||lead===FOL.want)return;FOL.want=lead;
-loadModel(lead).then(()=>{if(FOL.want!==lead)return;folRemove();FOL.g=folBuild(lead);FOL.id=lead;FOL.want=null;fieldScene.add(FOL.g);folPlace();});}
+function folTarget(){
+  if(!FOL.on||G.mode==='title'||G.mode==='narr')return null;
+  return G.team.find(m=>m.hp>0)?.id||null;
+}
+function folSync(){
+  const lead=folTarget();
+  if(lead===FOL.id){FOL.want=null;return;}
+  if(lead&&lead===FOL.want)return;
+
+  // 瀕死になった連れ歩きは、次のモデルの読み込み中も表示しない。
+  folRemove();
+  FOL.want=lead;
+  if(!lead)return;
+  loadModel(lead).then(()=>{
+    if(FOL.want!==lead)return;
+    FOL.want=null;
+    if(folTarget()!==lead)return;
+    FOL.g=folBuild(lead);
+    FOL.id=lead;
+    fieldScene.add(FOL.g);
+    folPlace();
+  });
+}
 function folUpdate(dt,t){folSync();const g=FOL.g;if(!g)return;const p=player.grp.position,s=player.st;
 if(FOL.map!==G.map){FOL.map=G.map;folPlace();}
 const py=s.y!=null?s.y:groundAt(p.x,p.z);
