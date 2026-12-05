@@ -124,6 +124,6 @@ const c=await pickBox('<b>どのデータに 記録しますか？</b>',sl.map((
 const warn=[];if(sl[c])warn.push('データ'+(c+1)+'の記録は、次に レポートを書くと 上書きされます。');if(sus)warn.push('中断したデータ（データ'+(sus.slot+1)+'の続き）は 消えます。');
 if(warn.length&&!(await confirmBox(warn.join('<br>')+'<br>はじめから 始めますか？','始める')))return null;return c;}
 // つづきから：保存した場所から再開
-async function continueGame(data){$('title').style.display='none';await fade(1);const ok=await loadGame(data);if(!ok){started=false;$('title').style.display='';await fade(0);return;}showField(true);updHud();await fade(0);G.mode='field';const s=data;toast((data.suspend?'中断したところから':'つづきから')+(s&&s.area?'\n'+s.area:''),1800);}
+async function continueGame(data){$('title').style.display='none';await fade(1);const ok=await loadGame(data);if(!ok){started=false;$('title').style.display='';await fade(0);return;}showField(true);updHud();await fade(0);G.mode='field';if(G.learnQ?.length){menuOpen('party');await menuLearnQ();}const s=data;toast((data.suspend?'中断したところから':'つづきから')+(s&&s.area?'\n'+s.area:''),1800);}
 function titleRefresh(){$('cont').style.display=hasSave()?'':'none';$('opHelp').innerHTML=opHelpHTML('　');}
 titleRefresh();

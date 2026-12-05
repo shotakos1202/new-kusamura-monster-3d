@@ -1,4 +1,3 @@
-const TEST_TYPES=[['ice','こおり'],['fighting','かくとう'],['poison','どく'],['bug','むし'],['dark','あく']];
 // battle_flow
 async function hpTo(mon,to){const from=mon.hp;await tween(0.55,k=>{mon.hp=from+(to-from)*k;updB();});mon.hp=to;updB();}
 const STN={atk:'攻撃',def:'防御',acc:'命中率',eva:'回避率',spd:'素早さ'};
@@ -90,7 +89,7 @@ function removeBattleTrainer(actor){
   });
   for(const material of materials)material.dispose();
 }
-async function startBattle(enemy,deep,tr){setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
+async function startBattle(enemy,deep,tr){beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>m.lastMv=0);B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
@@ -121,9 +120,7 @@ const settle=async()=>{if(B.e.hp<=0){if(B.tr&&await trainerNext())return 'switch
 const enemyOnly=async()=>{await useMove('e',pick(B.e));let r=await settle();if(r==='switched')return null;if(r)return r;await endTurn();r=await settle();return r==='switched'?null:r;};
 while(!result){let pmv=null;
 if(B.ps.recharge){pmv=B.p.moves[0];}
-else{$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'},{label:'技テスト'}],2,B.lastCmd||0);B.lastCmd=c;
-if(c===4){const ti=await showMenu($('moves'),TEST_TYPES.map(t=>({label:t[1]})).concat([{label:'戻る',back:true}]),2,B.lastTT||0);if(ti===TEST_TYPES.length)continue;B.lastTT=ti;const ids=Object.keys(MV_NEW).filter(k=>MV_NEW[k].t===TEST_TYPES[ti][0]);
-const mi=await showMenu($('moves'),ids.map(k=>({label:MV_NEW[k].n,sub:MV_NEW[k].p?'威力 '+MV_NEW[k].p:'変化'})).concat([{label:'戻る',back:true}]),2,0);if(mi===ids.length)continue;await useMove('p',ids[mi]);B.ps.acted=false;B.ps.recharge=false;if(B.e.hp<=0){result='win';break;}continue;}
+else{$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}],2,B.lastCmd||0);B.lastCmd=c;
 if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
 if(c===1){const r=await bagMenu();if(r==='back')continue;if(r==='caught'){result='catch';break;}result=await enemyOnly();continue;}
 if(c===2){const r=await switchMenu(false);if(r==='back')continue;result=await enemyOnly();continue;}
@@ -152,9 +149,9 @@ if(B.tr){
 }
 if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);const lost=losePenalty();if(lost>0)await bmsg('あわてて '+lost.toLocaleString()+'円を 落としてしまった……',1500);}
 await fade(1);if(closingTrainer)removeBattleTrainer(closingTrainer);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.em=B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;B.on=false;$('bui').style.display='none';
-if(result==='lose'&&G.lastHeal&&G.lastHeal.map!=='home'&&BUILD[G.lastHeal.map]){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});B.tr=null;await goMap(G.lastHeal.map,G.lastHeal.spawn,true);G.mode='trans';showField(true);await fade(0);await say(['……','目を 覚ますと、かいふくセンターに いた。','モンスターたちは、すっかり 元気に なっている。']);G.mode='field';return result;}
+if(result==='lose'&&G.lastHeal&&G.lastHeal.map!=='home'&&BUILD[G.lastHeal.map]){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});B.tr=null;await goMap(G.lastHeal.map,G.lastHeal.spawn,true);G.mode='trans';showField(true);await fade(0);await say(['……','目を 覚ますと、かいふくセンターに いた。','モンスターたちは、すっかり 元気に なっている。']);G.mode='field';endBattleSuspend();return result;}
 if(result==='lose'){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+mName(G.party)+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
-else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;}B.tr=null;}return result;}
+else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;}B.tr=null;}endBattleSuspend();return result;}
 async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;battleScene.add(m);return m;}
 async function bagMenu(){const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&(ITEMS[k].ball||ITEMS[k].heal||ITEMS[k].revive));
 if(!ks.length){await bmsg('使える道具がない。',900);return 'back';}
@@ -176,10 +173,58 @@ async function switchMenu(forced){const its=G.team.map(m=>({label:mName(m)+' Lv'
 if(!forced&&its.every(x=>x.dis||x.back)){await bmsg('交代できるモンスターがいない！',900);return 'back';}
 const c=await showMenu($('moves'),its,2,its.findIndex(x=>!x.dis));if(!forced&&c===G.team.length)return 'back';const nm=G.team[c];
 if(!forced){await bmsg(mName(B.p)+'、もどれ！',600);await recall(B.pm);}battleScene.remove(B.pm);B.p=nm;B.ps={};await bmsg('行けっ！ '+mName(nm)+'！',600);B.pm=await sendOut(nm,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);updB();return 'ok';}
-// 相手の技選び：野生はでたらめ、トレーナーは7割で一番効きそうな技
-function pick(m){const r=m.moves[Math.floor(Math.random()*m.moves.length)];if(!B.tr||Math.random()<0.3)return r;let best=r,bv=-1;
-for(const k of m.moves){const v=MV[k];if(!v)continue;let s=v.p>0?v.p*effOf(v.t,B.p.id)*(hasType(m.id,v.t)?1.5:1):(B.es&&B.es.used&&B.es.used[k]?5:25);if(v.status&&B.p.st)s=1;if(s>bv){bv=s;best=k;}}
-B.es.used=B.es.used||{};B.es.used[best]=1;return best;}
+// 相手の技選び：実際のダメージ式と現在の状態を評価する。野生は判断にばらつきを残す。
+function scoreEnemyMove(v,m,p,aS,dS){
+  const a=stat(m),d=stat(p),hp=m.hp/a.hp,ph=p.hp/d.hp;
+  const acc=v.sure||(!v.p&&(v.self||v.heal))?1:Math.min(1,(v.acc||100)/100*mult(aS.acc||0)/mult(dS.eva||0));
+  const immune={brn:'fire',par:'elec',psn:'poison',frz:'ice'};
+  const canStatus=v.status&&!p.st&&!(immune[v.status]&&hasType(p.id,immune[v.status]));
+  const stageValue=(k,dv,self)=>{
+    const cur=(self?aS:dS)[k]||0,change=Math.abs(Math.max(-6,Math.min(6,cur+dv))-cur);
+    const useful=k==='spd'?(self?spdOf('e')<=spdOf('p'):spdOf('p')>=spdOf('e')):true;
+    return change*(useful?12:4)*(Math.abs(cur)>=2?.45:1);
+  };
+  let s=0;
+  if(v.p>0){
+    const A=a.atk*mult(aS.atk||0)*(m.st==='brn'?.5:1),D=d.def*mult(dS.def||0);
+    const power=v.p+(v.stackP||0)*(aS.stack||0);
+    const hits=v.hits?(v.hits[0]+v.hits[1])/2:1;
+    const dmg=Math.max(1,Math.floor(((2*m.lv/5+2)*power*A/D/50+2)*(hasType(m.id,v.t)?1.5:1)*effOf(v.t,p.id)*.925))*hits;
+    s=65*Math.min(dmg,p.hp)/d.hp+(dmg>=p.hp?35:0);
+    if(v.recharge&&dmg<p.hp)s*=.65;
+    if(v.drain)s+=Math.min(a.hp-m.hp,dmg/2)/a.hp*35;
+    if(v.pri&&(spdOf('e')<spdOf('p')))s+=dmg>=p.hp?18:4;
+    if(canStatus)s+=14*(v.chance??1);
+    if(v.conf&&!dS.conf)s+=8*v.conf;
+    if(v.trap&&!dS.trap)s+=7;
+    if(v.hitStat)s+=stageValue(v.hitStat.stat,v.hitStat.st,false)*(v.hitStat.chance??1)*.5;
+    if(v.selfHit)s-=stageValue(v.selfHit.stat,v.selfHit.st,true)*.6;
+  }else{
+    if(v.heal&&hp<.85)s+=Math.min(1-hp,v.heal)*100*(hp<.35?1.45:hp<.6?1:.45);
+    if(v.selfSleep)s*=.7;
+    if(v.cure&&m.st)s+=20;
+    if(canStatus)s+=(v.status==='slp'?29:v.status==='brn'?24:19)*Math.max(.25,ph);
+    if(v.conf&&!dS.conf)s+=20*ph;
+    if(v.seed&&!dS.seed)s+=24*ph;
+    if(v.stat)s+=stageValue(v.stat,v.st,!!v.self)*ph;
+    if(v.stats)for(const [k,dv] of v.stats)s+=stageValue(k,dv,v.self!==false)*ph;
+    if(hp<.3&&!v.heal)s*=.45;
+  }
+  if(m.st==='frz'&&v.t==='fire')s+=22;
+  return Math.max(0,s)*acc;
+}
+function pick(m){
+  const ids=m.moves.filter(k=>MV[k]);if(!ids.length)return m.moves[0];
+  const p=B.p,aS=B.es||{},dS=B.ps||{},rank=ids.map(k=>({k,s:scoreEnemyMove(MV[k],m,p,aS,dS)})).sort((a,b)=>b.s-a.s);
+  // 野生は約35%で有効な技の中からランダム、トレーナーは上位の技を優先。
+  const viable=rank.filter(x=>x.s>0);
+  if(!viable.length)return rank[0].k;
+  if(Math.random()<(B.tr?.12:.35)){
+    const pool=B.tr?viable.filter(x=>x.s>=rank[0].s*.65):viable;
+    return pool[Math.floor(Math.random()*pool.length)].k;
+  }
+  return rank[0].k;
+}
 // トレーナーの次のモンスター（いなければ false）
 async function trainerNext(){const tr=B.tr;const last=tr.i+1>=tr.team.length;await faint(B.em);await bmsg(tr.who+'の '+mName(B.e)+'は 倒れた！',1100);sfx('win');await gainExp(last);if(last)return false;
 tr.i++;battleScene.remove(B.em);const nx=tr.team[tr.i];B.e=nx;B.es={};dexSeen(nx.id);await loadModel(nx.id);await bmsg(tr.who+'は '+mName(nx)+'を 繰り出した！',1000);B.em=await sendOut(nx,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));updB();return true;}

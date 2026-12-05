@@ -23,7 +23,7 @@ function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60
 function packMon(m){return {id:m.id,lv:m.lv,exp:Math.floor(m.exp),hp:Math.ceil(m.hp),moves:m.moves.slice(),st:m.st||null,nick:m.nick||null,ot:m.ot||null,fr:m.fr==null?40:m.fr};}
 function unpackMon(o){if(!MON[o.id])return null;const m=newMon(o.id,o.lv);m.exp=o.exp||m.exp;if(Array.isArray(o.moves)&&o.moves.length)m.moves=o.moves.filter(k=>MV[k]).slice(0,4);m.hp=Math.max(0,Math.min(stat(m).hp,o.hp==null?stat(m).hp:o.hp));m.st=o.st||null;if(o.nick)m.nick=o.nick;if(o.ot)m.ot=o.ot;if(o.fr!=null)m.fr=o.fr;return m;}
 function snapshot(){const p=player.grp.position;return {v:1,playerName:G.playerName,team:G.team.map(packMon),box:G.box.map(packMon),bag:Object.assign({},G.bag),bagOrder:(G.bagOrder||[]).slice(),money:G.money,flags:G.flags,dex:G.dex,visited:G.visited,playTime:G.playTime,lastHeal:G.lastHeal,
-  pos:{map:G.mapName,x:+p.x.toFixed(2),z:+p.z.toFixed(2),r:+player.grp.rotation.y.toFixed(3)},area:areaName(),savedAt:Date.now()};}
+  pos:{map:G.mapName,x:+p.x.toFixed(2),z:+p.z.toFixed(2),r:+player.grp.rotation.y.toFixed(3)},area:areaName(),savedAt:Date.now(),learnQ:(G.learnQ||[]).map(q=>({index:G.team.indexOf(q.m),id:q.id,learned:!!q.learned})).filter(q=>q.index>=0)};}
 // ---------- セーブデータ：3つ（データ1〜3）＋中断データ ----------
 // G.slot＝いま遊んでいるデータの番号（0〜2）。レポートと町の自動セーブはここに書く。
 // 中断データ：アプリが裏に回ったり閉じられたりしたとき自動で記録。どのデータの続きかを slot に持つ。レポートを書くと消える。
@@ -40,12 +40,16 @@ function readSave(){return G.slot==null?null:readSlot(G.slot);}
 function slotInfo(s){if(!s)return '';const d=new Date(s.savedAt||0);return (s.area||'')+'　'+fmtTime(s.playTime||0)+'　ずかん '+Object.keys((s.dex&&s.dex.caught)||{}).length+'　'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function slotLine(label,s){return '<span style="text-align:left;line-height:1.4"><b>'+label+'</b><br><span class="msub">'+(s?slotInfo(s):'（あき）')+'</span></span>';}
 // 中断セーブ：画面が裏に回ったとき・閉じるとき（遊んでいる最中だけ）
-function suspendSave(){if(G.noSuspend||!G.team.length||G.slot==null||G.mode==='title'||G.mode==='narr')return;try{const s=snapshot();s.slot=G.slot;s.suspend=1;localStorage.setItem(SUS_KEY,JSON.stringify(s));}catch(e){}}
+let battleSuspendCheckpoint=null;
+// バトル中の中断は開始直前へ戻す。経験値・捕獲・報酬の途中状態を保存しない。
+function beginBattleSuspend(){battleSuspendCheckpoint=JSON.parse(JSON.stringify(snapshot()));}
+function endBattleSuspend(){battleSuspendCheckpoint=null;}
+function suspendSave(){if(G.noSuspend||!G.team.length||G.slot==null||G.mode==='title'||G.mode==='narr')return;try{const s=battleSuspendCheckpoint?JSON.parse(JSON.stringify(battleSuspendCheckpoint)):snapshot();s.slot=G.slot;s.suspend=1;localStorage.setItem(SUS_KEY,JSON.stringify(s));}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')suspendSave();});addEventListener('pagehide',suspendSave);
 function saveGame(kind){if(!G.team.length||G.mode==='title')return false;if(G.slot==null)G.slot=0;try{const s=snapshot();localStorage.setItem(SLOT_KEY(G.slot),JSON.stringify(s));clearSuspend();G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
 async function loadGame(s){s=s||readSave();if(!s)return false;
   G.playerName=normalizePlayerName(s.playerName);
-  G.team=s.team.map(unpackMon).filter(Boolean);G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);G.bagOrder=(s.bagOrder||[]).slice();bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
+  battleSuspendCheckpoint=null;G.team=s.team.map(unpackMon).filter(Boolean);G.learnQ=(s.learnQ||[]).filter(q=>G.team[q.index]&&MV[q.id]).map(q=>({m:G.team[q.index],id:q.id,learned:!!q.learned}));G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);G.bagOrder=(s.bagOrder||[]).slice();bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
   G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();
   const pos=s.pos||{map:'village',x:0,z:0,r:0};await goMap(BUILD[pos.map]?pos.map:'village','title',true);
   if(BUILD[pos.map]){player.grp.position.set(pos.x,0,pos.z);player.grp.rotation.y=pos.r||0;player.st.y=null;camT.copy(player.grp.position);}

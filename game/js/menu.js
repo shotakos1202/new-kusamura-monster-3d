@@ -276,12 +276,13 @@ async function menuLearnQ(){
   menuLearning=true;
   try{
     while(G.learnQ&&G.learnQ.length){
-      const {m,id,learned}=G.learnQ.shift();
-      if(!MV[id]||(!learned&&m.moves.includes(id)))continue;
+      const {m,id,learned}=G.learnQ[0];
+      if(!MV[id]||(!learned&&m.moves.includes(id))){G.learnQ.shift();continue;}
       const nm=mName(m),nv=MV[id],info='<section class="learn-card">'+learnMoveInfo(id)+'</section>';
       if(learned||m.moves.length<4){
         if(!learned)m.moves.push(id);
         sfx('lvl');
+        G.learnQ.shift();
         await pickBox(esc(nm)+'は '+esc(nv.n)+'を 覚えた！'+info,[],'とじる');
         continue;
       }
@@ -293,8 +294,9 @@ async function menuLearnQ(){
         old=m.moves[c];
         if(await confirmBox('「'+esc(MV[old].n)+'」を 忘れますか？','忘れる','キャンセル'))break;
       }
-      if(c<0){toast(nm+'は '+nv.n+'を 覚えずに 終わった。',1800);continue;}
+      if(c<0){G.learnQ.shift();toast(nm+'は '+nv.n+'を 覚えずに 終わった。',1800);continue;}
       m.moves[c]=id;
+      G.learnQ.shift();
       m.lastMv=0;
       sfx('lvl');
       toast(nm+'は '+MV[old].n+'を 忘れて、'+nv.n+'を 覚えた！',2400);
@@ -331,7 +333,7 @@ function navPaint(scroll){const els=navEls();els.forEach((e,i)=>e.classList.togg
 function menuKeyNav(k){const els=navEls();if(!els.length)return;MENU.kb=true;if(k==='ok'){els[MENU.sel]&&els[MENU.sel].click();return;}
 const cur=els[MENU.sel].getBoundingClientRect();let best=-1,bd=1e9;els.forEach((e,i)=>{if(i===MENU.sel)return;const r=e.getBoundingClientRect(),dx=(r.left+r.width/2)-(cur.left+cur.width/2),dy=(r.top+r.height/2)-(cur.top+cur.height/2);
 const ok=k==='u'?dy<-4:k==='d'?dy>4:k==='l'?dx<-4:dx>4;if(!ok)return;const d=(k==='u'||k==='d')?Math.abs(dy)+Math.abs(dx)*2:Math.abs(dx)+Math.abs(dy)*2;if(d<bd){bd=d;best=i;}});if(best>=0){MENU.sel=best;sfx('sel');}navPaint(true);}
-addEventListener('keydown',e=>{if(!MENU.open){if((e.code==='KeyX'||e.code==='Escape')&&canMenu()){e.preventDefault();menuOpen();}return;}
+addEventListener('keydown',e=>{if(levelUpAdvance){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&['KeyE','Enter','Space','Escape','KeyQ'].includes(e.code))levelUpAdvance();return;}if(!MENU.open){if((e.code==='KeyX'||e.code==='Escape')&&canMenu()){e.preventDefault();menuOpen();}return;}
 if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.stopImmediatePropagation();if(e.code==='Escape')document.activeElement.blur();return;}
 const K={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'}[e.code];e.stopImmediatePropagation();e.preventDefault();if(e.repeat&&!K)return;
 if(K&&(K==='l'||K==='r')&&(MENU.page==='mon'||MENU.page==='dexd')&&!wide()){detailNav(K==='l'?-1:1);return;}if(K)menuKeyNav(K);else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space')menuKeyNav('ok');else if(e.code==='KeyQ'||e.code==='Escape'||e.code==='Backspace')menuBack();else if(e.code==='KeyX')menuClose();},true);
