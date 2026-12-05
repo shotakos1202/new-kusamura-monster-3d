@@ -39,9 +39,22 @@ function natureTreeParts(){
     try{new THREE.GLTFLoader().load('props/CommonTree_1.glb'+DATA_V,gl=>{
       try{const parts=[];gl.scene.updateMatrixWorld(true);
         gl.scene.traverse(o=>{if(o.isMesh&&o.geometry&&!Array.isArray(o.material)){
-          parts.push({geo:o.geometry.clone().applyMatrix4(o.matrixWorld),mat:o.material});
+          const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);
+          const wood=/wood|trunk|bark/i.test(o.material.name||'');
+          const mat=wood?trunkM:canM;
+          parts.push({geo,mat,wood});
         }});
-        resolve(parts.length?parts:null);
+        if(!parts.length){resolve(null);return;}
+        const bounds=new THREE.Box3();
+        parts.forEach(p=>{p.geo.computeBoundingBox();bounds.union(p.geo.boundingBox);});
+        const size=bounds.getSize(new THREE.Vector3());
+        if(!(size.x>0&&size.y>0&&size.z>0)){resolve(null);return;}
+        // Match the original tree envelope, with feet at ground level.
+        const center=bounds.getCenter(new THREE.Vector3());
+        parts.forEach(p=>{p.geo.translate(-center.x,-bounds.min.y,-center.z);
+          p.geo.scale(3.2/size.x,5.05/size.y,3.2/size.z);
+          p.geo.computeBoundingBox();p.geo.computeBoundingSphere();});
+        resolve(parts);
       }catch(e){console.warn('Nature tree: using original',e);resolve(null);}
     },undefined,()=>resolve(null));}catch(e){resolve(null);}
   });
@@ -55,8 +68,10 @@ function queueNatureTrees(mp,fallback,points){
     if(!attached||fallback.parent!==mp.g)return;
     const alt=new THREE.Group();
     try{
-      const items=points.map(([x,z,sc,ry])=>({m:mtx(x,0,z,0,ry,0,sc*1.55,sc*1.85,sc*1.08)}));
-      parts.forEach(p=>chunkInst(alt,p.geo,p.mat,items,true,20));
+      parts.forEach(p=>{
+        const items=points.map(([x,z,sc,ry])=>({m:mtx(x,0,z,0,ry,0,sc),c:p.wood?undefined:leafMs[Math.abs(Math.round(x*7+z*11))%leafMs.length].color.clone()}));
+        chunkInst(alt,p.geo,p.mat,items,true,20);
+      });
       mp.g.add(alt);fallback.visible=false;
     }catch(e){alt.traverse(o=>{if(o.geometry)o.geometry.dispose();});console.warn('Nature tree: using original',e);}
   }).catch(e=>console.warn('Nature tree: using original',e));
