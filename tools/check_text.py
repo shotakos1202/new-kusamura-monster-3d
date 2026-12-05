@@ -65,7 +65,7 @@ async def run(p,W,H):
   await chk('バトル：コマンド',300)
   await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
   await E("document.querySelector('#cmd button').click()");await chk('バトル：技',600)
-  await pg.goto(f'http://localhost:{PORT}/index.html?dev=1')
+  await pg.goto(f'http://localhost:{PORT}/index.html')
   await E("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
   await pg.locator('#devBtn').tap()
   await chk('開発モード：手持ち',0)

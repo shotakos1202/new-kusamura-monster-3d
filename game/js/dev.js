@@ -1,6 +1,4 @@
 // dev: 開発モード（手持ち編集・レベル変更・わざ確認・バトル呼び出しなど）
-// 開発用URLを開いたセッションだけ有効にする。
-const DEV_ENABLED=new URLSearchParams(location.search).get('dev')==='1';
 const DEV={open:false,tab:'team',noEnc:false,mvType:'',mvNew:false,mvQ:'',pick:null,foe:null,foeLv:10,prevMode:null,lastMv:null,dir:'p'};
 const DEV_KEY='ksm3d_devteam';
 function devEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -48,7 +46,7 @@ $('devX').onclick=devClose;[...$('dev').querySelectorAll('[data-t]')].forEach(b=
 $('dbAgain').onclick=()=>DEV.lastMv&&devPreview(DEV.lastMv,false);$('dbBack').onclick=()=>{$('devBar').style.display='none';devOpen('moves');};$('dbClose').onclick=()=>{$('devBar').style.display='none';};
 $('dbDir').onclick=()=>{DEV.dir=DEV.dir==='p'?'e':'p';$('dbDir').textContent='向き：'+(DEV.dir==='p'?'味方→相手':'相手→味方');};}
 function devOpen(tab){
-  if(!DEV_ENABLED||DEV.busy||MENU.open||dlg.open)return;
+  if(DEV.busy||MENU.open||dlg.open)return;
   const battleCommand=G.mode==='battle'&&B.on&&B.pm&&B.em&&$('cmd').style.display==='grid';
   if(G.mode!=='field'&&!battleCommand)return;
   if(G.mode==='field'){DEV.prevMode='field';G.mode='dev';}
@@ -149,7 +147,5 @@ if(a==='dexall'){DEX.forEach(id=>dexCaught(id));toast('図鑑を全部うめま�
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}
 if((a==='w1'||a==='w2')&&!B.on){devClose();await fade(1);await goMap(a==='w1'?'village':'home',a==='w1'?'north':'start',true);showField(true);await fade(0);G.mode='field';return;}
 updHud();devRender('etc');};}
-if(DEV_ENABLED){
-  devUI();
-  DATA_READY.then(devTrInit).catch(()=>{});
-}
+devUI();
+DATA_READY.then(devTrInit).catch(()=>{});

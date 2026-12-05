@@ -33,7 +33,7 @@ async def shoot(p,W,H,tag):
     if await pg.evaluate("getComputedStyle(document.getElementById('cmd')).display!=='none'"):break
   await s(2)
   await pg.keyboard.press('KeyE');await pg.wait_for_timeout(500);await s(3)
-  await pg.goto('http://localhost:8790/index.html?dev=1')
+  await pg.goto('http://localhost:8790/index.html')
   await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
   await pg.locator('#devBtn').tap()
   await pg.locator('#dev [data-t=etc]').tap()

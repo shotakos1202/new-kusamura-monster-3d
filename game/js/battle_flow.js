@@ -76,7 +76,7 @@ const settle=async()=>{if(B.e.hp<=0){if(B.tr&&await trainerNext())return 'switch
 const enemyOnly=async()=>{await useMove('e',pick(B.e));let r=await settle();if(r==='switched')return null;if(r)return r;await endTurn();r=await settle();return r==='switched'?null:r;};
 while(!result){let pmv=null;
 if(B.ps.recharge){pmv=B.p.moves[0];}
-else{$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}].concat(DEV_ENABLED?[{label:'技テスト'}]:[]),2,B.lastCmd||0);B.lastCmd=c;
+else{$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'},{label:'技テスト'}],2,B.lastCmd||0);B.lastCmd=c;
 if(c===4){const ti=await showMenu($('moves'),TEST_TYPES.map(t=>({label:t[1]})).concat([{label:'戻る',back:true}]),2,B.lastTT||0);if(ti===TEST_TYPES.length)continue;B.lastTT=ti;const ids=Object.keys(MV_NEW).filter(k=>MV_NEW[k].t===TEST_TYPES[ti][0]);
 const mi=await showMenu($('moves'),ids.map(k=>({label:MV_NEW[k].n,sub:MV_NEW[k].p?'威力 '+MV_NEW[k].p:'変化'})).concat([{label:'戻る',back:true}]),2,0);if(mi===ids.length)continue;await useMove('p',ids[mi]);B.ps.acted=false;B.ps.recharge=false;if(B.e.hp<=0){result='win';break;}continue;}
 if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
