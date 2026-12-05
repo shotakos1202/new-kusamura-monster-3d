@@ -34,19 +34,42 @@ inside:{bpm:96,mel:[[67,1],[72,1],[71,.5],[69,.5],[67,1],[65,1],[67,.5],[69,.5],
 function note(m,t,d,type,g){if(!AC||muted||audioPageHidden)return;const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+0.01);v.gain.exponentialRampToValueAtTime(0.0008,t+d*0.95);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d);}
 function bgm(name){if(bgmName===name)return;bgmName=name;if(bgmT){clearInterval(bgmT);bgmT=null;}if(!AC||!name)return;const s=SONGS[name],sp=60/s.bpm;const tr=[{a:s.mel,i:0,t:AC.currentTime+0.1,ty:'triangle',g:0.07},{a:s.bass,i:0,t:AC.currentTime+0.1,ty:'square',g:0.025}];
 bgmT=setInterval(()=>{if(audioPageHidden)return;tr.forEach(k=>{while(k.t<AC.currentTime+0.25){const [m,b]=k.a[k.i];note(m,k.t,b*sp*0.9,k.ty,k.g);k.t+=b*sp;k.i=(k.i+1)%k.a.length;}});},80);}
-// 相性が耳でも伝わるよう、音程の向きと音色を変える。
+// 通常の命中音と同じノイズを使い、相性に応じて音の帯域と歯切れを変える。
+function impactNoise(time,duration,volume,filter){
+  const frames=Math.floor(AC.sampleRate*duration);
+  const buffer=AC.createBuffer(1,frames,AC.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<frames;i++)data[i]=(Math.random()*2-1)*(1-i/frames);
+  const source=AC.createBufferSource(),gain=AC.createGain();
+  source.buffer=buffer;
+  gain.gain.value=volume;
+  if(filter){
+    const tone=AC.createBiquadFilter();
+    tone.type=filter.type;
+    tone.Q.value=filter.q;
+    tone.frequency.setValueAtTime(filter.from,time);
+    tone.frequency.exponentialRampToValueAtTime(filter.to,time+duration);
+    source.connect(tone);
+    tone.connect(gain);
+  }else{
+    source.connect(gain);
+  }
+  gain.connect(AC.destination);
+  source.start(time);
+}
 function battleImpactSound(eff=1){
   if(eff===1){sfx('hit');return;}
   if(!AC||muted||audioPageHidden)return;
   const t=AC.currentTime;
   if(eff>1){
-    note(45,t,.16,'triangle',.17);
-    note(79,t,.10,'triangle',.16);
-    note(86,t+.044,.125,'triangle',.14);
-    note(93,t+.086,.15,'sine',.11);
+    // ザシュンッ：鋭い着弾に、短く落ちる斬撃音を重ねる。
+    impactNoise(t,.10,.26);
+    impactNoise(t+.014,.15,.27,{type:'highpass',from:4800,to:1380,q:.9});
+    impactNoise(t+.032,.122,.22,{type:'bandpass',from:3700,to:830,q:1.35});
   }else{
-    note(61,t,.085,'triangle',.13);
-    note(49,t+.049,.13,'sine',.17);
+    // ずずんっ：高域を落とした、少し遅れて重なる二発。
+    impactNoise(t,.13,.46,{type:'lowpass',from:760,to:280,q:1.05});
+    impactNoise(t+.058,.18,.60,{type:'lowpass',from:490,to:135,q:1.55});
   }
 }
 function sfx(n){if(!AC||muted||audioPageHidden)return;const t=AC.currentTime;const seq={sel:[[84,.06]],talk:[[79,.04]],enc:[[60,.08],[64,.08],[67,.08],[72,.08],[76,.08],[79,.2]],win:[[72,.12],[76,.12],[79,.12],[84,.4]],heal:[[72,.1],[76,.1],[79,.1],[84,.1],[88,.3]],lvl:[[76,.1],[79,.1],[84,.1],[88,.4]],get:[[67,.12],[72,.12],[76,.12],[79,.12],[84,.5]],run:[[72,.06],[67,.06],[60,.12]],bump:[[40,.06]],evo:[[60,.15],[64,.15],[67,.15],[72,.15],[64,.15],[67,.15],[72,.15],[76,.15],[67,.15],[72,.15],[76,.15],[79,.3]],lock:[[96,.04],[88,.06]],catch:[[72,.12],[72,.12],[72,.12],[76,.24],[79,.12],[84,.5]],open:[[88,.05],[76,.05]],spray:[[90,.03],[92,.03],[94,.03],[96,.05]]}[n];
@@ -60,5 +83,6 @@ if(n==='evoGather'||n==='evoRise'||n==='evoReveal'){
   for(const [m,delay,dur] of phases[n])note(m,t+delay/bspd(),dur/bspd(),m<65?'sine':'triangle',m<65?0.09:0.06);
   return;
 }
-if(n==='hit'){const b=AC.createBuffer(1,AC.sampleRate*0.18,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(t);}}
+if(n==='hit')impactNoise(t,.18,.25);}
+
 $('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(!muted)bgm(n);else if(bgmT){clearInterval(bgmT);bgmT=null;}};
