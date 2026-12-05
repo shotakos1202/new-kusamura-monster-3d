@@ -62,10 +62,11 @@ function battleImpactSound(eff=1){
   if(!AC||muted||audioPageHidden)return;
   const t=AC.currentTime;
   if(eff>1){
-    // ザシュンッ：鋭い着弾に、短く落ちる斬撃音を重ねる。
-    impactNoise(t,.10,.26);
-    impactNoise(t+.014,.15,.27,{type:'highpass',from:4800,to:1380,q:.9});
-    impactNoise(t+.032,.122,.22,{type:'bandpass',from:3700,to:830,q:1.35});
+    // ザ・シュ・シュンッ。短いすき間を置き、着弾と二つの斬撃を聞き分けられるようにする。
+    impactNoise(t,.044,.31);
+    impactNoise(t+.061,.063,.62,{type:'bandpass',from:6300,to:2150,q:.88});
+    impactNoise(t+.139,.099,.65,{type:'bandpass',from:4850,to:950,q:1.02});
+    impactNoise(t+.150,.063,.25,{type:'highpass',from:5900,to:2700,q:.72});
   }else{
     // ずずんっ：高域を落とした、少し遅れて重なる二発。
     impactNoise(t,.13,.46,{type:'lowpass',from:760,to:280,q:1.05});
