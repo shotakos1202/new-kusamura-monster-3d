@@ -117,6 +117,22 @@ body{text-wrap:pretty}
 #mnuConfB .learn-card{margin:6px 0 8px;padding:7px 9px;border-left:3px solid #ffd589;background:#19243c}
 @media (min-width:700px){#learnInfo{right:auto;width:min(38vw,390px);top:12px}#bui.learning #bmsg{right:min(64vw,495px)}}
 
+
+/* レベルアップ：全画面共通の成長カード */
+#levelUpLayer[hidden]{display:none!important}
+#levelUpLayer{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(5,12,29,.65);padding:12px;box-sizing:border-box;pointer-events:auto}
+#levelUpCard{width:min(390px,100%);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:16px 20px 14px;border:1px solid #eacb83;border-radius:20px;color:#f7f9ff;background:radial-gradient(ellipse at 50% 0%,#385778 0%,#172943 45%,#101b30 100%);box-shadow:0 12px 50px #0009,0 0 28px #eacb8333;text-align:center;font-variant-numeric:tabular-nums;animation:levelEnter .28s ease-out both}
+@keyframes levelEnter{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+#levelUpCard .luTitle{font-size:25px;font-weight:900;letter-spacing:.12em;color:#ffe2a0;text-shadow:0 0 16px #eacb8377}
+#levelUpCard .luName{font-size:17px;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
+#levelUpCard .luLv{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 12px;font-size:22px;font-weight:bold}
+#levelUpCard .luLv strong{color:#ffe2a0;font-size:28px}
+#levelUpCard .luRow{display:grid;grid-template-columns: minmax(70px,1fr) auto 16px auto 48px;align-items:center;gap:7px;padding:7px 9px;margin:4px 0;border-radius:9px;background:#ffffff0c;border-left:3px solid var(--luColor);text-align:left;animation:levelEnter .3s ease-out both;animation-delay:var(--luDelay)}
+#levelUpCard .luOld{color:#aebed1;text-align:right}#levelUpCard .luArrow{color:#92a6ba;text-align:center}#levelUpCard .luNew{text-align:right;font-weight:800;font-size:19px}#levelUpCard .luDelta{font-weight:800;text-align:center;color:#8ef0bc;background:#65d9a522;border-radius:7px;padding:3px 0}#levelUpCard .luDelta.zero{color:#aebed1;background:#ffffff0a}
+#levelUpCard button{margin-top:12px;width:100%;border:1px solid #eacb83;border-radius:10px;padding:8px;background:#eacb83;color:#172943;font:inherit;font-weight:800;cursor:pointer}
+@media(max-height:440px){#levelUpCard{padding:8px 14px}#levelUpCard .luTitle{font-size:20px}#levelUpCard .luLv{margin:3px 0 5px}#levelUpCard .luRow{padding:3px 7px;margin:3px 0}#levelUpCard button{margin-top:6px;padding:5px}}
+@media(prefers-reduced-motion:reduce){#levelUpCard,#levelUpCard .luRow{animation:none}}
+
 </style>
 </head>
 <body>
@@ -133,6 +149,7 @@ body{text-wrap:pretty}
 <button id="bJ" class="ab sm" style="right:88px;bottom:100px">J</button>
 <button id="bB" class="ab sm" style="right:88px;bottom:22px">B</button>
 <button id="bA" class="ab" style="right:14px;bottom:60px">A</button>
+<div id="levelUpLayer" hidden role="dialog" aria-modal="true" aria-labelledby="levelUpTitle"><div id="levelUpCard"></div></div>
 <div id="bui">
  <div id="evoTag" aria-live="polite" hidden></div>
  <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>

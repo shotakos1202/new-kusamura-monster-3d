@@ -229,12 +229,12 @@ for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
 const EXP_RATE=1.5,EXP_SHARE=1/3,EXP_TRAINER=1.5;
 async function gainExp(evo){const p=B.p,e=B.e;const g0=MON[e.id].x*e.lv/7*EXP_RATE*(B.tr?EXP_TRAINER:1);const g=Math.max(1,Math.floor(g0*(p.ot?1.5:1)));p.fr=Math.min(255,(p.fr==null?40:p.fr)+1);await bmsg(mName(p)+'は '+(p.ot?'多めに ':'')+g+' の経験値をもらった！',1100);const target=p.exp+g;
 while(p.exp<target&&p.lv<100){const hi=(p.lv+1)**3,step=Math.min(target,hi);const from=p.exp;await tween(0.5,k=>{p.exp=from+(step-from)*k;updB();});p.exp=step;
-if(p.exp>=hi){const before=stat(p);p.lv++;p.fr=Math.min(255,(p.fr==null?40:p.fr)+2);const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await bmsg(mName(p)+'は レベル'+p.lv+'に上がった！',1300);await bmsg(levelStatText(before,after),3200);
+if(p.exp>=hi){const before=stat(p);p.lv++;p.fr=Math.min(255,(p.fr==null?40:p.fr)+2);const after=stat(p);p.hp+=after.hp-before.hp;sfx('lvl');updB();await showLevelUp(p,before,after);
 for(const [l,id] of MON[p.id].ls)if(l===p.lv)await learnMove(p,id);}}
 await shareExp(g0);if(evo!==false)await evolveMon(p);}
 async function shareExp(g0){const os=G.team.filter(o=>o!==B.p&&o.hp>0&&o.lv<100);if(!os.length)return;const amt=o=>Math.max(1,Math.floor(g0*EXP_SHARE*(o.ot?1.5:1)));
 await bmsg('手持ちの 仲間も '+amt(os[0])+' の 経験値を もらった！',1000);
-for(const o of os){o.exp+=amt(o);while(o.lv<100&&o.exp>=(o.lv+1)**3){const b=stat(o);o.lv++;const a=stat(o);o.hp+=a.hp-b.hp;o.fr=Math.min(255,(o.fr==null?40:o.fr)+1);sfx('lvl');await bmsg(mName(o)+'は レベル'+o.lv+'に上がった！',1300);await bmsg(levelStatText(b,a),3200);
+for(const o of os){o.exp+=amt(o);while(o.lv<100&&o.exp>=(o.lv+1)**3){const b=stat(o);o.lv++;const a=stat(o);o.hp+=a.hp-b.hp;o.fr=Math.min(255,(o.fr==null?40:o.fr)+1);sfx('lvl');await showLevelUp(o,b,a);
 for(const [l,id] of MON[o.id].ls)if(l===o.lv)await learnMove(o,id);const M0=MON[o.id];if(M0.evo&&o.lv>=M0.evo.lv)o._evoP=1;}}}
 // 仲間の進化：勝負のあと、その仲間を場に出して進化させる
 async function benchEvolve(){if(!B.pm)return;for(const o of G.team){if(o===B.p||!o._evoP)continue;delete o._evoP;const M0=MON[o.id];if(o.hp<=0||!M0.evo||o.lv<M0.evo.lv||!MON[M0.evo.to])continue;
