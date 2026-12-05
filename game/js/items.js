@@ -10,6 +10,13 @@ const ITEMS={
   ball:{n:'ボール',tab:'ball',price:200,badge:0,d:'野生のモンスターに投げて捕まえる。',ball:1},
   ballplus:{n:'ボールプラス',tab:'ball',price:600,badge:2,d:'ボールより 1.5倍 捕まえやすい。',ball:1.5},
   ballultra:{n:'ボールウルトラ',tab:'ball',price:1200,badge:5,d:'ボールより 2倍 捕まえやすい。',ball:2},
+  copperShard:{n:'銅のかけら',tab:'treasure',price:600,sellOnly:true,d:'売ると300円になる 銅のかけら。'},
+  silverShard:{n:'銀のかけら',tab:'treasure',price:1400,sellOnly:true,d:'売ると700円になる 銀のかけら。'},
+  goldShard:{n:'金のかけら',tab:'treasure',price:3000,sellOnly:true,d:'売ると1500円になる 金のかけら。'},
+  copperNugget:{n:'銅の塊',tab:'treasure',price:5000,sellOnly:true,d:'売ると2500円になる 銅の塊。'},
+  silverNugget:{n:'銀の塊',tab:'treasure',price:10000,sellOnly:true,d:'売ると5000円になる 銀の塊。'},
+  goldNugget:{n:'金の塊',tab:'treasure',price:20000,sellOnly:true,d:'売ると10000円になる 金の塊。'},
+  rareCard:{n:'レアなくさモンカード',tab:'treasure',price:50000,sellOnly:true,d:'めったに見つからないカード。売ると25000円になる。'},
   pocketbox:{n:'どこでもボックス',tab:'key',price:0,d:'どこにいても、ボックスのモンスターを出し入れできる。',key:1},
 };
 const ITEM_ORDER=Object.keys(ITEMS);

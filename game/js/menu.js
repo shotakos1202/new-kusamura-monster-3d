@@ -1,7 +1,7 @@
 // menu: メニュー（手持ち・図鑑・バッグ・マップ・レポート・設定）
 // スマホは1画面ずつ、横向き・Fold7を開いたときは「一覧＋詳細」の2列で表示する
 const MENU={open:false,page:'home',stack:[],sel:0,swapFrom:null,dexFilter:'all',dexType:'',dexQ:'',bagTab:'heal',detail:null,view:null};
-const BAG_TABS=[['heal','回復'],['ball','ボール'],['key','大事なもの']];
+const BAG_TABS=[['heal','回復'],['ball','ボール'],['treasure','換金'],['key','大事なもの']];
 const SHOPS={peddler:{n:'行商人の みせ'},town:{n:'どうぐや'}};
 // ---------- 見た目 ----------
 function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend',`<style>
@@ -164,6 +164,7 @@ if(keys.length>1)dragSort(el.querySelectorAll('[data-k]'),(a,b)=>{const ks=keys.
 const use=(k,reveal)=>{const it=ITEMS[k],u=$('bagUse');let h=W?'<div class="row" style="margin:0 0 4px;justify-content:space-between"><b style="font-size:18px">'+it.n+'</b><span>'+(it.key?'':'×'+(G.bag[k]||0))+'</span></div><div class="note" style="margin-bottom:10px">'+esc(it.d)+'</div>':'';
 if(k==='pocketbox')h+='<button class="btn" id="bagBox" data-nav style="width:100%">ボックスを ひらく</button>';
 else if(it.ball)h+='<div class="msub">バトル中に、野生のモンスターに 投げて使う。</div>';
+else if(it.sellOnly)h+='<div class="note">お店で '+Math.floor(it.price/2).toLocaleString()+' 円で 売れる。</div>';
 else if(it.key)h+='<div class="msub">大事なもの。</div>';
 else h+='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace(' cur"','"').replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
 u.innerHTML=h;if($('bagBox'))$('bagBox').onclick=()=>{sfx('sel');MENU.pick=null;menuGo('box');};
@@ -198,7 +199,7 @@ if($('bxInfo'))$('bxInfo').onclick=()=>{MENU.detail=P.where==='t'?G.team[P.i]:G.
 if($('bxCan'))$('bxCan').onclick=()=>{MENU.pick=null;MENU.swapMode=false;render();};}
 function openBox(){menuOpenAt('box',{boxPage:0,swapMode:false,atPC:true,pick:null});}
 // ショップ
-function shopItems(){return ITEM_ORDER.filter(k=>ITEMS[k].price>0&&(ITEMS[k].badge||0)<=badgeCount());}
+function shopItems(){return ITEM_ORDER.filter(k=>ITEMS[k].price>0&&!ITEMS[k].sellOnly&&(ITEMS[k].badge||0)<=badgeCount());}
 function pShop(el){MENU.shopTab=MENU.shopTab||'buy';const buy=MENU.shopTab==='buy';const keys=buy?shopItems():ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].price>0);const P=MENU.pick;
 el.innerHTML='<div class="row" style="justify-content:space-between"><span>おかね</span><b id="shMoney">'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px"><button data-st="buy" class="'+(buy?'on':'')+'">買う</button><button data-st="sell" class="'+(buy?'':'on')+'">売る</button></div>'+
 (keys.length?keys.map(k=>{const pr=buy?ITEMS[k].price:Math.floor(ITEMS[k].price/2);return '<button class="card'+(P&&P.k===k?' cur':'')+'" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+pr.toLocaleString()+' 円</span></span><span class="msub">'+esc(ITEMS[k].d)+'　（もっている数 '+(G.bag[k]||0)+'）</span></span></button>';}).join(''):'<div class="note">'+(buy?'売っている物がない。':'売れる物をもっていない。')+'</div>')+'<div id="shAct"></div>';

@@ -2,6 +2,77 @@
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
 const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide};
 
+
+// 光る落とし物：屋外エリアごとに0〜2個。進行順で抽選内容が変わる。
+const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','まよいの もり','3ばんどうろ','セセラギシティ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
+function dropTier(area){const i=DROP_AREAS.indexOf(area);return i<1?0:i<3?1:i<8?2:i<15?3:4;}
+function dropReward(tier,random=Math.random){
+  const weights=[
+    [45,35,15,3,1,0,0,0,1,0],
+    [38,30,16,7,4,2,0,0,2.8,.2],
+    [32,23,18,10,6,4,2,1,3.5,.5],
+    [26,18,17,13,8,6,4,2,5,1],
+    [20,14,15,15,10,8,6,4,6,2]
+  ][tier];
+  const keys=['money','copperShard','silverShard','goldShard','copperNugget','silverNugget','goldNugget','maxrevive','candy','rareCard'];
+  let v=random()*weights.reduce((a,b)=>a+b,0),i=0;
+  for(;i<weights.length-1;i++){if(v<weights[i])break;v-=weights[i];}
+  return {kind:keys[i],n:i===0?(1+Math.floor(random()*5))*50*(tier+1):1};
+}
+function dropRegion(mp,name,area){
+  if(mp.interior)return null;
+  if(name==='village')return area==='とよっちょむら'?mp.bounds:area==='1ばんどうろ'?[-26,26,-164,-16]:null;
+  return mp.bounds;
+}
+function dropPositionOK(mp,x,z,region){
+  if(!region||!inR(region,x,z,-.9)||!walkable(x,z,player)||blockedPt(mp,x,z,.65)||inWaterM(mp,x,z,.7))return false;
+  if(mp.triggers.some(t=>inR(t.r,x,z,1.4))||mp.npcs.some(c=>Math.hypot(x-c.grp.position.x,z-c.grp.position.z)<2)||mp.inter.some(o=>Math.hypot(x-o.x,z-o.z)<1.8))return false;
+  if(mp.lowPassages.some(r=>inR(r,x,z,1))||mp.deep.some(d=>inA(d.a,x,z,.7))||mp.tall.some(r=>inA(r,x,z,.4)))return false;
+  return true;
+}
+function clearFieldDrops(mp){
+  for(const d of mp.drops||[]){mp.g.remove(d.sprite);d.sprite.material.dispose();mp.inter=mp.inter.filter(o=>o!==d.inter);}
+  mp.drops=[];
+}
+let dropTexture=null;
+function getDropTexture(){
+  if(dropTexture)return dropTexture;
+  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const glow=g.createRadialGradient(32,32,1,32,32,30);glow.addColorStop(0,'rgba(255,255,225,1)');glow.addColorStop(.25,'rgba(255,233,145,.8)');glow.addColorStop(1,'rgba(255,220,100,0)');g.fillStyle=glow;g.fillRect(0,0,64,64);
+  g.fillStyle='#fffbe5';g.beginPath();g.moveTo(32,3);g.lineTo(36,27);g.lineTo(61,32);g.lineTo(36,37);g.lineTo(32,61);g.lineTo(27,37);g.lineTo(3,32);g.lineTo(27,27);g.closePath();g.fill();
+  dropTexture=new THREE.CanvasTexture(c);return dropTexture;
+}
+function showFieldDrops(mp,records){
+  for(const r of records){
+    if(r.taken)continue;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),transparent:true,depthWrite:false}));sprite.position.set(r.x,groundAt(r.x,r.z)+.16,r.z);sprite.scale.set(.55,.55,1);mp.g.add(sprite);
+    const inter={x:r.x,z:r.z,y:groundAt(r.x,r.z),r:1.05,act:async()=>{
+      if(r.taken)return;r.taken=true;sprite.visible=false;mp.inter=mp.inter.filter(o=>o!==inter);
+      if(r.kind==='money')G.money+=r.n;else G.bag[r.kind]=(G.bag[r.kind]||0)+r.n;
+      sfx('get');updHud();await say([r.kind==='money'?r.n.toLocaleString()+'円を 拾った！':ITEMS[r.kind].n+'を 見つけた！']);
+    }};
+    mp.inter.push(inter);mp.drops.push({sprite,inter,phase:Math.random()*6.28});
+  }
+}
+function dropArea(){return G.mapName==='village'?(player.grp.position.z<-15.2?'1ばんどうろ':'とよっちょむら'):areaName();}
+function refreshFieldDrops(area,restore=false){
+  const mp=G.map;if(!mp)return;const region=dropRegion(mp,G.mapName,area),key=G.mapName+':'+area;
+  clearFieldDrops(mp);if(!region){G.fieldDrops=null;return;}
+  if(restore&&G.fieldDrops?.key===key&&Array.isArray(G.fieldDrops.records)){
+    const records=G.fieldDrops.records.filter(r=>Number.isFinite(r.x)&&Number.isFinite(r.z)&&(r.kind==='money'||ITEMS[r.kind])&&Number.isFinite(r.n)&&r.n>0).slice(0,2);
+    G.fieldDrops={key,records};showFieldDrops(mp,records.filter(r=>dropPositionOK(mp,r.x,r.z,region)));return;
+  }
+  const records=[],count=Number(Math.random()<.60)+Number(Math.random()<.30);
+  const nearRoad=(x,z)=>{for(let i=0;i<12;i++){const a=i*Math.PI/6;let ok=true;for(let j=1;j<=10;j++){const px=x+Math.cos(a)*j*.5,pz=z+Math.sin(a)*j*.5;if(!inR(region,px,pz)||!walkable(px,pz,player)||blockedPt(mp,px,pz,.35)){ok=false;break;}if(onRoad(mp,px,pz,.15))return true;}if(!ok)continue;}return onRoad(mp,x,z,.15);};
+  for(let n=0;n<count;n++)for(let attempt=0;attempt<100;attempt++){
+    const x=rnd(region[0]+1,region[1]-1),z=rnd(region[2]+1,region[3]-1);
+    if(!dropPositionOK(mp,x,z,region)||!nearRoad(x,z)||records.some(r=>Math.hypot(r.x-x,r.z-z)<5))continue;
+    records.push({x,z,...dropReward(dropTier(area))});break;
+  }
+  G.fieldDrops={key,records};showFieldDrops(mp,records);
+}
+function tickFieldDrops(mp,t){for(const d of mp.drops||[]){const k=Math.pow(Math.max(0,Math.sin(t*2.8+d.phase)),6);d.sprite.material.opacity=.25+.75*k;d.sprite.scale.setScalar(.28+.5*k);}}
+
 /* ---------- field ---------- */
 const sun=new THREE.DirectionalLight(0xfff4e0,1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.02;fieldScene.add(sun,sun.target);
 // 影の格子に合わせて太陽を動かす（なめらかに動かすと、歩くたびに道や建物の影のふちがちらつく）
@@ -14,7 +85,7 @@ const birds=[];{const bm=M(0xf4f4f0);for(let i=0;i<6;i++){const g=new THREE.Grou
 async function goMap(name,spawn,noFade){G.mode='trans';if(!noFade)await fade(1);if(G.map){fieldScene.remove(G.map.g);G.map.g.traverse(o=>{if(o.geometry&&o.geometry!==shortBlade&&o.geometry!==tallBlade&&o.geometry!==deepBlade)o.geometry.dispose();});}
 const mp=BUILD[name]();G.map=mp;G.mapName=name;player.st.y=null;player.st.climb=false;player.st.vy=0;fieldScene.add(mp.g);const sp=mp.spawns[spawn]||Object.values(mp.spawns)[0];player.grp.position.set(sp[0],0,sp[1]);player.grp.rotation.y=sp[2];player.st.v=[0,0];
 fieldScene.background=new THREE.Color(mp.interior?0x1a1410:0x9fd8ff);fieldScene.fog=mp.interior?null:new THREE.Fog(0x9fd8ff,28,60);hemi.intensity=mp.interior?0.55:0.7;sun.intensity=mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior);
-G.lastTrig=mp.triggers.map(tr=>inR(tr.r,sp[0],sp[1]));camT.copy(player.grp.position);bgm(mp.song);updHud();
+G.lastTrig=mp.triggers.map(tr=>inR(tr.r,sp[0],sp[1]));if(!G.restoringDrops&&G.mode!=='title')refreshFieldDrops(dropArea());camT.copy(player.grp.position);bgm(mp.song);updHud();
 if(!noFade){await fade(0);}G.mode='field';if(mp.onEnter)await mp.onEnter();}
 const camT=new THREE.Vector3();
 function walkable(x,z,self,air){const mp=G.map;if(!(mp.areas||[mp.bounds]).some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3])||(mp.walk.length&&!mp.walk.some(w=>inA(w,x,z))))return mp.triggers.some(tr=>inR(tr.r,x,z));if(mp.blocks.some(r=>inR(r,x,z,0.3)))return false;if(mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.1))return false;
@@ -62,7 +133,7 @@ if(c.hero)heroAnim(c,dt,t,spd,!onG,cr,inp.dash&&!au);else animRig(c,dt,t,spd,!on
 if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=!onRoad(G.map,p.x,p.z,0.1)&&(deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z))));
 if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}}}
 p.y=s.y;
-G.map.npcs.forEach(n=>npcUpdate(n,dt,t));if(G.map.update)G.map.update(dt,t);
+G.map.npcs.forEach(n=>npcUpdate(n,dt,t));tickFieldDrops(G.map,t);if(G.map.update)G.map.update(dt,t);
 if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr.r,p.x,p.z);if(now&&!G.lastTrig[i]){G.lastTrig[i]=true;tr.go();}else if(!now)G.lastTrig[i]=false;});}
 const off=G.map.camOff,v=s.v;camT.lerp(new THREE.Vector3(p.x+v[0]*0.25,s.y*0.75,p.z+v[1]*0.25),Math.min(1,dt*4));
 cam.position.set(camT.x+off[0],camT.y+off[1]*camK,camT.z+off[2]*camK);cam.lookAt(camT.x,camT.y+0.8,camT.z);
