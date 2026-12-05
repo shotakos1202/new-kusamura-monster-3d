@@ -126,7 +126,7 @@ async function evoAnim(p,to){
   if(opponent)opponent.visible=false;
   const ui=$('bui'),tag=$('evoTag'),cb=animCancelBtn('進化を やめる');
   ui.classList.add('evolving');
-  tag.textContent='進化の きざし';
+  tag.textContent='進化';
   tag.hidden=false;
   const distance=Math.max(2.65,h*2.25,span*1.15/Math.min(1,bcam.aspect));
   function frame(angle,distanceScale,lift){
