@@ -139,7 +139,7 @@ function buildHanasakiHouse(){const mp=newMap();interiorRoom(mp,0xf6ead0);const 
 
 /* ---------- ハナサキジム（いわ） ---------- */
 // 奥行きのある岩の部屋。岩の間を ジグザグに 進み、ジムトレーナーの ゴロウを越えて、奥の 台の上の イワイへ。
-function buildHanasakiGym(){const mp=newMap();mp.interior=true;mp.area='ハナサキタウン';mp.bounds=[-7,7,-12,10];const g=mp.g;
+function buildHanasakiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';mp.area='ハナサキタウン';mp.bounds=[-7,7,-12,10];const g=mp.g;
   const rockT=tex(64,64,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),4,6);const fl=mk(new THREE.PlaneGeometry(15,23),M(0xffffff,{map:rockT,flatShading:false}),0,0,-1,g,false);fl.rotation.x=-Math.PI/2;
   const wm=M(0x6e6658,{flatShading:false});mk(BX(15.4,4,0.4),wm,0,2,-12.6,g);mk(BX(0.4,4,23),wm,-7.6,2,-1,g);mk(BX(0.4,4,23),wm,7.6,2,-1,g);[[-4.3],[4.3]].forEach(([x])=>mk(BX(6.2,1,0.3),wm,x,0.5,10.6,g));
   mk(BX(1.6,0.05,0.9),M(0xc8412f),0,0.03,10,g,false);

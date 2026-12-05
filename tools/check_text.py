@@ -15,7 +15,7 @@ MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
 const ONE='#devBtn,#dev .dh b,#dev button,#opening button,button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
-const ANY=ONE+',#bSpeaker,.learn-card .mi-t,.learn-card .mi-s,.learn-card .mi-d,#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
+const ANY=ONE+',#evoTag,#bSpeaker,.learn-card .mi-t,.learn-card .mi-s,.learn-card .mi-d,#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
 const lines=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const rows=[];
@@ -78,6 +78,11 @@ async def run(p,W,H):
   await E("menuKey('back')")
   await E("bmsg('みずや くさの 仲間がいると 心強いぞ！',4000,'しょうねんの タクミ');void showBattleTrainer(TRAINERS.r1_takumi)")
   await chk('対戦トレーナーのコメント',0)
+  await E("void evoAnim(G.team[0],'homurakon')")
+  await pg.locator('#evoTag').wait_for()
+  await chk('進化の きざし',0)
+  await pg.get_by_role('button',name='進化を やめる').tap()
+  await pg.locator('#evoTag').wait_for(state='hidden')
   await pg.goto(f'http://localhost:{PORT}/index.html')
   await E("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
   await pg.locator('#devBtn').tap()

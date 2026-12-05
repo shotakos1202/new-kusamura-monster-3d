@@ -106,6 +106,8 @@ body{text-wrap:pretty}
 #mvInfo{position:fixed;z-index:30;display:none;background:rgba(14,18,36,.94);border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;color:#fff;font-size:14px;line-height:1.55;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}#mvInfo .mi-t{display:flex;align-items:center;gap:8px;font-size:16px}#mvInfo .mi-tp{font-size:11px;padding:1px 7px;border-radius:9px}#mvInfo .mi-s{opacity:.92}#mvInfo .mi-d{opacity:.8;font-size:13px;margin-top:2px}#mvInfo .mi-h{opacity:.7;font-size:12px}
 #bSpeaker{display:block;margin-bottom:3px;font-size:.78em;font-weight:700;color:#ffd589}
 #bSpeaker:empty{display:none}
+#bui.evolving #bmsg,#bui.evolving #ebox,#bui.evolving #pbox{visibility:hidden!important}
+#evoTag{position:absolute;top:clamp(18px,8vh,70px);left:50%;max-width:74vw;transform:translateX(-50%);padding:8px 18px;color:#fff7db;font-size:clamp(16px,4vw,26px);font-weight:bold;text-align:center;text-shadow:0 2px 8px #000;background:rgba(16,24,37,.82);border:1px solid #efd190;border-radius:9px}
 #learnInfo{position:absolute;top:52px;left:10px;right:10px;padding:8px 12px;max-width:520px;color:#fff;font-size:14px;line-height:1.5}
 #bui.learning #ebox,#bui.learning #pbox{visibility:hidden!important}
 .learn-card .learn-label{font-size:12px;font-weight:700;color:#ffd589}
@@ -132,6 +134,7 @@ body{text-wrap:pretty}
 <button id="bB" class="ab sm" style="right:88px;bottom:22px">B</button>
 <button id="bA" class="ab" style="right:14px;bottom:60px">A</button>
 <div id="bui">
+ <div id="evoTag" aria-live="polite" hidden></div>
  <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
  <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pS" class="stw"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
  <div id="learnInfo" class="box learn-card" aria-live="polite" hidden></div>

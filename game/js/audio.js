@@ -36,5 +36,14 @@ function bgm(name){if(bgmName===name)return;bgmName=name;if(bgmT){clearInterval(
 bgmT=setInterval(()=>{if(audioPageHidden)return;tr.forEach(k=>{while(k.t<AC.currentTime+0.25){const [m,b]=k.a[k.i];note(m,k.t,b*sp*0.9,k.ty,k.g);k.t+=b*sp;k.i=(k.i+1)%k.a.length;}});},80);}
 function sfx(n){if(!AC||muted||audioPageHidden)return;const t=AC.currentTime;const seq={sel:[[84,.06]],talk:[[79,.04]],enc:[[60,.08],[64,.08],[67,.08],[72,.08],[76,.08],[79,.2]],win:[[72,.12],[76,.12],[79,.12],[84,.4]],heal:[[72,.1],[76,.1],[79,.1],[84,.1],[88,.3]],lvl:[[76,.1],[79,.1],[84,.1],[88,.4]],get:[[67,.12],[72,.12],[76,.12],[79,.12],[84,.5]],run:[[72,.06],[67,.06],[60,.12]],bump:[[40,.06]],evo:[[60,.15],[64,.15],[67,.15],[72,.15],[64,.15],[67,.15],[72,.15],[76,.15],[67,.15],[72,.15],[76,.15],[79,.3]],lock:[[96,.04],[88,.06]],catch:[[72,.12],[72,.12],[72,.12],[76,.24],[79,.12],[84,.5]],open:[[88,.05],[76,.05]],spray:[[90,.03],[92,.03],[94,.03],[96,.05]]}[n];
 if(seq){let x=t;seq.forEach(([m,d])=>{note(m,x,d*1.6,'square',0.06);x+=d;});return;}
+if(n==='evoGather'||n==='evoRise'||n==='evoReveal'){
+  const phases={
+    evoGather:[[48,0,.44],[55,.17,.48],[62,.34,.44],[69,.57,.46],[74,.79,.39]],
+    evoRise:[[62,0,.24],[66,.14,.24],[69,.28,.24],[73,.43,.26],[76,.61,.26],[81,.81,.3],[85,1.02,.34],[88,1.25,.46]],
+    evoReveal:[[47,0,.38],[59,0,.56],[66,.05,.55],[71,.07,.62],[75,.12,.72],[78,.19,.76],[83,.28,.86],[90,.47,.72]]
+  };
+  for(const [m,delay,dur] of phases[n])note(m,t+delay/bspd(),dur/bspd(),m<65?'sine':'triangle',m<65?0.09:0.06);
+  return;
+}
 if(n==='hit'){const b=AC.createBuffer(1,AC.sampleRate*0.18,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(t);}}
 $('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(!muted)bgm(n);else if(bgmT){clearInterval(bgmT);bgmT=null;}};

@@ -12,31 +12,215 @@ function animCancelBtn(label){const b=document.createElement('button');b.textCon
   st.done=()=>{removeEventListener('keydown',st.key);b.remove();};return st;}
 
 /* ---------- 進化 ---------- */
-// 暗転 → 白く光るシルエット → 前後の姿が入れ替わりながら速くなる → 光がはじけて新しい姿。
-// 途中で「やめる」（またはXキー）を押すと進化をやめられる。戻り値：進化したら true
-async function evoAnim(p,to){const m0=B.pm,pos=m0.position.clone(),ry=m0.rotation.y;await loadModel(to);
-  const m1=makeMon(to);m1.position.copy(pos);m1.rotation.y=ry;m1.visible=false;battleScene.add(m1);
-  const dome=darkDome();const h0=Math.max(1,monH(m0)),h1=Math.max(1,monH(m1)),h=Math.max(h0,h1);
-  const fwd=V(Math.sin(ry),0,Math.cos(ry));camGo(pos.clone().addScaledVector(fwd,2.6+h*0.8).add(V(0.5,h*0.55,0)),pos.clone().add(V(0,h*0.45,0)),0.9);
-  await tween(0.8,k=>dome.material.opacity=k*0.88);
-  // 光の柱と、まわりから集まる光
-  const pillar=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1.2,h*2.6,24,1,true),new THREE.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));pillar.position.copy(pos).add(V(0,h*1.2,0));battleScene.add(pillar);
-  silhouette(m0,true,0xffffff);sfx('evo');
-  await emit(1.2,70,k=>{const a=rnd(0,6.28),r=2.4-k*1.2;sp({tex:'glow',color:Math.random()<0.5?0xfff4c0:0xbfe8ff,pos:pos.clone().add(V(Math.cos(a)*r,rnd(0,h*1.4),Math.sin(a)*r)),vel:V(-Math.cos(a)*r*1.4,rnd(0.2,0.8),-Math.sin(a)*r*1.4),life:0.6,s0:0.18,s1:0.03});pillar.material.opacity=k*0.35;});
-  // 入れ替わり（だんだん速く）。途中でやめられる
-  silhouette(m1,true,0xffffff);const cb=animCancelBtn('やめる（進化させない）');let cancel=false,t=0,iv=0.55,showNew=false;
-  while(t<4.2){if(cb.hit){cancel=true;break;}showNew=!showNew;m0.visible=!showNew;m1.visible=showNew;const s=1+Math.sin(t*9)*0.04;(showNew?m1:m0).scale.multiplyScalar(s);
-    sp({tex:'ring',color:0xffffff,pos:pos.clone().add(V(0,h*0.5,0)),life:0.25,s0:h*0.6,s1:h*1.4,op:0.5});await wait(iv*1000);(showNew?m1:m0).scale.multiplyScalar(1/s);t+=iv;iv=Math.max(0.05,iv*0.8);}
-  cb.done();
-  if(cancel){m1.visible=false;m0.visible=true;battleScene.remove(m1);sfx('run');await tween(0.5,k=>{pillar.material.opacity=0.35*(1-k);silOpacity(m0,1-k*0.0);});silhouette(m0,false);battleScene.remove(pillar);await tween(0.6,k=>dome.material.opacity=0.88*(1-k));battleScene.remove(dome);await camBack(0.4);return false;}
-  // はじける
-  m0.visible=false;m1.visible=true;battleScene.remove(m0);B.pm=m1;scrFlash(1,160);sfx('hit');
-  for(let i=0;i<3;i++)groundRing(pos,i===1?0xbfe8ff:0xffffff,2.2+i*1.1,0.8);
-  for(let i=0;i<50;i++)sp({tex:Math.random()<0.4?'star':'glow',color:[0xffe080,0xffffff,0xbfe8ff][i%3],pos:pos.clone().add(V(0,h*0.6,0)),vel:V(rnd(-3,3),rnd(1,4.5),rnd(-3,3)),life:1.1,s0:0.28,s1:0.04,g:-4});
-  await tween(0.7,k=>{silOpacity(m1,1-k);pillar.material.opacity=0.35*(1-k);});silhouette(m1,false);battleScene.remove(pillar);
-  const sb=m1.scale.x;await tween(0.6,k=>{m1.scale.setScalar(sb*(1+Math.sin(k*Math.PI)*0.12));});m1.scale.setScalar(sb);
-  sfx('get');await tween(0.7,k=>dome.material.opacity=0.88*(1-k));battleScene.remove(dome);
-  return true;}
+function evolutionStage(pos,r,h,color){
+  const stage=new THREE.Group();
+  stage.position.copy(pos);
+  battleScene.add(stage);
+  const gold=new THREE.Color(0xffc457);
+  const light=new THREE.PointLight(color,0,7*h,2);
+  light.position.set(0,h,0);
+  stage.add(light);
+  const orbitMaterial=col=>new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+  const seal=new THREE.Group();
+  seal.position.y=0.035;
+  stage.add(seal);
+  const rings=[];
+  for(let i=0;i<3;i++){
+    const geometry=new THREE.TorusGeometry(r*(0.65+i*0.21),r*(i===2?0.018:0.011),5,56,i===0?Math.PI*2:Math.PI*(1.38+i*0.18));
+    const mat=orbitMaterial(i===0?gold:color);
+    const ring=new THREE.Mesh(geometry,mat);
+    ring.rotation.x=-Math.PI/2;
+    ring.rotation.z=i*1.4;
+    seal.add(ring);
+    rings.push(ring);
+  }
+  const marks=new THREE.Group(),markGeometry=new THREE.OctahedronGeometry(r*0.055,0),markMaterial=orbitMaterial(gold);
+  seal.add(marks);
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,mark=new THREE.Mesh(markGeometry,markMaterial);
+    mark.position.set(Math.sin(a)*r*1.18,0,Math.cos(a)*r*1.18);
+    mark.scale.set(0.65,0.32,1.9);
+    mark.rotation.y=a;
+    marks.add(mark);
+  }
+  const ribbons=[];
+  for(let i=0;i<3;i++){
+    const orbit=new THREE.Group();
+    orbit.position.y=h*0.64;
+    const mat=orbitMaterial(i===1?gold:color);
+    for(const [width,opacity] of [[0.018,0.76],[0.052,0.22]]){
+      const stroke=mat.clone();
+      stroke.userData.opacity=opacity;
+      const tube=new THREE.Mesh(new THREE.TorusGeometry(r*(0.79+i*0.12),r*width,6,64,Math.PI*1.55),stroke);
+      orbit.add(tube);
+    }
+    mat.dispose();
+    orbit.rotation.order='YXZ';
+    stage.add(orbit);
+    ribbons.push(orbit);
+  }
+  const seeds=Array.from({length:30},(_,i)=>{
+    const material=new THREE.SpriteMaterial({map:i%5===0?TX.star:TX.glow,color:i%3===0?gold:color,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+    const seed=new THREE.Sprite(material);
+    stage.add(seed);
+    return seed;
+  });
+  function draw(t,power){
+    light.intensity=power*2.4;
+    seal.rotation.y=t*0.6;
+    rings.forEach((ring,i)=>{ring.material.opacity=power*(0.66-i*0.08);});
+    markMaterial.opacity=power*0.82;
+    ribbons.forEach((orbit,i)=>{
+      orbit.rotation.set(0.85*Math.sin(t*1.2+i*2),t*(1.45+i*0.48)+i*2.1,(i-1)*0.82,'YXZ');
+      orbit.scale.setScalar(1.07-power*0.24+i*0.04);
+      for(const stroke of orbit.children)stroke.material.opacity=power*stroke.material.userData.opacity;
+    });
+    seeds.forEach((seed,i)=>{
+      const loop=(t*(0.5+power*0.4)+i/30)%1;
+      const a=t*(1.5+power*2.2)+i*2.39996;
+      const radius=r*(1.42-loop*(0.65+power*0.38));
+      seed.position.set(Math.cos(a)*radius,h*(0.1+loop*1.24),Math.sin(a)*radius);
+      seed.scale.setScalar(r*(i%5===0?0.18:0.13)*(0.72+power*0.5));
+      seed.material.opacity=power*Math.sin(loop*Math.PI)*0.82;
+    });
+  }
+  function remove(){
+    battleScene.remove(stage);
+    const geometries=new Set(),materials=new Set();
+    stage.traverse(node=>{
+      if(node.isMesh)geometries.add(node.geometry);
+      if(node.isMesh||node.isSprite)materials.add(node.material);
+    });
+    for(const geometry of geometries)geometry.dispose();
+    for(const material of materials)material.dispose();
+  }
+  return {draw,remove};
+}
+async function evolutionPhase(duration,update,cancel){
+  const steps=Math.ceil(duration/0.14);
+  for(let i=0;i<steps&&!cancel.hit;i++)await tween(duration/steps,t=>{if(!cancel.hit)update((i+t)/steps);});
+  return !cancel.hit;
+}
+async function evoAnim(p,to){
+  const original=B.pm,pos=original.position.clone(),rotation=original.rotation.y,scale=original.scale.clone();
+  await loadModel(to);
+  const next=makeMon(to);
+  next.position.copy(pos);
+  next.rotation.y=rotation;
+  next.visible=false;
+  battleScene.add(next);
+  const size=m=>new THREE.Box3().setFromObject(m).getSize(V(0,0,0));
+  const a=size(original),b=size(next);
+  const h=Math.max(0.85,a.y,b.y),span=Math.max(a.x,a.z,b.x,b.z,0.75);
+  const r=Math.max(0.85,span*0.66),color=new THREE.Color(TYPES[MON[to].t]?.[1]||0xb0f7da).lerp(new THREE.Color(0xd5ffff),0.12);
+  const energy=evolutionStage(pos,r,h,color);
+  const dome=darkDome();
+  const keyPower=bLights.sun.intensity,fillPower=bLights.hemi.intensity;
+  function dimStage(amount){
+    dome.material.opacity=amount*0.87;
+    bLights.sun.intensity=keyPower*(1-amount*0.84);
+    bLights.hemi.intensity=fillPower*(1-amount*0.80);
+  }
+
+  const opponent=B.em,opponentWasVisible=opponent?.visible;
+  if(opponent)opponent.visible=false;
+  const ui=$('bui'),tag=$('evoTag'),cb=animCancelBtn('進化を やめる');
+  ui.classList.add('evolving');
+  tag.textContent='進化の きざし';
+  tag.hidden=false;
+  const distance=Math.max(2.65,h*2.25,span*1.15/Math.min(1,bcam.aspect));
+  function frame(angle,distanceScale,lift){
+    const f=rotation+angle,aim=pos.clone().add(V(0,h*0.47+lift,0));
+    B.cam.tp.copy(aim).add(V(Math.sin(f)*distance*distanceScale,h*0.18,Math.cos(f)*distance*distanceScale));
+    B.cam.tl.copy(aim);
+  }
+  function pose(model,lift,turn){
+    model.position.copy(pos).add(V(0,lift,0));
+    model.rotation.y=rotation+turn;
+  }
+  function restoreOriginal(){
+    original.position.copy(pos);
+    original.rotation.y=rotation;
+    original.scale.copy(scale);
+    original.visible=true;
+    silhouette(original,false);
+  }
+  let changed=false;
+  const aim=pos.clone().add(V(0,h*0.47,0));
+  camGo(aim.clone().add(V(Math.sin(rotation+0.5)*distance,h*0.18,Math.cos(rotation+0.5)*distance)),aim,0.72,false);
+  try{
+    sfx('evoGather');
+    if(!await evolutionPhase(1.15,t=>{
+      dimStage(ez(t));
+      energy.draw(t,ez(t)*0.65);
+      frame(0.5-t*0.24,1.06-t*0.05,0);
+    },cb))return false;
+    tag.textContent='進化';
+    silhouette(original,true,0xfff8d8);
+    sfx('evoRise');
+    if(!await evolutionPhase(1.72,t=>{
+      const lift=h*ez(t)*0.20;
+      pose(original,lift,t*0.35);
+      energy.draw(1.15+t*2.7,0.65+t*0.35);
+      frame(0.26-t*0.50,1.01-t*0.08,lift*0.73);
+    },cb))return false;
+    silhouette(next,true,0xffffff);
+    if(!await evolutionPhase(0.86,t=>{
+      const mix=ez(t);
+      next.visible=true;
+      pose(original,h*0.2,0.35+t*0.26);
+      pose(next,h*0.2,0.41+t*0.18);
+      silOpacity(original,1-mix);
+      silOpacity(next,mix);
+      energy.draw(3.85+t*1.6,1);
+      frame(-0.24+t*0.32,0.93+t*0.19,h*0.14);
+    },cb))return false;
+
+    cb.done();
+    changed=true;
+    original.visible=false;
+    silhouette(original,false);
+    battleScene.remove(original);
+    B.pm=next;
+    silhouette(next,false);
+    next.visible=true;
+    tag.textContent=MON[to].n;
+    sfx('evoReveal');
+    scrFlash(0.30,105);
+    flashL(0xffe4a6,4,pos.clone().add(V(0,h,0)),5);
+    groundRing(pos,0xffdb82,r*2.75,0.9);
+    for(let i=0;i<28;i++){
+      const a=i*2.39996;
+      sp({tex:i%3===0?'star':'glow',color:i%2===0?0xffdfa1:color,pos:pos.clone().add(V(0,h*0.72,0)),
+        vel:V(Math.cos(a)*rnd(0.9,2.5),rnd(0.9,2.9),Math.sin(a)*rnd(0.9,2.5)),life:rnd(0.6,1.05),s0:0.23,s1:0.035,g:-1.5});
+    }
+    await tween(1.35,t=>{
+      pose(next,h*0.2*(1-ez(Math.min(1,t*1.7))),0.59*(1-ez(t)));
+      energy.draw(5.45+t,1-ez(t));
+      dimStage(1-ez(t));
+      frame(0.08+t*0.29,1.12-t*0.12,0);
+    });
+    return true;
+  }finally{
+    cb.done();
+    if(!changed){
+      battleScene.remove(next);
+      silhouette(next,false);
+      restoreOriginal();
+      const lightLevel=dome.material.opacity/0.87;
+      await tween(0.28,t=>{energy.draw(0,0.32*(1-t));dimStage(lightLevel*(1-t));});
+      await camBack(0.35);
+    }
+    dimStage(0);
+    energy.remove();
+    battleScene.remove(dome);
+    dome.geometry.dispose();
+    dome.material.dispose();
+    if(opponent)opponent.visible=opponentWasVisible;
+    ui.classList.remove('evolving');
+    tag.hidden=true;
+  }
+}
 
 /* ---------- ボールで捕まえる ---------- */
 // ふたが開くボール（上半分が後ろの蝶番で開く）。種類で見た目が変わる

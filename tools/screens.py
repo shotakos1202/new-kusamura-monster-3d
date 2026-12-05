@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/screens.png';GD=os.path.abspath(sys.argv[2] if len(sys.argv)>2 else os.path.join(R,'dist','game'))
 SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横長）',874,787),('Fold7 開く（縦長）',787,874)]
-SCENES=['オープニング','フィールド','メニュー','手持ち','図鑑','バッグ','会話','バトル','わざ選択','新しい技','対戦トレーナー','開発モード']
+SCENES=['オープニング','フィールド','メニュー','手持ち','図鑑','バッグ','会話','バトル','わざ選択','新しい技','対戦トレーナー','進化','開発モード']
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 async def shoot(p,W,H,tag):
   b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'));pg=await b.new_page(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);errs=[]
@@ -39,6 +39,11 @@ async def shoot(p,W,H,tag):
   await pg.evaluate("menuKey('back')")
   await pg.evaluate("bmsg('また 勝負しよう。',4000,'しょうねんの タクミ');void showBattleTrainer(TRAINERS.r1_takumi)")
   await s(len(shots))
+  await pg.evaluate("void evoAnim(__dbg.G.team[0],'homurakon')")
+  await pg.get_by_text('進化',exact=True).wait_for()
+  await s(len(shots))
+  await pg.get_by_role('button',name='進化を やめる').tap()
+  await pg.locator('#evoTag').wait_for(state='hidden')
   await pg.goto('http://localhost:8790/index.html')
   await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
   await pg.locator('#devBtn').tap()
