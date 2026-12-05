@@ -84,8 +84,6 @@ function playOpening(){
   });
 }
 
-// 開発用の技テストは通常プレイでは無効。
-const TEST_START=false;
 let started=false;
 async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}sfx('get');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
 $('title').style.display='none';G.mode='trans';

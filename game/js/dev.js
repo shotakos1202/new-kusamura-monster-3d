@@ -1,5 +1,6 @@
 // dev: 開発モード（手持ち編集・レベル変更・わざ確認・バトル呼び出しなど）
-// TEST_START が true のときだけ右上に「開発」ボタンが出る
+// 開発用URLを開いたセッションだけ有効にする。
+const DEV_ENABLED=new URLSearchParams(location.search).get('dev')==='1';
 const DEV={open:false,tab:'team',noEnc:false,mvType:'',mvNew:false,mvQ:'',pick:null,foe:null,foeLv:10,prevMode:null,lastMv:null,dir:'p'};
 const DEV_KEY='ksm3d_devteam';
 function devEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -23,7 +24,7 @@ function devChange(m,id){const r=m.hp/Math.max(1,stat(m).hp);m.id=id;m.hp=Math.m
 function devUI(){if($('dev'))return;document.head.insertAdjacentHTML('beforeend',`<style>
 #devBtn{position:fixed;right:10px;top:48px;z-index:12;font:inherit;font-size:13px;color:#fff;background:rgba(150,40,40,.8);border:2px solid #fff;border-radius:10px;padding:4px 10px}
 #dev{position:fixed;inset:0;z-index:60;background:rgba(10,14,30,.94);color:#fff;display:none;flex-direction:column;font-size:14px}
-#dev .dh{display:flex;gap:6px;padding:8px;align-items:center;border-bottom:1px solid #456}
+#dev .dh{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;border-bottom:1px solid #456}
 #dev .dh b{margin-right:auto;font-size:15px}
 #dev button,#dev select,#dev input{font:inherit;font-size:14px;color:#fff;background:#24304e;border:1px solid #7890c0;border-radius:8px;padding:6px 9px}
 #dev button.on{background:#c05030;border-color:#fff}
@@ -41,11 +42,21 @@ function devUI(){if($('dev'))return;document.head.insertAdjacentHTML('beforeend'
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<button id="devBtn">開発</button><div id="dev"><div class="dh"><b>開発モード</b><button data-t="team">手持ち</button><button data-t="trainers">トレーナー</button><button data-t="moves">わざ</button><button data-t="mons">ずかん</button><button data-t="etc">その他</button><button id="devX">✕</button></div><div class="db" id="devB"></div></div><div id="devBar"><button id="dbAgain">もう一度</button><button id="dbDir">向き：味方→相手</button><button id="dbBack">わざ一覧へ</button><button id="dbClose">閉じる</button></div>`);
 const stop=e=>e.stopPropagation();['pointerdown','keydown','touchstart'].forEach(ev=>{$('dev').addEventListener(ev,stop);$('devBar').addEventListener(ev,stop);});
-$('devBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();devOpen(DEV.tab);});
+$('devBtn').addEventListener('pointerdown',stop);
+$('devBtn').addEventListener('click',e=>{e.stopPropagation();devOpen(DEV.tab);});
 $('devX').onclick=devClose;[...$('dev').querySelectorAll('[data-t]')].forEach(b=>b.onclick=()=>{DEV.pick=null;devRender(b.dataset.t);});
 $('dbAgain').onclick=()=>DEV.lastMv&&devPreview(DEV.lastMv,false);$('dbBack').onclick=()=>{$('devBar').style.display='none';devOpen('moves');};$('dbClose').onclick=()=>{$('devBar').style.display='none';};
 $('dbDir').onclick=()=>{DEV.dir=DEV.dir==='p'?'e':'p';$('dbDir').textContent='向き：'+(DEV.dir==='p'?'味方→相手':'相手→味方');};}
-function devOpen(tab){if(G.mode==='title'||G.mode==='narr')return;DEV.open=true;$('devBar').style.display='none';$('devBar').style.display='none';if(!B.on&&G.mode==='field'){DEV.prevMode='field';G.mode='dev';}$('dev').style.display='flex';devRender(tab||DEV.tab);}
+function devOpen(tab){
+  if(!DEV_ENABLED||DEV.busy||MENU.open||dlg.open)return;
+  const battleCommand=G.mode==='battle'&&B.on&&B.pm&&B.em&&$('cmd').style.display==='grid';
+  if(G.mode!=='field'&&!battleCommand)return;
+  if(G.mode==='field'){DEV.prevMode='field';G.mode='dev';}
+  DEV.open=true;
+  $('devBar').style.display='none';
+  $('dev').style.display='flex';
+  devRender(tab||DEV.tab);
+}
 function devClose(){DEV.open=false;$('dev').style.display='none';if(DEV.prevMode&&G.mode==='dev')G.mode=DEV.prevMode;DEV.prevMode=null;updHud();devSave();}
 function devRender(tab){DEV.tab=tab;[...$('dev').querySelectorAll('[data-t]')].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const el=$('devB');
 if(DEV.pick)return devPicker(el);({team:devTeam,trainers:devTrainers,moves:devMoves,mons:devMons,etc:devEtc})[tab](el);}
@@ -108,6 +119,7 @@ $('dmQ').oninput=e=>{DEV.mvQ=e.target.value.trim();const pos=e.target.selectionS
 el.onchange=null;el.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;devPreview(b.dataset.k,b.dataset.a==='use');};}
 // わざの再生：バトル外ならテスト相手を呼ぶ
 async function devEnsureBattle(){if(B.on&&B.pm&&B.em)return true;if(G.mode!=='dev'&&G.mode!=='field')return false;
+if(!G.team.length){toast('先にモンスターを受け取ってください');return false;}
 const foe=DEV.foe||'koroishi',lv=G.team[0]?G.team[0].lv:10;$('dev').style.display='none';DEV.open=false;G.mode='field';DEV.prevMode=null;startBattle(newMon(foe,lv),false);
 for(let i=0;i<200;i++){await wait(100);if(B.on&&B.pm&&B.em&&$('cmd').style.display!=='none'&&B.intro<=0.01)return true;}return false;}
 async function devPreview(k,use){DEV.lastMv=k;if(DEV.busy)return;DEV.busy=true;try{$('dev').style.display='none';DEV.open=false;if(DEV.prevMode&&G.mode==='dev'){G.mode=DEV.prevMode;DEV.prevMode=null;}
@@ -117,7 +129,7 @@ for(const s of ['p','e']){const m=s==='p'?B.p:B.e,mm=s==='p'?B.pm:B.em;if(m.hp<=
 else{const aM=sd==='p'?B.pm:B.em,dM=sd==='p'?B.em:B.pm;await bmsg('（演出）'+MV[k].n,500);await fxPlay(fxOf(MV[k]),aM,dM,MV[k].col);}}finally{DEV.busy=false;}}
 // ずかんタブ（モデルとステータスを一覧で確認）
 function devMons(el){if(!DEV.monPick)DEV.monPick={title:'ずかん（タップで相手にしてバトル）',q:'',t:'',cb:id=>{DEV.foe=id;devBattle(id);}};DEV.pick=DEV.monPick;devPicker(el);const orig=el.onclick;el.onclick=e=>{if(e.target.closest('[data-a="cancel"]')){DEV.pick=null;devRender('team');return;}orig(e);DEV.pick=null;};}
-async function devBattle(id){if(B.on){toast('バトル中は呼べません');return;}const lv=Math.max(1,Math.min(100,DEV.foeLv|0));devClose();await wait(50);startBattle(newMon(id,lv),false);}
+async function devBattle(id){if(B.on){toast('バトル中は呼べません');return;}if(!G.team.length){toast('先にモンスターを受け取ってください');return;}const lv=Math.max(1,Math.min(100,DEV.foeLv|0));devClose();await wait(50);startBattle(newMon(id,lv),false);}
 // その他タブ
 function devEtc(el){const foe=DEV.foe||'koroishi';
 el.innerHTML='<div class="card"><div class="row"><b>テストバトル</b></div><div class="row">相手：<span class="nm">'+devEsc(MON[foe].n)+'</span>'+devTags(foe)+'<button data-a="foe">相手を選ぶ</button></div><div class="row">相手のLv <input type="number" min="1" max="100" value="'+DEV.foeLv+'" id="deLv"><button data-a="lvsame">手持ちと同じ</button><button data-a="fight"'+(B.on?' disabled':'')+'>バトル開始</button></div><div class="sub">「わざ」タブで再生するときも、この相手が使われます。</div></div>'+
@@ -137,6 +149,7 @@ if(a==='dexall'){DEX.forEach(id=>dexCaught(id));toast('図鑑を全部うめま�
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}
 if((a==='w1'||a==='w2')&&!B.on){devClose();await fade(1);await goMap(a==='w1'?'village':'home',a==='w1'?'north':'start',true);showField(true);await fade(0);G.mode='field';return;}
 updHud();devRender('etc');};}
-if(TEST_START)devUI();
-
-DATA_READY.then(()=>devTrInit()).catch(()=>{});
+if(DEV_ENABLED){
+  devUI();
+  DATA_READY.then(devTrInit).catch(()=>{});
+}

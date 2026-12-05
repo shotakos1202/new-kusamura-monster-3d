@@ -14,7 +14,7 @@ SIZES=[('スマホ縦',412,915),('スマホ横',915,412),('Fold7 開く（横）
 MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
 PORT=8795
 CHECK=r"""(scene)=>{
-const ONE='#opening button,button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
+const ONE='#devBtn,#dev .dh b,#dev button,#opening button,button.big,#mnu .tile .t,#mnuT,#mnu .seg button,#mnu .mh button,.ab,#mnuConf .row .btn';
 const ANY=ONE+',#eN,#pN,#cmd button,#moves button,#toast,#mnu .tile .s,#mnu .note,#mnu .msub,#mnu .card .n,#dlgT,#dlgN,#title .sub,#bmT,#mnuConf>div,#mnu .btn,#mnuConf .pk .btn>span>*';
 const BAD_HEAD='ーｰ）)」』、。，．！？ゃゅょっャュョッぁぃぅぇぉァィゥェォ';
 const vis=e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;let x=e;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;x=x.parentElement;}return true;};
@@ -65,6 +65,12 @@ async def run(p,W,H):
   await chk('バトル：コマンド',300)
   await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
   await E("document.querySelector('#cmd button').click()");await chk('バトル：技',600)
+  await pg.goto(f'http://localhost:{PORT}/index.html?dev=1')
+  await E("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];await goMap('village','homeDoor',true);$('title').style.display='none';showField(true);G.mode='field'})()")
+  await pg.locator('#devBtn').tap()
+  await chk('開発モード：手持ち',0)
+  await pg.locator('#dev [data-t=etc]').tap()
+  await chk('開発モード：その他',0)
   await b.close();return res,errs
 async def main():
   srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT)],cwd=GD,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
