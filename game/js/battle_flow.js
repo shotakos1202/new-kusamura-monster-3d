@@ -63,7 +63,7 @@ async function faint(m){painFace(m,5);sfx('run');flashMon(m,0xffffff,0.35);await
 async function sendOut(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;m.scale.setScalar(0.01);battleScene.add(m);flashL(0xffffff,5,pos.clone().add(V(0,1,0)),3);groundRing(pos,0xffffff,2.2,0.6);for(let i=0;i<22;i++)sp({tex:'glow',color:0xfff4c0,pos:pos.clone().add(V(rnd(-0.5,0.5),0.1,rnd(-0.5,0.5))),vel:V(0,rnd(2,4.2),0),life:0.5,s0:0.22,s1:0.02});sp({tex:'star',color:0xffffff,pos:pos.clone().add(V(0,0.6,0)),life:0.32,s0:0.3,s1:2.4});
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
 function wildEncounter(deep){if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=(G.map&&G.map.area)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
-const e=tb[Math.floor(Math.random()*tb.length)];const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep);}
+const e=pickWildEntry(tb);if(!e)return;const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep);}
 function showBattleTrainer(tr){
   if(B.em)B.em.visible=false;
   if(B.pm)B.pm.visible=false;

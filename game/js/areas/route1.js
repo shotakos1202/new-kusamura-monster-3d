@@ -93,13 +93,18 @@ addTall(mp,null,18);addDeep(mp);
 const items=[['r1',-19.5,-40.2,0.18,'potion',2],['r2',22,-58.4,2.4,'ball',3],['r3',-21.8,-105,2.4,'ball',2],['r4',-21.2,-107,2.4,'potion',1],['r5',mzItem[0],mzItem[1],0,'potion',2],['r6',23.5,-102.5,1.8,'ball',3],['r7',-10.9,-134.6,0,'revive',1]];
 items.forEach(([id,x,z,y,kind,n])=>{if(G.flags.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(G.flags.items[id])return;G.flags.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
 /* forest: border rows + clusters in the open field */
-const border=[];for(let z=-0.5;z>-152;z-=2.1){[-27.4,-29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)+k,rnd(0.95,1.3)]));[27.4,29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)-k,rnd(0.95,1.3)]));}
+const border=[];
+// 村との接続部の左右の行き止まりを、連続した林で自然に閉じる。
+for(const side of [-1,1])for(let x=16.4;x<=28;x+=1.65)for(const z of [0.15,1.7])border.push([side*x,z,1.22]);
+for(let z=-0.5;z>-152;z-=2.1){[-27.4,-29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)+k,rnd(0.95,1.3)]));[27.4,29.6].forEach((x,k)=>border.push([x+rnd(-0.4,0.4),z+rnd(-0.5,0.5)-k,rnd(0.95,1.3)]));}
 for(let x=-26;x<=26;x+=2.2)[-150.8,-153].forEach(z=>border.push([x+rnd(-0.5,0.5),z+rnd(-0.4,0.4),rnd(0.95,1.3)]));
 mp.blocks.push([-30,-26.4,-155,1],[26.4,30,-155,1]);
-const clearOf=(x,z,m)=>!mp.paths.some(r=>inR(r,x,z,m+0.4))&&!onTrail(mp,x,z,m)&&!blockedPt(mp,x,z,m)&&!mp.keep.some(r=>inR(r,x,z,m*0.5))&&!mp.tall.some(r=>inA(r,x,z,m*0.6))&&!mp.deep.some(d=>inA(d.a,x,z,m*0.6))&&!items.some(it=>Math.hypot(x-it[1],z-it[2])<m+1.5)&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+m*0.8)&&x>-25&&x<25&&z<-3&&z>-146;
+// 境界の当たり判定にも見た目を合わせる。村の通路は塞がない。
+mp.blocks.push([-28,-16.4,-0.35,0.9],[16.4,28,-0.35,0.9]);
+const clearOf=(x,z,m)=>!mp.paths.some(r=>inR(r,x,z,m+0.4))&&!onTrail(mp,x,z,m)&&!blockedPt(mp,x,z,m)&&!mp.keep.some(r=>inR(r,x,z,m*0.5))&&!mp.tall.some(r=>inA(r,x,z,m*0.6))&&!mp.deep.some(d=>inA(d.a,x,z,m*0.6))&&!items.some(it=>Math.hypot(x-it[1],z-it[2])<m+1.5)&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+m*0.8)&&!inClear(mp,x,z)&&x>-25&&x<25&&z<-3&&z>-146;
 const clusters=[],bush=[];for(let i=0;i<300&&clusters.length<16;i++){const x=rnd(-23,23),z=rnd(-144,-5);if(clearOf(x,z,3.4)&&!clusters.some(c=>Math.hypot(c[0]-x,c[1]-z)<10))clusters.push([x,z]);}
 const inner=[];clusters.forEach(([cx,cz])=>{const n=3+Math.floor(Math.random()*4);for(let j=0;j<n*3&&n>0;j++){const x=cx+rnd(-3,3),z=cz+rnd(-3,3);if(clearOf(x,z,1.3)){inner.push([x,z,rnd(0.8,1.15)]);mp.circles.push([x,z,0.6]);}}for(let j=0;j<3;j++){const x=cx+rnd(-4,4),z=cz+rnd(-4,4);if(clearOf(x,z,1))bush.push([x,z,rnd(0.8,1.1)]);}});
-mp.circles=mp.circles.filter(c=>!inner.some(t=>t[0]===c[0]&&t[1]===c[1]));addForest(mp,border.concat(inner.map(t=>t)),false);inner.forEach(([x,z,sc])=>mp.circles.push([x,z,0.55*sc]));addBushes(mp,bush,true);
+mp.circles=mp.circles.filter(c=>!inner.some(t=>t[0]===c[0]&&t[1]===c[1]));addForest(mp,border,false);addForest(mp,inner,true);addBushes(mp,bush,true);
 /* signs */
 const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
 sign(2.8,-1.6,0,'1番道路','↑ ハナサキタウン',['看板に書いてある。','「1番道路」 ↑ハナサキタウン']);
