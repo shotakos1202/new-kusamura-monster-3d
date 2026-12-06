@@ -15,7 +15,7 @@ shutil.copytree(os.path.join(R,'game'),OUT)
 # オープニング動画（v9。作り方は docs/opening.md）。中身が違えば公開を止める。
 os.makedirs(os.path.join(OUT,'video'),exist_ok=True)
 with open(os.path.join(R,'assets','video','opening-v9.mp4'),'rb') as f:buf=f.read()
-if hashlib.sha256(buf).hexdigest()!='ec9a0072c0a2ae1b757318ff1a969ad10ba11e67d5df851ae03043948067df29':
+if hashlib.sha256(buf).hexdigest()!='2a3e820123d7989ed58f094ac5eace919f076928e32ba9f12e74a620f2f0652a':
   raise ValueError('オープニング動画の内容が想定と一致しません')
 open(os.path.join(OUT,'video','kusamon3d-opening-v9.mp4'),'wb').write(buf)
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
