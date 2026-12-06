@@ -32,4 +32,5 @@
 
 ## オープニング動画
 
-- `assets/video/opening-v8.part00〜09`（公開時に `video/kusamon3d-opening-v8.mp4` に結合） — プロジェクトオーナー提供の v8。公開ゲームへの組み込み用。
+- `assets/video/opening-v8.part00〜09` — プロジェクトオーナー提供の v8（v9 の元素材。公開には使わない）。
+- `assets/video/opening-v9.mp4`（公開時に `video/kusamon3d-opening-v9.mp4`） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。作り方は docs/opening.md。

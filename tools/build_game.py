@@ -12,17 +12,12 @@ def glb_to_gltf(src,dst):
   json.dump(j,open(dst,'w'),separators=(',',':'))
 if os.path.exists(OUT):shutil.rmtree(OUT)
 shutil.copytree(os.path.join(R,'game'),OUT)
-# 公開時だけ元の動画に戻す。欠損や順序違いがあれば公開を止める。
+# オープニング動画（v9。作り方は docs/opening.md）。中身が違えば公開を止める。
 os.makedirs(os.path.join(OUT,'video'),exist_ok=True)
-digest=hashlib.sha256()
-with open(os.path.join(OUT,'video','kusamon3d-opening-v8.mp4'),'wb') as video:
-  for i in range(10):
-    with open(os.path.join(R,'assets','video',f'opening-v8.part{i:02d}'),'rb') as part:
-      buf=part.read()
-      digest.update(buf)
-      video.write(buf)
-if digest.hexdigest()!='30e1d2fa075f606ebe33809a32aa53100b61cf5099f8777d44d1e2377eecf1e4':
-  raise ValueError('オープニング動画の内容が元ファイルと一致しません')
+with open(os.path.join(R,'assets','video','opening-v9.mp4'),'rb') as f:buf=f.read()
+if hashlib.sha256(buf).hexdigest()!='ec9a0072c0a2ae1b757318ff1a969ad10ba11e67d5df851ae03043948067df29':
+  raise ValueError('オープニング動画の内容が想定と一致しません')
+open(os.path.join(OUT,'video','kusamon3d-opening-v9.mp4'),'wb').write(buf)
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
 for f in ['monsters.json','moves.json','types.json']:shutil.copy(os.path.join(R,'data',f),os.path.join(OUT,'data',f))
 M=json.load(open(os.path.join(R,'data','monsters.json')))['monsters'];n=0;miss=[]

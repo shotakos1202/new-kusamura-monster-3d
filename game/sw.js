@@ -4,7 +4,7 @@ const CACHE='ksm3d-v1';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icons/icon-192.png']).catch(()=>{})));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
- if(u.origin===location.origin&&u.pathname.endsWith('/video/kusamon3d-opening-v8.mp4'))return;
+ if(u.origin===location.origin&&u.pathname.endsWith('/video/kusamon3d-opening-v9.mp4'))return;
  const heavy=/\/models\//.test(u.pathname)||u.origin!==location.origin;
  if(heavy){e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res;}).catch(()=>hit);return hit||net;}));return;}
  // 画面・プログラムは毎回サーバーに確認（バージョンアップがすぐ届く。変わっていなければ304で軽い）

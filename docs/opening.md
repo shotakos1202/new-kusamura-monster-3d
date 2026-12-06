@@ -1,0 +1,41 @@
+# オープニングムービー
+
+## いまの版（v9）
+- 公開ファイル：`assets/video/opening-v9.mp4` → 公開時に `video/kusamon3d-opening-v9.mp4`
+- 1280×720・48fps（元の24fpsからコマを補間）・約37.8秒・約11MB
+- 元素材：v8（`assets/video/opening-v8.part00〜09`、プロジェクトオーナー提供）。v9はv8を編集したもの
+
+### v8からの変更
+- 三柱の神のシルエットを、ゲーム内の3Dモデル（ウッピー・ミネゾーウ・さざなみ）から作った影絵に差し替え。背景の羊皮紙は元の映像から作り直し、字幕は同じ書体（Noto Serif CJK JP Bold）で入れ直した
+- 相棒を受け取る場面（じいちゃんからボールを受け取る）までにして、キツネとのふれあい・家を出る場面（v8の32.4〜40.5秒）を切った。最後の字幕「父さんと兄さんが歩いた道を、今度はぼくが行く。」はタイトルの場面に重ねた
+- 場面の切り替えをディゾルブ／黒・白へのフェードにした（音楽は切った所を0.8秒で重ねてつないだ）
+- ファイルサイズ 28MB → 約11MB（見た目の近さ SSIM 0.986）
+
+### 作り方（tools/opening/）
+1. `plate.py`：v8の24.7秒のコマからシルエットを消して羊皮紙だけの背景を作る
+2. `render_sil.py` + `r.html`：3Dモデルを真っ黒で描いたシルエットと、線を拾うための色つき画像を書き出す
+3. `gods.py`：シルエットが順に浮かび上がる場面（48fps・208コマ）を作る
+4. `build_opening.sh`：v8を切ってつなぎ、各場面を48fpsに補間して書き出す
+
+## 作り直し待ち：タイトルの場面（v8の40.5秒〜）
+いまはキツネ（相棒）が主人公の横に立っている。最初の1匹はプレイヤーが選ぶので、**主人公ひとりだけ**の版に作り直す。作り直したら、この場面だけ差し替える。
+
+### 生成ツールへの指示文（日本語）
+> アニメ調の温かい手描き風ファンタジー、柔らかい光。16:9、1280×720、24fps、約5.5秒の1カット。
+> 丘の上の土の道に、少年が**ひとりで**背中を向けて立ち、眼下の広い谷を見渡している。谷には大きな湖、石橋のかかった川、小さな村、遠くに雪をかぶった山。左手前に大きな木の枝、道ばたに白い花と紫の花、右に岩。青空と大きな白い雲、左上から日の光。
+> 少年：15歳くらい、ツンツンした茶色の髪。金のふちどりのある赤いマントと赤いスカーフ、金ボタンの紺の上着、白いシャツの袖、茶色のベルト、こげ茶のズボン、留め金のある茶色のブーツ、茶色のリストバンド。
+> 動き：風でマントと髪が右へなびく。少年はほとんど動かず、最後に少しだけ顔を上げる。カメラはゆっくり前へ寄りながら少しだけ上がる。
+> 画面の上3分の1は空だけにして、あとでタイトルロゴを重ねられるようにする。
+> **入れないもの**：動物・モンスター・相棒・ほかの人物、文字、ロゴ、字幕。
+
+### 生成ツールへの指示文（英語）
+> Warm hand-painted anime fantasy style, soft lighting. 16:9, 1280x720, 24fps, one continuous shot of about 5.5 seconds.
+> A boy stands **alone** on a dirt path at the top of a hill, seen from behind, looking out over a wide valley with a large lake, a river with a stone bridge, a small village and distant snow-capped mountains. Large tree branches in the left foreground, white and purple wildflowers along the path, a rock on the right. Blue sky with big white clouds, sunlight from the upper left.
+> The boy: about 15, spiky brown hair, red cape with gold trim and a red scarf, navy jacket with gold buttons, white shirt sleeves, brown belt, dark brown trousers, brown buckled boots, brown wristbands.
+> Motion: the wind blows his cape and hair to the right. He barely moves, lifting his head slightly near the end. The camera slowly pushes in and rises a little.
+> Keep the upper third of the frame as open sky for a title logo added later.
+> **Do not include**: any animal, monster, companion creature or other person; any text, logo or subtitles.
+
+### 差し替えるとき
+- ロゴは今の映像に焼き込まれていて切り出せないので、ロゴの画像ファイル（背景が透明なPNG）があると重ねられる。ロゴ入りで生成できるツールなら、今のタイトル画面の画像を参照として渡す
+- 届いた動画を `assets/video/opening-title-src.mp4` に置けば、`build_opening.sh` で最後の場面だけ入れ替える

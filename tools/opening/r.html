@@ -1,0 +1,12 @@
+<html><body style="margin:0;background:transparent"><script src="three.min.js"></script><script src="GLTFLoader.js"></script>
+<script>
+window.render=async(url,yaw,pitch,sil,W,H)=>{
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setClearColor(0,0);document.body.innerHTML='';document.body.appendChild(R.domElement);
+ const S=new THREE.Scene();S.add(new THREE.AmbientLight(0xffffff,0.7));const d=new THREE.DirectionalLight(0xffffff,0.8);d.position.set(2,4,3);S.add(d);
+ const g=await new Promise((r,j)=>new THREE.GLTFLoader().load(url,r,null,j));const o=g.scene;
+ if(sil)o.traverse(m=>{if(m.isMesh)m.material=new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide});});
+ S.add(o);o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
+ const C=new THREE.PerspectiveCamera(30,W/H,0.01,100);const r=s*1.9;
+ C.position.set(c.x+r*Math.sin(yaw)*Math.cos(pitch),c.y+r*Math.sin(pitch),c.z+r*Math.cos(yaw)*Math.cos(pitch));C.lookAt(c);
+ R.render(S,C);return R.domElement.toDataURL('image/png');}
+</script></body></html>
