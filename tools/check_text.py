@@ -73,7 +73,8 @@ async def run(p,W,H):
     if await E("getComputedStyle(document.getElementById('cmd')).display!=='none'"):break
   await chk('バトル：コマンド',300)
   await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
-  await E("document.querySelector('#cmd button').click()");await chk('バトル：技',600)
+  await E("menu.close(0)");await chk('バトル：技',600)
+  await pg.locator('#moves button',has_text='戻る').wait_for()  # 技の一覧が開いてから閉じる（コマンドの誤反応よけで少し遅れて開くため）
   await E("menu.close(menu.items.length-1);G.team[0].moves=['butsukaru','hinoiki','niramitsukeru','kamitsuku'];void learnMove(G.team[0],'moeagaru')")
   await pg.locator('#learnInfo').wait_for()
   await pg.locator('#moves button',has_text='覚えない').wait_for()
