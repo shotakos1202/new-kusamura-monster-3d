@@ -10,7 +10,11 @@ function heroLoad(c){return Promise.all([new Promise((ok,ng)=>new THREE.GLTFLoad
   fetch('models/hero-cape.json'+(typeof DATA_V==='string'?DATA_V:'')).then(r=>r.json())]).then(([gl,capeIn])=>{c.hero=heroBuild(gl.scene,capeIn);
   while(c.inner.children.length)c.inner.remove(c.inner.children[0]);c.inner.add(c.hero.root);HERO.ready=true;});}
 function heroBuild(scene,capeIn){const H={},S=HERO.S;const root=new THREE.Group();root.scale.setScalar(S);root.position.y=-0.014*S;root.add(scene);H.root=root;
+  // 肌：色白のまま、ほんの少し肌色に寄せる（そのままだとゲームの光で白っぽく見える）
+  // ゲームの画面は ACES のトーンマップで明るい色ほど色が抜けるので、元の色（明るい肌）では白っぽく見える。少し濃いめの肌色にしておく
+  const warm=new THREE.Color(0.70,0.40,0.26),skinDone=new Set();
   const N0={};scene.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+    if(o.material&&/^(Skin|Ear)$/.test(o.material.name)&&!skinDone.has(o.material)){o.material.color.lerp(warm,o.material.name==='Ear'?0.6:0.85);skinDone.add(o.material);}
     // 焼き込みのマント変形は無効（リアルタイム物理で動かす）
     if(o.morphTargetInfluences){o.morphTargetInfluences.fill(0);o.geometry.morphAttributes={};o.morphTargetInfluences=undefined;o.morphTargetDictionary=undefined;if(o.material)o.material.morphTargets=false;}}});
   // GLTFLoader はノード名の空白を _ に、. を消す（Leg.L → LegL）ので、元の名前で引けるようにする

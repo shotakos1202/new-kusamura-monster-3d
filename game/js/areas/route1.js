@@ -6,7 +6,7 @@ r.solids.forEach(q=>mp.solids.push(q.c?{c:[q.c[0],q.c[1]+OZ,q.c[2]],top:q.top}:{
 r.triggers.forEach(t=>t.go&&String(t.go).includes('hanasaki')&&mp.triggers.push({r:sh(t.r),go:t.go}));mp.spawns.hanasakiSouth=[0,-148.4+OZ,0];
 r.inter.forEach(o=>mp.inter.push(Object.assign({},o,{z:o.z+OZ,fz:o.fz!=null?o.fz+OZ:undefined})));
 r.npcs.slice().forEach(n=>{r.g.remove(n.grp);n.grp.position.z+=OZ;mp.g.add(n.grp);mp.npcs.push(n);});mp.areas=[mp.bounds,[-28,28,-166.2,-14.6]];}
-function buildRoute(merged){const mp=newMap();mp.natureTrial='route';mp.clear=[[-7,7,-9,1],[-7,7,-151,-139]];entranceGate(mp,0,-1.6,0,'1ばんどうろ','ハナサキタウン まで 一本道','とよっちょむら','');entranceGate(mp,0,-147.6,0,'ハナサキタウン','この先','1ばんどうろ','');mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
+function buildRoute(merged){const mp=newMap();mp.natureCap=40;mp.clear=[[-7,7,-9,1],[-7,7,-151,-139]];entranceGate(mp,0,-1.6,0,'1ばんどうろ','ハナサキタウン まで 一本道','とよっちょむら','');entranceGate(mp,0,-147.6,0,'ハナサキタウン','この先','1ばんどうろ','');mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
 const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650),grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4f9a38',['#5fb043','#468a30']),1,1);
 const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
 const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
