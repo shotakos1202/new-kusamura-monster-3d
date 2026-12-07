@@ -1,10 +1,10 @@
 // field
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
-const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide,forest:buildForest,hisui:buildHisuiHollow,seseragi:buildSeseragi,sesC:buildSesCenter,sesS:buildSesShop,sesG:buildSesGym,sesCanal:buildSesCanal,sesTrade:buildSesTrade,sesOld:buildSesOld};
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide,forest:buildForest,hisui:buildHisuiHollow,seseragi:buildSeseragi,sesC:buildSesCenter,sesS:buildSesShop,sesG:buildSesGym,sesCanal:buildSesCanal,sesTrade:buildSesTrade,sesOld:buildSesOld,beach:buildBeach,beachHouse:buildBeachHouse,cove:buildCove};
 
 
 // 光る落とし物：屋外エリアごとに0〜2個。進行順で抽選内容が変わる。
-const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','2ばんどうろ','まよいの もり','3ばんどうろ','セセラギシティ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
+const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','2ばんどうろ','まよいの もり','3ばんどうろ','セセラギシティ','セセラギビーチ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
 function dropTier(area){const i=DROP_AREAS.indexOf(area);return i<1?0:i<3?1:i<8?2:i<15?3:4;}
 function dropReward(tier,random=Math.random){
   const weights=[

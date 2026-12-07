@@ -50,6 +50,13 @@ const TRAINERS={
     after:['強い 水は 形を 変えて、どこまでも 流れていくのよ。','あなたの 旅も、きっと そう。'],
     onWin:async()=>{const N='ジムリーダーの シズク';G.flags.badges=G.flags.badges||{};G.flags.badges.seseragi=1;await say(['あなたの 戦い、流れるようで きれいだった。','この アクアバッジを 受け取って。'],N);sfx('get');await say(['アクアバッジを 手に入れた！']);
       G.bag.ballplus=(G.bag.ballplus||0)+3;await say(['それと、これも どうぞ。']);sfx('get');await say(['ボールプラスを 3個 もらった！']);await say(['帰りは 石の 道も いかだも 使えるように しておくわね。'],N);if(G.map&&G.map.openAll)G.map.openAll();}},
+  // セセラギビーチ
+  bc_gou:{cls:'海の男',name:'ゴウ',rate:34,team:[['umidory',17],['hasagani',18]],look:{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x2a4a8a,cap:0x2a4a8a},
+    pre:['海で きたえた 力、見せてやるぜ！'],win:'海は 広いな……。',after:['桟橋の おじさんの 釣りで 5回 続けて 釣れると、いいものが もらえるぞ。']},
+  bc_marin:{cls:'ビーチの',name:'マリン',rate:34,team:[['yadoiwa',17],['rakkoro',18]],look:{style:'bun',hair:0xf0c060,top:0xff6a8a,topD:0xe04a6a,dress:true,pants:0xffd2a8},
+    pre:['日焼け止め ぬった？ じゃあ 勝負！'],win:'あーん、焼けちゃう～！',after:['見張り台の 上から、沖の 小島が よく 見えるわよ。']},
+  bc_tanaka:{cls:'サラリーマン',name:'タナカ',rate:40,team:[['puraguru',18],['hononyan',19]],look:{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd8d8d8,pants:0x3a3a4a},
+    pre:['……はっ！ 寝てない！ 休けい中なだけだ！','仕事の じゃまを しないで くれたまえ！'],win:'有給 なのに……。',after:['砂浜で 寝ると、背中に 砂の あとが つくんだ……。']},
   fo_tatsuya:{cls:'ライバル',name:'タツヤ',rate:50,get team(){return [['tsubametto',11],['koroishi',11],[rivalStarter(),12]];},look:{style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8},
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
 };

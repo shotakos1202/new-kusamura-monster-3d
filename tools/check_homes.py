@@ -12,7 +12,7 @@ const talk=async(mp,pred)=>{const n=mp.npcs.find(pred);LOG.length=0;if(n.onTalk)
 // 1. 全マップ：組み立て・出入口・スポーン
 const keys=Object.keys(BUILD);for(const k of keys){let mp;try{mp=BUILD[k]();}catch(e){ok(false,k+' 組み立て '+e);continue;}
   for(const t of mp.triggers){const s=String(t.go);const m=t.to?[0,t.to,t.sp]:s.match(/goMap\('(\w+)','(\w+)'/);if(!m)continue;if(!BUILD[m[1]]){ok(false,k+' → '+m[1]+' がない');continue;}const to=BUILD[m[1]]();ok(!!(to.spawns&&to.spawns[m[2]]),k+' → '+m[1]+'.'+m[2]);}
-  for(const [sn,sp] of Object.entries(mp.spawns||{})){const bad=blockedPt(mp,sp[0],sp[1],0.3)||mp.blocks.some(b=>inR(b,sp[0],sp[1],0.2));ok(!bad,k+' スポーン '+sn+' が通れる場所');}}
+  for(const [sn,sp] of Object.entries(mp.spawns||{})){const gm=G.map,n0=mp.npcs;G.map=mp;mp.npcs=[];/* 段や島（solids）の上は立てる。壁・木・水だけを見る */const bad=!walkable(sp[0],sp[1],player)||(isWater(sp[0],sp[1]))||mp.blocks.some(b=>inR(b,sp[0],sp[1],0.2));mp.npcs=n0;G.map=gm;ok(!bad,k+' スポーン '+sn+' が通れる場所');}}
 // 2. 交換
 G.team=[newMon('hinokon',6),newMon('piyotto',8)];G.flags={items:{},badges:{}};G.dex={seen:{},caught:{}};G.bag={};G.box=[];
 let mp=BUILD.hsLaugh();ANS=[0];let t=await talk(mp,n=>n.onTalk);ok(G.team[1].id==='koroishi'&&G.team[1].nick==='ゴロタ'&&G.team[1].ot==='trade'&&G.team[1].lv===8,'交換：ピヨット→ゴロタ Lv8 '+t.slice(0,60));
