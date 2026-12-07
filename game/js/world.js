@@ -85,10 +85,10 @@ function queueNatureTrees(mp,fallback,points,kind='CommonTree_1'){
     }catch(e){alt.traverse(o=>{if(o.geometry)o.geometry.dispose();});console.warn('Nature tree: using original',e);}
   }).catch(e=>console.warn('Nature tree: using original',e));
 }
-// 街のビル（Gemini で作った .glb。tools/fix_building.py で地面 y=0・中心を原点にそろえたもの）。2026-12-07 低層（5階）から試用
+// 街のビル（Gemini で作った .glb。tools/fix_building.py で地面 y=0・中心を原点にそろえたもの）。2026-12-07 低層（5階）から試用。高さ16（幅約9.7＝センターより広い）
 // 読み込むまでは同じ大きさの箱の仮ビルを出しておき、読めたら差し替える。読めないときは仮ビルのまま。?city=0 で仮ビルだけ
 // 色はゲーム側で決める：壁は置く場所ごとに wall で変える（ガラス・土台・屋上の機械は共通）
-const cityBldPromises=new Map(),CITY_BLD={building_low_5F:{h:10.4}};
+const cityBldPromises=new Map(),CITY_BLD={building_low_5F:{h:16}};
 function cityBldEnabled(){return new URLSearchParams(location.search).get('city')!=='0';}
 function cityBldParts(kind){
   if(!CITY_BLD[kind]||!cityBldEnabled())return Promise.resolve(null);
@@ -111,15 +111,28 @@ function cityBldParts(kind){
   return cityBldPromises.get(kind);
 }
 const cityBldMat={glass:M(0x3c6f9e,{roughness:0.18,metalness:0.35,emissive:0x0c2238,emissiveIntensity:0.5}),base:M(0x9a968c),equip:M(0xb8bab6,{roughness:0.6})};
-// o: {kind, ry, wall, w:当たり判定の幅（省略時はモデルの大きさ）}。入れない建物（背景のビル）。当たり判定は四角
+// o: {kind, ry, wall, w:当たり判定の幅（省略時はモデルの大きさ）, apron:歩道の幅, ground:false で床なし}。入れない建物（背景のビル）。当たり判定は四角
 function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wall:0xe6e0d2},o||{});
   const h=CITY_BLD[o.kind].h,w=o.w||h*0.605,wallM=M(o.wall,{roughness:0.75}),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=o.ry;mp.g.add(g);
   const tmp=new THREE.Group();mk(BX(w,h*0.94,w),wallM,0,h*0.47,0,tmp);mk(BX(w*1.06,0.25,w*1.06),cityBldMat.base,0,0.12,0,tmp);
   for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
-  g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);
+  g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);if(o.ground!==false)cityBldGround(mp,x,z,w,o.ry,o.apron);
   cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
     try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));g.add(real);tmp.visible=false;}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
   return g;}
+// ビルのまわりの床：歩道（タイル）と縁石、正面（入口側）の石畳、入口わきの植え込み、角の街灯、裏の角の植木
+// ry は 0・±π/2・π（入口は ry=0 で南＝+z 向き）。ap：歩道の幅（既定1.8。せまい場所は小さく）
+function cityBldGround(mp,x,z,w,ry,ap){const g=mp.g,a=w/2+(ap==null?1.8:ap),c=Math.round(Math.cos(ry||0)),s=Math.round(Math.sin(ry||0));
+  const P=(u,v)=>[x+u*c+v*s,z-u*s+v*c];/* 建物の向きでの (横,前) → 地図の (x,z) */
+  const R=(u0,u1,v0,v1)=>{const p=P(u0,v0),q=P(u1,v1);return[Math.min(p[0],q[0]),Math.max(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[1],q[1])];};
+  paveRect(mp,[x-a,x+a,z-a,z+a],'#cbc6bb');
+  const curb=M(0x9e998e);[[0,-a],[0,a]].forEach(([u,v])=>{const [px,pz]=P(u,v);const m=mk(BX(2*a+0.2,0.1,0.18),curb,px,0.05,pz,g,false);m.rotation.y=ry||0;});
+  [[-a,0],[a,0]].forEach(([u,v])=>{const [px,pz]=P(u,v);const m=mk(BX(0.18,0.1,2*a+0.2),curb,px,0.05,pz,g,false);m.rotation.y=ry||0;});
+  paveRect(mp,R(-w*0.22,w*0.22,w/2+0.1,a-0.1),'#b3a998');
+  [[-1,1],[1,1]].forEach(([k])=>{const r=R(k*w*0.24-0.65,k*w*0.24+0.65,w/2+0.25,w/2+1.05);flowerBed(mp,r,[0xffffff,0xf2c84a,0xe86a6a]);});
+  [[-1,1],[1,1]].forEach(([k,f])=>{const [px,pz]=P(k*(a-0.6),f*(a-0.6));lampPost(mp,px,pz);});
+  const bush=M(0x5f9a4a);[[-1,-1],[1,-1]].forEach(([k,f])=>{const [px,pz]=P(k*(a-0.8),f*(a-0.8));const b=mk(new THREE.IcosahedronGeometry(0.75,0),bush,px,0.55,pz,g);b.scale.set(1,0.8,1);mk(CY(0.85,0.9,0.3,10),curb,px,0.15,pz,g,false);mp.circles.push([px,pz,0.9]);});
+}
 function addForest(mp,trees,collide){
   trees=trees.filter(t=>!inClear(mp,t[0],t[1]));
   const lc=leafMs.map(m=>m.color.clone()),normal={T:[],Cn:[[],[],[]]},points=[];

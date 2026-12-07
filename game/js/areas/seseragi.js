@@ -3,7 +3,7 @@
 // 東を川が流れて運河に合流する。
 
 /* ---------- 3ばんどうろ ＋ セセラギシティ ---------- */
-function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bounds=[-30,30,-132,0.6];mp.natureCap=40;groundPlane(mp,72,140,0,-66);const g=mp.g,F=G.flags;
+function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bounds=[-30,36,-132,0.6];mp.natureCap=40;groundPlane(mp,84,140,3,-66);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
   const stoneM=M(0xb8b0a0),stoneD=M(0x8a8478),woodM=M(0x9a6e44),woodD=M(0x6b4422),rockM=M(0x8d8578);
@@ -51,7 +51,10 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   const H3=townHouse(mp,{x:15,z:-110,w:6,d:5,h:3,roof:0x7a6ab0,wall:0xf4ecf8,face:'s',go:()=>goMap('sesOld','door')});
   paveRect(mp,[-24,-22,-84.5,-67.6]);paveRect(mp,[-17,-15,-107.5,-102.6]);paveRect(mp,[14,16,-107.5,-102.6]);
   // 街のビル（低層5階・入れない背景の建物）。川の東岸と、町の北の奥に置いて「大きな町」に見せる（2026-12-07 試用）
-  [[24.2,-70,0xe9e2d0],[24.2,-81,0xd6dee6],[-21,-123,0xe8d4b8],[21,-123,0xd9b8a0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall}));
+  [[27.2,-70,0xe9e2d0],[27.2,-83.2,0xd6dee6],[-19,-122,0xe8d4b8],[19,-122,0xd9b8a0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall,apron:1.5}));
+  // ビルへの歩道：川の東岸は北の通りからの川ぞいの遊歩道、北の2棟は通りからの小道。ビルを置くため町の東の端を x=34 まで広げた（3ばんどうろは元のまま）
+  paveRect(mp,[20.6,25.8,-100.4,-89.4],'#cbc6bb');paveRect(mp,[20.9,33.5,-77,-76.2],'#cbc6bb');paveRect(mp,[25.8,34,-102.6,-100.4]);paveRect(mp,[-24,-21.6,-115.8,-102.6],'#cbc6bb');paveRect(mp,[21.6,24,-115.8,-102.6],'#cbc6bb');
+  [[21.2,-96],[21.2,-89]].forEach(([x,z])=>bench(mp,x,z,-Math.PI/2));
   // 運河ぞいの石段（落とし物のサブイベント）：岸から ジャンプで わたる 小さな 足場
   [[-25.4,-94.7]].forEach(([x,z])=>{mp.solids.push({c:[x,z,0.75],top:0.22});mk(CY(0.75,0.8,0.36,12),stoneD,x,0.04,z,g);});
   // 街灯・ベンチ・花壇・植木
@@ -78,16 +81,16 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   /* ---------- 落ちている どうぐ ---------- */
   [['r3a',25.5,-44,0,'superpotion',1],['r3b',-21,-28,0,'ball',3],['r3c',24,-8,0,'ballplus',2],['ssa',-27,-125,0,'potion',3],['ssb',26.5,-90,0,'revive',1]].forEach(([id,x,z,y,kind,n])=>{if(F.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(F.items[id])return;F.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
   /* ---------- 木・花・草 ---------- */
-  const tp=[];for(let z=-1;z>-132;z-=2.3){if(z>-105||z<-98)tp.push([-28.6+rnd(-0.3,0.3),z]);tp.push([28.6+rnd(-0.3,0.3),z]);}for(let x=-28;x<=28;x+=2.3){if(Math.abs(x)>4.2)tp.push([x,-131.8+rnd(-0.3,0.3)]);}
+  const tp=[];for(let z=-1;z>-132;z-=2.3){if(z>-105||z<-98)tp.push([-28.6+rnd(-0.3,0.3),z]);tp.push([(z>-61?28.6:34.6)+rnd(-0.3,0.3),z]);}for(let x=-28;x<=34;x+=2.3){if(Math.abs(x)>4.2)tp.push([x,-131.8+rnd(-0.3,0.3)]);}
   for(let x=-28;x<=28;x+=2.4){if(Math.abs(x)>5&&!(x>13&&x<21))tp.push([x,-59+rnd(-0.4,0.4)]);}
   [[-24,-6],[-22,-20],[-25,-42],[-20,-52],[-9,-40],[6,-8],[8,-52],[25,-10],[27,-56],[-26,-76],[24,-70],[26,-84],[-26,-118],[24,-124],[-8,-126],[8,-126],[22,-116],[-24,-108],[10,-66],[-6,-58]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-31,-28.2,-133,-103.6],[-31,-28.2,-99.4,1],[28.2,31,-133,1]);
+  mp.blocks.push([-31,-28.2,-133,-103.6],[-31,-28.2,-99.4,1],[28.2,31,-60.6,1],[34.2,37,-133,-60.6]);
   // 町と道路の間は木と柵でしきる（門だけ通れる）
-  for(let x=-28;x<=28;x+=1.5){if(Math.abs(x)<2.2||(x>13.2&&x<20.4))continue;fenceLine(mp,x,-60.2,Math.min(28,x+1.5),-60.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-29,-1.8,-60.6,-59.8],[1.8,13.6,-60.6,-59.8],[20.2,29,-60.6,-59.8]);
+  for(let x=-28;x<=34;x+=1.5){if(Math.abs(x)<2.2||(x>13.2&&x<20.4))continue;fenceLine(mp,x,-60.2,Math.min(34,x+1.5),-60.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-29,-1.8,-60.6,-59.8],[1.8,13.6,-60.6,-59.8],[20.2,35,-60.6,-59.8]);
   addTall(mp,null,18);addDeep(mp);
-  makeFlowers(g,260,[-27,27,-129,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.blocks.some(b=>inR(b,x,z,0.3))&&!mp.tall.some(a=>inA(a,x,z,0.3)));
-  addGrass(mp,[-28,28,-130,0],9000);
+  makeFlowers(g,280,[-27,33,-129,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.blocks.some(b=>inR(b,x,z,0.3))&&!mp.tall.some(a=>inA(a,x,z,0.3)));
+  addGrass(mp,[-28,34,-130,0],9600);
   // 出入口
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('forest','north')});
   mp.spawns={beach:[-27.8,-101.5,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
