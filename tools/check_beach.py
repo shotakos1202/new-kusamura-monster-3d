@@ -40,7 +40,7 @@ ok(near(st,-18,-80.6,0.6,1.2,0.3),'桟橋の先（釣り場）');ok(near(st,3.2,
 for(const t of bc.triggers)ok(inside(st,t.r),'出入口 '+String(t.go).match(/goMap\('(\w+)'/)[1]);
 // 潮が満ちているとき
 beachClock=60;bc.update(0.016,0);ok(!bc.tideNow().low,'潮が満ちている（60秒）');st=reach(bc,bc.spawns.east);ok(!near(st,28.4,-84,0.5,2,0.6),'満ち潮では小島へ行けない');
-ok(near(st,-38.2,-73.4,0.5,1.1,0.4),'防波堤の先は いつでも行ける');
+ok(near(st,-33.2,-73.4,0.5,1.1,0.4),'防波堤の先は いつでも行ける');
 // 満ちてきたとき 砂の道の上にいたら 岸へ
 // ひみつの いりえ
 G.mapName='cove';let cv=BUILD.cove();st=reach(cv,cv.spawns.door);ok(near(st,-1,-9.2,null,1.2)&&near(st,-6.2,-3,null,1.1),'いりえ：宝箱と貝がら');ok(inside(st,cv.triggers[0].r),'いりえ：小島へ戻れる');
