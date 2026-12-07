@@ -50,6 +50,8 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   const H2=townHouse(mp,{x:-16,z:-110,w:6,d:5,h:3,roof:0xd08a3a,wall:0xfff4e0,face:'s',go:()=>goMap('sesTrade','door')});
   const H3=townHouse(mp,{x:15,z:-110,w:6,d:5,h:3,roof:0x7a6ab0,wall:0xf4ecf8,face:'s',go:()=>goMap('sesOld','door')});
   paveRect(mp,[-24,-22,-84.5,-67.6]);paveRect(mp,[-17,-15,-107.5,-102.6]);paveRect(mp,[14,16,-107.5,-102.6]);
+  // 街のビル（低層5階・入れない背景の建物）。川の東岸と、町の北の奥に置いて「大きな町」に見せる（2026-12-07 試用）
+  [[24.2,-70,0xe9e2d0],[24.2,-81,0xd6dee6],[-21,-123,0xe8d4b8],[21,-123,0xd9b8a0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall}));
   // 運河ぞいの石段（落とし物のサブイベント）：岸から ジャンプで わたる 小さな 足場
   [[-25.4,-94.7]].forEach(([x,z])=>{mp.solids.push({c:[x,z,0.75],top:0.22});mk(CY(0.75,0.8,0.36,12),stoneD,x,0.04,z,g);});
   // 街灯・ベンチ・花壇・植木

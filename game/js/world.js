@@ -85,6 +85,41 @@ function queueNatureTrees(mp,fallback,points,kind='CommonTree_1'){
     }catch(e){alt.traverse(o=>{if(o.geometry)o.geometry.dispose();});console.warn('Nature tree: using original',e);}
   }).catch(e=>console.warn('Nature tree: using original',e));
 }
+// 街のビル（Gemini で作った .glb。tools/fix_building.py で地面 y=0・中心を原点にそろえたもの）。2026-12-07 低層（5階）から試用
+// 読み込むまでは同じ大きさの箱の仮ビルを出しておき、読めたら差し替える。読めないときは仮ビルのまま。?city=0 で仮ビルだけ
+// 色はゲーム側で決める：壁は置く場所ごとに wall で変える（ガラス・土台・屋上の機械は共通）
+const cityBldPromises=new Map(),CITY_BLD={building_low_5F:{h:10.4}};
+function cityBldEnabled(){return new URLSearchParams(location.search).get('city')!=='0';}
+function cityBldParts(kind){
+  if(!CITY_BLD[kind]||!cityBldEnabled())return Promise.resolve(null);
+  if(!cityBldPromises.has(kind))cityBldPromises.set(kind,new Promise(resolve=>{
+    if(typeof THREE.GLTFLoader!=='function'){resolve(null);return;}
+    try{new THREE.GLTFLoader().load('props/'+kind+'.glb'+DATA_V,gl=>{
+      try{const parts=[];gl.scene.updateMatrixWorld(true);
+        gl.scene.traverse(o=>{if(o.isMesh&&o.geometry&&!Array.isArray(o.material)){
+          const n=o.material.name||'',role=/glass/i.test(n)?'glass':/base/i.test(n)?'base':/equip/i.test(n)?'equip':'wall';
+          parts.push({geo:o.geometry.clone().applyMatrix4(o.matrixWorld),role});}});
+        if(!parts.length){resolve(null);return;}
+        const bb=new THREE.Box3();parts.forEach(p=>{p.geo.computeBoundingBox();bb.union(p.geo.boundingBox);});
+        const size=bb.getSize(new THREE.Vector3());if(!(size.y>0)){resolve(null);return;}
+        const k=CITY_BLD[kind].h/size.y,c=bb.getCenter(new THREE.Vector3());
+        parts.forEach(p=>{p.geo.translate(-c.x,-bb.min.y,-c.z);p.geo.scale(k,k,k);p.geo.computeBoundingSphere();});
+        resolve({parts,w:size.x*k,d:size.z*k});
+      }catch(e){console.warn('ビル: 仮ビルのまま',e);resolve(null);}
+    },undefined,()=>resolve(null));}catch(e){resolve(null);}
+  }));
+  return cityBldPromises.get(kind);
+}
+const cityBldMat={glass:M(0x3c6f9e,{roughness:0.18,metalness:0.35,emissive:0x0c2238,emissiveIntensity:0.5}),base:M(0x9a968c),equip:M(0xb8bab6,{roughness:0.6})};
+// o: {kind, ry, wall, w:当たり判定の幅（省略時はモデルの大きさ）}。入れない建物（背景のビル）。当たり判定は四角
+function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wall:0xe6e0d2},o||{});
+  const h=CITY_BLD[o.kind].h,w=o.w||h*0.605,wallM=M(o.wall,{roughness:0.75}),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=o.ry;mp.g.add(g);
+  const tmp=new THREE.Group();mk(BX(w,h*0.94,w),wallM,0,h*0.47,0,tmp);mk(BX(w*1.06,0.25,w*1.06),cityBldMat.base,0,0.12,0,tmp);
+  for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
+  g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);
+  cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
+    try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));g.add(real);tmp.visible=false;}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
+  return g;}
 function addForest(mp,trees,collide){
   trees=trees.filter(t=>!inClear(mp,t[0],t[1]));
   const lc=leafMs.map(m=>m.color.clone()),normal={T:[],Cn:[[],[],[]]},points=[];

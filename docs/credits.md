@@ -6,6 +6,7 @@
 | assets/models/monsters/N??-*.glb | 新規モンスター（仮コードN01〜）。V2修正版 | ChatGPTで作成（本人提供） |
 | prototype/models/*.gltf.json | 試作の6体（公開ページ用にglTF JSONへ変換） | 変換のみ |
 | game/props/CommonTree_1.glb・CommonTree_5.glb・Willow_5.glb | 木（屋外の森に元の木と混ぜて使う。大きさと色はゲーム側で合わせる） | Quaternius「LowPoly Models」CC0 1.0 |
+| game/props/building_low_5F.glb | 街のビル（低層5階）。セセラギシティの背景の建物に使う。地面 y=0・中心を原点にそろえた（tools/fix_building.py）。壁の色はゲーム側で場所ごとに変える | Geminiで作成（本人提供） |
 | assets/models/hero/kusamon2-hero-motion.glb | 主人公（動きの確認用デモ・マントの焼き込み変形つき。ゲームでは動きもマントもその場で計算し、デモの動きとマントの変形は使わない）。剣の柄は Quaternius（CC0）の素材をもとにしたもの | 本人提供 |
 | assets/models/hero/cape-physics.mjs・cape-input.json | 主人公のマントの物理と格子（game/js/cape_physics.js にそのまま入れ、同じ計算の高速版を追加） | 本人提供 |
 
