@@ -25,7 +25,7 @@ function flowerBed(mp,r,cols){const g=mp.g;mk(BX(r[1]-r[0],0.28,r[3]-r[2]),M(0x9
   const bed={r,wilt(){pet.forEach(m=>m.color.setHex(0x8a7a5a));st.color.setHex(0x6a6a3a);fl.forEach(f=>{f.position.y=0.5;f.scale.setScalar(0.8);});},revive(){pet.forEach((m,i)=>m.color.setHex(cols[i]));st.color.setHex(0x3f8a34);fl.forEach(f=>{f.position.y=0.6;f.scale.setScalar(1);});}};return bed;}
 
 /* ---------- 町 ---------- */
-function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bounds=[-24,24,-48.5,1];groundPlane(mp,80,90,0,-24);const g=mp.g;
+function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bounds=[-24,24,-48.5,1];groundPlane(mp,84,252,0,-98);const g=mp.g;
   // 道：南北の大通り、南と北の通り、中央の広場
   paveRect(mp,[-1.4,1.4,-48.5,1]);paveRect(mp,[-21.6,21.6,-9.6,-7.4]);paveRect(mp,[-19,19,-31.6,-29.4]);paveRect(mp,[-6.5,6.5,-25.5,-13.5],'#c8bca6');
   // 広場の噴水
@@ -55,10 +55,8 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   // 町の看板
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
   sign(3.2,-1.2,0,'ハナサキタウン','花の さく 町',['看板に書いてある。','「ハナサキタウン」','花の さく 町。']);
-  // 北の出口：森へはまだ行けない（森ができるまで）
+  // 北の出口：2ばんどうろへ（柵のすき間から道が続く）
   for(let x=-24;x<=24;x+=1.5){if(Math.abs(x)<2.2)continue;fenceLine(mp,x,-48.2,Math.min(24,x+1.5),-48.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-25,-1.8,-49,-48],[1.8,25,-49,-48]);
-  const gate=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a6ad0,topD:0x2a4ab0,cap:0x2a3a6a,pants:0x2a2e3a},0,-47.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
-  gate.onTalk=async()=>{await say(['この先は まよいの もり。','いま、森の道を 整備しているところなんだ。','通れるように なるまで、もう少し 待っていてくれ。'],'見張りの おじさん');};mp.blocks.push([-1.8,1.8,-48.5,-47.6]);
   // 町の人
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0xffa0b8,topD:0xe08098,dress:true,pants:0xffd2a8},2.6,-3.2,-Math.PI/2,['ようこそ、ハナサキタウンへ！','この町は、一年中 花が さいているのよ。','回復は「かいふくセンター」、買い物は「どうぐや」でね。']);
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x8a6a4a,topD:0x6a4a2a,beard:true,pants:0x4a4a3a},-4.4,-27.4,0,['ジムの イワイさんは、いわタイプの 使い手じゃ。','いわタイプには みず・くさ・かくとう・エスパーが よく効く。','逆に、ほのおや ひこうでは 苦労するぞ。'],(c,dt,t)=>{c.grp.rotation.y=Math.sin(t*0.3)*0.6;});
@@ -68,15 +66,19 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   // サブイベント：迷子のピヨット
   hanasakiLostPiyo(mp);
   // 木・草・花
-  mp.clear=[[-6,6,-52,-44.5],[-6,6,-2.5,4]];entranceGate(mp,0,0.3,0,'ハナサキタウン','花の さく 町','1ばんどうろ','とよっちょむら へ');entranceGate(mp,0,-48.3,0,'まよいの もり','この先は 森','ハナサキタウン','');
-  const tp=[];for(let x=-23;x<=23;x+=2.4){tp.push([x,-50.2+rnd(-0.3,0.3)]);tp.push([x,2.4+rnd(-0.3,0.3)]);}for(let z=0;z>-50;z-=2.4){tp.push([-25.4+rnd(-0.3,0.3),z]);tp.push([25.4+rnd(-0.3,0.3),z]);}
+  mp.clear=[[-6,6,-52,-44.5],[-6,6,-2.5,4]];entranceGate(mp,0,0.3,0,'ハナサキタウン','花の さく 町','1ばんどうろ','とよっちょむら へ');entranceGate(mp,0,-48.3,0,'2ばんどうろ','まよいの もり へ','ハナサキタウン','花の さく 町');
+  const tp=[];for(let x=-23;x<=23;x+=2.4){if(Math.abs(x)>4.5)tp.push([x,-50.2+rnd(-0.3,0.3)]);tp.push([x,2.4+rnd(-0.3,0.3)]);}for(let z=0;z>-50;z-=2.4){tp.push([-25.4+rnd(-0.3,0.3),z]);tp.push([25.4+rnd(-0.3,0.3),z]);}
   tp.push([-21,-27],[21,-27],[21,-41],[-6,-38],[-21,-36],[19,-46],[-22,-46],[6,-44],[-6,-44],[-5.4,-46.4],[-13,-38],[-21,-45.5],[15,-44],[11,-45.6],[20,-37],[22,-44],[-21,-4],[-17,-26],[18,-26.4]);{const ft=tp.filter(([x,z])=>!inClear(mp,x,z)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));}// まとめて描く（Quaternius の木も混ざる）
-  mp.blocks.push([-27,-23.6,-51,2],[23.6,27,-51,2],[-27,-1.6,1.6,3],[1.6,27,1.6,3]);
+  mp.blocks.push([-27,-23.6,-48.4,2],[23.6,27,-48.4,2],[-27,-1.6,1.6,3],[1.6,27,1.6,3]);
   makeFlowers(g,220,[-23,23,-47,0],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.blocks.some(b=>inR(b,x,z,0.3)));
   addGrass(mp,[-24,24,-48,1],4200);
   mp.triggers.push({r:[-1.6,1.6,0.6,1.2],go:()=>goMap('village','hanasakiSouth')});
-  mp.spawns={south:[0,-0.4,Math.PI],center:C.spawn,shop:S.spawn,gym:GY.spawn,house:H.spawn,laugh:H1.spawn,flower:H2.spawn,dex:H3.spawn,nap:H4.spawn,wood:H5.spawn,piyo:[-9,-44.6,Math.PI]};
-  mp.camOff=[0,11,12];mp.song='town';return mp;}
+  mp.spawns={north:[0,-49.6,0],south:[0,-0.4,Math.PI],center:C.spawn,shop:S.spawn,gym:GY.spawn,house:H.spawn,laugh:H1.spawn,flower:H2.spawn,dex:H3.spawn,nap:H4.spawn,wood:H5.spawn,piyo:[-9,-44.6,Math.PI]};
+  mp.camOff=[0,11,12];mp.song='town';mergeRoute2(mp);
+  // 町と2番道路で曲を切りかえる（場所で決まる）
+  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='2ばんどうろ'?'village':'town';},configurable:true});
+  {const u0=mp.update;mp.update=(dt,t)=>{if(u0)u0(dt,t);if(G.mode==='field')bgm(mp.song);};}
+  return mp;}
 
 /* ---------- サブイベント：迷子のピヨット ---------- */
 // 広場の女の子のピヨットが いなくなった。北西の木かげに隠れているのを見つけて連れて帰ると、お礼がもらえる。

@@ -1,10 +1,10 @@
 // field
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
-const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide};
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide,forest:buildForest,hisui:buildHisuiHollow};
 
 
 // 光る落とし物：屋外エリアごとに0〜2個。進行順で抽選内容が変わる。
-const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','まよいの もり','3ばんどうろ','セセラギシティ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
+const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','2ばんどうろ','まよいの もり','3ばんどうろ','セセラギシティ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
 function dropTier(area){const i=DROP_AREAS.indexOf(area);return i<1?0:i<3?1:i<8?2:i<15?3:4;}
 function dropReward(tier,random=Math.random){
   const weights=[
@@ -22,6 +22,7 @@ function dropReward(tier,random=Math.random){
 function dropRegion(mp,name,area){
   if(mp.interior)return null;
   if(name==='village')return area==='とよっちょむら'?mp.bounds:area==='1ばんどうろ'?[-26,26,-164,-16]:null;
+  if(mp.zones){const zn=mp.zones.find(q=>q.area===area);return zn?zn.r:mp.bounds;}
   return mp.bounds;
 }
 function dropPositionOK(mp,x,z,region){
@@ -84,7 +85,7 @@ const player=makeHero();player.st.v=[0,0];player.st.jy=0;player.st.vy=0;player.s
 const birds=[];{const bm=M(0xf4f4f0);for(let i=0;i<6;i++){const g=new THREE.Group();const b=mk(CO(0.11,0.55,5),bm,0,0,0,g);b.rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const p=new THREE.Group();mk(BX(0.6,0.02,0.24),bm,s*0.3,0,0,p);p.position.x=s*0.06;g.add(p);return p;});fieldScene.add(g);birds.push({g,ws,ph:i});}}
 async function goMap(name,spawn,noFade){G.mode='trans';if(!noFade)await fade(1);if(G.map){fieldScene.remove(G.map.g);G.map.g.traverse(o=>{if(o.geometry&&o.geometry!==shortBlade&&o.geometry!==tallBlade&&o.geometry!==deepBlade)o.geometry.dispose();});}
 const mp=BUILD[name]();G.map=mp;G.mapName=name;player.st.y=null;player.st.climb=false;player.st.vy=0;fieldScene.add(mp.g);const sp=mp.spawns[spawn]||Object.values(mp.spawns)[0];player.grp.position.set(sp[0],0,sp[1]);player.grp.rotation.y=sp[2];player.st.v=[0,0];
-fieldScene.background=new THREE.Color(mp.interior?0x1a1410:0x9fd8ff);fieldScene.fog=mp.interior?null:new THREE.Fog(0x9fd8ff,28,60);hemi.intensity=mp.interior?0.55:0.7;sun.intensity=mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior);
+fieldScene.background=new THREE.Color(mp.sky!=null?mp.sky:mp.interior?0x1a1410:0x9fd8ff);fieldScene.fog=mp.fog?new THREE.Fog(mp.fog[0],mp.fog[1],mp.fog[2]):mp.interior?null:new THREE.Fog(0x9fd8ff,28,60);hemi.intensity=mp.light?mp.light[0]:mp.interior?0.55:0.7;sun.intensity=mp.light?mp.light[1]:mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior);
 G.lastTrig=mp.triggers.map(tr=>inR(tr.r,sp[0],sp[1]));if(!G.restoringDrops&&G.mode!=='title')refreshFieldDrops(dropArea());camT.copy(player.grp.position);bgm(mp.song);updHud();
 if(!noFade){await fade(0);}G.mode='field';if(mp.onEnter)await mp.onEnter();}
 const camT=new THREE.Vector3();
@@ -107,7 +108,9 @@ function grassPushTick(t){const P=gUni.gpt.value,p=player.grp.position,v=player.
   if(!GPUSH.last||Math.hypot(p.x-GPUSH.last[0],p.z-GPUSH.last[1])>0.45){GPUSH.last=[p.x,p.z];P[2+GPUSH.i].set(p.x,p.z,R*1.1,t);GPUSH.i=(GPUSH.i+1)%4;}}
 function fieldUpdate(dt,t){const c=player,s=c.st,canMove=G.mode==='field'&&!dlg.open,p=c.grp.position;
 if(s.y==null){s.y=groundAt(p.x,p.z);s.vy=0;s.safe=[p.x,p.z];}
-const g0=groundAt(p.x,p.z);let grounded=s.y<=g0+0.03&&s.vy<=0;const lad=G.map.ladders.find(l=>inR(l.r,p.x,p.z));
+const g0=groundAt(p.x,p.z);let grounded=s.y<=g0+0.03&&s.vy<=0;
+// はねるキノコ：上に乗ると高く跳ね上がる
+if(grounded&&G.map.bouncers&&canMove){const bo=G.map.bouncers.find(b=>Math.hypot(p.x-b.c[0],p.z-b.c[1])<b.c[2]&&Math.abs(s.y-b.top)<0.08);if(bo){s.vy=bo.v||12.5;s.sq=0.66;grounded=false;sfx('bump');if(bo.hit)bo.hit();}}const lad=G.map.ladders.find(l=>inR(l.r,p.x,p.z));
 if(inLowPassage(p.x,p.z)){
   if(!inp.crouch||inp.dash){inp.crouch=true;inp.dash=false;refreshPills();}
   inp.jumpQ=0;

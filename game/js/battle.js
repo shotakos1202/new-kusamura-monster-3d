@@ -25,7 +25,7 @@ function mult(s){return s>=0?(2+s)/2:2/(2-s);}
 const battleVenues={field:outdoorStage};
 function battleVenueFor(map,deep){
   if(map?.battleVenue)return map.battleVenue;
-  const area=map?.area||'';
+  const area=map&&typeof player!=='undefined'?areaAt(map,player.grp.position.x,player.grp.position.z):(map?.area||'');
   if(/どうくつ|洞窟/.test(area))return 'cave';
   if(deep||/もり|森/.test(area))return 'forest';
   return 'field';

@@ -1,6 +1,6 @@
 // maptool: マップ管理ツール（maptool.html 専用）
 // ゲーム本体のマップ（BUILD）をそのまま組み立てて、3D・真上の図・一覧・ワールドマップで確認する。ゲームのコードを直せばツールにもそのまま反映される。
-const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム',hsLaugh:'ハナサキ 笑い声の家（交換）',hsFlower:'ハナサキ 花屋の家',hsDex:'ハナサキ ずかんの家',hsNap:'ハナサキ 寝顔の家',hsWood:'ハナサキ 森のそばの家',tatsuya:'タツヤの家',villageGuide:'とよっちょむら 案内の家'};
+const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン＋2ばんどうろ',forest:'まよいの もり',hisui:'ひすいの うろ（隠し）',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム',hsLaugh:'ハナサキ 笑い声の家（交換）',hsFlower:'ハナサキ 花屋の家',hsDex:'ハナサキ ずかんの家',hsNap:'ハナサキ 寝顔の家',hsWood:'ハナサキ 森のそばの家',tatsuya:'タツヤの家',villageGuide:'とよっちょむら 案内の家'};
 // マップに入っているエリア（ずかん・出現表の名前）。書いていないマップは mp.area を使う
 const MT_AREAS={village:['とよっちょむら','1ばんどうろ'],home:['とよっちょむら'],elder:['とよっちょむら'],tatsuya:['とよっちょむら'],villageGuide:['とよっちょむら'],route:['1ばんどうろ']};
 const MT_KIND={t:['町','#d9822b'],r:['道路','#6a9a3a'],c:['森・洞窟・山','#7a5a9a'],s:['寄り道','#3a8aa8'],w:['海','#2a6ad0']};
@@ -39,7 +39,7 @@ function mtInfo(key,mp){const areas=mp.areas||[mp.bounds];const x0=Math.min(...a
     tr:T?{id:T.id,who:T.cls+'の '+T.name,team:T.team,sight:T.sight,prize:Math.max(...T.team.map(x=>x[1]))*T.rate}:null,lines:Array.isArray(n.lines)?n.lines:null};});
   const doors=mp.triggers.map(t=>{const s=String(t.go||'');const m=s.match(/goMap\(\s*['"]([^'"]+)['"]\s*(?:,\s*['"]([^'"]*)['"])?/);const to=t.to||(m?m[1]:null);return{r:t.r,to,sp:t.sp||(m?(m[2]||''):''),label:to?'→ '+mtName(to):'イベント'};});
   const inter=mp.inter.map(o=>{const s=String(o.act||'');const k=/flags\.items/.test(s)?'落ちているアイテム':/openShop/.test(s)?'ショップ':/openBox/.test(s)?'ボックス（パソコン）':/鍵/.test(s)?'鍵のかかった家':/say\(/.test(s)?'看板・調べる所':'調べる所';return{x:o.x,z:o.z,k};});
-  const tallA=mp.tall.length?(mp.area||'1ばんどうろ'):null,deepA=mp.deep.length?(mp.deepArea||'まよいの もり'):null;
+  const tallA=mp.tall.length?(mp.zones?(mp.zones.find(zn=>mp.tall.some(a=>{const q=a.e?[a.e[0],a.e[1]]:Array.isArray(a)?[(a[0]+a[1])/2,(a[2]+a[3])/2]:a.a;return inR(zn.r,q[0],q[1]);}))||{}).area||mp.area:(mp.area||'1ばんどうろ')):null,deepA=mp.deep.length?(mp.deepArea||'まよいの もり'):null;
   return{key,name:mtName(key),areas:MT_AREAS[key]||(mp.area?[mp.area]:[]),interior:!!mp.interior,box:[x0,x1,z0,z1],w:x1-x0,d:z1-z0,npcs,doors,inter,spawns:Object.assign({},mp.spawns||{}),
     tallA,deepA,wild:tallA?wildTable(tallA):[],deepWild:deepA?wildTable(deepA):[],nTall:mp.tall.length,nDeep:mp.deep.length,water:mp.water.length,camOff:mp.camOff||[0,11,12]};}
 async function mtAll(){for(const k of mtKeys()){if(MT.info[k])continue;try{const mp=BUILD[k]();MT.info[k]=mtInfo(k,mp);mtDispose(mp.g);}catch(e){console.error(k,e);}await new Promise(r=>setTimeout(r,0));}}
@@ -101,7 +101,7 @@ function mtPick(x,z,tol){const I=MT.info[MT.key];let best=null,bd=1e9;const cand
   MT.sel=best||{t:'pt',x,z};mtCard();mtDraw2();}
 function mtGround(x,z){const mp=MT.mp,out=[];const areas=mp.areas||[mp.bounds];if(!areas.some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3]))out.push('マップの外');
   if(mp.paths.some(r=>inR(r,x,z)))out.push('道');else if(onTrail(mp,x,z))out.push('わき道');
-  const dp=mp.deep.find(d=>inA(d.a,x,z));if(dp)out.push('深い草むら（'+(mp.deepArea||'まよいの もり')+'）');else if(mp.tall.some(a=>inA(a,x,z)))out.push('草むら（'+(mp.area||'1ばんどうろ')+'）');
+  const dp=mp.deep.find(d=>inA(d.a,x,z));if(dp)out.push('深い草むら（'+(mp.deepArea||'まよいの もり')+'）');else if(mp.tall.some(a=>inA(a,x,z)))out.push('草むら（'+(areaAt(mp,x,z)||'1ばんどうろ')+'）');
   if(inWaterM(mp,x,z))out.push('水');const top=solidTop(mp,x,z);if(top>0.05)out.push('段差・台 高さ'+f1(top));
   if(mp.blocks.some(r=>inR(r,x,z))||mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r))out.push('通れない（壁・木など）');
   if(mp.ladders.some(l=>inR(l.r,x,z)))out.push('はしご');if(!out.length)out.push('地面');return out.join('・');}
