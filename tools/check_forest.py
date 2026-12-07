@@ -46,7 +46,7 @@ for(const it of fo.inter.filter(o=>/F\.items\[id\]/.test(String(o.act))))ok(near
 for(const n of fo.npcs)ok(near(st,n.x0,n.z0,null,1.6,9),'話しかけられる '+(n.trainer?n.trainer.name:'人')+' ('+n.x0+','+n.z0+')');
 ok(inside(st,fo.triggers.find(t=>/hanasaki/.test(String(t.go))).r),'入口から2ばんどうろへ戻れる');
 ok(inside(st,fo.triggers.find(t=>/forestTatsuya/.test(String(t.go))).r),'タツヤの場所を通る');
-for(const t of fo.triggers.filter(t=>/forestUppy/.test(String(t.go))))ok(inside(st,t.r),'ウッピーの場所 '+t.r.join(','));
+{const ui=fo.inter.find(o=>o.uppy);ok(ui&&near(st,ui.x,ui.z,0.6,1.6),'ほこらの前のウッピーに話しかけられる');ok(!fo.triggers.some(t=>/forestUppy/.test(String(t.go))),'近づいただけでは始まらない');}
 fo.droplets.forEach(d=>{ok(near(st,d.x,d.z,d.y0-0.8,1.25),'しずく'+(d.i+1)+' ('+d.x+','+d.z+')');});
 const hol=fo.triggers.find(t=>/hisui/.test(String(t.go)));ok(!inside(st,hol.r),'根が閉じているうちは うろへ行けない');
 // ほかの道を通らずに千年樹の上・高い岩へ
@@ -55,7 +55,7 @@ const L2=near(st,22.2,-118.2,6.2,1.0,0.3),L3=near(st,26.4,-123.4,9.0,1.0,0.3),WP
 G.mapName='forest';fo=BUILD.forest();G.map=fo;player.grp.position.set(0,0,-8.5);LOG.length=0;await forestTatsuya(fo);
 ok(BATTLE.tr&&BATTLE.tr.id==='fo_tatsuya'&&BATTLE.tr.team.map(m=>m.id).join()==='tsubametto,koroishi,happaru','タツヤ：ヒノコンを選ぶとハッパル '+BATTLE.tr.team.map(m=>m.id+m.lv).join());
 ok(/くやしー/.test(LOG.join(''))&&!fo.npcs.some(n=>n.trainer&&n.trainer.id==='fo_tatsuya'),'タツヤ：負けて素に戻り、去る');fo=BUILD.forest();ok(!fo.npcs.some(n=>n.trainer&&n.trainer.id==='fo_tatsuya'),'タツヤ：勝ったあとは出ない');
-G.map=fo;LOG.length=0;await forestUppy(fo);ok(BATTLE.opt&&BATTLE.opt.god&&BATTLE.e.id==='uppy'&&BATTLE.e.lv===50,'ウッピー：倒れない戦い Lv50');ok(G.flags.uppy===1&&G.dex.seen.uppy&&/また、この 森で/.test(LOG.join('')),'ウッピー：消えて声だけ残る');
+G.map=fo;LOG.length=0;G.mode='field';await fo.inter.find(o=>o.uppy).act();ok(BATTLE.opt&&BATTLE.opt.god&&BATTLE.e.id==='uppy'&&BATTLE.e.lv===50,'ウッピー：倒れない戦い Lv50');ok(G.flags.uppy===1&&G.dex.seen.uppy&&/また、この 森で/.test(LOG.join('')),'ウッピー：消えて声だけ残る');ok(!fo.inter.some(o=>o.uppy)&&!BUILD.forest().inter.some(o=>o.uppy),'ウッピーは そのあと いない');
 ok(fo.droplets.every(d=>d.d.visible),'しずくが現れる');LOG.length=0;await forestTablet(fo);ok(/三つの しずく/.test(LOG.join(''))&&/0／3/.test(LOG.join(''))&&!/行き止まり」/.test(LOG.join('')),'石碑は なぞなぞだけ（場所は言わない）');
 for(const d of fo.droplets){const it=fo.inter.find(o=>o.x===d.x&&o.z===d.z);await it.act();}ok(G.flags.fdrop0&&G.flags.fdrop1&&G.flags.fdrop2,'しずくを3つ集める');
 LOG.length=0;await forestTablet(fo);ok(G.flags.hisuiOpen===1&&!fo.blocks.some(b=>b[0]===-1.6&&b[2]===-154.2),'しずくをささげると根がひらく');

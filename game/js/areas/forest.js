@@ -133,7 +133,10 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   {const st=new THREE.Group();mk(BX(1.2,1.6,0.3),M(0xa8a090),0,0.8,0,st);mk(new THREE.CircleGeometry(0.3,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.5,flatShading:false}),0,1.15,0.16,st,false);st.position.set(4.6,0,-144.2);st.rotation.y=-0.3;g.add(st);mp.blocks.push([4,5.2,-144.5,-143.9]);
     mp.inter.push({x:4.4,z:-143.4,fz:-144.2,r:1.3,act:()=>forestTablet(mp)});}
   mp.inter.push({x:0,z:-145.6,fz:-148.6,r:1.4,y:0.6,act:async()=>{if(!F.uppy){await say(['小さな ほこらだ。','中で 緑色の 玉が、かすかに 光っている。']);return;}await forestTablet(mp,true);}});
-  if(!F.uppy)[[-9,9,-131.2,-128.8],[-12.4,-10.6,-142,-137]].forEach(r=>mp.triggers.push({r,go:()=>{if(!G.flags.uppy&&G.party&&G.mapName==='forest'&&G.mode==='field')forestUppy(mp);}}));
+  // 森の神ウッピー：ほこらの前に浮かんでいる。話しかけるとイベント
+  if(!F.uppy){const U=[0,-146.2];mp.uppySpot=U;mp.circles.push([U[0],U[1],0.75]);mp.inter.unshift({x:U[0],z:U[1],r:1.7,uppy:true,act:()=>{if(!G.flags.uppy&&G.mode==='field')return forestUppy(mp);}});
+    const uL=new THREE.PointLight(0xb0ffc0,0.7,6,1.8);uL.position.set(U[0],2,U[1]);g.add(uL);mp.uppyLight=uL;
+    loadModel('uppy').then(()=>{if(G.flags.uppy||G.map!==mp)return;const um=makeMon('uppy');const b=new THREE.Box3().setFromObject(um),sz=new THREE.Vector3();b.getSize(sz);const k=1.3/Math.max(0.1,sz.y||1);if(isFinite(k))um.scale.setScalar(k);um.position.set(U[0],1.0,U[1]);um.rotation.y=0;g.add(um);mp.uppy=um;}).catch(()=>{});}
   mp.triggers.push({r:[-1.1,1.1,-158.3,-157.5],go:()=>{if(G.flags.hisuiOpen)goMap('hisui','door');}});
   mp.roots=roots;
   /* ---------- 看板 ---------- */
@@ -181,6 +184,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     // しずくは近づかないと見えない（遠くからは光らない）
     mp.droplets.forEach(r=>{if(!r.d.visible)return;const dd=Math.hypot(p.x-r.x,p.z-r.z),k=Math.max(0,Math.min(1,(5-dd)/2.5));r.d.scale.setScalar(Math.max(0.001,k));r.d.position.y=r.y0+Math.sin(t*2+r.i)*0.12;r.d.rotation.y=t*1.2;});
     orb.material.emissiveIntensity=0.7+Math.sin(t*2)*0.25;
+    if(mp.uppy&&!mp.uppyBusy){mp.uppy.position.y=1.0+Math.sin(t*1.6)*0.15;const dx=p.x-mp.uppySpot[0],dz=p.z-mp.uppySpot[1];if(Math.hypot(dx,dz)<9){let d=Math.atan2(dx,dz)-mp.uppy.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));mp.uppy.rotation.y+=d*Math.min(1,dt*2);}}
     flies.forEach(f=>{f.s.position.set(f.x+Math.sin(t*f.sp+f.ph)*1.2,f.y+Math.sin(t*1.3+f.ph)*0.4,f.z+Math.cos(t*f.sp*0.8+f.ph)*1.2);f.s.material.opacity=0.5+0.5*Math.sin(t*3+f.ph);});};
   mp.spawns={south:[0,0.2,Math.PI],hollow:[0,-155.2,0],shrine:[0,-136,Math.PI]};
   mp.camOff=[0,11,12];mp.song='forest';return mp;}
@@ -199,16 +203,16 @@ async function forestTatsuya(mp){const tat=mp.tatsuya,N='タツヤ';G.mode='tran
 
 /* ---------- イベント：森の神ウッピー ---------- */
 async function forestUppy(mp){const F=G.flags;G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];
-  await say(['……しずかな 森の おくに、ふしぎな 気配が する……']);
-  let um=null;try{await loadModel('uppy');um=makeMon('uppy');const b=new THREE.Box3().setFromObject(um),sz=new THREE.Vector3();b.getSize(sz);const s=1.6/Math.max(0.1,sz.y||1);if(isFinite(s))um.scale.setScalar(s);}catch(e){um=null;}
-  const petals=[];if(um){um.position.set(0,9,-146);um.rotation.y=0;mp.g.add(um);
-    const pm=new THREE.SpriteMaterial({map:getDropTexture(),color:0xfff0f6,transparent:true,depthWrite:false});for(let i=0;i<24;i++){const s=new THREE.Sprite(pm);s.scale.set(0.3,0.3,1);s.position.set(rnd(-3,3),rnd(2,8),-146+rnd(-2,2));mp.g.add(s);petals.push(s);}
-    sfx('reveal');await tween(2.2,k=>{const e=1-(1-k)*(1-k);um.position.y=9-e*7;um.rotation.y=k*Math.PI*2;petals.forEach((s,i)=>{s.position.y-=0.03;s.position.x+=Math.sin(k*8+i)*0.02;});});}
+  const um=mp.uppy;mp.uppyBusy=true;if(mp.uppySpot)player.st.faceT=Math.atan2(mp.uppySpot[0]-player.grp.position.x,mp.uppySpot[1]-player.grp.position.z);
+  await say(['……しずかな ほこらの 前に、ふしぎな 気配が する……']);
+  const petals=[];{const pm=new THREE.SpriteMaterial({map:getDropTexture(),color:0xfff0f6,transparent:true,depthWrite:false});for(let i=0;i<24;i++){const s=new THREE.Sprite(pm);s.scale.set(0.3,0.3,1);s.position.set(rnd(-3,3),rnd(2,7),-146+rnd(-2,2));mp.g.add(s);petals.push(s);}}
+  sfx('reveal');if(um){const y0=um.position.y,r0=um.rotation.y;await tween(1.4,k=>{um.position.y=y0+Math.sin(k*Math.PI)*0.9;um.rotation.y=r0+k*Math.PI*2;petals.forEach((s,i)=>{s.position.y-=0.03;s.position.x+=Math.sin(k*8+i)*0.02;});});}else await wait(800);
   await say(['ウピィ……？'],'？？？');await say(['森の 神 ウッピーが こちらを 見つめている！','ウッピーは じっと 心の おくを 見ている……']);
   const res=await startBattle(newMon('uppy',50),false,null,{god:true,intro:'森の 神 ウッピーが 舞いおりた！',end:['ウッピーの 力は あまりにも 強い……','今の 力では、とても かないそうに ない……'],vanish:'ウッピーは 光に つつまれて 姿を 消した……'});
-  if(um){mp.g.remove(um);}petals.forEach(s=>mp.g.remove(s));
+  petals.forEach(s=>mp.g.remove(s));mp.uppyBusy=false;
   if(res!=='god'){G.mode='field';return;}
-  G.mode='trans';F.uppy=1;dexSeen('uppy');mp.triggers=mp.triggers.filter(tr=>!String(tr.go).includes('forestUppy'));G.lastTrig=mp.triggers.map(()=>true);
+  G.mode='trans';F.uppy=1;dexSeen('uppy');if(um)mp.g.remove(um);mp.uppy=null;if(mp.uppyLight)mp.uppyLight.intensity=0;
+  mp.inter=mp.inter.filter(o=>!o.uppy);if(mp.uppySpot){const U=mp.uppySpot;mp.circles=mp.circles.filter(c=>!(c[0]===U[0]&&c[1]===U[1]));}
   await wait(400);await say(['……どこからか 声が 聞こえる……','「小さき 者よ……もっと 強く なりなさい……」','「その ときは また、この 森で 会いましょう……」','やさしい 光が モンスターたちを つつみこんだ！']);
   await healAll();await say(['モンスターたちは 元気を 取りもどした！','（いつか もっと 強く なって、かならず また ここへ 来よう……！）']);
   mp.droplets.forEach(r=>{r.d.visible=!F['fdrop'+r.i];});G.mode='field';}
