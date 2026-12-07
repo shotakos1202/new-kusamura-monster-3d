@@ -61,8 +61,14 @@ for(const d of fo.droplets){const it=fo.inter.find(o=>o.x===d.x&&o.z===d.z);awai
 LOG.length=0;await forestTablet(fo);ok(G.flags.hisuiOpen===1&&!fo.blocks.some(b=>b[0]===-1.6&&b[2]===-154.2),'しずくをささげると根がひらく');
 st=reach(fo,fo.spawns.south);ok(inside(st,fo.triggers.find(t=>/hisui/.test(String(t.go))).r),'ひらいたあと うろへ行ける');
 fo=BUILD.forest();ok(!fo.blocks.some(b=>b[0]===-1.6&&b[2]===-154.2),'セーブ後も根はひらいたまま');
-G.mapName='hisui';let hh=BUILD.hisui();G.map=hh;st=reach(hh,hh.spawns.door);const ped=hh.inter[0];ok(near(st,ped.x,ped.z,null,1.3),'台座まで行ける');ok(inside(st,hh.triggers[0].r),'うろから森へ戻れる');
-const n0=G.team.length;LOG.length=0;await ped.act();ok(G.flags.hisuiGot&&G.team.length===n0+1&&G.team[G.team.length-1].id==='hisuiko'&&G.team[G.team.length-1].lv===25&&G.dex.caught.hisuiko,'ヒスイコ Lv25 が仲間に');
+G.mapName='hisui';let hh=BUILD.hisui();G.map=hh;st=reach(hh,hh.spawns.door);const ped=hh.inter.find(o=>/台座だ/.test(String(o.act)));ok(near(st,ped.x,ped.z,null,1.3),'台座まで行ける');ok(inside(st,hh.triggers[0].r),'うろから森へ戻れる');
+const mi=hh.mirrors.map(q=>hh.inter.find(o=>o.x===q.x&&o.fz===q.z));hh.mirrors.forEach((q,i)=>ok(mi[i]&&near(st,mi[i].x,mi[i].z,null,1.25),'水晶'+(i+1)+'を調べられる'));
+const n0=G.team.length;LOG.length=0;await ped.act();ok(/光を 待って/.test(LOG.join(''))&&G.team.length===n0,'2段目：光が届くまでボールはない');
+await mi[3].act();await mi[2].act();ok(!G.flags.hisuiLight,'まちがった向きでは届かない');
+await mi[0].act();await mi[1].act();for(let k=0;k<3;k++)await mi[2].act();await mi[3].act();await mi[3].act();await mi[3].act();
+// 水晶3の向きを北にそろえる（上で余分に回した分を調整）
+for(let k=0;k<4&&!G.flags.hisuiLight;k++)await mi[2].act();ok(G.flags.hisuiLight===1&&hh.mirrors.slice(0,3).map(q=>q.f).join('')==='nwn','光が台座に届く（北・西・北）');
+LOG.length=0;await ped.act();ok(G.flags.hisuiGot&&G.team.length===n0+1&&G.team[G.team.length-1].id==='hisuiko'&&G.team[G.team.length-1].lv===25&&G.dex.caught.hisuiko,'ヒスイコ Lv25 が仲間に');
 LOG.length=0;await ped.act();ok(/何も ない/.test(LOG.join(''))&&G.team.length===n0+1,'2回目は何もない');
 // 番人：バッジがないと通れない
 G.flags.badges={};G.mapName='hanasaki';hs=BUILD.hanasaki();G.map=hs;const wt=hs.triggers.find(t=>/forest/.test(String(t.go)));player.grp.position.set(0,0,-198);G.mapName='hanasaki';await wt.go();ok(G.mapName==='hanasaki','バッジなしでは森へ入れない');

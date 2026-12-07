@@ -229,22 +229,54 @@ function buildHisuiHollow(){const mp=newMap();mp.interior=true;mp.area='まよ�
   const fl=mk(new THREE.CircleGeometry(6.2,32),M(0x3a5a2a,{flatShading:false}),0,0,0,g,false);fl.rotation.x=-Math.PI/2;
   const wallT=tex(64,64,(c,w,h)=>{noise(c,w,h,'#4a3424',['#5a4230','#3a2818','#4a3a24']);c.strokeStyle='rgba(30,20,10,.5)';for(let x=0;x<w;x+=6){c.beginPath();c.moveTo(x,0);c.lineTo(x+rnd(-3,3),h);c.stroke();}},4,2);
   const wall=mk(new THREE.CylinderGeometry(6.3,6.8,8,28,1,true),M(0xffffff,{map:wallT,side:THREE.BackSide,flatShading:false}),0,4,0,g,false);
-    const shaft=mk(new THREE.CylinderGeometry(1.2,2.4,8,14,1,true),M(0xe8ffe0,{transparent:true,opacity:0.14,emissive:0xd0ffd0,emissiveIntensity:0.6,flatShading:false}),0,4,-1,g,false);shaft.material.depthWrite=false;
+  // 2段目のなぞ：天井の穴から落ちる光を、向きを変えられる水晶で 台座まで わたす
+  const SRC=[-4.2,2.6],PED=[-1.6,-3.6];
+  const shaft=mk(new THREE.CylinderGeometry(0.7,1.3,8,14,1,true),M(0xe8ffe0,{transparent:true,opacity:0.16,emissive:0xd0ffd0,emissiveIntensity:0.6,flatShading:false}),SRC[0],4,SRC[1],g,false);shaft.material.depthWrite=false;
   const cryM=M(0x50e0a0,{emissive:0x20b070,emissiveIntensity:0.9,flatShading:true});
-  [[-4.2,-2.6],[4.4,-2],[-3.6,2.8],[4,3],[-1.6,-4.8],[2,-4.6]].forEach(([x,z],i)=>{for(let j=0;j<3;j++){const c=mk(new THREE.OctahedronGeometry(rnd(0.25,0.45),0),cryM,x+rnd(-0.4,0.4),rnd(0.3,0.6),z+rnd(-0.4,0.4),g,false);c.scale.y=rnd(1.6,2.4);c.rotation.set(rnd(-0.3,0.3),rnd(0,6),rnd(-0.3,0.3));}});
-  const gl=new THREE.PointLight(0x70ffb0,1.2,14,1.6);gl.position.set(0,3,-1);g.add(gl);
+  [[4.5,-2.4],[4.4,1.0],[-4.6,-3.0],[0.4,-4.9],[3.4,-4.0],[-3.2,4.2]].forEach(([x,z])=>{for(let j=0;j<3;j++){const c=mk(new THREE.OctahedronGeometry(rnd(0.25,0.45),0),cryM,x+rnd(-0.4,0.4),rnd(0.3,0.6),z+rnd(-0.4,0.4),g,false);c.scale.y=rnd(1.6,2.4);c.rotation.set(rnd(-0.3,0.3),rnd(0,6),rnd(-0.3,0.3));}});
+  const gl=new THREE.PointLight(0x70ffb0,1.0,14,1.6);gl.position.set(0,3,-1);g.add(gl);
   for(let i=0;i<10;i++){const a=i/10*6.28;const r=mk(CY(0.25,0.4,3,6),M(0x4a3424),Math.cos(a)*5.4,0.3,Math.sin(a)*5.4,g);r.rotation.set(Math.PI/2,0,a+Math.PI/2);r.rotation.order='YXZ';}
+  // 光だまり（光の出どころ。東へ光を送る）
+  {const s0=new THREE.Group();mk(CY(0.5,0.6,0.5,10),M(0x8a8a78),0,0.25,0,s0);mk(new THREE.OctahedronGeometry(0.35,0),M(0xfffff0,{emissive:0xfff8c0,emissiveIntensity:1}),0,0.95,0,s0,false);s0.position.set(SRC[0],0,SRC[1]);g.add(s0);mp.circles.push([SRC[0],SRC[1],0.55]);
+    mp.inter.push({x:SRC[0]+0.9,z:SRC[1],fz:SRC[1],r:1.2,act:()=>say(['天井の 穴から 落ちる 光が、白い 石に 集まっている。','光は 東へ 向かって 伸びている……'])});}
+  // 向きを変えられる水晶（調べるたびに 時計回りに 90度）。光は水晶が向いている ほうへ 進む
+  const FACE={n:[0,-1],e:[1,0],s:[0,1],w:[-1,0]},ORDER=['n','e','s','w'];
+  const solved0=!!(F.hisuiLight||F.hisuiGot);
+  const MIR=[{x:2.4,z:2.6,f:solved0?'n':'w'},{x:2.4,z:-0.8,f:solved0?'w':'s'},{x:-1.6,z:-0.8,f:solved0?'n':'e'},{x:-4.2,z:-0.8,f:'s'}];
+  const mirM=M(0x9af0d0,{emissive:0x30b090,emissiveIntensity:0.7,flatShading:true}),arrowM=M(0xfff6c0,{emissive:0xffe080,emissiveIntensity:0.9});
+  MIR.forEach((q,i)=>{const gp=new THREE.Group();mk(CY(0.38,0.48,0.75,8),M(0x7a7a6a),0,0.37,0,gp);const top=new THREE.Group();top.position.y=0.95;gp.add(top);
+    const cr=mk(new THREE.OctahedronGeometry(0.32,0),mirM,0,0.1,0,top,false);cr.scale.set(0.7,1.4,0.7);const ar=mk(new THREE.ConeGeometry(0.13,0.42,6).rotateX(Math.PI/2),arrowM,0,0,0.42,top,false);
+    gp.position.set(q.x,0,q.z);g.add(gp);q.top=top;mp.circles.push([q.x,q.z,0.5]);top.rotation.y=Math.atan2(FACE[q.f][0],FACE[q.f][1]);
+    mp.inter.push({x:q.x,z:q.z+0.9,fz:q.z,r:1.25,act:async()=>{if(F.hisuiLight||F.hisuiGot){await say(['水晶が おだやかに 光っている。']);return;}
+      q.f=ORDER[(ORDER.indexOf(q.f)+1)%4];sfx('sel');top.rotation.y=Math.atan2(FACE[q.f][0],FACE[q.f][1]);const ok=traceBeam();
+      if(ok){G.mode='trans';sfx('reveal');F.hisuiLight=1;await say(['光が 水晶から 水晶へ わたり……','台座に とどいた！']);showBall();await say(['台座の 上に、光る ボールが 現れた！']);G.mode='field';return;}
+      mp.turns=(mp.turns||0)+1;if(mp.turns===14||mp.turns===30)await say(['……どこからか ウッピーの 声が 聞こえる……','ウピィ……','「光は、石の 向く ほうへ 進む……」',mp.turns===30?'「白い 石から 東へ。三つの 水晶で、北・西・北……」':'「行き止まりの 水晶は、ひとつだけ……」']);}});});
+  // 光の線
+  const beamM=M(0xfff8c8,{emissive:0xfff0a0,emissiveIntensity:1,transparent:true,opacity:0.75,flatShading:false});beamM.depthWrite=false;const beamG=new THREE.Group();g.add(beamG);
+  const beamSegs=[];function traceBeam(){beamSegs.splice(0).forEach(m=>beamG.remove(m));let px=SRC[0],pz=SRC[1],dx=1,dz=0,hit=false;
+    for(let k=0;k<8;k++){let best=null,bt=1e9;
+      for(const q of MIR.concat([{x:PED[0],z:PED[1],ped:true}])){const vx=q.x-px,vz=q.z-pz,t=vx*dx+vz*dz,side=Math.abs(vx*dz-vz*dx);if(t>0.2&&side<0.3&&t<bt){bt=t;best=q;}}
+      const b2=px*dx+pz*dz,c2=px*px+pz*pz-5.6*5.6,wall=-b2+Math.sqrt(Math.max(0,b2*b2-c2));let end=best?bt:wall;
+      const seg=mk(new THREE.BoxGeometry(0.08,0.08,end),beamM,px+dx*end/2,1.05,pz+dz*end/2,beamG,false);seg.rotation.y=Math.atan2(dx,dz);beamSegs.push(seg);
+      if(!best)break;if(best.ped){hit=true;break;}const fv=FACE[best.f];if(fv[0]===-dx&&fv[1]===-dz)break;px=best.x;pz=best.z;dx=fv[0];dz=fv[1];}
+    return hit;}
   // 台座
-  const ped=new THREE.Group();mk(CY(0.7,0.9,0.9,10),M(0x8a8a78),0,0.45,0,ped);mk(CY(0.75,0.75,0.08,10),M(0x5a8a40,{flatShading:false}),0,0.92,0,ped,false);ped.position.set(0,0,-2.6);g.add(ped);mp.circles.push([0,-2.6,0.85]);
-  let ball=null;if(!F.hisuiGot){ball=makeBall();ball.scale.setScalar(1.8);ball.position.set(0,1.25,-2.6);g.add(ball);const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),color:0x80ffb0,transparent:true,depthWrite:false}));halo.scale.set(1.6,1.6,1);halo.position.set(0,1.25,-2.6);g.add(halo);mp.halo=halo;}
-  mp.inter.push({x:0,z:-1.5,fz:-2.6,r:1.3,act:async()=>{if(F.hisuiGot){await say(['苔むした 台座だ。','いまは 何も ない。']);return;}G.mode='trans';
+  const ped=new THREE.Group();mk(CY(0.7,0.9,0.9,10),M(0x8a8a78),0,0.45,0,ped);mk(CY(0.75,0.75,0.08,10),M(0x5a8a40,{flatShading:false}),0,0.92,0,ped,false);ped.position.set(PED[0],0,PED[1]);g.add(ped);mp.circles.push([PED[0],PED[1],0.85]);
+  let ball=null;const showBall=()=>{if(F.hisuiGot||ball)return;ball=makeBall();ball.scale.setScalar(1.8);ball.position.set(PED[0],1.25,PED[1]);g.add(ball);const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),color:0x80ffb0,transparent:true,depthWrite:false}));halo.scale.set(1.6,1.6,1);halo.position.set(PED[0],1.25,PED[1]);g.add(halo);mp.halo=halo;};
+  if(F.hisuiLight&&!F.hisuiGot)showBall();traceBeam();
+  // 石碑（2段目のヒント）
+  {const st=new THREE.Group();mk(BX(1.1,1.4,0.26),M(0xa8a090),0,0.7,0,st);st.position.set(1.2,0,4.6);st.rotation.y=Math.PI*0.9;g.add(st);mp.blocks.push([0.7,1.7,4.4,4.8]);
+    mp.inter.push({x:1.2,z:3.8,fz:4.6,r:1.2,act:()=>say(['苔むした 石碑だ。','「天より 落ちる 光を、石から 石へ わたせ」','「光が ひすいの 台に とどくとき、森の 子は 目を さます」'])});}
+  mp.inter.push({x:PED[0],z:PED[1]+1.1,fz:PED[1],r:1.3,act:async()=>{if(F.hisuiGot){await say(['苔むした 台座だ。','いまは 何も ない。']);return;}
+    if(!F.hisuiLight){await say(['苔むした 台座だ。','台の まんなかが、くぼんでいる。','……光を 待っているようだ。']);return;}G.mode='trans';
     await say(['苔むした 台座の 上で、ボールが 光っている……','ボールを 拾った！','……ボールが まばゆく 光りだした！']);sfx('reveal');if(ball)ball.visible=false;if(mp.halo)mp.halo.visible=false;
-    let hm=null;try{await loadModel('hisuiko');hm=makeMon('hisuiko');const b=new THREE.Box3().setFromObject(hm),sz=new THREE.Vector3();b.getSize(sz);const s=1.0/Math.max(0.1,sz.y||1);if(isFinite(s))hm.scale.setScalar(s);hm.position.set(0,0.95,-2.6);hm.rotation.y=0;g.add(hm);mp.mons=[hm];const s0=hm.scale.x;await tween(0.8,k=>hm.scale.setScalar(s0*(0.2+0.8*k)));}catch(e){}
+    let hm=null;try{await loadModel('hisuiko');hm=makeMon('hisuiko');const b=new THREE.Box3().setFromObject(hm),sz=new THREE.Vector3();b.getSize(sz);const s=1.0/Math.max(0.1,sz.y||1);if(isFinite(s))hm.scale.setScalar(s);hm.position.set(PED[0],0.95,PED[1]);hm.rotation.y=0;g.add(hm);mp.mons=[hm];const s0=hm.scale.x;await tween(0.8,k=>hm.scale.setScalar(s0*(0.2+0.8*k)));}catch(e){}
     const m=newMon('hisuiko',25);F.hisuiGot=1;dexCaught('hisuiko');sfx('catch');
     await say(['ボールの 中から ヒスイコが 現れた！'],'');await say(['キュルル……！'],'ヒスイコ');
     if(G.team.length<6){G.team.push(m);await say(['ヒスイコが 仲間に なった！']);}else{G.box.push(m);await say(['ヒスイコは ボックスに 送られた！']);}
     updHud();await say(['ウピィ……♪','……森の 神が ほほえんだ 気がした。']);G.mode='field';}});
+  mp.mirrors=MIR;
   mp.triggers.push({r:[-1.1,1.1,6.6,7.4],go:()=>goMap('forest','hollow')});
   mp.spawns={door:[0,5.6,Math.PI]};mp.camOff=[0,8,8];mp.song='forest';
-  mp.update=(dt,t)=>{if(ball&&ball.visible){ball.position.y=1.25+Math.sin(t*2)*0.06;ball.rotation.y=t;}if(mp.halo)mp.halo.material.opacity=0.6+0.3*Math.sin(t*3);gl.intensity=1.1+Math.sin(t*1.7)*0.2;};
+  mp.update=(dt,t)=>{if(ball&&ball.visible){ball.position.y=1.25+Math.sin(t*2)*0.06;ball.rotation.y=t;}beamM.opacity=0.6+0.2*Math.sin(t*4);if(mp.halo)mp.halo.material.opacity=0.6+0.3*Math.sin(t*3);gl.intensity=1.1+Math.sin(t*1.7)*0.2;};
   return mp;}
