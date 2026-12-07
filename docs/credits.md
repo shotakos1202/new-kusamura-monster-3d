@@ -9,6 +9,7 @@
 | game/props/building_low_5F.glb | 街のビル（低層5階）。セセラギシティの背景の建物に使う。地面 y=0・中心を原点にそろえた（tools/fix_building.py）。壁の色はゲーム側で場所ごとに変える | Geminiで作成（本人提供） |
 | assets/models/hero/kusamon2-hero-motion.glb | 主人公（動きの確認用デモ・マントの焼き込み変形つき。ゲームでは動きもマントもその場で計算し、デモの動きとマントの変形は使わない）。剣の柄は Quaternius（CC0）の素材をもとにしたもの | 本人提供 |
 | assets/models/hero/cape-physics.mjs・cape-input.json | 主人公のマントの物理と格子（game/js/cape_physics.js にそのまま入れ、同じ計算の高速版を追加） | 本人提供 |
+| assets/models/npc/tatsuya.glb | タツヤ（ChatGPT で作成。主人公のモデルを土台にした作り。確認用の動きはビルドで外す） | 本人提供（2026-12-07） |
 
 ## モデル作成ルール（外部サービス向け）
 - 地面が y=0、正面が +z、高さはおよそ 1。
@@ -36,4 +37,3 @@
 - `assets/video/opening-v8.part00〜09` — プロジェクトオーナー提供の v8（v9 の元素材。公開には使わない）。
 - `assets/video/opening-v9.mp4`（公開時に `video/kusamon3d-opening-v9.mp4`） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。BGMは tools/opening/bgm.py でコードから合成したオリジナル（外部の音源は使っていない）。作り方は docs/opening.md。
 
-- 人物モデル：タツヤ（assets/models/npc/tatsuya.glb）… ChatGPT で作成（本人提供、2026-12-07）。主人公のモデルを土台にした作り
