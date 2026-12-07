@@ -1,5 +1,5 @@
 // areas/beach：セセラギビーチ（セセラギシティの西の寄り道スポット）と ひみつの いりえ（読み込み式）
-// 座標：東端 x=44 がセセラギシティへの出口。北（z<-60）が海。南は砂丘とヤシの木。
+// 座標：東端 x=44 がセセラギシティへの出口。北（z<-60）が海。南（z -6〜-16）は砂丘とヤシの木。西の端は x=-40。
 // しかけ：
 //  ・潮の満ち引き：約80秒ごとに潮が引き、沖の岩場（小島）まで砂の道が現れる。満ちてくると砂の道は消える
 //  ・釣り：桟橋の先で釣りができる（釣りざおは桟橋の おじさんから）。「！」が出たらすぐ釣り上げる。5回連続で ごほうび
@@ -16,7 +16,7 @@ function makePalm(g,x,z,h,lean,ry){const p=new THREE.Group();const trunkM=M(0x9a
   const fr=M(0x3f9a3a,{flatShading:true});for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const f=mk(BX(0.5,0.06,2.2),fr,px+Math.cos(a)*0.9,py-0.1,Math.sin(a)*0.9,p,false);f.rotation.y=-a+Math.PI/2;f.rotation.x=0.45;}
   mk(SP(0.16,6,5),M(0x6a4a2a),px+0.1,py-0.25,0.1,p,false);p.position.set(x,0,z);p.rotation.y=ry||0;g.add(p);return p;}
 
-function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepArea='セセラギビーチ';mp.bounds=[-44,44,-96,4];mp.natureCap=0;mp.nature=false;const g=mp.g,F=G.flags;
+function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepArea='セセラギビーチ';mp.bounds=[-40,44,-96,-6];/* 2026-12-07 広すぎたので南を10・西を4せまくした */mp.natureCap=0;mp.nature=false;const g=mp.g,F=G.flags;
   mp.sky=0x9fdcff;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   groundPlane(mp,100,40,0,-8);
@@ -81,7 +81,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   sign(-12,-56.6,0,'桟橋','釣り場',['看板に書いてある。','「桟橋の 先は 釣り場です」']);
   /* ---------- 貝がら ---------- */
   const shellM=M(0xffd8e8,{emissive:0xff90c0,emissiveIntensity:0.35,flatShading:false});mp.shells=[];
-  [[5.0,-45.2,3.0],[28.4,-84,0.5],[-39.5,-3.6,0],[-38.2,-73.4,0.5]].forEach(([x,z,y],i)=>{const sg=new THREE.Group();const s=mk(new THREE.SphereGeometry(0.22,10,6,0,Math.PI*2,0,Math.PI/2),shellM,0,0,0,sg,false);s.scale.set(1,0.5,1.2);
+  [[5.0,-45.2,3.0],[28.4,-84,0.5],[-35.5,-10.4,0],[-38.2,-73.4,0.5]].forEach(([x,z,y],i)=>{const sg=new THREE.Group();const s=mk(new THREE.SphereGeometry(0.22,10,6,0,Math.PI*2,0,Math.PI/2),shellM,0,0,0,sg,false);s.scale.set(1,0.5,1.2);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),color:0xffe0f0,transparent:true,depthWrite:false}));sp.scale.set(0.7,0.7,1);sp.position.y=0.25;sg.add(sp);sg.position.set(x,y+0.08,z);g.add(sg);sg.visible=!F['shell'+i];mp.shells.push({sg,i,x,z,y});
     mp.inter.push({x,z,y,r:1.1,act:async()=>{if(F['shell'+i])return;F['shell'+i]=1;sg.visible=false;sfx('get');const n=[0,1,2,3,4].filter(k=>F['shell'+k]).length;await say(['きれいな 貝がらを 拾った！（'+n+'／5）']);}});});
   const shellGirl=addNPC(mp,{style:'bun',hair:0xe0a060,top:0xff8ab0,topD:0xe06a90,dress:true,pants:0xffd2a8,scale:0.82},-1.6,-24.6,Math.PI,null,(c,dt)=>turnTo(c,Math.PI,dt,3));
@@ -98,10 +98,10 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   [[-4,-30,0xe84a4a],[8,-28,0x3a8ad8],[-22,-36,0xf0c030],[18,-44,0x5ac04a],[-30,-46,0xe86ab0]].forEach(([x,z,c],i)=>{const u=new THREE.Group();mk(CY(0.05,0.05,2.4,6),M(0xffffff),0,1.2,0,u);const cn=mk(new THREE.ConeGeometry(1.5,0.6,10),M(c),0,2.4,0,u);mk(BX(1.0,0.02,1.8),M(i%2?0xffffff:c),1.0,0.02,0.3,u,false);u.position.set(x,0,z);g.add(u);mp.circles.push([x,z,0.25]);});
   const balls=[[-12,-38],[2,-34]].map(([x,z])=>{const b=new THREE.Group();[0xe84a4a,0xffffff,0x3a8ad8,0xf0c030].forEach((c,i)=>{const s=mk(new THREE.SphereGeometry(0.3,10,8,i*Math.PI/2,Math.PI/2),M(c,{flatShading:false}),0,0,0,b,false);});b.position.set(x,0.3,z);g.add(b);return {b,x,z,vx:0,vz:0};});
   /* ---------- 砂丘とヤシの木 ---------- */
-  [[-40,-6],[-34,-10],[-26,-7],[-16,-10],[-8,-6],[0,-9],[10,-7],[20,-10],[28,-6],[36,-9],[-42,-20],[-42,-36],[42,-12],[42,-44],[-41,-52]].forEach(([x,z],i)=>{makePalm(g,x,z,rnd(4.2,5.6),rnd(0.15,0.4),rnd(0,6));mp.circles.push([x,z,0.35]);});
-  mp.tall.push(E(-36,-4,6,3),E(-20,-4,5,2.4),E(4,-3,5,2.4),E(24,-3,6,2.4),E(-40,-30,3,7));
-  mp.blocks.push([-46,-43.6,-97,5],[43.6,46,-97,-32.4],[43.6,46,-27.6,5],[-46,46,2,5]);
-  addTall(mp,null,16);addDeep(mp);addGrass(mp,[-43,43,2,-11],3500);
+  [[-37,-12],[-34,-16],[-26,-13],[-16,-16],[-8,-12],[0,-15],[10,-13],[20,-16],[28,-12],[36,-15],[-38,-22],[-38,-36],[42,-16],[42,-44],[-38,-52]].forEach(([x,z],i)=>{makePalm(g,x,z,rnd(4.2,5.6),rnd(0.15,0.4),rnd(0,6));mp.circles.push([x,z,0.35]);});
+  mp.tall.push(E(-32,-10,5,2.6),E(-20,-10,5,2.4),E(4,-9.5,5,2.4),E(24,-9.5,6,2.4),E(-36.4,-30,2.6,6));
+  mp.blocks.push([-42,-39.6,-97,-3],[43.6,46,-97,-32.4],[43.6,46,-27.6,-3],[-46,46,-6,-3]);
+  addTall(mp,null,16);addDeep(mp);addGrass(mp,[-39,43,-6,-13],2400);
   entranceGate(mp,42.6,-30,Math.PI/2,'セセラギビーチ','海の家・釣り','セセラギビーチ','セセラギシティ へ');
   mp.triggers.push({r:[43.6,44.2,-32,-28],go:()=>goMap('seseragi','beach')});
   mp.spawns={east:[41.6,-30,-Math.PI/2],house:HB.spawn,shore:[22,-58,0],cove:[23,-90.6,0]};
