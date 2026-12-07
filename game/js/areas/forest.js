@@ -52,7 +52,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const foam=[0,1,2,3,4].map(i=>mk(SP(0.5,8,6),M(0xffffff,{transparent:true,opacity:0.6,flatShading:false}),27.6,0.2,-61.6-i*1.2,g,false));
   // 滝の裏の岩だな（水の上を歩ける）
   mp.solids.push({r:[22.2,30.2,-59.9,-58.6],top:0.25});mk(BX(8,0.25,1.3),rockM,26.2,0.125,-59.25,g);
-  mp.lowPassages.push([29.1,31.5,-61.9,-59.9]);{const ov=mk(BX(3.2,1.4,2.6),rockM,30.4,1.95,-60.9,g);ov.rotation.y=0.25;mk(BX(3.4,0.2,2.8),mossM,30.4,2.7,-60.9,g,false);}
+  mp.lowPassages.push([29.1,31.5,-61.9,-59.9]);const ovM=M(0x7a7464,{transparent:true,opacity:1}),ovM2=M(0x4f8a3a,{transparent:true,opacity:1,flatShading:false});{const ov=mk(BX(3.2,0.6,2.6),ovM,30.4,1.45,-60.9,g);ov.rotation.y=0.25;mk(BX(3.4,0.14,2.8),ovM2,30.4,1.82,-60.9,g,false).rotation.y=0.25;[[29.2,-60],[31.6,-61.8]].forEach(([x,z])=>mk(BX(0.5,1.2,0.5),ovM,x,0.6,z,g));}
   /* ---------- 千年樹 ---------- */
   const TX=0,TZ=-98;const big=new THREE.Group();g.add(big);big.position.set(TX,0,TZ);
   const bigBark=M(0x6a4c34,{transparent:true,opacity:1,map:tex(32,64,(c,w,h)=>{noise(c,w,h,'#6a4c34',['#5a3e28','#7a5a3e','#4e3622']);c.strokeStyle='rgba(40,25,12,.55)';c.lineWidth=2;for(let x=0;x<w;x+=5){c.beginPath();c.moveTo(x,0);c.lineTo(x+rnd(-3,3),h);c.stroke();}},6,3)});mk(CY(4.4,6,22,16),bigBark,0,11,0,big);mp.circles.push([TX,TZ,5.6]);
@@ -183,7 +183,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     fallT.offset.y=(t*1.6)%1;foam.forEach((f,i)=>{const k=1+Math.sin(t*5+i*1.7)*0.25;f.scale.set(k,0.5*k,k);});
     mp.bouncers.forEach(b=>{if(b.k>0){b.k=Math.max(0,b.k-dt*4);const s=1+Math.sin(b.k*Math.PI)*0.25;b.mesh.scale.set(s,1-Math.sin(b.k*Math.PI)*0.3,s);}});
     // しずくは近づかないと見えない（遠くからは光らない）
-    mp.droplets.forEach(r=>{if(!r.d.visible)return;const dd=Math.hypot(p.x-r.x,p.z-r.z),k=Math.max(0,Math.min(1,(5-dd)/2.5));r.d.scale.setScalar(Math.max(0.001,k));r.d.position.y=r.y0+Math.sin(t*2+r.i)*0.12;r.d.rotation.y=t*1.2;});
+    const inGrotto=p.x>28.8&&p.x<33.5&&p.z<-59.6&&p.z>-67;const ovo=inGrotto?0.3:1;ovM.opacity+=(ovo-ovM.opacity)*Math.min(1,dt*6);ovM2.opacity=ovM.opacity;ovM.depthWrite=ovM2.depthWrite=ovM.opacity>0.95;
+    mp.droplets.forEach(r=>{if(!r.d.visible)return;const dd=Math.hypot(p.x-r.x,p.z-r.z),R=r.i===1?14:5,k=Math.max(r.i===1?0.55:0,Math.min(1,(R-dd)/2.5));r.d.scale.setScalar(Math.max(0.001,k));r.d.position.y=r.y0+Math.sin(t*2+r.i)*0.12;r.d.rotation.y=t*1.2;});
     orb.material.emissiveIntensity=0.7+Math.sin(t*2)*0.25;
     if(mp.uppy&&!mp.uppyBusy){mp.uppy.position.y=1.0+Math.sin(t*1.6)*0.15;const dx=p.x-mp.uppySpot[0],dz=p.z-mp.uppySpot[1];if(Math.hypot(dx,dz)<9){let d=Math.atan2(dx,dz)-mp.uppy.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));mp.uppy.rotation.y+=d*Math.min(1,dt*2);}}
     flies.forEach(f=>{f.s.position.set(f.x+Math.sin(t*f.sp+f.ph)*1.2,f.y+Math.sin(t*1.3+f.ph)*0.4,f.z+Math.cos(t*f.sp*0.8+f.ph)*1.2);f.s.material.opacity=0.5+0.5*Math.sin(t*3+f.ph);});};
