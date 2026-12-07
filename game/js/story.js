@@ -21,7 +21,7 @@ const t=addNPC(mp,TRAINERS.fo_tatsuya.look,0,3.4,Math.PI,null,null);t.talking=tr
 await say(['さいきょーーっ！！'],'？？？');lookAt(player,t);el.st.faceT=faceAngle(el,t.grp.position);
 await walkTo(t,mdl.position.x,-0.75,5.5);t.st.faceT=Math.PI;await wait(250);
 await say(['さいきょー！ じいちゃん、オレはこいつにする！'],'タツヤ');
-await tween(0.45,k=>{mdl.scale.setScalar(0.62*(1-k));mdl.position.y=0.98+k*0.6;});mdl.visible=false;sfx('get');G.flags.rivalTook=true;
+await tween(0.45,k=>{mdl.scale.setScalar(0.62*(1-k));mdl.position.y=0.98+k*0.6;});mdl.visible=false;sfx('get');G.flags.rivalTook=rivalStarter();
 lookAt(t,player);await wait(450);t.talking=false;await walkTo(t,0,3.4,6);t.grp.visible=false;mp.npcs=mp.npcs.filter(n=>n!==t);
 el.talking=true;await say(['やれやれ……順番も待てんのか、あの子は。'],'長老');
 el.st.faceT=faceAngle(el,new THREE.Vector3(0,0,3.4));await wait(500);// 少し遠くを見る

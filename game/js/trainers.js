@@ -61,7 +61,8 @@ const TRAINERS={
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
 };
 // ライバル（タツヤ）の最初の1匹：主人公の1匹が有利になるタイプ
-function rivalStarter(){return {hinokon:'happaru',mizutama:'hinokon',happaru:'mizutama'}[G.flags.starter]||'mizutama';}
+// タツヤの相棒：主人公の相棒に有利なタイプを選ぶ（ほのお→みず、みず→くさ、くさ→ほのお）。長老の家で持っていったものがあればそれ
+function rivalStarter(){if(typeof G.flags.rivalTook==='string')return G.flags.rivalTook;return {hinokon:'mizutama',mizutama:'happaru',happaru:'hinokon'}[G.flags.starter]||'mizutama';}
 function trainerDone(id){return !!(G.flags.trainers&&G.flags.trainers[id]);}
 // マップにトレーナーを置く。ry はトレーナーが向いている方向（この方向に視線が伸びる）
 function addTrainer(mp,id,x,z,ry,sight){const T=TRAINERS[id];const c=addNPC(mp,T.look,x,z,ry,null,(c,dt)=>{if(!c.trWalking)turnTo(c,c.trRy,dt,4);});
