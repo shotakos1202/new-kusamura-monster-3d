@@ -1,6 +1,6 @@
 // maptool: マップ管理ツール（maptool.html 専用）
 // ゲーム本体のマップ（BUILD）をそのまま組み立てて、3D・真上の図・一覧・ワールドマップで確認する。ゲームのコードを直せばツールにもそのまま反映される。
-const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン＋2ばんどうろ',forest:'まよいの もり',hisui:'ひすいの うろ（隠し）',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム',hsLaugh:'ハナサキ 笑い声の家（交換）',hsFlower:'ハナサキ 花屋の家',hsDex:'ハナサキ ずかんの家',hsNap:'ハナサキ 寝顔の家',hsWood:'ハナサキ 森のそばの家',tatsuya:'タツヤの家',villageGuide:'とよっちょむら 案内の家'};
+const MT_NAMES={village:'とよっちょむら＋1ばんどうろ',route:'1ばんどうろ（単体）',home:'主人公の家',elder:'長老の家',hanasaki:'ハナサキタウン＋2ばんどうろ',forest:'まよいの もり',seseragi:'3ばんどうろ＋セセラギシティ',sesC:'セセラギ かいふくセンター',sesS:'セセラギ どうぐや',sesG:'セセラギジム',sesCanal:'セセラギ 水路の家',sesTrade:'セセラギ 交換の家',sesOld:'セセラギ 昔話の家',hisui:'ひすいの うろ（隠し）',hanasakiC:'ハナサキ かいふくセンター',hanasakiS:'ハナサキ どうぐや',hanasakiH:'ハナサキ 民家',hanasakiG:'ハナサキジム',hsLaugh:'ハナサキ 笑い声の家（交換）',hsFlower:'ハナサキ 花屋の家',hsDex:'ハナサキ ずかんの家',hsNap:'ハナサキ 寝顔の家',hsWood:'ハナサキ 森のそばの家',tatsuya:'タツヤの家',villageGuide:'とよっちょむら 案内の家'};
 // マップに入っているエリア（ずかん・出現表の名前）。書いていないマップは mp.area を使う
 const MT_AREAS={village:['とよっちょむら','1ばんどうろ'],home:['とよっちょむら'],elder:['とよっちょむら'],tatsuya:['とよっちょむら'],villageGuide:['とよっちょむら'],route:['1ばんどうろ']};
 const MT_KIND={t:['町','#d9822b'],r:['道路','#6a9a3a'],c:['森・洞窟・山','#7a5a9a'],s:['寄り道','#3a8aa8'],w:['海','#2a6ad0']};

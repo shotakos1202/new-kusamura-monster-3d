@@ -105,8 +105,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   [[29.5,-167,0.3],[31,-162,-0.2]].forEach(([x,z,ry])=>{const pile=new THREE.Group();for(let i=0;i<6;i++){const l=mk(CY(0.38,0.38,3.2,8),woodM,(i%3-1)*0.8,0.38+Math.floor(i/3)*0.68,0,pile);l.rotation.x=Math.PI/2;}pile.position.set(x,0,z);pile.rotation.y=ry;g.add(pile);mp.circles.push([x,z,1.6]);});
   [[20,-160],[22,-168],[27,-159]].forEach(([x,z])=>{mk(CY(0.7,0.8,0.6,10),woodM,x,0.3,z,g);mk(CY(0.7,0.7,0.02,10),M(0xd8b888),x,0.61,z,g,false);mp.circles.push([x,z,0.75]);});
   entranceGate(mp,22,-186,0,'3ばんどうろ','川ぞいの 道','まよいの もり','');
-  const worker=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0xf0a030,topD:0xd08020,cap:0xf0d040,pants:0x3a3a4a},22,-187.6,0,null,(c,dt)=>turnTo(c,0,dt,3));
-  worker.onTalk=async()=>{await say(['この先は 3ばんどうろ。','がけくずれで、いま 道を 直しているところなんだ。','通れるように なるまで、もう少し 待っていてくれ。'],'工事の お兄さん');};mp.blocks.push([17,27,-189.5,-188.3]);
+  mp.triggers.push({r:[19.6,24.4,-192,-191.2],go:()=>goMap('seseragi','south')});
   /* ---------- 入口 ---------- */
   entranceGate(mp,0,-1.2,0,'まよいの もり','森の 入口','まよいの もり','2ばんどうろ へ');
   mp.triggers.push({r:[-2.4,2.4,1.6,2.6],go:()=>goMap('hanasaki','forest')});
@@ -188,7 +187,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     orb.material.emissiveIntensity=0.7+Math.sin(t*2)*0.25;
     if(mp.uppy&&!mp.uppyBusy){mp.uppy.position.y=1.0+Math.sin(t*1.6)*0.15;const dx=p.x-mp.uppySpot[0],dz=p.z-mp.uppySpot[1];if(Math.hypot(dx,dz)<9){let d=Math.atan2(dx,dz)-mp.uppy.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));mp.uppy.rotation.y+=d*Math.min(1,dt*2);}}
     flies.forEach(f=>{f.s.position.set(f.x+Math.sin(t*f.sp+f.ph)*1.2,f.y+Math.sin(t*1.3+f.ph)*0.4,f.z+Math.cos(t*f.sp*0.8+f.ph)*1.2);f.s.material.opacity=0.5+0.5*Math.sin(t*3+f.ph);});};
-  mp.spawns={south:[0,0.2,Math.PI],hollow:[0,-155.2,0],shrine:[0,-136,Math.PI]};
+  mp.spawns={north:[22.4,-189.6,0],south:[0,0.2,Math.PI],hollow:[0,-155.2,0],shrine:[0,-136,Math.PI]};
   mp.camOff=[0,11,12];mp.song='forest';return mp;}
 function canM0(){return M(0xffffff,{roughness:0.95});}
 

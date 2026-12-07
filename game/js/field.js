@@ -1,6 +1,6 @@
 // field
 function makeBall(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,0,Math.PI/2),M(0xe03030,{flatShading:false,roughness:0.35}));const bot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0xf4f4f4,{flatShading:false,roughness:0.35}));const band=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.018,6,24),M(0x222222));band.rotation.x=Math.PI/2;const btn=new THREE.Mesh(CY(0.045,0.045,0.03,12),M(0xffffff));btn.rotation.x=Math.PI/2;btn.position.z=0.16;[top,bot,band,btn].forEach(m=>{m.castShadow=true;g.add(m);});return g;}
-const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide,forest:buildForest,hisui:buildHisuiHollow};
+const BUILD={home:buildHome,elder:buildElder,village:buildVillage,route:buildRoute,hanasaki:buildHanasaki,hanasakiC:buildHanasakiCenter,hanasakiS:buildHanasakiShop,hanasakiH:buildHanasakiHouse,hanasakiG:buildHanasakiGym,hsLaugh:buildHsLaugh,hsFlower:buildHsFlower,hsDex:buildHsDex,hsNap:buildHsNap,hsWood:buildHsWood,tatsuya:buildTatsuya,villageGuide:buildVillageGuide,forest:buildForest,hisui:buildHisuiHollow,seseragi:buildSeseragi,sesC:buildSesCenter,sesS:buildSesShop,sesG:buildSesGym,sesCanal:buildSesCanal,sesTrade:buildSesTrade,sesOld:buildSesOld};
 
 
 // 光る落とし物：屋外エリアごとに0〜2個。進行順で抽選内容が変わる。
@@ -115,6 +115,7 @@ if(inLowPassage(p.x,p.z)){
   if(!inp.crouch||inp.dash){inp.crouch=true;inp.dash=false;refreshPills();}
   inp.jumpQ=0;
 }
+if(inp.jumpQ>0&&G.map.noJump){inp.jumpQ=0;if(canMove&&grounded&&!(G.map.noJumpT>t)){G.map.noJumpT=t+2.5;toast(G.map.noJump);}}
 if(inp.jumpQ>0){inp.jumpQ-=dt;if((grounded||s.climb)&&canMove){if(inp.crouch){inp.crouch=false;refreshPills();}s.vy=7.2;s.climb=false;inp.jumpQ=0;s.sq=0.82;grounded=false;}}
 let ix=0,iz=0;const au=s.auto;if(au){au.t+=dt;const dx=au.x-p.x,dz=au.z-p.z,dd=Math.hypot(dx,dz);if(dd<0.12||au.t>5){s.auto=null;au.res();}else{ix=dx/dd*au.s;iz=dz/dd*au.s;}}else if(canMove){[ix,iz]=inputVec();}
 const mag=Math.min(1,Math.hypot(ix,iz));const ox=p.x,oz=p.z;
