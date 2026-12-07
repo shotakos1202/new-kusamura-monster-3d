@@ -11,5 +11,19 @@ await say(['この先は1番道路。','草むらには、野生のモンスタ�
 async function pickStarter(id){if(G.party){await say(['長老の大事なモンスターだ。']);return;}const m=MON[id];G.mode='trans';
 await say([m.n+'　'+TYPES[m.t][0]+'タイプ','「'+m.ds+'」']);const r=await choose(['このモンスターにする','やめる']);if(r!==0){G.mode='field';return;}
 {const st=newMon(id,5);st.fr=90;G.team.push(st);}G.flags.starter=id;const mdl=G.map.starters[id],el=G.map.elder;await tween(0.5,k=>{mdl.scale.setScalar(0.62*(1-k));mdl.position.y=0.98+k*0.6;});mdl.visible=false;sfx('get');updHud();
-await say(['きみは '+m.n+'を手に入れた！'],'');el.talking=true;lookAt(player,el);await say([m.n+'か！ よい相棒になるじゃろう。','モンスターは、戦うたびに強くなる。','村の北にある1番道路の草むらへ、行ってみなさい。','そうじゃ、これも持っていくがよい。'],'長老');G.bag.ball+=5;G.bag.potion+=3;sfx('get');updHud();await say(['ボールを5個もらった！','くすりを3個もらった！'],'');await say(['ボールは、弱らせた野生のモンスターに投げると捕まえられる。','くすりは、モンスターの体力を回復するんじゃ。','バトル中は「バッグ」、歩いているときは左上の手持ちをタップ（Mキー）で使えるぞ。'],'長老');el.talking=false;
+await say(['きみは '+m.n+'を手に入れた！'],'');el.talking=true;lookAt(player,el);await say([m.n+'か！ よい相棒になるじゃろう。'],'長老');el.talking=false;
+await rivalBargeIn();el.talking=true;lookAt(player,el);await say(['モンスターは、戦うたびに強くなる。','村の北にある1番道路の草むらへ、行ってみなさい。','そうじゃ、これも持っていくがよい。'],'長老');G.bag.ball+=5;G.bag.potion+=3;sfx('get');updHud();await say(['ボールを5個もらった！','くすりを3個もらった！'],'');await say(['ボールは、弱らせた野生のモンスターに投げると捕まえられる。','くすりは、モンスターの体力を回復するんじゃ。','バトル中は「バッグ」、歩いているときはメニュー（≡ボタン）の「バッグ」から使えるぞ。','……さあ、行っておいで。'],'長老');el.talking=false;
 G.mode='field';}
+// 相棒をもらった直後：タツヤが「さいきょー！」と乱入して、主人公に有利なタイプのモンスターを奪うようにもらっていく。
+// 長老は呆れながら、主人公の父を懐かしむ（父の伏線。長老は全部知っているので、言えないことを抱えた間を作る）
+async function rivalBargeIn(){const mp=G.map,el=mp.elder,mdl=mp.starters[rivalStarter()];if(!mdl||G.flags.rivalTook)return;
+const t=addNPC(mp,TRAINERS.fo_tatsuya.look,0,3.4,Math.PI,null,null);t.talking=true;
+await say(['さいきょーーっ！！'],'？？？');lookAt(player,t);el.st.faceT=faceAngle(el,t.grp.position);
+await walkTo(t,mdl.position.x,-0.75,5.5);t.st.faceT=Math.PI;await wait(250);
+await say(['さいきょー！ じいちゃん、オレはこいつにする！'],'タツヤ');
+await tween(0.45,k=>{mdl.scale.setScalar(0.62*(1-k));mdl.position.y=0.98+k*0.6;});mdl.visible=false;sfx('get');G.flags.rivalTook=true;
+lookAt(t,player);await wait(450);t.talking=false;await walkTo(t,0,3.4,6);t.grp.visible=false;mp.npcs=mp.npcs.filter(n=>n!==t);
+el.talking=true;await say(['やれやれ……順番も待てんのか、あの子は。'],'長老');
+el.st.faceT=faceAngle(el,new THREE.Vector3(0,0,3.4));await wait(500);// 少し遠くを見る
+await say(['……あの負けず嫌いは、お前の父さん以来じゃな。','あいつも昔は、ああやって目を輝かせておった……'],'長老');await wait(900);
+lookAt(el,player);await wait(300);await say(['……負けず嫌いはええ。じゃが、勝つことだけに囚われてはならんぞ。'],'長老');el.talking=false;}
