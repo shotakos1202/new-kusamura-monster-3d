@@ -38,7 +38,7 @@ function devUI(){if($('dev'))return;document.head.insertAdjacentHTML('beforeend'
 #devBar{position:fixed;left:8px;right:8px;top:86px;z-index:61;display:none;gap:6px;justify-content:center;flex-wrap:wrap}
 #devBar button{font:inherit;font-size:14px;color:#fff;background:rgba(150,40,40,.85);border:2px solid #fff;border-radius:10px;padding:6px 12px}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<button id="devBtn">開発</button><div id="dev"><div class="dh"><b>開発モード</b><button data-t="team">手持ち</button><button data-t="trainers">トレーナー</button><button data-t="moves">わざ</button><button data-t="mons">ずかん</button><button data-t="etc">その他</button><button id="devX">✕</button></div><div class="db" id="devB"></div></div><div id="devBar"><button id="dbAgain">もう一度</button><button id="dbDir">向き：味方→相手</button><button id="dbBack">わざ一覧へ</button><button id="dbClose">閉じる</button></div>`);
+document.body.insertAdjacentHTML('beforeend',`<button id="devBtn">開発</button><div id="dev"><div class="dh"><b>開発モード</b><button data-t="team">手持ち</button><button data-t="trainers">トレーナー</button><button data-t="moves">わざ</button><button data-t="mons">ずかん</button><button data-t="scn">シナリオ</button><button data-t="etc">その他</button><button id="devX">✕</button></div><div class="db" id="devB"></div></div><div id="devBar"><button id="dbAgain">もう一度</button><button id="dbDir">向き：味方→相手</button><button id="dbBack">わざ一覧へ</button><button id="dbClose">閉じる</button></div>`);
 const stop=e=>e.stopPropagation();['pointerdown','keydown','touchstart'].forEach(ev=>{$('dev').addEventListener(ev,stop);$('devBar').addEventListener(ev,stop);});
 $('devBtn').addEventListener('pointerdown',stop);
 $('devBtn').addEventListener('click',e=>{e.stopPropagation();devOpen(DEV.tab);});
@@ -57,7 +57,7 @@ function devOpen(tab){
 }
 function devClose(){DEV.open=false;$('dev').style.display='none';if(DEV.prevMode&&G.mode==='dev')G.mode=DEV.prevMode;DEV.prevMode=null;updHud();devSave();}
 function devRender(tab){DEV.tab=tab;[...$('dev').querySelectorAll('[data-t]')].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const el=$('devB');
-if(DEV.pick)return devPicker(el);({team:devTeam,trainers:devTrainers,moves:devMoves,mons:devMons,etc:devEtc})[tab](el);}
+if(DEV.pick)return devPicker(el);({team:devTeam,trainers:devTrainers,moves:devMoves,mons:devMons,scn:devScn,etc:devEtc})[tab](el);}
 // トレーナータブ（手持ちとレベルを変えられる。変えた内容はこの端末に保存され、次回も使われる）
 const DEV_TR_KEY='ksm3d_devtrainers';const TR_DEFAULT={};
 function devTrInit(){if(typeof TRAINERS==='undefined')return;for(const id in TRAINERS)TR_DEFAULT[id]=TRAINERS[id].team.map(x=>x.slice());try{const o=JSON.parse(localStorage.getItem(DEV_TR_KEY)||'{}');for(const id in o)if(TRAINERS[id]&&Array.isArray(o[id])&&o[id].length)TRAINERS[id].team=o[id].filter(x=>MON[x[0]]).map(x=>[x[0],Math.max(1,Math.min(100,x[1]|0))]);}catch(e){}}
@@ -128,6 +128,35 @@ else{const aM=sd==='p'?B.pm:B.em,dM=sd==='p'?B.em:B.pm;await bmsg('（演出）'
 // ずかんタブ（モデルとステータスを一覧で確認）
 function devMons(el){if(!DEV.monPick)DEV.monPick={title:'ずかん（タップで相手にしてバトル）',q:'',t:'',cb:id=>{DEV.foe=id;devBattle(id);}};DEV.pick=DEV.monPick;devPicker(el);const orig=el.onclick;el.onclick=e=>{if(e.target.closest('[data-a="cancel"]')){DEV.pick=null;devRender('team');return;}orig(e);DEV.pick=null;};}
 async function devBattle(id){if(B.on){toast('バトル中は呼べません');return;}if(!G.team.length){toast('先にモンスターを受け取ってください');return;}const lv=Math.max(1,Math.min(100,DEV.foeLv|0));devClose();await wait(50);startBattle(newMon(id,lv),false);}
+// シナリオタブ：物語の好きな場面から始め直す（フラグ・手持ち・場所をその場面に合わせる）。ワープ中は記録しない（今のデータを上書きしないように）
+const DEV_SCN=[
+ {ch:'第1章 旅立ち',n:'長老に会う（相棒をもらう前）',map:['elder','door'],lv:0,f:{}},
+ {n:'相棒を選ぶ（タツヤ乱入の前）',map:['elder','door'],lv:0,f:{elderMet:1}},
+ {n:'1ばんどうろへ出発',map:['village','north'],lv:5,f:{elderMet:1,starter:1,rival:1}},
+ {n:'ハナサキタウンに着いた',map:['hanasaki','south'],lv:9,f:{elderMet:1,starter:1,rival:1},heal:{map:'hanasakiC',spawn:'nurse'}},
+ {n:'ハナサキジム（イワイ戦の前）',map:['hanasakiG','door'],lv:11,f:{elderMet:1,starter:1,rival:1},heal:{map:'hanasakiC',spawn:'nurse'}},
+ {n:'2ばんどうろへ（バッジ1こ）',map:['hanasaki','north'],lv:12,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki']},heal:{map:'hanasakiC',spawn:'nurse'}},
+ {n:'まよいのもり（タツヤ戦の前）',map:['forest','south'],lv:13,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki']},heal:{map:'hanasakiC',spawn:'nurse'}},
+ {n:'まよいのもり（タツヤ戦のあと）',map:['forest','south'],lv:14,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'hanasakiC',spawn:'nurse'}},
+ {ch:'第2章',n:'セセラギシティに着いた',map:['seseragi','south'],lv:16,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+ {n:'セセラギジム（シズク戦の前）',map:['sesG','door'],lv:18,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+ {n:'セセラギかいがん（バッジ2こ）',map:['beach','east'],lv:20,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+];
+function devEvo(id,lv){let k=0;while(MON[id]&&MON[id].evo&&MON[id].evo.lv&&lv>=MON[id].evo.lv&&MON[MON[id].evo.to]&&k++<3)id=MON[id].evo.to;return id;}
+function devScn(el){const st=DEV.scnStarter||G.flags.starter||'hinokon';
+el.innerHTML='<div class="card"><div class="row"><b>シナリオワープ</b></div><div class="row">相棒：'+['hinokon','mizutama','happaru'].map(id=>'<button data-s="'+id+'" class="'+(st===id?'on':'')+'">'+devEsc(MON[id].n)+'</button>').join('')+'</div>'+
+'<div class="sub">選んだ場面から始め直します。手持ち・バッジ・フラグもその場面に合わせます。<br>ワープ中はレポート・自動セーブ・中断セーブをしません（今のデータはそのまま）。元に戻すときはタイトルから始め直してください。</div></div>'+
+DEV_SCN.map((s,i)=>(s.ch?'<div class="row" style="margin-top:8px"><b>'+s.ch+'</b></div>':'')+'<div class="row"><button data-scn="'+i+'" style="flex:1;text-align:left"'+(B.on?' disabled':'')+'>'+(i+1)+'. '+devEsc(s.n)+(s.lv?'　<span class="sub">Lv'+s.lv+'</span>':'')+'</button></div>').join('');
+el.onchange=null;el.onclick=async e=>{const sb=e.target.closest('button[data-s]');if(sb){DEV.scnStarter=sb.dataset.s;devRender('scn');return;}
+const b=e.target.closest('button[data-scn]');if(!b||B.on)return;const s=DEV_SCN[+b.dataset.scn];devClose();await fade(1);
+const F=s.f,f={starter:null,firstWin:!!s.lv,items:{},trainers:{}};if(F.elderMet)f.elderMet=true;if(F.starter)f.starter=st;if(F.rival)f.rivalTook={hinokon:'mizutama',mizutama:'happaru',happaru:'hinokon'}[st];
+if(F.badges){f.badges={};F.badges.forEach(k=>f.badges[k]=1);}if(F.tr){f.trainers={};F.tr.forEach(k=>f.trainers[k]=1);}
+G.flags=f;G.team=[];G.box=[];if(s.lv){const m=newMon(devEvo(st,s.lv),s.lv);m.fr=90;G.team.push(m);
+  if(s.lv>=9)G.team.push(newMon(devEvo('piyotto',s.lv-1),s.lv-1));if(s.lv>=12)G.team.push(newMon(devEvo('koroishi',s.lv-1),s.lv-1));G.team.forEach(x=>dexCaught(x.id));}
+G.bag=Object.assign({},G.bag||{});if(s.lv){G.bag.ball=Math.max(G.bag.ball||0,10);G.bag.potion=Math.max(G.bag.potion||0,5);}
+G.lastHeal=s.heal||{map:'home',spawn:'mom'};G.devScene=true;showField(true);updHud();toast('シナリオワープ：'+s.n,1800);
+// goMap が画面を明るくしてから場面のイベント（長老の出迎えなど）を始める
+await goMap(s.map[0],s.map[1]);updHud();};}
 // その他タブ
 function devEtc(el){const foe=DEV.foe||'koroishi';
 el.innerHTML='<div class="card"><div class="row"><b>テストバトル</b></div><div class="row">相手：<span class="nm">'+devEsc(MON[foe].n)+'</span>'+devTags(foe)+'<button data-a="foe">相手を選ぶ</button></div><div class="row">相手のLv <input type="number" min="1" max="100" value="'+DEV.foeLv+'" id="deLv"><button data-a="lvsame">手持ちと同じ</button><button data-a="fight"'+(B.on?' disabled':'')+'>バトル開始</button></div><div class="sub">「わざ」タブで再生するときも、この相手が使われます。</div></div>'+

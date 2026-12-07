@@ -44,9 +44,9 @@ let battleSuspendCheckpoint=null;
 // バトル中の中断は開始直前へ戻す。経験値・捕獲・報酬の途中状態を保存しない。
 function beginBattleSuspend(){battleSuspendCheckpoint=JSON.parse(JSON.stringify(snapshot()));}
 function endBattleSuspend(){battleSuspendCheckpoint=null;}
-function suspendSave(){if(G.noSuspend||!G.team.length||G.slot==null||G.mode==='title'||G.mode==='narr')return;try{const s=battleSuspendCheckpoint?JSON.parse(JSON.stringify(battleSuspendCheckpoint)):snapshot();s.slot=G.slot;s.suspend=1;localStorage.setItem(SUS_KEY,JSON.stringify(s));}catch(e){}}
+function suspendSave(){if(G.devScene||G.noSuspend||!G.team.length||G.slot==null||G.mode==='title'||G.mode==='narr')return;try{const s=battleSuspendCheckpoint?JSON.parse(JSON.stringify(battleSuspendCheckpoint)):snapshot();s.slot=G.slot;s.suspend=1;localStorage.setItem(SUS_KEY,JSON.stringify(s));}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')suspendSave();});addEventListener('pagehide',suspendSave);
-function saveGame(kind){if(!G.team.length||G.mode==='title')return false;if(G.slot==null)G.slot=0;try{const s=snapshot();localStorage.setItem(SLOT_KEY(G.slot),JSON.stringify(s));clearSuspend();G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
+function saveGame(kind){if(!G.team.length||G.mode==='title')return false;if(G.devScene){if(kind==='manual')toast('シナリオワープ中は 記録しません（タイトルから始め直すと元に戻ります）',2200);return false;}if(G.slot==null)G.slot=0;try{const s=snapshot();localStorage.setItem(SLOT_KEY(G.slot),JSON.stringify(s));clearSuspend();G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
 async function loadGame(s){s=s||readSave();if(!s)return false;
   G.playerName=normalizePlayerName(s.playerName);
   battleSuspendCheckpoint=null;G.team=s.team.map(unpackMon).filter(Boolean);G.learnQ=(s.learnQ||[]).filter(q=>G.team[q.index]&&MV[q.id]).map(q=>({m:G.team[q.index],id:q.id,learned:!!q.learned}));G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);G.bagOrder=(s.bagOrder||[]).slice();bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
