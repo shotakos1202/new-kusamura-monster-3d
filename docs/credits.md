@@ -35,3 +35,5 @@
 
 - `assets/video/opening-v8.part00〜09` — プロジェクトオーナー提供の v8（v9 の元素材。公開には使わない）。
 - `assets/video/opening-v9.mp4`（公開時に `video/kusamon3d-opening-v9.mp4`） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。BGMは tools/opening/bgm.py でコードから合成したオリジナル（外部の音源は使っていない）。作り方は docs/opening.md。
+
+- 人物モデル：タツヤ（assets/models/npc/tatsuya.glb）… ChatGPT で作成（本人提供、2026-12-07）。主人公のモデルを土台にした作り

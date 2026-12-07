@@ -56,6 +56,11 @@ HD=os.path.join(R,'assets','models','hero')
 if os.path.exists(os.path.join(HD,'kusamon2-hero-motion.glb')):
   hero_gltf(os.path.join(HD,'kusamon2-hero-motion.glb'),os.path.join(OUT,'models','hero.gltf.json'))
   shutil.copy(os.path.join(HD,'cape-input.json'),os.path.join(OUT,'models','hero-cape.json'))
+# 人物（assets/models/npc/<名前>.glb）：主人公と同じく、確認用の動きを外して models/npc_<名前>.gltf.json に変換する
+ND=os.path.join(R,'assets','models','npc')
+if os.path.isdir(ND):
+  for f in sorted(os.listdir(ND)):
+    if f.endswith('.glb'):hero_gltf(os.path.join(ND,f),os.path.join(OUT,'models','npc_'+f[:-4]+'.gltf.json'))
 # キャッシュ対策：データとモデルの読み込みに版番号を付ける
 try:ver=subprocess.check_output(['git','-C',R,'rev-parse','--short','HEAD'],text=True).strip()
 except Exception:ver=str(int(time.time()))
