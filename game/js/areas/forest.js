@@ -13,7 +13,7 @@ const forestFloorT=tex(64,64,(g,w,h)=>noise(g,w,h,'#35552a',['#3d6230','#2e4a24'
 function forestDeco(mp,list,geo,mat,shadow){if(list.length)chunkInst(mp.g,geo,mat,list,!!shadow,10);}
 
 function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepArea='まよいの もり';mp.bounds=[-50,50,-192,2.5];mp.natureCap=36;mp.natureRatio=0.25;
-  mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18,50];mp.noBirds=true;mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
+  mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18.3,50.3];mp.noBirds=true;mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   {const t=forestFloorT.clone();t.needsUpdate=true;t.repeat.set(110/4,200/4);const p=mk(new THREE.PlaneGeometry(110,200),M(0xffffff,{map:t,flatShading:false,roughness:1}),0,0,-95,g,false);p.rotation.x=-Math.PI/2;}
   const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#7a7464',['#8a8472','#6a6456','#5f7a4a']),2,1),rockM=M(0xffffff,{map:rockT}),mossM=M(0x4f8a3a,{flatShading:false});
@@ -176,7 +176,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const MIST=[-48,-8,-80,-27],fogC=new THREE.Color(0x86b3a0),mistC=new THREE.Color(0xa4bfb2);let fogK=0;
   mp.update=(dt,t)=>{const p=player.grp.position;
     const d=Math.min(p.x-MIST[0],MIST[1]-p.x,p.z-MIST[2],MIST[3]-p.z),kk=Math.max(0,Math.min(1,d/9));fogK+=(kk-fogK)*Math.min(1,dt*1.5);
-    if(fieldScene.fog){fieldScene.fog.near=18-12*fogK;fieldScene.fog.far=50-25*fogK;fieldScene.fog.color.copy(fogC).lerp(mistC,fogK);if(fieldScene.background&&fieldScene.background.copy)fieldScene.background.copy(fieldScene.fog.color);}
+    // 霧は主人公より奥にかける（カメラの距離に合わせる。カメラを引く画面でも主人公は白くならない）
+    const cdist=Math.hypot(mp.camOff[1],mp.camOff[2])*camK;if(fieldScene.fog){fieldScene.fog.near=cdist+2-5*fogK;fieldScene.fog.far=cdist+34-25*fogK;fieldScene.fog.color.copy(fogC).lerp(mistC,fogK);if(fieldScene.background&&fieldScene.background.copy)fieldScene.background.copy(fieldScene.fog.color);}
     const cd=Math.hypot(cam.position.x-TX,cam.position.z-TZ),op=cd<13?0.32:cd<18?0.32+(cd-13)/5*0.68:1;canM.opacity+=(op-canM.opacity)*Math.min(1,dt*5);canM2.opacity=canM.opacity;canM.depthWrite=canM2.depthWrite=canM.opacity>0.95;
     const behind=p.z<TZ-2&&p.z>TZ-22&&Math.abs(p.x-TX)<9,bo=behind?0.3:1;bigBark.opacity+=(bo-bigBark.opacity)*Math.min(1,dt*5);bigBark.depthWrite=bigBark.opacity>0.95;
     fallT.offset.y=(t*1.6)%1;foam.forEach((f,i)=>{const k=1+Math.sin(t*5+i*1.7)*0.25;f.scale.set(k,0.5*k,k);});

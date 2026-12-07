@@ -141,7 +141,7 @@ if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr
 const off=G.map.camOff,v=s.v;camT.lerp(new THREE.Vector3(p.x+v[0]*0.25,s.y*0.75,p.z+v[1]*0.25),Math.min(1,dt*4));
 cam.position.set(camT.x+off[0],camT.y+off[1]*camK,camT.z+off[2]*camK);cam.lookAt(camT.x,camT.y+0.8,camT.z);
 sunFollow(camT);
-birds.forEach(b=>{const a=t*0.12+b.ph*0.06;b.g.position.set(camT.x+Math.cos(a)*14+(b.ph%3-1)*1.3,9+Math.sin(t*0.8+b.ph)*0.4,camT.z+Math.sin(a)*10+Math.floor(b.ph/3)*1.2);b.g.rotation.y=Math.atan2(-Math.sin(a)*14,Math.cos(a)*10);const f=Math.sin(t*9+b.ph*2)*0.6;b.ws[0].rotation.z=-f;b.ws[1].rotation.z=f;});
+birds.forEach(b=>{const a=t*0.12+b.ph*0.06;b.g.position.set(camT.x+Math.cos(a)*14+(b.ph%3-1)*1.3,8+Math.sin(t*0.8+b.ph)*0.4,camT.z-6+Math.sin(a)*10+Math.floor(b.ph/3)*1.2);/* 鳥はカメラの真下を横切らないよう、少し奥（北）を回る */b.g.rotation.y=Math.atan2(-Math.sin(a)*14,Math.cos(a)*10);const f=Math.sin(t*9+b.ph*2)*0.6;b.ws[0].rotation.z=-f;b.ws[1].rotation.z=f;});
 G.map.inter.forEach(o=>{});if(G.mapName==='elder')Object.values(G.map.starters).forEach((m,i)=>idleMon(m,t,i));if(G.map.mons)G.map.mons.forEach((m,i)=>idleMon(m,t,i));}
 function faceAngle(c,v){return Math.atan2(v.x-c.grp.position.x,v.z-c.grp.position.z);}
 function lookAt(c,o){c.st.faceT=faceAngle(c,o.grp.position);}
