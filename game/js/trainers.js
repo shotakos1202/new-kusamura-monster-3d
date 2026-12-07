@@ -27,15 +27,15 @@ const TRAINERS={
     pre:['森に 入る 前の 腕だめしだ！'],win:'まいった！ その 調子なら 森も だいじょうぶ！',after:['森で 迷ったら、いったん 引き返すのも 手だよ。']},
   // まよいの もり
   fo_yuuta:{cls:'むしとり',name:'ユウタ',rate:22,team:[['denmushi',10],['kamaleaf',10],['kamaleaf',11]],look:{style:'short',hair:0x2a1a12,top:0x8ad04a,topD:0x6ab03a,pants:0x5a4a3a,cap:0x4a8a2a},
-    pre:['霧の 中でも、むしの 羽音は 聞こえるんだ！'],win:'うう、霧で よく 見えなかった……。',after:['この 行き止まりは、霧の 谷の はずれだよ。','青い キノコが 光っている 道が 正解さ。']},
+    pre:['霧の 中でも、むしの 羽音は 聞こえるんだ！'],win:'うう、霧で よく 見えなかった……。',after:['この 行き止まりは、霧の 谷の はずれだよ。','青い キノコが 光っている 道が 正解さ。','……そういえば、道から はずれた しげみの 奥でも、青い 光を 見た 気がするんだ。']},
   fo_aya:{cls:'もりガール',name:'アヤ',rate:30,team:[['happaru',11],['piyotto',12]],look:{style:'bun',hair:0x8a5a3a,top:0x7ab05a,topD:0x5a9040,dress:true,pants:0xffd2a8,cap:0xf0e0c0},
     pre:['ほこらの まわりは、森で いちばん 空気が きれいなの。','邪魔は させないわ！'],win:'森の 神さま、ごめんなさい……。',after:['森の 神さまは、心の やさしい 人の 前にだけ 現れるんですって。']},
   fo_gonzou:{cls:'きこり',name:'ゴンゾウ',rate:30,team:[['koroishi',12],['koroishi',13]],look:{style:'short',hair:0x3a2a1a,top:0xc04a3a,topD:0xa03a2a,pants:0x3a3a4a,beard:true},
     pre:['この 森の 木は、神さまの ものだ。','切るのは 倒れた 木だけと 決めておる。勝負じゃ！'],win:'わっはっは、たいした ものだ！',after:['北の 出口の 先は 3ばんどうろ。川ぞいの 道じゃよ。']},
   fo_hayato:{cls:'とりつかい',name:'ハヤト',rate:32,team:[['piyotto',11],['tsubametto',13]],look:{style:'spiky',hair:0x5a3a1e,top:0x3a6ad0,topD:0x2a4ab0,pants:0x3b3b5c},
-    pre:['高い ところは 鳥の なわばりさ！'],win:'落ちそうに なったぜ……！',after:['千年樹の 上からだと、森ぜんぶが 見わたせるんだ。','東の 大きな キノコは、乗ると はねるらしいぞ。']},
+    pre:['高い ところは 鳥の なわばりさ！'],win:'落ちそうに なったぜ……！',after:['千年樹の 上からだと、森ぜんぶが 見わたせるんだ。','東の 大きな キノコは、乗ると はねるらしいぞ。','いちばん 上の 岩にも、キノコが 生えてた ような……。']},
   fo_misaki:{cls:'たんけんか',name:'ミサキ',rate:36,team:[['mizutama',12],['kagebasa',12],['hinokon',13]],look:{style:'bun',hair:0x2a1a12,top:0xc8a060,topD:0xa88040,pants:0x6a5a3a,boot:0x5a3a1e,cap:0x8a6a3a},
-    pre:['この 滝の 音、なにか 隠していそうじゃない？','探検の じゃまは させないよ！'],win:'さすがね！ 探検家 失格かも……。',after:['滝の 裏には、昔から 何かが あるって 言われてるのよ。']},
+    pre:['この 滝の 音、なにか 隠していそうじゃない？','探検の じゃまは させないよ！'],win:'さすがね！ 探検家 失格かも……。',after:['滝の 裏には、昔から 何かが あるって 言われてるのよ。','でも 岩が 低くて、わたしの 荷物じゃ 通れないの。']},
   fo_tatsuya:{cls:'ライバル',name:'タツヤ',rate:50,get team(){return [['tsubametto',11],['koroishi',11],[rivalStarter(),12]];},look:{style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8},
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
 };

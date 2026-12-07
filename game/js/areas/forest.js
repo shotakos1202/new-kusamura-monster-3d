@@ -13,7 +13,7 @@ const forestFloorT=tex(64,64,(g,w,h)=>noise(g,w,h,'#35552a',['#3d6230','#2e4a24'
 function forestDeco(mp,list,geo,mat,shadow){if(list.length)chunkInst(mp.g,geo,mat,list,!!shadow,10);}
 
 function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepArea='まよいの もり';mp.bounds=[-50,50,-192,2.5];mp.natureCap=36;mp.natureRatio=0.25;
-  mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18,50];mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
+  mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18,50];mp.noBirds=true;mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   {const t=forestFloorT.clone();t.needsUpdate=true;t.repeat.set(110/4,200/4);const p=mk(new THREE.PlaneGeometry(110,200),M(0xffffff,{map:t,flatShading:false,roughness:1}),0,0,-95,g,false);p.rotation.x=-Math.PI/2;}
   const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#7a7464',['#8a8472','#6a6456','#5f7a4a']),2,1),rockM=M(0xffffff,{map:rockT}),mossM=M(0x4f8a3a,{flatShading:false});
@@ -26,12 +26,12 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     entry:C(0,2.5,0,-6,2.4),glade:E(0,-14,9,9),toFork:C(0,-21,-4,-34,2.2),fork:E(-4,-37,6.5,5),
     // 霧の谷
     m0:C(-8,-37,-20,-39,1.8),m1:E(-22,-40,3.6,3.2),ma:C(-22,-40,-35,-33,1.6),mae:E(-38,-31.5,4.2,3.6),
-    mb:C(-22,-40,-30,-54,1.6),m2:E(-31,-56,3.6,3.2),mb1:C(-31,-56,-41,-63,1.5),mb1e:E(-43,-65,3.2,3),mb2:C(-31,-56,-25,-70,1.6),m3:E(-25,-72,3.6,3.2),
+    mb:C(-22,-40,-30,-54,1.6),m2:E(-31,-56,3.6,3.2),mb1:C(-31,-56,-38,-60,1.25),mb1b:C(-38,-60,-40,-70,1.15),mb1e:E(-42,-73.5,2.8,2.5),mb2:C(-31,-56,-25,-70,1.6),m3:E(-25,-72,3.6,3.2),
     mc:C(-22,-40,-15,-51,1.5),mce:E(-13,-53.5,3.2,2.8),mout:C(-25,-72,-36.5,-87,1.7),west:E(-38,-97,4.6,13.5),toMeadow:C(-38,-109,-27,-131.5,1.8),
     // 滝つぼ
     e0:C(-4,-37,10,-44,2),e1:C(10,-44,15.5,-59.5,1.8),pool:E(17,-64,5.5,4.2),ledge:C(20.5,-61.2,22.8,-59.3,0.62),ledge2:C(22.8,-59.3,29.6,-59.3,0.62),ledge3:C(29.6,-59.3,30.8,-62,0.62),grotto:E(31.3,-64,1.6,2.4),e2:C(15,-68,9,-86,1.8),
     // 千年樹
-    tree:E(3,-98,15,15),deck:[-13.2,-5.2,-103.2,-96.8],bridge:[-27,-13,-101.3,-98.9],wp:[-34.6,-26.4,-104.2,-95.8],bounce:[9,25,-121.5,-100.5],
+    tree:E(3,-98,15,15),deck:[-13.2,-5.2,-103.2,-96.8],bridge:[-27,-13,-101.3,-98.9],wp:[-34.6,-26.4,-104.2,-95.8],bounce:[9,25,-121.5,-100.5],spire:[24.4,28.6,-127.7,-121.3],
     // ほこら
     n0:C(2,-112,0,-127,2.8),shrine:E(0,-139,13,11),meadow:E(-27,-138,8,7),toShrineW:C(-20,-138,-10,-140,1.8),hollow:C(0,-150,0,-157.8,1.15),plat:[-3.2,3.2,-151.4,-144],
     // 北東
@@ -52,6 +52,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const foam=[0,1,2,3,4].map(i=>mk(SP(0.5,8,6),M(0xffffff,{transparent:true,opacity:0.6,flatShading:false}),27.6,0.2,-61.6-i*1.2,g,false));
   // 滝の裏の岩だな（水の上を歩ける）
   mp.solids.push({r:[22.2,30.2,-59.9,-58.6],top:0.25});mk(BX(8,0.25,1.3),rockM,26.2,0.125,-59.25,g);
+  mp.lowPassages.push([29.1,31.5,-61.9,-59.9]);{const ov=mk(BX(3.2,1.4,2.6),rockM,30.4,1.95,-60.9,g);ov.rotation.y=0.25;mk(BX(3.4,0.2,2.8),mossM,30.4,2.7,-60.9,g,false);}
   /* ---------- 千年樹 ---------- */
   const TX=0,TZ=-98;const big=new THREE.Group();g.add(big);big.position.set(TX,0,TZ);
   const bigBark=M(0x6a4c34,{transparent:true,opacity:1,map:tex(32,64,(c,w,h)=>{noise(c,w,h,'#6a4c34',['#5a3e28','#7a5a3e','#4e3622']);c.strokeStyle='rgba(40,25,12,.55)';c.lineWidth=2;for(let x=0;x<w;x+=5){c.beginPath();c.moveTo(x,0);c.lineTo(x+rnd(-3,3),h);c.stroke();}},6,3)});mk(CY(4.4,6,22,16),bigBark,0,11,0,big);mp.circles.push([TX,TZ,5.6]);
@@ -80,7 +81,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const bounceShroom=(x,z,base,r)=>{const s=new THREE.Group();mk(CY(r*0.35,r*0.45,0.5,10),M(0xf0e8d8),0,0.25,0,s);const cap=mk(new THREE.SphereGeometry(r,14,8,0,Math.PI*2,0,Math.PI/2),shroomCap,0,0.45,0,s,false);cap.scale.y=0.55;
     for(let i=0;i<6;i++){const a=i/6*6.28;mk(SP(0.12,6,4),shroomDot,Math.cos(a)*r*0.55,0.7,Math.sin(a)*r*0.55,s,false);}s.position.set(x,base,z);g.add(s);mp.solids.push({c:[x,z,r],top:base+0.6});
     const b={c:[x,z,r*0.95],top:base+0.6,v:12.5,k:0,hit(){b.k=1;}};b.mesh=s;mp.bouncers.push(b);return b;};
-  bounceShroom(12.5,-106,0,1.05);bounceShroom(18.4,-112.9,3.0,0.85);
+  bounceShroom(12.5,-106,0,1.05);bounceShroom(18.4,-112.9,3.0,0.85);bounceShroom(23.4,-120,6.2,0.8);
+  {const L3=[24.6,28.4,-127.5,-121.5];box(L3,9.0,rockM,mossM);[[26.5,9.6,-124.5,0.9],[25.4,9.3,-126.4,0.6]].forEach(([x,y,z,r])=>{const c=mk(new THREE.DodecahedronGeometry(r,0),rockM,x,y,z,g);c.scale.y=0.5;});}
   /* ---------- ウッピーの ほこら ---------- */
   const SP0=[-3.2,3.2,-151,-145];box(SP0,0.6,M(0xb8b0a0),M(0x9aa88a,{flatShading:false}));mp.solids.push({r:[-1.6,1.6,-145,-144.3],top:0.3});mk(BX(3.2,0.3,0.7),M(0xb8b0a0),0,0.15,-144.65,g);
   const shrine=new THREE.Group();shrine.position.set(0,0.6,-148.6);g.add(shrine);const stoneS=M(0xa8a090),moss2=M(0x5a8a40,{flatShading:false});
@@ -123,9 +125,9 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   items.forEach(([id,x,z,y,kind,n])=>{if(F.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(F.items[id])return;F.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
   /* ---------- 森の しずく（ウッピーに会ったあとに 現れる） ---------- */
   const dropM=M(0x60f0a0,{emissive:0x20c070,emissiveIntensity:1,transparent:true,opacity:0.9,flatShading:false});mp.droplets=[];
-  [[-44,-66.4,0],[31.6,-62.8,0],[22.2,-118.2,6.2]].forEach(([x,z,y],i)=>{const d=new THREE.Group();const s=mk(SP(0.24,12,10),dropM,0,0,0,d,false);s.scale.set(1,1.3,1);const tip=mk(new THREE.ConeGeometry(0.17,0.32,10),dropM,0,0.33,0,d,false);
+  [[-43,-74.6,0],[31.6,-62.8,0],[26.4,-123.4,9.0]].forEach(([x,z,y],i)=>{const d=new THREE.Group();const s=mk(SP(0.24,12,10),dropM,0,0,0,d,false);s.scale.set(1,1.3,1);const tip=mk(new THREE.ConeGeometry(0.17,0.32,10),dropM,0,0.33,0,d,false);
     const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),color:0x80ffb0,transparent:true,depthWrite:false}));glow.scale.set(1.3,1.3,1);d.add(glow);d.position.set(x,y+0.8,z);g.add(d);
-    const rec={d,y0:y+0.8,i,x,z};d.visible=!!(F.uppy&&!F['fdrop'+i]);mp.droplets.push(rec);
+    const rec={d,y0:y+0.8,i,x,z,glow};d.visible=!!(F.uppy&&!F['fdrop'+i]);mp.droplets.push(rec);
     mp.inter.push({x,z,y,r:1.25,act:async()=>{if(!F.uppy||F['fdrop'+i])return;F['fdrop'+i]=1;d.visible=false;sfx('get');const n=[0,1,2].filter(k=>F['fdrop'+k]).length;await say(['森の しずくを 手に入れた！（'+n+'／3）','すきとおった 緑色に、やさしく 光っている……']);}});});
   /* ---------- ほこらの石碑・ウッピー・根の扉 ---------- */
   {const st=new THREE.Group();mk(BX(1.2,1.6,0.3),M(0xa8a090),0,0.8,0,st);mk(new THREE.CircleGeometry(0.3,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.5,flatShading:false}),0,1.15,0.16,st,false);st.position.set(4.6,0,-144.2);st.rotation.y=-0.3;g.add(st);mp.blocks.push([4,5.2,-144.5,-143.9]);
@@ -151,12 +153,16 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     chunkInst(g,TG.trunk,trunkM,T,false);chunkInst(g,TG.can[0],canM0(),Cn[0],false);chunkInst(g,TG.can[1],canM0(),Cn[1],false);}
   // 木の根もとの 下草（シダ）・キノコ・倒木・岩
   const fern=[],shroom=[],cap=[],glowS=[],glowC=[];
-  mp.walk.forEach(w=>{if(Array.isArray(w))return;const pts=w.a?(()=>{const o=[];const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=0;d<L;d+=1.6){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L;[-1,1].forEach(s=>o.push([x+nx*s*(w.w+rnd(0.1,0.7)),z+nz*s*(w.w+rnd(0.1,0.7))]));}return o;})():(()=>{const o=[];const e=w.e,n=Math.floor((e[2]+e[3])*2.4);for(let i=0;i<n;i++){const a=i/n*6.28,k=rnd(1,1.12);o.push([e[0]+Math.cos(a)*e[2]*k,e[1]+Math.sin(a)*e[3]*k]);}return o;})();
+  mp.walk.forEach(w=>{if(Array.isArray(w)||w===W.mb1||w===W.mb1b||w===W.mb1e)return;const pts=w.a?(()=>{const o=[];const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=0;d<L;d+=1.6){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L;[-1,1].forEach(s=>o.push([x+nx*s*(w.w+rnd(0.1,0.7)),z+nz*s*(w.w+rnd(0.1,0.7))]));}return o;})():(()=>{const o=[];const e=w.e,n=Math.floor((e[2]+e[3])*2.4);for(let i=0;i<n;i++){const a=i/n*6.28,k=rnd(1,1.12);o.push([e[0]+Math.cos(a)*e[2]*k,e[1]+Math.sin(a)*e[3]*k]);}return o;})();
     pts.forEach(([x,z])=>{if(inWalk(x,z,-0.05)||busy(x,z))return;const sc=rnd(0.7,1.3);for(let j=0;j<3;j++)fern.push({m:mtx(x+rnd(-0.3,0.3),0,z+rnd(-0.3,0.3),rnd(-0.5,0.5),rnd(0,6),rnd(-0.5,0.5),0.18*sc,0.9*sc,0.55*sc),c:new THREE.Color().setHSL(rnd(0.27,0.33),0.55,rnd(0.22,0.32))});
       if(Math.random()<0.12){const h=rnd(0.15,0.3);shroom.push({m:mtx(x,0,z,0,0,0,0.06,h,0.06)});cap.push({m:mtx(x,h,z,0,0,0,0.2,0.1,0.2),c:new THREE.Color(Math.random()<0.5?0xd04a3a:0xe8c070)});}});});
   forestDeco(mp,fern,new THREE.ConeGeometry(1,1,3).translate(0,0.5,0),M(0xffffff,{flatShading:true}),false);forestDeco(mp,shroom,TG.box,M(0xf0e8d8),false);forestDeco(mp,cap,new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),M(0xffffff,{flatShading:false}),false);
   // 霧の谷の 正しい道しるべ：青く光るキノコ
   [W.m0,W.mb,W.mb2,W.mout].forEach(w=>{const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=1;d<L;d+=2.2){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L,s=(Math.floor(d/2.2)%2)?1:-1;const px=x+nx*s*(w.w-0.25),pz=z+nz*s*(w.w-0.25);glowS.push({m:mtx(px,0,pz,0,0,0,0.05,0.22,0.05)});glowC.push({m:mtx(px,0.22,pz,0,0,0,0.16,0.08,0.16)});}});
+  // 隠れた脇道の入口は茂みでふさがって見える（通り抜けられる）。奥にひとつだけ青いキノコ
+  {const hb=[],hf=[];for(let k=0.18;k<=0.62;k+=0.11){const x=-31+(-38+31)*k,z=-56+(-60+56)*k;for(const o of [-0.9,0,0.9])hb.push([x+o*0.5+rnd(-0.2,0.2),z+o*0.9+rnd(-0.2,0.2),rnd(1.05,1.3)]);}addBushes(mp,hb,false);
+    [[-38.6,-63.5],[-39.4,-67],[-40.4,-71.2]].forEach(([x,z],i)=>{if(i<2)return;glowS.push({m:mtx(x,0,z,0,0,0,0.05,0.24,0.05)});glowC.push({m:mtx(x,0.24,z,0,0,0,0.18,0.09,0.18)});});
+    for(const w of [W.mb1,W.mb1b]){const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=0;d<L;d+=1.4){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L;[-1,1].forEach(sd=>{const px=x+nx*sd*(w.w+0.5),pz=z+nz*sd*(w.w+0.5);if(!inWalk(px,pz,0)&&!busy(px,pz))hf.push({m:mtx(px,0,pz,0,rnd(0,6),0,0.25,1.3,0.7),c:new THREE.Color().setHSL(0.3,0.5,0.24)});});}}forestDeco(mp,hf,new THREE.ConeGeometry(1,1,3).translate(0,0.5,0),M(0xffffff,{flatShading:true}),false);}
   forestDeco(mp,glowS,TG.box,M(0xd8f0ff,{emissive:0x80c0ff,emissiveIntensity:0.6}),false);forestDeco(mp,glowC,new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),M(0x60b8ff,{emissive:0x3090ff,emissiveIntensity:1.1,flatShading:false}),false);
   [[-6,-60,0.4],[8,-24,-0.6],[-18,-124,1.2],[30,-140,0.2],[-44,-150,0.8]].forEach(([x,z,ry])=>{if(inWalk(x,z,1))return;const l=mk(CY(0.45,0.5,6,8),woodD,x,0.45,z,g);l.rotation.set(0,ry,Math.PI/2);mk(BX(5,0.06,0.8),mossM,x,0.92,z,g,false).rotation.y=ry;});
   addGrass(mp,[-48,48,-190,2],7000);
@@ -172,7 +178,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     const behind=p.z<TZ-2&&p.z>TZ-22&&Math.abs(p.x-TX)<9,bo=behind?0.3:1;bigBark.opacity+=(bo-bigBark.opacity)*Math.min(1,dt*5);bigBark.depthWrite=bigBark.opacity>0.95;
     fallT.offset.y=(t*1.6)%1;foam.forEach((f,i)=>{const k=1+Math.sin(t*5+i*1.7)*0.25;f.scale.set(k,0.5*k,k);});
     mp.bouncers.forEach(b=>{if(b.k>0){b.k=Math.max(0,b.k-dt*4);const s=1+Math.sin(b.k*Math.PI)*0.25;b.mesh.scale.set(s,1-Math.sin(b.k*Math.PI)*0.3,s);}});
-    mp.droplets.forEach(r=>{if(!r.d.visible)return;r.d.position.y=r.y0+Math.sin(t*2+r.i)*0.12;r.d.rotation.y=t*1.2;});
+    // しずくは近づかないと見えない（遠くからは光らない）
+    mp.droplets.forEach(r=>{if(!r.d.visible)return;const dd=Math.hypot(p.x-r.x,p.z-r.z),k=Math.max(0,Math.min(1,(5-dd)/2.5));r.d.scale.setScalar(Math.max(0.001,k));r.d.position.y=r.y0+Math.sin(t*2+r.i)*0.12;r.d.rotation.y=t*1.2;});
     orb.material.emissiveIntensity=0.7+Math.sin(t*2)*0.25;
     flies.forEach(f=>{f.s.position.set(f.x+Math.sin(t*f.sp+f.ph)*1.2,f.y+Math.sin(t*1.3+f.ph)*0.4,f.z+Math.cos(t*f.sp*0.8+f.ph)*1.2);f.s.material.opacity=0.5+0.5*Math.sin(t*3+f.ph);});};
   mp.spawns={south:[0,0.2,Math.PI],hollow:[0,-155.2,0],shrine:[0,-136,Math.PI]};
@@ -210,7 +217,7 @@ async function forestUppy(mp){const F=G.flags;G.mode='trans';inp.keys.clear();in
 async function forestTablet(mp,atShrine){const F=G.flags,n=[0,1,2].filter(k=>F['fdrop'+k]).length;
   if(!F.uppy){await say(['古い 石碑だ。','「ここは 森の 神の ほこら」','「心 やさしき 者よ、しずかに 祈れ」']);return;}
   if(F.hisuiOpen){await say(atShrine?['ほこらの 玉が、おだやかに 光っている。']:['「森の 神に 認められし 者よ」','「その 先の うろに、ひすいの 子が 待つ」']);return;}
-  if(n<3){await say(['石碑の 文字が、うっすらと 光っている……','「森の 神に 認められし 者よ」','「森に ちらばる 三つの しずくを 集め、ほこらに ささげよ」','「ひとつは 霧の 谷の いちばん おくの 行き止まり」','「ひとつは 流れ落ちる 水の うしろ」','「ひとつは 千年樹の そば、はねる キノコの 先の 高き 岩の 上」','（森の しずく '+n+'／3）']);return;}
+  if(n<3){await say(['石碑の 文字が、うっすらと 光っている……','「森の 神に 認められし 者よ」','「森に かくれた 三つの しずくを 集め、ほこらに ささげよ」','「ひとつ。霧の 底、しげみの 向こうに ただひとつ 灯る 青」','「ひとつ。落ちる 水の 裏、身を かがめし 者の 手に」','「ひとつ。千年樹をも 見下ろす、いちばん 高き 岩の 頂」','（森の しずく '+n+'／3）']);return;}
   G.mode='trans';await say(['三つの 森の しずくが、ほこらに 引きよせられる……','しずくを ささげた！']);sfx('reveal');
   const r=mp.roots;await tween(1.8,k=>{r.position.y=-k*2.2;r.rotation.y=Math.sin(k*30)*0.03*(1-k);});r.visible=false;
   mp.blocks=mp.blocks.filter(b=>!(b[0]===-1.6&&b[1]===1.6&&b[2]===-154.2));F.hisuiOpen=1;
