@@ -174,4 +174,7 @@ function entranceGate(mp,x,z,ry,a1,b1,a2,b2){const g=new THREE.Group(),wd=M(0x8a
   const board=(t1,t2,face)=>{if(!t1)return;const tx=tex(512,160,(c,w,h)=>{c.fillStyle='#f6ead0';c.fillRect(0,0,w,h);c.strokeStyle='#6b4422';c.lineWidth=12;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#3a2410';c.textAlign='center';c.textBaseline='middle';c.font='bold '+(t2?64:76)+'px sans-serif';c.fillText(t1,w/2,t2?62:h/2);if(t2){c.font='bold 36px sans-serif';c.fillText(t2,w/2,122);}},1,1);
     const p=mk(new THREE.PlaneGeometry(3.2,1),M(0xffffff,{map:tx,flatShading:false,roughness:0.9}),0,2.62,face*0.13,g,false);if(face<0)p.rotation.y=Math.PI;};
   mk(BX(3.4,1.12,0.2),dk,0,2.62,0,g);board(a1,b1,1);board(a2,b2,-1);
-  g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));return g;}
+  g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));
+  // 門の名前の板に木がかぶらないよう、門のまわり（横に4.6・前後に3）には木を植えない（2026-12-07）。門より後に植える木に効く
+  {const hx=4.6*Math.abs(c)+3*Math.abs(s),hz=4.6*Math.abs(s)+3*Math.abs(c);(mp.clear=mp.clear||[]).push([x-hx,x+hx,z-hz,z+hz]);}
+  return g;}
