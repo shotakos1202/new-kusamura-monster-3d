@@ -726,7 +726,7 @@
 "t": "water",
 "p": 100,
 "d": "",
-"fx": "wave"
+"fx": "tsunami"
 },
 "oouzushio": {
 "n": "おおうずしお",
@@ -851,7 +851,7 @@
 "p": 100,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "claw"
+"fx": "demonclaw"
 },
 "shinennohane": {
 "n": "しんえんのはね",
@@ -1082,7 +1082,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "wave"
+"fx": "tsunami"
 },
 "shinrinnoikari": {
 "n": "しんりんのいかり",
@@ -1506,7 +1506,7 @@
 "chance": 0.5
 },
 "d": "さざなみ せんよう。 はんぶんの かくりつで あいての すばやさ↓",
-"fx": "wave"
+"fx": "oceanking"
 },
 "kokuenha": {
 "n": "こくえんは",
@@ -1516,7 +1516,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "ミネゾーウ せんよう・やけど・きゅうしょ↑",
-"fx": "blackflame"
+"fx": "kokuen"
 },
 "hiyaritouch": {
 "n": "ひやりタッチ",
@@ -1598,7 +1598,7 @@
 "st": 1
 },
 "d": "ウミボウズ せんよう。 じぶんの こうげき↑・こうげきが あがって いるほど いりょく↑",
-"fx": "darktide"
+"fx": "yamishio"
 },
 "rekkaissen": {
 "n": "れっかいっせん",
@@ -1624,7 +1624,7 @@
 "st": -1
 },
 "d": "コウメ せんよう。 あいての ぼうぎょ↓",
-"fx": "shiden"
+"fx": "shidenryuga"
 },
 "karyuuzan": {
 "n": "かりゅうざん",
@@ -1637,7 +1637,7 @@
 "st": -1
 },
 "d": "コタロー せんよう。 あいての ぼうぎょ↓",
-"fx": "karyu"
+"fx": "karyuzan"
 },
 "genryuujin": {
 "n": "げんりゅうじん",
@@ -1650,7 +1650,7 @@
 "st": -1
 },
 "d": "サスケ せんよう。 あいての ぼうぎょ↓",
-"fx": "genryu"
+"fx": "genryujin"
 },
 "baikasenkou": {
 "n": "ばいかせんこう",
@@ -1660,7 +1660,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "コウメ せんよう。 たまに まひ",
-"fx": "blossomflash"
+"fx": "baikasenkou"
 },
 "shakunetsumai": {
 "n": "しゃくねつまい",
@@ -1670,7 +1670,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "コタロー せんよう。 たまに やけど",
-"fx": "firedance"
+"fx": "shakunetsu"
 },
 "geneishuriken": {
 "n": "げんえいしゅりけん",
@@ -1683,7 +1683,7 @@
 "chance": 0.3
 },
 "d": "サスケ せんよう。 たまに あいての すばやさ↓",
-"fx": "phantomshuriken"
+"fx": "genei"
 },
 "shimofuri": {
 "n": "しもふり",
@@ -1746,7 +1746,7 @@
 "t": "ice",
 "p": 120,
 "acc": 80,
-"fx": "frost",
+"fx": "absolutezero",
 "d": "めいちゅうが ひくい・たまに こおり",
 "new": true,
 "status": "frz",
@@ -2173,7 +2173,7 @@
 "st": -1
 },
 "d": "ヴォイドレム せんよう。 うったあと じぶんの こうげき↓・きゅうしょ↑",
-"fx": "voidcannon"
+"fx": "utsuro"
 },
 "kourinnosabaki": {
 "n": "こうりんの さばき",
@@ -2182,7 +2182,7 @@
 "acc": 100,
 "drain": true,
 "d": "リンシオン せんよう。 あたえた ダメージの はんぶん かいふく",
-"fx": "judgment"
+"fx": "kourin"
 },
 "tamabinoshirube": {
 "n": "たまびの しるべ",
@@ -2193,7 +2193,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "レイオウ せんよう。 ダメージの はんぶん かいふく・たまに やけど",
-"fx": "soulguide"
+"fx": "tamabi"
 },
 "reiounokanmuri": {
 "n": "れいおうの かんむり",
@@ -2215,7 +2215,7 @@
 ]
 ],
 "d": "レイオウ せんよう。 こうげき・ぼうぎょ・すばやさ↑",
-"fx": "ghostcrown",
+"fx": "reioukan",
 "col": 10113279
 },
 "madowashi": {

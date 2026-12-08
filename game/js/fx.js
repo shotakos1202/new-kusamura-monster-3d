@@ -134,7 +134,10 @@ async function fxPlay(fx,aM,dM,col,eff=1){const a=aM.position.clone().add(V(0,0.
 const behind=a.clone().addScaledVector(n,-2.5).addScaledVector(side,1.2).add(V(0,1.0,0)),near=d.clone().addScaledVector(side,-1.7).addScaledVector(n,-2.3).add(V(0,0.5,0));
 const camA=()=>camGo(behind,d,0.35),camD=()=>camGo(near,d,0.22);
 const hit=(...args)=>impact(...args,eff),hitSound=()=>battleImpactSound(eff);
-if(NFX[fx]&&((fx!=='glare'&&fx!=='buff')||col)){await NFX[fx]({a,d,n,side,aM,dM,camA,camD,col,dir,impact:hit,hitSound});return;}
+const ctx={a,d,n,side,aM,dM,camA,camD,col,dir,impact:hit,hitSound};
+// 威力100以上の技は溜めと余韻をつける（専用技と、強い技用に作り直した演出はそれ自体が派手なので付けない）
+const strong=eff>0&&B.curMv&&B.curMv.p>=100&&typeof cineIn==='function'&&!SIG_FX.has(fx)&&!STRONG_SELF.has(fx);
+if(NFX[fx]&&((fx!=='glare'&&fx!=='buff')||col)){let out=null;if(strong){try{out=await cineIn(ctx);}catch(e){console.warn(e);}}await NFX[fx](ctx);if(out)await out();return;}
 if(fx==='fire'){camA();flashL(0xff7020,3,a,1.2);
 await emit(0.55,70,k=>{const ang=rnd(0,6.28),r=0.7*(1-k)+0.2;sp({tex:'glow',color:0xffc040,c1:0xff2000,pos:aM.position.clone().add(V(Math.cos(ang)*r,rnd(0,0.4),Math.sin(ang)*r)),vel:V(-Math.cos(ang)*0.9,rnd(1.6,2.8),-Math.sin(ang)*0.9),life:0.45,s0:0.38,s1:0.05});});
 aM.scale.set(1.12,0.88,1.12);setTimeout(()=>aM.scale.setScalar(1),160);const dur=dir.length()/9;camD();
