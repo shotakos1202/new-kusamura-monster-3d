@@ -145,7 +145,7 @@
 "stat": "spd",
 "st": 1,
 "d": "じぶんの すばやさ↑",
-"fx": "buff"
+"fx": "heathaze"
 },
 "kirisaku": {
 "n": "きりさく",
@@ -170,7 +170,7 @@
 "stat": "def",
 "st": 1,
 "d": "じぶんの ぼうぎょ↑",
-"fx": "buff"
+"fx": "bubbleshield"
 },
 "awanotate": {
 "n": "あわのたて",
@@ -207,7 +207,7 @@
 "self": true,
 "heal": 0.5,
 "d": "HPを はんぶん かいふく",
-"fx": "buff"
+"fx": "healdrop"
 },
 "uzumaki": {
 "n": "うずまき",
@@ -457,7 +457,7 @@
 "stat": "spd",
 "st": -2,
 "d": "すばやさ がくっと↓",
-"fx": "glare"
+"fx": "intimidate"
 },
 "ayashiikaze": {
 "n": "あやしいそよかぜ",
@@ -596,7 +596,7 @@
 "stat": "spd",
 "st": 2,
 "d": "すばやさ ぐーんと↑",
-"fx": "buff"
+"fx": "sparkaura"
 },
 "kaminarinohane": {
 "n": "かみなりのはね",
@@ -647,7 +647,7 @@
 "stat": "atk",
 "st": 1,
 "d": "じぶんの こうげき↑",
-"fx": "buff"
+"fx": "flamearmor"
 },
 "atsukaze": {
 "n": "あつかぜ",
@@ -683,7 +683,7 @@
 ]
 ],
 "d": "こうげきと すばやさ↑",
-"fx": "buff"
+"fx": "flamedance"
 },
 "kirinotobari": {
 "n": "きりのとばり",
@@ -719,7 +719,7 @@
 ]
 ],
 "d": "すこし かいふく＋ぼうぎょ↑",
-"fx": "buff"
+"fx": "tide"
 },
 "tsunami": {
 "n": "つなみ",
@@ -744,7 +744,7 @@
 "heal": 1,
 "selfSleep": true,
 "d": "ぜんかいふく して ねむる",
-"fx": "buff"
+"fx": "deepprayer"
 },
 "kaorinoveil": {
 "n": "かおりのベール",
@@ -820,7 +820,7 @@
 "stat": "atk",
 "st": 2,
 "d": "こうげき ぐーんと↑",
-"fx": "buff"
+"fx": "focus"
 },
 "senbagiri": {
 "n": "せんばぎり",
@@ -1271,7 +1271,7 @@
 ]
 ],
 "d": "こうげき↑ すばやさ↑",
-"fx": "buff"
+"fx": "tanukidance"
 },
 "dosukoi": {
 "n": "どすこい",
@@ -1301,7 +1301,7 @@
 "self": true,
 "heal": 0.5,
 "d": "HPを はんぶん かいふく",
-"fx": "buff"
+"fx": "toadoil"
 },
 "datastream": {
 "n": "データストリーム",
@@ -1323,7 +1323,7 @@
 "heal": 0.5,
 "cure": true,
 "d": "HPと じょうたいを かいふく",
-"fx": "buff"
+"fx": "reboot"
 },
 "holoslash": {
 "n": "ホロスラッシュ",
@@ -1824,7 +1824,7 @@
 "n": "せいけんづき",
 "t": "fighting",
 "p": 80,
-"fx": "punch",
+"fx": "straightpunch",
 "d": "",
 "new": true
 },
@@ -1832,7 +1832,7 @@
 "n": "がんさいけん",
 "t": "fighting",
 "p": 90,
-"fx": "punch",
+"fx": "rockfist",
 "col": 14198880,
 "hitStat": {
 "stat": "def",
@@ -1850,7 +1850,7 @@
 2,
 5
 ],
-"fx": "kick",
+"fx": "multikick",
 "d": "2〜5かい こうげき",
 "new": true
 },
@@ -1859,7 +1859,7 @@
 "t": "fighting",
 "p": 120,
 "acc": 80,
-"fx": "punch",
+"fx": "finisher",
 "col": 16765008,
 "d": "めいちゅうが ひくい",
 "new": true
@@ -1871,7 +1871,7 @@
 "self": true,
 "stat": "atk",
 "st": 2,
-"fx": "buff",
+"fx": "focus",
 "col": 16756800,
 "d": "こうげき ぐーんと↑",
 "new": true
@@ -1883,7 +1883,7 @@
 "self": true,
 "stat": "def",
 "st": 1,
-"fx": "buff",
+"fx": "parry",
 "col": 16756800,
 "d": "じぶんの ぼうぎょ↑",
 "new": true
@@ -1915,7 +1915,7 @@
 "p": 65,
 "status": "psn",
 "chance": 0.2,
-"fx": "poison",
+"fx": "sludge",
 "d": "たまに どく",
 "new": true
 },
@@ -1925,7 +1925,7 @@
 "p": 80,
 "status": "psn",
 "chance": 0.3,
-"fx": "bite",
+"fx": "toxicfang",
 "col": 11555040,
 "d": "たまに どく",
 "new": true
@@ -1937,7 +1937,7 @@
 "acc": 90,
 "status": "psn",
 "chance": 0.2,
-"fx": "poison",
+"fx": "toxicswamp",
 "d": "たまに どく",
 "new": true
 },
@@ -1948,7 +1948,7 @@
 "acc": 85,
 "status": "psn",
 "chance": 0.3,
-"fx": "poison",
+"fx": "toxiccannon",
 "d": "めいちゅうが ひくい たまに どく",
 "new": true
 },
@@ -1957,7 +1957,7 @@
 "t": "poison",
 "p": 55,
 "drain": true,
-"fx": "poison",
+"fx": "toxicdrain",
 "d": "HPを すいとる",
 "new": true
 },
@@ -1967,7 +1967,7 @@
 "p": 0,
 "stat": "acc",
 "st": -1,
-"fx": "cloud",
+"fx": "purplemist",
 "col": 11555040,
 "d": "あいての めいちゅう↓",
 "new": true
@@ -1979,8 +1979,8 @@
 "status": "psn",
 "chance": 1,
 "acc": 90,
-"fx": "cloud",
-"col": 12640320,
+"fx": "pollen",
+"col": 11559136,
 "d": "あいてを どくに する",
 "new": true
 },
@@ -1996,7 +1996,7 @@
 "n": "むしの むれ",
 "t": "bug",
 "p": 60,
-"fx": "swarm",
+"fx": "bugswarm",
 "d": "",
 "new": true
 },
@@ -2005,8 +2005,8 @@
 "t": "bug",
 "p": 70,
 "crit": true,
-"fx": "bite",
-"col": 11059264,
+"fx": "pinch",
+"col": 10143824,
 "d": "きゅうしょに あたりやすい",
 "new": true
 },
@@ -2023,7 +2023,7 @@
 "n": "むしの とつげき",
 "t": "bug",
 "p": 85,
-"fx": "horn",
+"fx": "bugcharge",
 "d": "",
 "new": true
 },
@@ -2032,7 +2032,7 @@
 "t": "bug",
 "p": 95,
 "acc": 90,
-"fx": "swarm",
+"fx": "cicada",
 "d": "めいちゅうが すこし ひくい",
 "new": true
 },
@@ -2041,7 +2041,7 @@
 "t": "bug",
 "p": 110,
 "acc": 85,
-"fx": "horn",
+"fx": "hornsmash",
 "col": 16765008,
 "d": "めいちゅうが ひくい",
 "new": true
@@ -2071,7 +2071,7 @@
 1
 ]
 ],
-"fx": "powder",
+"fx": "scaledance",
 "d": "こうげきと すばやさ↑",
 "new": true
 },
@@ -2089,7 +2089,7 @@
 "t": "dark",
 "p": 55,
 "drain": true,
-"fx": "dslash",
+"fx": "steal",
 "d": "HPを すいとる",
 "new": true
 },
@@ -2098,7 +2098,7 @@
 "t": "dark",
 "p": 70,
 "crit": true,
-"fx": "dslash",
+"fx": "darkslash",
 "d": "きゅうしょに あたりやすい",
 "new": true
 },
@@ -2107,7 +2107,7 @@
 "t": "dark",
 "p": 75,
 "flinch": 0.2,
-"fx": "bite",
+"fx": "darkfang",
 "col": 6308000,
 "d": "たまに ひるませる",
 "new": true
@@ -2116,7 +2116,7 @@
 "n": "やみの うず",
 "t": "dark",
 "p": 85,
-"fx": "dwave",
+"fx": "darkvortex",
 "d": "",
 "new": true
 },
@@ -2125,7 +2125,7 @@
 "t": "dark",
 "p": 95,
 "crit": true,
-"fx": "dslash",
+"fx": "moonclaw",
 "col": 13682943,
 "d": "きゅうしょに あたりやすい",
 "new": true
@@ -2135,7 +2135,7 @@
 "t": "dark",
 "p": 110,
 "acc": 85,
-"fx": "dwave",
+"fx": "darkstorm",
 "d": "めいちゅうが ひくい",
 "new": true
 },
@@ -2145,7 +2145,7 @@
 "p": 0,
 "stat": "atk",
 "st": -1,
-"fx": "glare",
+"fx": "intimidate",
 "col": 8409343,
 "d": "あいての こうげき↓",
 "new": true
@@ -2157,7 +2157,7 @@
 "self": true,
 "stat": "atk",
 "st": 2,
-"fx": "buff",
+"fx": "scheme",
 "col": 8409343,
 "d": "こうげき ぐーんと↑",
 "new": true
