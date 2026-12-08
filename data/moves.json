@@ -318,7 +318,7 @@
 "p": 60,
 "sure": true,
 "d": "かならず あたる",
-"fx": "wind"
+"fx": "featherdart"
 },
 "hayate": {
 "n": "はやてのつばさ",
@@ -335,7 +335,7 @@
 "self": true,
 "heal": 0.5,
 "d": "HPを はんぶん かいふく",
-"fx": "buff"
+"fx": "restwing"
 },
 "tsutsuki": {
 "n": "つつきまくる",
@@ -363,14 +363,14 @@
 "stat": "spd",
 "st": 2,
 "d": "すばやさ ぐーんと↑",
-"fx": "buff"
+"fx": "tailwind"
 },
 "kyukoka": {
 "n": "きゅうこうか",
 "t": "flying",
 "p": 80,
 "d": "",
-"fx": "wind"
+"fx": "skydive"
 },
 "kazenoyaiba": {
 "n": "かぜのやいば",
@@ -378,7 +378,7 @@
 "p": 75,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "wind"
+"fx": "airslash"
 },
 "niramioro": {
 "n": "にらみおろす",
@@ -395,7 +395,7 @@
 "p": 90,
 "flinch": 0.3,
 "d": "たまに ひるませる",
-"fx": "wind"
+"fx": "gust"
 },
 "hanefubuki": {
 "n": "はねふぶき",
@@ -406,7 +406,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "wind"
+"fx": "featherstorm"
 },
 "ootatsumaki": {
 "n": "おおたつまき",
@@ -416,7 +416,7 @@
 "trap": true,
 "trapNm": "たつまき",
 "d": "すうターン ダメージ",
-"fx": "wind"
+"fx": "tornado"
 },
 "soranoou": {
 "n": "そらのおう",
@@ -448,7 +448,7 @@
 "p": 45,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "wind"
+"fx": "drainbite"
 },
 "kowaikao": {
 "n": "こわいかお",
@@ -465,7 +465,7 @@
 "p": 40,
 "flinch": 0.2,
 "d": "たまに ひるませる",
-"fx": "wind"
+"fx": "eeriebreeze"
 },
 "katakunaru": {
 "n": "かたくなる",
@@ -835,7 +835,7 @@
 "t": "ghost",
 "p": 70,
 "d": "",
-"fx": "ghost"
+"fx": "shadowwing"
 },
 "yaminohado": {
 "n": "やみのはどう",
@@ -843,7 +843,7 @@
 "p": 85,
 "flinch": 0.2,
 "d": "たまに ひるませる",
-"fx": "ghost"
+"fx": "darkpulse"
 },
 "maounotsume": {
 "n": "まおうのつめ",
@@ -859,7 +859,7 @@
 "p": 120,
 "acc": 85,
 "d": "",
-"fx": "wind"
+"fx": "abyssfeather"
 },
 "kaigaragiri": {
 "n": "かいがらぎり",
@@ -913,7 +913,7 @@
 "status": "slp",
 "acc": 60,
 "d": "あいてを ねむらせる",
-"fx": "glare"
+"fx": "hypnosis"
 },
 "meisou": {
 "n": "めいそう",
@@ -923,7 +923,7 @@
 "stat": "atk",
 "st": 1,
 "d": "じぶんの こうげき↑",
-"fx": "buff"
+"fx": "meditate"
 },
 "barrier": {
 "n": "バリアー",
@@ -933,14 +933,14 @@
 "stat": "def",
 "st": 2,
 "d": "ぼうぎょ ぐーんと↑",
-"fx": "buff"
+"fx": "barrier"
 },
 "psybeam": {
 "n": "サイケビーム",
 "t": "psychic",
 "p": 65,
 "d": "たまに こんらん",
-"fx": "psy",
+"fx": "psybeam",
 "conf": 0.1
 },
 "yumekui": {
@@ -949,7 +949,7 @@
 "p": 75,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "psy"
+"fx": "dreameater"
 },
 "tsukinohikari": {
 "n": "つきのひかり",
@@ -958,7 +958,7 @@
 "self": true,
 "heal": 0.5,
 "d": "HPを はんぶん かいふく",
-"fx": "buff"
+"fx": "moonlight"
 },
 "hoshifuri": {
 "n": "ほしふり",
@@ -969,14 +969,14 @@
 4
 ],
 "d": "2〜4かい こうげき",
-"fx": "psy"
+"fx": "starfall"
 },
 "psychokinesis": {
 "n": "サイコキネシス",
 "t": "psychic",
 "p": 90,
 "d": "",
-"fx": "psy"
+"fx": "psychokinesis"
 },
 "mugennoyume": {
 "n": "むげんのゆめ",
@@ -984,7 +984,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "psy"
+"fx": "infinitedream"
 },
 "tomoshibi": {
 "n": "ともしび",
@@ -1022,7 +1022,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての こうげき↓・きゅうしょ↑",
-"fx": "dragon"
+"fx": "jadebreath"
 },
 "urokonoyoroi": {
 "n": "うろこのよろい",
@@ -1040,7 +1040,7 @@
 ]
 ],
 "d": "ぼうぎょ↑↑ すばやさ↑",
-"fx": "buff"
+"fx": "scalearmor"
 },
 "hisuireppa": {
 "n": "ひすいれっぱ",
@@ -1048,7 +1048,7 @@
 "p": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "dragon"
+"fx": "jadeburst"
 },
 "morinokodou": {
 "n": "もりのこどう",
@@ -1064,7 +1064,7 @@
 "p": 130,
 "recharge": true,
 "d": "つぎの ターンは うごけない・きゅうしょ↑",
-"fx": "dragon"
+"fx": "jaderoar"
 },
 "inferno": {
 "n": "インフェルノ",
@@ -1116,7 +1116,7 @@
 "p": 95,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "wind"
+"fx": "skyslash"
 },
 "psychoburst": {
 "n": "サイコバースト",
@@ -1124,7 +1124,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "psy"
+"fx": "psyburst"
 },
 "hisuinokakusei": {
 "n": "ひすいのかくせい",
@@ -1146,7 +1146,7 @@
 ]
 ],
 "d": "こうげき・ぼうぎょ・すばやさ↑",
-"fx": "buff"
+"fx": "jadeawaken"
 },
 "horisusumu": {
 "n": "ほりすすむ",
@@ -1401,7 +1401,7 @@
 ]
 ],
 "d": "こうげき↑ ぼうぎょ↑",
-"fx": "buff"
+"fx": "mirror"
 },
 "hikarinokagami": {
 "n": "ひかりのかがみ",
@@ -1409,7 +1409,7 @@
 "p": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "psy"
+"fx": "mirrorlight"
 },
 "ryuujinnotsume": {
 "n": "りゅうじんのつめ",
@@ -1417,7 +1417,7 @@
 "p": 75,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "dragon"
+"fx": "dragonclaw"
 },
 "ryuunokamae": {
 "n": "りゅうのかまえ",
@@ -1435,7 +1435,7 @@
 ]
 ],
 "d": "こうげき↑ すばやさ↑",
-"fx": "buff"
+"fx": "dragonstance"
 },
 "zantetsu": {
 "n": "ざんてつ",
@@ -1448,7 +1448,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての ぼうぎょ↓・きゅうしょ↑",
-"fx": "dragon"
+"fx": "zantetsu"
 },
 "tenryuuzan": {
 "n": "てんりゅうざん",
@@ -1456,7 +1456,7 @@
 "p": 120,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい・きゅうしょ↑",
-"fx": "dragon"
+"fx": "skydragon"
 },
 "kumokiri": {
 "n": "くもきり",
@@ -1464,7 +1464,7 @@
 "p": 80,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "wind"
+"fx": "cloudcut"
 },
 "tsunodokkou": {
 "n": "つのどっこう",
@@ -1473,7 +1473,7 @@
 "acc": 95,
 "flinch": 0.2,
 "d": "たまに ひるませる・きゅうしょ↑",
-"fx": "dragon"
+"fx": "hornram"
 },
 "mizuchishibuki": {
 "n": "みずちしぶき",
@@ -1493,7 +1493,7 @@
 "p": 100,
 "acc": 90,
 "d": "めいちゅうが すこし ひくい・きゅうしょ↑",
-"fx": "dragon"
+"fx": "dragonwave"
 },
 "oounabara": {
 "n": "おおうなばら",
@@ -1516,14 +1516,14 @@
 "status": "brn",
 "chance": 0.3,
 "d": "ミネゾーウ せんよう・やけど・きゅうしょ↑",
-"fx": "dragon"
+"fx": "blackflame"
 },
 "hiyaritouch": {
 "n": "ひやりタッチ",
 "t": "ghost",
 "p": 35,
 "d": "",
-"fx": "ghost"
+"fx": "chilltouch"
 },
 "mayoibi": {
 "n": "まよいび",
@@ -1532,7 +1532,8 @@
 "status": "brn",
 "chance": 0.1,
 "d": "たまに やけど",
-"fx": "ghost"
+"fx": "wisp",
+"col": 10139903
 },
 "urameshiya": {
 "n": "うらめしや",
@@ -1541,7 +1542,7 @@
 "stat": "atk",
 "st": -1,
 "d": "あいての こうげき↓",
-"fx": "glare"
+"fx": "grudge"
 },
 "kagetsunagi": {
 "n": "かげつなぎ",
@@ -1553,7 +1554,7 @@
 "chance": 0.5
 },
 "d": "たまに あいての すばやさ↓",
-"fx": "ghost"
+"fx": "shadowbind"
 },
 "ayakashinote": {
 "n": "あやかしのて",
@@ -1561,14 +1562,14 @@
 "p": 75,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "ghost"
+"fx": "phantomhand"
 },
 "yominokaze": {
 "n": "よみのかぜ",
 "t": "ghost",
 "p": 90,
 "d": "たまに こんらん",
-"fx": "ghost",
+"fx": "netherwind",
 "conf": 0.2
 },
 "tamayura": {
@@ -1577,7 +1578,7 @@
 "p": 100,
 "acc": 95,
 "d": "",
-"fx": "ghost"
+"fx": "tamayura"
 },
 "hyakkiyakou": {
 "n": "ひゃっきやこう",
@@ -1585,7 +1586,7 @@
 "p": 120,
 "acc": 85,
 "d": "",
-"fx": "ghost"
+"fx": "nightparade"
 },
 "yamishio": {
 "n": "やみしお",
@@ -1597,7 +1598,7 @@
 "st": 1
 },
 "d": "ウミボウズ せんよう。 じぶんの こうげき↑・こうげきが あがって いるほど いりょく↑",
-"fx": "ghost"
+"fx": "darktide"
 },
 "rekkaissen": {
 "n": "れっかいっせん",
@@ -1610,7 +1611,7 @@
 "st": -1
 },
 "d": "ひでんの わざもの で おぼえる。 あいての こうげき↓",
-"fx": "dragon"
+"fx": "flashcut"
 },
 "shidenryuuga": {
 "n": "しでんりゅうが",
@@ -1623,7 +1624,7 @@
 "st": -1
 },
 "d": "コウメ せんよう。 あいての ぼうぎょ↓",
-"fx": "dragon"
+"fx": "shiden"
 },
 "karyuuzan": {
 "n": "かりゅうざん",
@@ -1636,7 +1637,7 @@
 "st": -1
 },
 "d": "コタロー せんよう。 あいての ぼうぎょ↓",
-"fx": "dragon"
+"fx": "karyu"
 },
 "genryuujin": {
 "n": "げんりゅうじん",
@@ -1649,7 +1650,7 @@
 "st": -1
 },
 "d": "サスケ せんよう。 あいての ぼうぎょ↓",
-"fx": "dragon"
+"fx": "genryu"
 },
 "baikasenkou": {
 "n": "ばいかせんこう",
@@ -1682,7 +1683,7 @@
 "chance": 0.3
 },
 "d": "サスケ せんよう。 たまに あいての すばやさ↓",
-"fx": "psy"
+"fx": "phantomshuriken"
 },
 "shimofuri": {
 "n": "しもふり",
@@ -2172,7 +2173,7 @@
 "st": -1
 },
 "d": "ヴォイドレム せんよう。 うったあと じぶんの こうげき↓・きゅうしょ↑",
-"fx": "dragon"
+"fx": "voidcannon"
 },
 "kourinnosabaki": {
 "n": "こうりんの さばき",
@@ -2181,7 +2182,7 @@
 "acc": 100,
 "drain": true,
 "d": "リンシオン せんよう。 あたえた ダメージの はんぶん かいふく",
-"fx": "psy"
+"fx": "judgment"
 },
 "tamabinoshirube": {
 "n": "たまびの しるべ",
@@ -2192,7 +2193,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "レイオウ せんよう。 ダメージの はんぶん かいふく・たまに やけど",
-"fx": "ghost"
+"fx": "soulguide"
 },
 "reiounokanmuri": {
 "n": "れいおうの かんむり",
@@ -2214,7 +2215,7 @@
 ]
 ],
 "d": "レイオウ せんよう。 こうげき・ぼうぎょ・すばやさ↑",
-"fx": "buff",
+"fx": "ghostcrown",
 "col": 10113279
 },
 "madowashi": {
@@ -2223,7 +2224,7 @@
 "p": 0,
 "acc": 90,
 "conf": 1,
-"fx": "glare",
+"fx": "confuselight",
 "col": 12611792,
 "d": "あいてを こんらんさせる",
 "new": true
