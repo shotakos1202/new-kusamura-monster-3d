@@ -14,8 +14,11 @@ const ez=k=>k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function monH(m){if(!m)return 1;if(m.userData.hh)return m.userData.hh;const sc=m.scale.y||1;if(sc<0.9)return 1;const b=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();b.getSize(sz);const h=sz.y/sc;if(h>0.05&&isFinite(h))m.userData.hh=h;return h||1;}
 function camFit(pos,look){const ms=[B.pm,B.em].filter(Boolean);if(!ms.length)return [pos,look];const m=ms.reduce((a,b)=>Math.hypot(b.position.x-look.x,b.position.z-look.z)<Math.hypot(a.position.x-look.x,a.position.z-look.z)?b:a);
 const h=monH(m),k=Math.min(2.6,Math.max(1,h/1.3));if(k<=1.01)return [pos,look];const L=look.clone();L.y=Math.max(L.y,m.position.y+h*0.5);return [L.clone().add(pos.clone().sub(look).multiplyScalar(k)),L];}
-function camGo(pos,look,dur,fit=true){if(fit)[pos,look]=camFit(pos,look);const c=B.cam;c.tp.copy(pos);c.tl.copy(look);if(c.w<0.02){c.pos.copy(B.lastPos);c.look.copy(B.lastLook);}const w0=c.w;return tween(dur,k=>{c.w=w0+(1-w0)*ez(k);});}
-function camBack(dur){const c=B.cam,w0=c.w;return tween(dur,k=>{c.w=w0*(1-ez(k));});}
+/* カメラの寄り・戻りは あとから呼んだものが勝つ（古い動きが残って 寄ったまま固まらないように） */
+function camGo(pos,look,dur,fit=true){if(fit)[pos,look]=camFit(pos,look);const c=B.cam;c.tp.copy(pos);c.tl.copy(look);if(c.w<0.02){c.pos.copy(B.lastPos);c.look.copy(B.lastLook);}const w0=c.w,id=c.seq=(c.seq||0)+1;return tween(dur,k=>{if(c.seq===id)c.w=w0+(1-w0)*ez(k);});}
+function camBack(dur){const c=B.cam,w0=c.w,id=c.seq=(c.seq||0)+1;return tween(dur,k=>{if(c.seq===id)c.w=w0*(1-ez(k));});}
+// 演出のあとで寄ったままなら戻す
+async function camSafe(dur){B.intro=0;if(B.cam.w>0.02)await camBack(dur||0.3);}
 function flashMon(m,col,dur){m.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){const mt=o.material;if(!mt.userData.e0)mt.userData.e0={c:mt.emissive.clone(),i:mt.emissiveIntensity};mt.emissive.set(col);mt.emissiveIntensity=1.1;}});setTimeout(()=>m.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.e0){const e=o.material.userData.e0;o.material.emissive.copy(e.c);o.material.emissiveIntensity=e.i;}}),dur*1000);}
 // 目を探す（痛がる顔・まばたき用）。①名前に Eye が付いた部品 ②左右対称の黒い小さな部品 ③両目が1つにまとまった横長の黒い部品、の順で探す
 function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],named=[],nlights=[],wide=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
@@ -132,7 +135,8 @@ await emit(0.6,30,()=>sp({tex:'glow',color:0x9a7aff,pos:d.clone().add(V(rnd(-0.6
 const FX_BASE=new Set(['bite','buff','cloud','dragon','dslash','dwave','fire','frost','ghost','glare','horn','ice','kick','leaf','pin','poison','powder','psy','punch','rock','silk','spark','swarm','tackle','throw','water','wind']);
 const FX_TYPE={normal:'tackle',fire:'fire',water:'water',grass:'leaf',elec:'spark',ice:'ice',fighting:'punch',poison:'poison',flying:'wind',psychic:'psy',bug:'swarm',rock:'rock',ghost:'ghost',dragon:'dragon',dark:'bite'};
 function fxOf(mv){if(NFX[mv.fx]||FX_BASE.has(mv.fx))return mv.fx;return mv.p>0?(FX_TYPE[mv.t]||'tackle'):(mv.self?'buff':'glare');}
-async function fxPlay(fx,aM,dM,col,eff=1){const a=aM.position.clone().add(V(0,0.55,0)),d=dM.position.clone().add(V(0,0.55,0)),dir=d.clone().sub(a),n=dir.clone().normalize(),side=V(-n.z,0,n.x);
+async function fxPlay(fx,aM,dM,col,eff=1){try{await fxPlay0(fx,aM,dM,col,eff);}catch(e){console.warn('fx',fx,e);}finally{if(B.cam.w>0.02){B.camLeak=fx;await camBack(0.35);}}}
+async function fxPlay0(fx,aM,dM,col,eff=1){const a=aM.position.clone().add(V(0,0.55,0)),d=dM.position.clone().add(V(0,0.55,0)),dir=d.clone().sub(a),n=dir.clone().normalize(),side=V(-n.z,0,n.x);
 const behind=a.clone().addScaledVector(n,-2.5).addScaledVector(side,1.2).add(V(0,1.0,0)),near=d.clone().addScaledVector(side,-1.7).addScaledVector(n,-2.3).add(V(0,0.5,0));
 const camA=()=>camGo(behind,d,0.35),camD=()=>camGo(near,d,0.22);
 const hit=(...args)=>impact(...args,eff),hitSound=()=>battleImpactSound(eff);

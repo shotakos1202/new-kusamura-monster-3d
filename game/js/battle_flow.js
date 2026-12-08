@@ -120,7 +120,7 @@ const settle=async()=>{if(B.e.hp<=0){if(B.tr&&await trainerNext())return 'switch
 const enemyOnly=async()=>{await useMove('e',pick(B.e));let r=await settle();if(r==='switched')return null;if(r)return r;await endTurn();r=await settle();return r==='switched'?null:r;};
 while(!result){let pmv=null;
 if(B.ps.recharge){pmv=B.p.moves[0];}
-else{$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}],2,B.lastCmd||0);B.lastCmd=c;
+else{await camSafe();$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}],2,B.lastCmd||0);B.lastCmd=c;
 if(B.god&&(c===1||c===3)){await bmsg(c===3?'ふしぎな まなざしに 足が すくんで 逃げられない！':'ふしぎな 力で バッグが 開かない……',1200);continue;}
 if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
 if(c===1){const r=await bagMenu();if(r==='back')continue;if(r==='caught'){result='catch';break;}result=await enemyOnly();continue;}
@@ -163,11 +163,11 @@ if(it.ball){if(B.tr){await bmsg('人の モンスターは 捕まえられない
 const its=G.team.map(m=>({label:mName(m),sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:!!canUseOn(k,m)})).concat([{label:'戻る',back:true}]);
 if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
 const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],before=m.hp;await bmsg(it.n+'を 使った！',600);const msg=applyItem(k,m);if(!(m===B.p&&msg))sfx('heal');const after=m.hp;
-if(m===B.p&&msg){m.hp=before;await itemAnim(k,B.pm);await hpTo(m,after);}
+if(m===B.p&&msg){m.hp=before;try{await itemAnim(k,B.pm);}catch(e){console.warn('item',e);}await camSafe();await hpTo(m,after);}
 updB();await bmsg(msg||'しかし、効果がなかった……',1000);if(G.learnQ)for(const q of G.learnQ.splice(0))await learnMove(q.m,q.id,q.learned);return 'used';}
 async function throwBall(k){k=k||'ball';G.bag[k]--;await bmsg('きみは '+ITEMS[k].n+'を 投げた！',500);
 const s=stat(B.e),cr=(MON[B.e.id].cr||0.4)*(ITEMS[k].ball||1)*({slp:2,frz:2,par:1.5,psn:1.5,brn:1.5}[B.e.st]||1);const pr=Math.min(1,cr*(3*s.hp-2*B.e.hp)/(3*s.hp)*1.9+0.05);const ok=Math.random()<pr;const shakes=ok?3:Math.floor(Math.random()*3);
-const ball=await ballAnim(k,ok,shakes);
+let ball=null;try{ball=await ballAnim(k,ok,shakes);}catch(e){console.warn('ball',e);}
 if(ok){await bmsg('やった！ '+mName(B.e)+'を 捕まえた！',1600);
 const caught=B.e;caught.lastMv=0;const isNew=!G.dex.caught[caught.id];dexCaught(caught.id);if(G.team.length<6){G.team.push(caught);await bmsg(mName(caught)+'は 手持ちに 加わった！',1200);}else{caught.hp=stat(caught).hp;caught.st=null;G.box.push(caught);await bmsg('手持ちが いっぱいなので、'+mName(caught)+'は ボックスに 送られた。',1400);}if(ball)battleScene.remove(ball);await menuShowCaught(caught,isNew);await camBack(0.3);return 'caught';}
 sfx('run');await bmsg(['ああ！ 出てきてしまった！','うーん、もうちょっと！','おしい！ もう少しだったのに！'][shakes],1100);await camBack(0.3);return 'used';}
