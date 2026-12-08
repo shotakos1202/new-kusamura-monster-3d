@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>くさむらモンスター3D ストーリー管理</title>
+<link rel="stylesheet" href="storytool.css">
+</head>
+<body>
+<div id="st">
+  <header id="stH">
+    <h1>ストーリー管理</h1>
+    <nav id="stTabs"></nav>
+    <label id="stStarter">相棒 <select id="stSt"><option value="hinokon">ヒノコン</option><option value="mizutama">ミズタマ</option><option value="happaru">ハッパル</option></select></label>
+  </header>
+  <main id="stM"></main>
+</div>
+<!-- ゲームと同じデータ（場面・トレーナー）と、ツール用のデータ（物語の計画・台本の自動一覧） -->
+<script src="js/scenes.js"></script>
+<script src="js/trainers.js"></script>
+<script src="js/story_plan.js"></script>
+<script src="js/story_index.js"></script>
+<script src="js/storytool.js"></script>
+</body>
+</html>

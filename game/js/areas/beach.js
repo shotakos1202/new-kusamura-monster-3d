@@ -142,16 +142,16 @@ function fishFxStart(mp){fishFxStop();const g=new THREE.Group(),pitch=new THREE.
   const ring=mk(new THREE.RingGeometry(0.15,0.24,20),M(0xffffff,{transparent:true,opacity:0,flatShading:false,depthWrite:false}),0,0,0,mp.g,false);ring.rotation.x=-Math.PI/2;
   const p=player.grp.position,ry=player.grp.rotation.y;Object.assign(fishFx,{on:true,mp,g,pitch,line,bob,ring,tx:p.x+Math.sin(ry)*3.1,tz:p.z+Math.cos(ry)*3.1,ph:'cast',t:0,tip:new THREE.Vector3(),from:null});}
 function fishFxSet(ph){if(!fishFx.on)return;fishFx.ph=ph;fishFx.t=0;fishFx.from=fishFx.bob.position.clone();if(ph==='bite'||ph==='reel')sfx('bump');}
-function fishFxStop(){if(!fishFx.on)return;const F=fishFx;try{player.grp.remove(F.g);F.mp.g.remove(F.line);F.mp.g.remove(F.bob);F.mp.g.remove(F.ring);}catch(e){}F.on=false;}
-function fishFxUpdate(dt,t,sea){const F=fishFx;if(!F.on)return;F.t+=dt;const k=F.t,L=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),wy=sea+0.03;let th=1.0,bx=F.tx,by=wy,bz=F.tz,rr=0;
-  const tipW=()=>{F.pitch.rotation.x=th;F.g.updateMatrixWorld(true);return F.tip.set(0,2.3,0).applyMatrix4(F.pitch.matrixWorld);};
-  if(F.ph==='cast'){const u=k/0.75;th=u<0.35?L(0.9,-0.7,u/0.35):L(-0.7,1.15,(u-0.35)/0.65);const tp=tipW();if(u<0.4){bx=tp.x;by=tp.y-0.3;bz=tp.z;}else{const v=(u-0.4)/0.6;bx=L(tp.x,F.tx,v);bz=L(tp.z,F.tz,v);by=L(tp.y,wy,v)+Math.sin(Math.min(1,v)*Math.PI)*1.2;if(v>=1&&!F.splashed){F.splashed=1;F.rt=0;}}}
-  else if(F.ph==='wait'){th=1.0+Math.sin(t*1.6)*0.03;const nib=(k%2.7)<0.18;by=wy+Math.sin(t*3)*0.03-(nib?0.06:0);}
-  else if(F.ph==='bite'){th=0.9+Math.sin(t*28)*0.06;by=wy-0.14+Math.sin(t*22)*0.05;if(k<0.05)F.rt=0;}
-  else{const u=k/0.6,ok=F.ph==='reel';th=L(1.0,ok?-0.25:0.6,u*1.4);const tp=tipW();if(ok){bx=L(F.from.x,tp.x,u);bz=L(F.from.z,tp.z,u);by=L(F.from.y,tp.y-0.3,u)+Math.sin(Math.min(1,u)*Math.PI)*1.0;}else{by=wy+Math.sin(t*3)*0.03;}}
-  const tp=tipW();F.bob.position.set(bx,by,bz);
-  const a=F.line.geometry.attributes.position;a.setXYZ(0,tp.x,tp.y,tp.z);a.setXYZ(1,bx,by+0.28,bz);a.needsUpdate=true;
-  if(F.rt!=null){F.rt+=dt;const q=F.rt/0.7;F.ring.position.set(F.tx,wy+0.01,F.tz);F.ring.scale.setScalar(1+q*4);F.ring.material.opacity=Math.max(0,0.8*(1-q));if(q>=1)F.rt=null;}
+function fishFxStop(){if(!fishFx.on)return;const Q=fishFx;try{player.grp.remove(Q.g);Q.mp.g.remove(Q.line);Q.mp.g.remove(Q.bob);Q.mp.g.remove(Q.ring);}catch(e){}Q.on=false;}
+function fishFxUpdate(dt,t,sea){const Q=fishFx;if(!Q.on)return;Q.t+=dt;const k=Q.t,L=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),wy=sea+0.03;let th=1.0,bx=Q.tx,by=wy,bz=Q.tz,rr=0;
+  const tipW=()=>{Q.pitch.rotation.x=th;Q.g.updateMatrixWorld(true);return Q.tip.set(0,2.3,0).applyMatrix4(Q.pitch.matrixWorld);};
+  if(Q.ph==='cast'){const u=k/0.75;th=u<0.35?L(0.9,-0.7,u/0.35):L(-0.7,1.15,(u-0.35)/0.65);const tp=tipW();if(u<0.4){bx=tp.x;by=tp.y-0.3;bz=tp.z;}else{const v=(u-0.4)/0.6;bx=L(tp.x,Q.tx,v);bz=L(tp.z,Q.tz,v);by=L(tp.y,wy,v)+Math.sin(Math.min(1,v)*Math.PI)*1.2;if(v>=1&&!Q.splashed){Q.splashed=1;Q.rt=0;}}}
+  else if(Q.ph==='wait'){th=1.0+Math.sin(t*1.6)*0.03;const nib=(k%2.7)<0.18;by=wy+Math.sin(t*3)*0.03-(nib?0.06:0);}
+  else if(Q.ph==='bite'){th=0.9+Math.sin(t*28)*0.06;by=wy-0.14+Math.sin(t*22)*0.05;if(k<0.05)Q.rt=0;}
+  else{const u=k/0.6,ok=Q.ph==='reel';th=L(1.0,ok?-0.25:0.6,u*1.4);const tp=tipW();if(ok){bx=L(Q.from.x,tp.x,u);bz=L(Q.from.z,tp.z,u);by=L(Q.from.y,tp.y-0.3,u)+Math.sin(Math.min(1,u)*Math.PI)*1.0;}else{by=wy+Math.sin(t*3)*0.03;}}
+  const tp=tipW();Q.bob.position.set(bx,by,bz);
+  const a=Q.line.geometry.attributes.position;a.setXYZ(0,tp.x,tp.y,tp.z);a.setXYZ(1,bx,by+0.28,bz);a.needsUpdate=true;
+  if(Q.rt!=null){Q.rt+=dt;const q=Q.rt/0.7;Q.ring.position.set(Q.tx,wy+0.01,Q.tz);Q.ring.scale.setScalar(1+q*4);Q.ring.material.opacity=Math.max(0,0.8*(1-q));if(q>=1)Q.rt=null;}
   const H=player.hero&&player.hero.rig;if(H){H.armR.rotation.x=-0.5-Math.max(0,-th)*0.9-(1-Math.min(1,Math.max(0,th)))*0.5;H.armR.rotation.z=0.18;H.armR.rotation.y=0;H.elbowR.rotation.x=-0.8;H.armL.rotation.x=-0.45;H.armL.rotation.z=-0.25;H.elbowL.rotation.x=-0.9;}}
 
 /* ---------- 釣り ---------- */

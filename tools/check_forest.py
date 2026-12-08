@@ -53,7 +53,7 @@ const hol=fo.triggers.find(t=>/hisui/.test(String(t.go)));ok(!inside(st,hol.r),'
 const L2=near(st,22.2,-118.2,6.2,1.0,0.3),L3=near(st,26.4,-123.4,9.0,1.0,0.3),WP=near(st,-30,-100,4.5,1,0.3);ok(L2,'はねるキノコで高い岩（y6.2）');ok(L3,'3つ目のキノコで いちばん高い岩（y9）');ok(WP,'西の木の上（y4.5）');
 // ---- イベント ----
 G.mapName='forest';fo=BUILD.forest();G.map=fo;player.grp.position.set(0,0,-8.5);LOG.length=0;await forestTatsuya(fo);
-ok(BATTLE.tr&&BATTLE.tr.id==='fo_tatsuya'&&BATTLE.tr.team.map(m=>m.id).join()==='tsubametto,koroishi,happaru','タツヤ：ヒノコンを選ぶとハッパル '+BATTLE.tr.team.map(m=>m.id+m.lv).join());
+ok(BATTLE.tr&&BATTLE.tr.id==='fo_tatsuya'&&BATTLE.tr.team.map(m=>m.id).join()==='tsubametto,koroishi,mizutama','タツヤ：ヒノコンを選ぶと有利なミズタマ '+BATTLE.tr.team.map(m=>m.id+m.lv).join());
 ok(/くやしー/.test(LOG.join(''))&&!fo.npcs.some(n=>n.trainer&&n.trainer.id==='fo_tatsuya'),'タツヤ：負けて素に戻り、去る');fo=BUILD.forest();ok(!fo.npcs.some(n=>n.trainer&&n.trainer.id==='fo_tatsuya'),'タツヤ：勝ったあとは出ない');
 G.map=fo;LOG.length=0;G.mode='field';await fo.inter.find(o=>o.uppy).act();ok(BATTLE.opt&&BATTLE.opt.god&&BATTLE.e.id==='uppy'&&BATTLE.e.lv===50,'ウッピー：倒れない戦い Lv50');ok(G.flags.uppy===1&&G.dex.seen.uppy&&/また、この 森で/.test(LOG.join('')),'ウッピー：消えて声だけ残る');ok(!fo.inter.some(o=>o.uppy)&&!BUILD.forest().inter.some(o=>o.uppy),'ウッピーは そのあと いない');
 ok(fo.droplets.every(d=>d.d.visible),'しずくが現れる');LOG.length=0;await forestTablet(fo);ok(/三つの しずく/.test(LOG.join(''))&&/0／3/.test(LOG.join(''))&&!/行き止まり」/.test(LOG.join('')),'石碑は なぞなぞだけ（場所は言わない）');

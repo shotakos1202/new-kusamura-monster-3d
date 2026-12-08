@@ -87,4 +87,13 @@ assert 'js/maptool.js' in h2 and 'window.MAPTOOL' in h2 and 'serviceWorker' not 
 addv=lambda t:re.sub(r'src="(js/[^"?]+\.js)"',lambda m:'src="%s?v=%s"'%(m.group(1),ver),t)
 h2=addv(h2);open(os.path.join(OUT,'index.html'),'w').write(addv(h))
 open(os.path.join(OUT,'maptool.html'),'w').write(h2)
+# ストーリー管理ツール（storytool.html）：台本とフラグをゲームのコードから集めて js/story_index.js に書き出し、版番号を付ける
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import story_index
+nb,nf=story_index.write(os.path.join(R,'game'),os.path.join(OUT,'js','story_index.js'))
+st=open(os.path.join(OUT,'storytool.html')).read()
+st=addv(st).replace('href="storytool.css"','href="storytool.css?v=%s"'%ver)
+assert 'js/story_index.js' in st,'storytool.html を作れませんでした'
+open(os.path.join(OUT,'storytool.html'),'w').write(st)
+print('ストーリー管理：台本',nb,'か所・フラグ',nf,'こ')
 print('出力:',OUT,'モデル',n,'体','見つからない:',miss)
