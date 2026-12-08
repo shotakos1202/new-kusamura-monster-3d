@@ -65,7 +65,7 @@
 "p": 35,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "leaf"
+"fx": "absorb"
 },
 "moeagaru": {
 "n": "もえあがる",
@@ -83,13 +83,13 @@
 "n": "はなふぶき",
 "t": "grass",
 "p": 70,
-"fx": "leaf"
+"fx": "petals"
 },
 "iwanadare": {
 "n": "いわなだれ",
 "t": "rock",
 "p": 60,
-"fx": "rock"
+"fx": "rockslide"
 },
 "niramitsukeru": {
 "n": "にらみつける",
@@ -124,7 +124,7 @@
 "status": "par",
 "chance": 0.15,
 "d": "たまに まひ",
-"fx": "spark"
+"fx": "thunderfang"
 },
 "hinokomai": {
 "n": "ひのこまい",
@@ -224,7 +224,7 @@
 "t": "rock",
 "p": 60,
 "d": "",
-"fx": "rock"
+"fx": "pebbles"
 },
 "honryu": {
 "n": "ほんりゅう",
@@ -241,7 +241,7 @@
 "stat": "atk",
 "st": -1,
 "d": "あいての こうげき↓",
-"fx": "glare"
+"fx": "aroma"
 },
 "shibirekafun": {
 "n": "しびれかふん",
@@ -250,14 +250,15 @@
 "status": "par",
 "acc": 75,
 "d": "あいてを まひ",
-"fx": "glare"
+"fx": "pollen",
+"col": 16769088
 },
 "tsuruuchi": {
 "n": "つるうち",
 "t": "grass",
 "p": 65,
 "d": "",
-"fx": "leaf"
+"fx": "vine"
 },
 "nemurikafun": {
 "n": "ねむりかふん",
@@ -266,7 +267,8 @@
 "status": "slp",
 "acc": 75,
 "d": "あいてを ねむらせる",
-"fx": "glare"
+"fx": "pollen",
+"col": 10139903
 },
 "hinatabokko": {
 "n": "ひなたぼっこ",
@@ -275,7 +277,7 @@
 "self": true,
 "heal": 0.5,
 "d": "HPを はんぶん かいふく",
-"fx": "buff"
+"fx": "sunbath"
 },
 "nekkokarame": {
 "n": "ねっこからめ",
@@ -284,14 +286,14 @@
 "seed": true,
 "acc": 90,
 "d": "まいターン HPを すう",
-"fx": "glare"
+"fx": "roots"
 },
 "stoneseed": {
 "n": "ストーンシード",
 "t": "rock",
 "p": 60,
 "d": "",
-"fx": "rock"
+"fx": "pebbles"
 },
 "oosuitori": {
 "n": "おおすいとり",
@@ -299,7 +301,7 @@
 "p": 75,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "leaf"
+"fx": "absorb"
 },
 "sunakake": {
 "n": "すなかけ",
@@ -351,7 +353,7 @@
 "t": "rock",
 "p": 60,
 "d": "",
-"fx": "rock"
+"fx": "boulderdrop"
 },
 "kazeninoru": {
 "n": "かぜにのる",
@@ -430,7 +432,7 @@
 "t": "grass",
 "p": 120,
 "d": "もりの かみの いぶき",
-"fx": "leaf"
+"fx": "forestbreath"
 },
 "happagiri": {
 "n": "はっぱぎり",
@@ -438,7 +440,7 @@
 "p": 55,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "leaf"
+"fx": "leafblade"
 },
 "kyuketsu": {
 "n": "きゅうけつ",
@@ -473,7 +475,7 @@
 "stat": "def",
 "st": 1,
 "d": "じぶんの ぼうぎょ↑",
-"fx": "buff"
+"fx": "rockshell"
 },
 "gorogoro": {
 "n": "ごろごろアタック",
@@ -484,7 +486,7 @@
 4
 ],
 "d": "2〜4かい こうげき",
-"fx": "rock"
+"fx": "rollout"
 },
 "iwakudaki": {
 "n": "いわわり",
@@ -496,7 +498,7 @@
 "chance": 0.5
 },
 "d": "たまに ぼうぎょ↓",
-"fx": "rock"
+"fx": "rocksmash"
 },
 "jihibiki": {
 "n": "じひびき",
@@ -514,7 +516,7 @@
 "stat": "def",
 "st": 2,
 "d": "ぼうぎょ ぐーんと↑",
-"fx": "buff"
+"fx": "rockshell"
 },
 "ooiwaotoshi": {
 "n": "おおいわおとし",
@@ -522,7 +524,7 @@
 "p": 90,
 "acc": 90,
 "d": "",
-"fx": "rock"
+"fx": "boulderdrop"
 },
 "gansekiho": {
 "n": "がんせきだん",
@@ -531,7 +533,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "rock"
+"fx": "rockblast"
 },
 "daichi": {
 "n": "だいちのいかり",
@@ -547,7 +549,7 @@
 "p": 110,
 "acc": 80,
 "d": "めいちゅうが ひくい",
-"fx": "rock"
+"fx": "rockburst"
 },
 "shibiredenpa": {
 "n": "しびれでんぱ",
@@ -556,7 +558,7 @@
 "status": "par",
 "acc": 90,
 "d": "あいてを まひ",
-"fx": "glare"
+"fx": "thunderwave"
 },
 "denkiito": {
 "n": "でんきいと",
@@ -568,14 +570,14 @@
 "chance": 1
 },
 "d": "あいての すばやさ↓",
-"fx": "spark"
+"fx": "elecweb"
 },
 "biritackle": {
 "n": "ビリビリタックル",
 "t": "elec",
 "p": 70,
 "d": "",
-"fx": "spark"
+"fx": "volttackle"
 },
 "rinpun": {
 "n": "りんぷんスパーク",
@@ -584,7 +586,7 @@
 "status": "par",
 "chance": 0.2,
 "d": "たまに まひ",
-"fx": "spark"
+"fx": "sparkdust"
 },
 "denkounohane": {
 "n": "でんこうのはね",
@@ -601,7 +603,7 @@
 "t": "elec",
 "p": 90,
 "d": "",
-"fx": "spark"
+"fx": "thunderwing"
 },
 "raimei": {
 "n": "らいめい",
@@ -611,7 +613,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "たまに まひ",
-"fx": "spark"
+"fx": "thunderclap"
 },
 "hasamu": {
 "n": "はさむ",
@@ -757,14 +759,14 @@
 ],
 "cure": true,
 "d": "ぼうぎょ↑ じょうたいを なおす",
-"fx": "buff"
+"fx": "flowerveil"
 },
 "sakurafubuki": {
 "n": "さくらふぶき",
 "t": "grass",
 "p": 90,
 "d": "",
-"fx": "leaf"
+"fx": "petals"
 },
 "hananokanmuri": {
 "n": "はなのかんむり",
@@ -774,7 +776,7 @@
 "stat": "atk",
 "st": 2,
 "d": "こうげき ぐーんと↑",
-"fx": "buff"
+"fx": "flowerveil"
 },
 "nemurinouta": {
 "n": "ねむりのうた",
@@ -783,14 +785,14 @@
 "status": "slp",
 "acc": 60,
 "d": "あいてを ねむらせる",
-"fx": "glare"
+"fx": "song"
 },
 "daichinomegumi": {
 "n": "だいちのめぐみ",
 "t": "grass",
 "p": 110,
 "d": "",
-"fx": "leaf"
+"fx": "earthgift"
 },
 "inochinohana": {
 "n": "いのちのはな",
@@ -800,7 +802,7 @@
 "heal": 1,
 "cure": true,
 "d": "ぜんかいふく じょうたいも なおす",
-"fx": "buff"
+"fx": "bloom"
 },
 "midoriissen": {
 "n": "みどりいっせん",
@@ -808,7 +810,7 @@
 "p": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "leaf"
+"fx": "greenflash"
 },
 "kamae": {
 "n": "かまえ",
@@ -826,7 +828,7 @@
 "p": 110,
 "acc": 85,
 "d": "",
-"fx": "leaf"
+"fx": "leafblade"
 },
 "kagenotsubasa": {
 "n": "かげのつばさ",
@@ -1054,7 +1056,7 @@
 "p": 80,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "leaf"
+"fx": "forestpulse"
 },
 "hisuiounohoukou": {
 "n": "ひすいおうの ほうこう",
@@ -1088,7 +1090,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "leaf"
+"fx": "forestwrath"
 },
 "daichiware": {
 "n": "だいちわれ",
@@ -1096,7 +1098,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "rock"
+"fx": "fissure"
 },
 "ikazuchi": {
 "n": "いかずち",
@@ -1106,7 +1108,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "たまに まひ",
-"fx": "spark"
+"fx": "lightning"
 },
 "tenkuuzan": {
 "n": "てんくうざん",
@@ -1151,7 +1153,7 @@
 "t": "rock",
 "p": 65,
 "d": "",
-"fx": "rock"
+"fx": "dig"
 },
 "ishinoyari": {
 "n": "いしのやり",
@@ -1159,7 +1161,7 @@
 "p": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "rock"
+"fx": "stonespear"
 },
 "kiramekiishi": {
 "n": "きらめきいし",
@@ -1171,7 +1173,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての めいちゅう↓",
-"fx": "rock"
+"fx": "glitter"
 },
 "iwanoame": {
 "n": "いわのあめ",
@@ -1182,7 +1184,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "rock"
+"fx": "rockslide"
 },
 "suishounokabe": {
 "n": "すいしょうのかべ",
@@ -1200,7 +1202,7 @@
 ]
 ],
 "d": "ぼうぎょ↑ すばやさ↑",
-"fx": "buff"
+"fx": "crystalwall"
 },
 "crystalray": {
 "n": "クリスタルレイ",
@@ -1213,7 +1215,7 @@
 "chance": 0.2
 },
 "d": "たまに あいての ぼうぎょ↓",
-"fx": "rock"
+"fx": "crystalray"
 },
 "chiteireppa": {
 "n": "ちていれっぱ",
@@ -1222,7 +1224,7 @@
 "acc": 90,
 "flinch": 0.2,
 "d": "たまに ひるませる",
-"fx": "rock"
+"fx": "fissure"
 },
 "kodamagaeshi": {
 "n": "こだまがえし",
@@ -1350,7 +1352,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての めいちゅう↓",
-"fx": "spark"
+"fx": "firefly"
 },
 "inazumanoya": {
 "n": "いなずまのや",
@@ -1358,7 +1360,7 @@
 "p": 120,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "spark"
+"fx": "boltarrow"
 },
 "kokenoshizuku": {
 "n": "こけのしずく",
@@ -1368,7 +1370,7 @@
 "heal": 0.5,
 "cure": true,
 "d": "HPと じょうたいを かいふく",
-"fx": "buff"
+"fx": "bloom"
 },
 "kokenadare": {
 "n": "こけなだれ",
@@ -1381,7 +1383,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての すばやさ↓",
-"fx": "leaf"
+"fx": "mossslide"
 },
 "kagamiutsushi": {
 "n": "かがみうつし",
@@ -1657,7 +1659,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "コウメ せんよう。 たまに まひ",
-"fx": "spark"
+"fx": "blossomflash"
 },
 "shakunetsumai": {
 "n": "しゃくねつまい",
@@ -1700,7 +1702,7 @@
 2,
 4
 ],
-"fx": "ice",
+"fx": "icepellets",
 "d": "2〜4かい こうげき",
 "new": true
 },
@@ -1709,7 +1711,7 @@
 "t": "ice",
 "p": 65,
 "crit": true,
-"fx": "ice",
+"fx": "icicle",
 "d": "きゅうしょに あたりやすい",
 "new": true
 },
@@ -1717,7 +1719,7 @@
 "n": "ひょうがけん",
 "t": "ice",
 "p": 75,
-"fx": "punch",
+"fx": "icepunch",
 "col": 10479359,
 "hitStat": {
 "stat": "spd",
@@ -1732,7 +1734,7 @@
 "t": "ice",
 "p": 85,
 "acc": 90,
-"fx": "frost",
+"fx": "avalanche",
 "d": "めいちゅうが すこし ひくい・たまに こおり",
 "new": true,
 "status": "frz",
@@ -1756,7 +1758,7 @@
 "self": true,
 "stat": "def",
 "st": 2,
-"fx": "buff",
+"fx": "iceshell",
 "col": 10479359,
 "d": "ぼうぎょ ぐーんと↑",
 "new": true
@@ -1787,7 +1789,7 @@
 1
 ]
 ],
-"fx": "buff",
+"fx": "iceshell",
 "col": 10479359,
 "d": "ぼうぎょと すばやさ↑",
 "new": true
