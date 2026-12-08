@@ -416,7 +416,7 @@
 "trap": true,
 "trapNm": "たつまき",
 "d": "すうターン ダメージ",
-"fx": "tornado"
+"fx": "x_tatsumaki"
 },
 "soranoou": {
 "n": "そらのおう",
@@ -425,14 +425,14 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "skydive"
+"fx": "x_skyking"
 },
 "morinoibuki": {
 "n": "もりの いぶき",
 "t": "grass",
 "p": 120,
 "d": "もりの かみの いぶき",
-"fx": "forestbreath"
+"fx": "x_moriibuki"
 },
 "happagiri": {
 "n": "はっぱぎり",
@@ -533,7 +533,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "rockblast"
+"fx": "x_ganseki"
 },
 "daichi": {
 "n": "だいちのいかり",
@@ -549,7 +549,7 @@
 "p": 110,
 "acc": 80,
 "d": "めいちゅうが ひくい",
-"fx": "rockburst"
+"fx": "x_bakuretsu"
 },
 "shibiredenpa": {
 "n": "しびれでんぱ",
@@ -613,7 +613,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "たまに まひ",
-"fx": "thunderclap"
+"fx": "x_raimei"
 },
 "hasamu": {
 "n": "はさむ",
@@ -665,7 +665,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "fireball"
+"fx": "x_gurenhou"
 },
 "homuranomai": {
 "n": "ほむらのまい",
@@ -683,7 +683,7 @@
 ]
 ],
 "d": "こうげきと すばやさ↑",
-"fx": "flamedance"
+"fx": "x_homuramai"
 },
 "kirinotobari": {
 "n": "きりのとばり",
@@ -734,7 +734,7 @@
 "p": 120,
 "acc": 80,
 "d": "めいちゅうが ひくい",
-"fx": "whirlpool"
+"fx": "x_uzushio"
 },
 "shinkai": {
 "n": "しんかいのいのり",
@@ -744,7 +744,7 @@
 "heal": 1,
 "selfSleep": true,
 "d": "ぜんかいふく して ねむる",
-"fx": "deepprayer"
+"fx": "x_shinkai"
 },
 "kaorinoveil": {
 "n": "かおりのベール",
@@ -802,7 +802,7 @@
 "heal": 1,
 "cure": true,
 "d": "ぜんかいふく じょうたいも なおす",
-"fx": "bloom"
+"fx": "x_inochi"
 },
 "midoriissen": {
 "n": "みどりいっせん",
@@ -859,7 +859,7 @@
 "p": 120,
 "acc": 85,
 "d": "",
-"fx": "abyssfeather"
+"fx": "x_shinen"
 },
 "kaigaragiri": {
 "n": "かいがらぎり",
@@ -896,7 +896,7 @@
 "acc": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "crab"
+"fx": "x_daiou"
 },
 "nenriki": {
 "n": "ねんりき",
@@ -976,7 +976,7 @@
 "t": "psychic",
 "p": 90,
 "d": "",
-"fx": "psychokinesis"
+"fx": "x_kinesis"
 },
 "mugennoyume": {
 "n": "むげんのゆめ",
@@ -984,7 +984,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "infinitedream"
+"fx": "x_mugen"
 },
 "tomoshibi": {
 "n": "ともしび",
@@ -1064,7 +1064,7 @@
 "p": 130,
 "recharge": true,
 "d": "つぎの ターンは うごけない・きゅうしょ↑",
-"fx": "jaderoar"
+"fx": "x_jaderoar"
 },
 "inferno": {
 "n": "インフェルノ",
@@ -1074,7 +1074,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "たまに やけど",
-"fx": "inferno"
+"fx": "x_inferno"
 },
 "daikaishou": {
 "n": "だいかいしょう",
@@ -1090,7 +1090,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "forestwrath"
+"fx": "x_shinrin"
 },
 "daichiware": {
 "n": "だいちわれ",
@@ -1098,7 +1098,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "fissure"
+"fx": "x_daichi"
 },
 "ikazuchi": {
 "n": "いかずち",
@@ -1108,7 +1108,7 @@
 "status": "par",
 "chance": 0.3,
 "d": "たまに まひ",
-"fx": "lightning"
+"fx": "x_ikazuchi"
 },
 "tenkuuzan": {
 "n": "てんくうざん",
@@ -1116,7 +1116,7 @@
 "p": 95,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "skyslash"
+"fx": "x_tenkuu"
 },
 "psychoburst": {
 "n": "サイコバースト",
@@ -1124,7 +1124,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "psyburst"
+"fx": "x_psyburst"
 },
 "hisuinokakusei": {
 "n": "ひすいのかくせい",
@@ -1146,7 +1146,7 @@
 ]
 ],
 "d": "こうげき・ぼうぎょ・すばやさ↑",
-"fx": "jadeawaken"
+"fx": "x_kakusei"
 },
 "horisusumu": {
 "n": "ほりすすむ",
@@ -1323,7 +1323,7 @@
 "heal": 0.5,
 "cure": true,
 "d": "HPと じょうたいを かいふく",
-"fx": "reboot"
+"fx": "x_reboot"
 },
 "holoslash": {
 "n": "ホロスラッシュ",
@@ -1340,7 +1340,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターンは うごけない",
-"fx": "pixel"
+"fx": "x_pixelnova"
 },
 "hotarubi": {
 "n": "ほたるび",
@@ -1360,7 +1360,7 @@
 "p": 120,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "boltarrow"
+"fx": "x_inazumaya"
 },
 "kokenoshizuku": {
 "n": "こけのしずく",
@@ -1456,7 +1456,7 @@
 "p": 120,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい・きゅうしょ↑",
-"fx": "skydragon"
+"fx": "x_tenryu"
 },
 "kumokiri": {
 "n": "くもきり",
@@ -1569,7 +1569,7 @@
 "t": "ghost",
 "p": 90,
 "d": "たまに こんらん",
-"fx": "netherwind",
+"fx": "x_yomi",
 "conf": 0.2
 },
 "tamayura": {
@@ -1578,7 +1578,7 @@
 "p": 100,
 "acc": 95,
 "d": "",
-"fx": "tamayura"
+"fx": "x_tamayura"
 },
 "hyakkiyakou": {
 "n": "ひゃっきやこう",
@@ -1586,7 +1586,7 @@
 "p": 120,
 "acc": 85,
 "d": "",
-"fx": "nightparade"
+"fx": "x_hyakki"
 },
 "yamishio": {
 "n": "やみしお",
@@ -1735,7 +1735,7 @@
 "t": "ice",
 "p": 85,
 "acc": 90,
-"fx": "avalanche",
+"fx": "x_yukinadare",
 "d": "めいちゅうが すこし ひくい・たまに こおり",
 "new": true,
 "status": "frz",
@@ -1746,7 +1746,7 @@
 "t": "ice",
 "p": 120,
 "acc": 80,
-"fx": "absolutezero",
+"fx": "x_gokkan",
 "d": "めいちゅうが ひくい・たまに こおり",
 "new": true,
 "status": "frz",
@@ -1790,7 +1790,7 @@
 1
 ]
 ],
-"fx": "iceshell",
+"fx": "x_hyouheki",
 "col": 10479359,
 "d": "ぼうぎょと すばやさ↑",
 "new": true
@@ -1832,7 +1832,7 @@
 "n": "がんさいけん",
 "t": "fighting",
 "p": 90,
-"fx": "rockfist",
+"fx": "x_gansai",
 "col": 14198880,
 "hitStat": {
 "stat": "def",
@@ -1859,7 +1859,7 @@
 "t": "fighting",
 "p": 120,
 "acc": 80,
-"fx": "finisher",
+"fx": "x_hissatsu",
 "col": 16765008,
 "d": "めいちゅうが ひくい",
 "new": true
@@ -1871,7 +1871,7 @@
 "self": true,
 "stat": "atk",
 "st": 2,
-"fx": "focus",
+"fx": "x_kokoro",
 "col": 16756800,
 "d": "こうげき ぐーんと↑",
 "new": true
@@ -1925,7 +1925,7 @@
 "p": 80,
 "status": "psn",
 "chance": 0.3,
-"fx": "toxicfang",
+"fx": "x_moudoku",
 "col": 11555040,
 "d": "たまに どく",
 "new": true
@@ -1937,7 +1937,7 @@
 "acc": 90,
 "status": "psn",
 "chance": 0.2,
-"fx": "toxicswamp",
+"fx": "x_numa",
 "d": "たまに どく",
 "new": true
 },
@@ -1948,7 +1948,7 @@
 "acc": 85,
 "status": "psn",
 "chance": 0.3,
-"fx": "toxiccannon",
+"fx": "x_taihou",
 "d": "めいちゅうが ひくい たまに どく",
 "new": true
 },
@@ -2032,7 +2032,7 @@
 "t": "bug",
 "p": 95,
 "acc": 90,
-"fx": "cicada",
+"fx": "x_semi",
 "d": "めいちゅうが すこし ひくい",
 "new": true
 },
@@ -2041,7 +2041,7 @@
 "t": "bug",
 "p": 110,
 "acc": 85,
-"fx": "hornsmash",
+"fx": "x_kabuto",
 "col": 16765008,
 "d": "めいちゅうが ひくい",
 "new": true
@@ -2071,7 +2071,7 @@
 1
 ]
 ],
-"fx": "scaledance",
+"fx": "x_rinpun",
 "d": "こうげきと すばやさ↑",
 "new": true
 },
@@ -2125,7 +2125,7 @@
 "t": "dark",
 "p": 95,
 "crit": true,
-"fx": "moonclaw",
+"fx": "x_gekka",
 "col": 13682943,
 "d": "きゅうしょに あたりやすい",
 "new": true
@@ -2135,7 +2135,7 @@
 "t": "dark",
 "p": 110,
 "acc": 85,
-"fx": "darkstorm",
+"fx": "x_shikkoku",
 "d": "めいちゅうが ひくい",
 "new": true
 },
@@ -2157,7 +2157,7 @@
 "self": true,
 "stat": "atk",
 "st": 2,
-"fx": "scheme",
+"fx": "x_takuramu",
 "col": 8409343,
 "d": "こうげき ぐーんと↑",
 "new": true
