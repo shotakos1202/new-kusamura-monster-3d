@@ -74,11 +74,21 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
     if((F.fishBest||0)>=5&&!F.fishPrize){F.fishPrize=1;await say(['なんと！ 5回 続けて 釣り上げたのか！','たいした 腕前じゃ。これを 持っていきなさい。'],N);await hmGive('ballultra',3);return;}
     await say(['いま '+(F.fishStreak||0)+'回 続けて 釣れておるな。（いちばん '+(F.fishBest||0)+'回）','「！」が 出たら すぐじゃ、すぐ！'],N);};
   mp.inter.push({x:-18,z:-80.6,y:0.6,fz:-82,r:1.3,act:()=>beachFish(mp)});
+  // 釣り場の目印（2026-12-09）：桟橋の先の床の丸い印・青い「釣り場」の旗・バケツと竿立て・遠くから見える浮かぶ魚マーク
+  {const cv=document.createElement('canvas');cv.width=cv.height=128;const k=cv.getContext('2d');k.fillStyle='rgba(40,120,200,0.85)';k.beginPath();k.arc(64,64,60,0,6.3);k.fill();k.strokeStyle='#fff';k.lineWidth=6;k.beginPath();k.arc(64,64,52,0,6.3);k.stroke();
+    k.fillStyle='#fff';k.beginPath();k.ellipse(58,64,26,14,0,0,6.3);k.fill();k.beginPath();k.moveTo(80,64);k.lineTo(104,48);k.lineTo(104,80);k.closePath();k.fill();k.fillStyle='rgba(40,120,200,1)';k.beginPath();k.arc(46,60,4,0,6.3);k.fill();
+    const mark=mk(new THREE.PlaneGeometry(1.6,1.6),M(0xffffff,{map:new THREE.CanvasTexture(cv),transparent:true,flatShading:false,depthWrite:false}),-18,0.615,-80.6,g,false);mark.rotation.x=-Math.PI/2;
+    const flagCv=document.createElement('canvas');flagCv.width=128;flagCv.height=80;const f=flagCv.getContext('2d');f.fillStyle='#2a78c8';f.fillRect(0,0,128,80);f.fillStyle='#fff';f.font='bold 34px sans-serif';f.textAlign='center';f.textBaseline='middle';f.fillText('釣り場',64,42);
+    const pole=M(0xdddddd);[[-19.45,1],[-16.55,-1]].forEach(([x,sd])=>{mk(CY(0.05,0.05,2.6,6),pole,x,1.9,-81.7,g,false);const fl=mk(new THREE.PlaneGeometry(1.1,0.68),M(0xffffff,{map:new THREE.CanvasTexture(flagCv),side:THREE.DoubleSide,flatShading:false}),x+sd*0.58,2.8,-81.7,g,false);mp.fishFlags=(mp.fishFlags||[]).concat([fl]);});
+    const bk=M(0x3a8ad8);mk(CY(0.22,0.18,0.4,10),bk,-16.95,0.8,-78.2,g);mk(CY(0.2,0.2,0.04,10),M(0x4aa0e0,{flatShading:false}),-16.95,0.98,-78.2,g,false);mp.circles.push([-16.95,-78.2,0.3]);
+    const rodM=M(0x2a2a2a);[0,0.18].forEach(dz=>{const r=mk(CY(0.02,0.03,1.8,5),rodM,-16.8,1.5,-77.4+dz,g,false);r.rotation.x=0.12;});mk(BX(0.12,0.5,0.5),M(0x8a5a32),-16.8,0.85,-77.3,g);
+    const icv=document.createElement('canvas');icv.width=icv.height=64;const ic=icv.getContext('2d');ic.fillStyle='#fff';ic.strokeStyle='#2a78c8';ic.lineWidth=4;ic.beginPath();ic.arc(32,30,24,0,6.3);ic.fill();ic.stroke();ic.fillStyle='#2a78c8';ic.beginPath();ic.ellipse(28,30,13,8,0,0,6.3);ic.fill();ic.beginPath();ic.moveTo(40,30);ic.lineTo(52,22);ic.lineTo(52,38);ic.closePath();ic.fill();
+    mp.fishIcon=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(icv),transparent:true,depthWrite:false}));mp.fishIcon.scale.set(0.9,0.9,1);mp.fishIcon.position.set(-18,2.6,-80.6);g.add(mp.fishIcon);}
   /* ---------- 潮の看板 ---------- */
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:typeof lines==='function'?lines:()=>say(lines)});};
   sign(17,-56.6,0,'潮の 時刻','沖の 小島',async()=>{const s=tideState(beachClock);await say(['看板に書いてある。','「潮が 引くと、沖の 小島まで 砂の 道が 現れます」','「満ち潮に 気をつけましょう」',s.low?'いまは 潮が 引いている。あと '+Math.ceil(s.left)+'秒くらいで 満ちてきそうだ。':s.phase==='fall'?'ちょうど 潮が 引きはじめた！':'いまは 潮が 満ちている。あと '+Math.ceil(s.phase==='rise'?s.left+TIDE.period-TIDE.fall-TIDE.low-TIDE.rise:s.left)+'秒くらいで 引きそうだ。']);});
   sign(38,-26.6,0,'セセラギビーチ','海の家・釣り・小島',['看板に書いてある。','「セセラギビーチ」','西に 桟橋（釣り）、北の 沖に 小島。海の家で ひと休み。']);
-  sign(-12,-56.6,0,'桟橋','釣り場',['看板に書いてある。','「桟橋の 先は 釣り場です」']);
+  sign(-12,-56.6,0,'釣り場 ↑','桟橋の いちばん 先',['看板に書いてある。','「桟橋の いちばん 先が 釣り場です」','「青い 旗の あいだの 丸い 印で 釣りざおを たらそう」']);
   /* ---------- 貝がら ---------- */
   const shellM=M(0xffd8e8,{emissive:0xff90c0,emissiveIntensity:0.35,flatShading:false});mp.shells=[];
   [[5.0,-45.2,3.0],[28.4,-84,0.5],[-30,-19.8,0],[-33.2,-73.4,0.5]].forEach(([x,z,y],i)=>{const sg=new THREE.Group();const s=mk(new THREE.SphereGeometry(0.22,10,6,0,Math.PI*2,0,Math.PI/2),shellM,0,0,0,sg,false);s.scale.set(1,0.5,1.2);
@@ -115,17 +125,43 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
       // 満ちてきたとき 砂の道の上にいたら 岸へ
       if(!s.low&&G.mapName==='beach'&&inR(BAR,player.grp.position.x,player.grp.position.z)&&G.mode==='field'){G.mode='trans';(async()=>{await say(['ザブーン！ 波が 来た！','あわてて 砂浜に もどった……']);await fade(1);player.grp.position.set(22,0,-58);player.st.y=null;await fade(0);G.mode='field';})();}}
     seaT.offset.x=(t*0.01)%1;seaT.offset.y=(t*0.006)%1;
+    if(mp.fishIcon){mp.fishIcon.position.y=2.6+Math.sin(t*2.4)*0.15;mp.fishIcon.visible=!fishFx.on;}(mp.fishFlags||[]).forEach((fl,i)=>{fl.rotation.y=Math.sin(t*2+i)*0.25;});fishFxUpdate(dt,t,sea.position.y);
     mp.shells.forEach(r=>{if(r.sg.visible)r.sg.rotation.y=t*1.5;});
     balls.forEach(o=>{const p=player.grp.position,dx=o.b.position.x-p.x,dz=o.b.position.z-p.z,d=Math.hypot(dx,dz);if(d<0.75&&d>0.01){o.vx+=dx/d*4;o.vz+=dz/d*4;}o.b.position.x+=o.vx*dt;o.b.position.z+=o.vz*dt;o.vx*=Math.pow(0.3,dt);o.vz*=Math.pow(0.3,dt);o.b.rotation.x+=o.vz*dt*3;o.b.rotation.z-=o.vx*dt*3;
       o.b.position.x=Math.max(-34,Math.min(40,o.b.position.x));o.b.position.z=Math.max(-59,Math.min(-21,o.b.position.z));});
     if(G.mode==='field')bgm('beach');};
   mp.camOff=[0,11,12];mp.song='beach';return mp;}
 
+/* ---------- 釣りの動き（竿・糸・浮き） ---------- */
+// 竿は主人公の右手の位置（主人公の向きの中で）に持たせる。右腕も竿を持つ形にする（heroAnim のあと毎フレーム上書き）
+const fishFx={on:false};
+function fishFxStart(mp){fishFxStop();const g=new THREE.Group(),pitch=new THREE.Group();g.add(pitch);g.position.set(-0.24,0.95,0.3);
+  const rg=CY(0.018,0.04,2.3,6);rg.translate(0,1.15,0);mk(rg,M(0x2a2a2a),0,0,0,pitch,false);mk(CY(0.05,0.05,0.38,8),M(0xb08a5a),0,0.12,0,pitch,false);mk(CY(0.06,0.06,0.06,10),M(0xc0c0c0),0,0.36,0.07,pitch,false).rotation.z=Math.PI/2;
+  player.grp.add(g);const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0],3));const line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xf4f4f4}));line.frustumCulled=false;mp.g.add(line);
+  const bob=new THREE.Group();mk(SP(0.1,8,6),M(0xe23a2a),0,0.06,0,bob,false);mk(SP(0.085,8,6),M(0xffffff),0,-0.04,0,bob,false);mk(CY(0.012,0.012,0.18,4),M(0x222222),0,0.2,0,bob,false);mp.g.add(bob);
+  const ring=mk(new THREE.RingGeometry(0.15,0.24,20),M(0xffffff,{transparent:true,opacity:0,flatShading:false,depthWrite:false}),0,0,0,mp.g,false);ring.rotation.x=-Math.PI/2;
+  const p=player.grp.position,ry=player.grp.rotation.y;Object.assign(fishFx,{on:true,mp,g,pitch,line,bob,ring,tx:p.x+Math.sin(ry)*3.1,tz:p.z+Math.cos(ry)*3.1,ph:'cast',t:0,tip:new THREE.Vector3(),from:null});}
+function fishFxSet(ph){if(!fishFx.on)return;fishFx.ph=ph;fishFx.t=0;fishFx.from=fishFx.bob.position.clone();if(ph==='bite'||ph==='reel')sfx('bump');}
+function fishFxStop(){if(!fishFx.on)return;const F=fishFx;try{player.grp.remove(F.g);F.mp.g.remove(F.line);F.mp.g.remove(F.bob);F.mp.g.remove(F.ring);}catch(e){}F.on=false;}
+function fishFxUpdate(dt,t,sea){const F=fishFx;if(!F.on)return;F.t+=dt;const k=F.t,L=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),wy=sea+0.03;let th=1.0,bx=F.tx,by=wy,bz=F.tz,rr=0;
+  const tipW=()=>{F.pitch.rotation.x=th;F.g.updateMatrixWorld(true);return F.tip.set(0,2.3,0).applyMatrix4(F.pitch.matrixWorld);};
+  if(F.ph==='cast'){const u=k/0.75;th=u<0.35?L(0.9,-0.7,u/0.35):L(-0.7,1.15,(u-0.35)/0.65);const tp=tipW();if(u<0.4){bx=tp.x;by=tp.y-0.3;bz=tp.z;}else{const v=(u-0.4)/0.6;bx=L(tp.x,F.tx,v);bz=L(tp.z,F.tz,v);by=L(tp.y,wy,v)+Math.sin(Math.min(1,v)*Math.PI)*1.2;if(v>=1&&!F.splashed){F.splashed=1;F.rt=0;}}}
+  else if(F.ph==='wait'){th=1.0+Math.sin(t*1.6)*0.03;const nib=(k%2.7)<0.18;by=wy+Math.sin(t*3)*0.03-(nib?0.06:0);}
+  else if(F.ph==='bite'){th=0.9+Math.sin(t*28)*0.06;by=wy-0.14+Math.sin(t*22)*0.05;if(k<0.05)F.rt=0;}
+  else{const u=k/0.6,ok=F.ph==='reel';th=L(1.0,ok?-0.25:0.6,u*1.4);const tp=tipW();if(ok){bx=L(F.from.x,tp.x,u);bz=L(F.from.z,tp.z,u);by=L(F.from.y,tp.y-0.3,u)+Math.sin(Math.min(1,u)*Math.PI)*1.0;}else{by=wy+Math.sin(t*3)*0.03;}}
+  const tp=tipW();F.bob.position.set(bx,by,bz);
+  const a=F.line.geometry.attributes.position;a.setXYZ(0,tp.x,tp.y,tp.z);a.setXYZ(1,bx,by+0.28,bz);a.needsUpdate=true;
+  if(F.rt!=null){F.rt+=dt;const q=F.rt/0.7;F.ring.position.set(F.tx,wy+0.01,F.tz);F.ring.scale.setScalar(1+q*4);F.ring.material.opacity=Math.max(0,0.8*(1-q));if(q>=1)F.rt=null;}
+  const H=player.hero&&player.hero.rig;if(H){H.armR.rotation.x=-0.5-Math.max(0,-th)*0.9-(1-Math.min(1,Math.max(0,th)))*0.5;H.armR.rotation.z=0.18;H.armR.rotation.y=0;H.elbowR.rotation.x=-0.8;H.armL.rotation.x=-0.45;H.armL.rotation.z=-0.25;H.elbowL.rotation.x=-0.9;}}
+
 /* ---------- 釣り ---------- */
 const FISH=[['rakkoro',16,18,3],['hasagani',16,18,3],['umidory',16,19,2],['mizutama',16,18,2],['namitama',18,19,1]];
 async function beachFish(mp){const F=G.flags;if(!F.rod){await say(['いい 釣り場だ。','釣りざおが あれば 釣りが できそうだ。']);return;}
-  G.mode='trans';inp.jx=inp.jz=0;player.st.v=[0,0];await say(['釣り糸を たらした……']);await wait(1200+Math.random()*2600);
-  const ex=exclaim(player);sfx('enc');const t0=performance.now();await choose(['釣り上げる！']);const dt=performance.now()-t0;player.grp.remove(ex);
+  G.mode='trans';inp.jx=inp.jz=0;player.st.v=[0,0];player.grp.rotation.y=Math.PI;player.st.faceT=Math.PI;
+  // 竿をふって糸をたらす → 浮きがゆれる → 「！」で浮きが沈む → 釣り上げる（竿を立てて浮きが戻る）
+  let dt=9999;try{fishFxStart(mp);sfx('sel');await wait(800);fishFxSet('wait');await say(['釣り糸を たらした……']);await wait(1200+Math.random()*2600);
+  fishFxSet('bite');const ex=exclaim(player);sfx('enc');const t0=performance.now();await choose(['釣り上げる！']);dt=performance.now()-t0;player.grp.remove(ex);
+  fishFxSet(dt>950?'miss':'reel');await wait(700);}finally{fishFxStop();}
   if(dt>950){F.fishStreak=0;await say(['……逃げられた。','「！」が 出たら、もっと 早く！']);G.mode='field';return;}
   F.fishStreak=(F.fishStreak||0)+1;F.fishBest=Math.max(F.fishBest||0,F.fishStreak);
   if(Math.random()<0.65){let tot=FISH.reduce((a,f)=>a+f[3],0),r=Math.random()*tot,f=FISH[0];for(const q of FISH){r-=q[3];if(r<0){f=q;break;}}
