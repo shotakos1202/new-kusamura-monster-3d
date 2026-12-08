@@ -27,7 +27,7 @@
 "n": "くちばし",
 "t": "normal",
 "p": 38,
-"fx": "tackle"
+"fx": "peck"
 },
 "tsumuji": {
 "n": "つむじかぜ",
@@ -51,7 +51,7 @@
 "n": "かみつく",
 "t": "normal",
 "p": 55,
-"fx": "tackle"
+"fx": "bite"
 },
 "zutsuki": {
 "n": "ずつき",
@@ -71,13 +71,13 @@
 "n": "もえあがる",
 "t": "fire",
 "p": 70,
-"fx": "fire"
+"fx": "blaze"
 },
 "oonami": {
 "n": "おおなみ",
 "t": "water",
 "p": 70,
-"fx": "water"
+"fx": "wave"
 },
 "hanafubuki": {
 "n": "はなふぶき",
@@ -115,7 +115,7 @@
 "status": "brn",
 "chance": 0.15,
 "d": "たまに やけど",
-"fx": "fire"
+"fx": "firefang"
 },
 "inazumakiba": {
 "n": "いなずまキバ",
@@ -135,7 +135,7 @@
 3
 ],
 "d": "2〜3かい こうげき",
-"fx": "fire"
+"fx": "embers"
 },
 "kagerou": {
 "n": "かげろう",
@@ -153,14 +153,14 @@
 "p": 70,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "tackle"
+"fx": "claw"
 },
 "kaenguruma": {
 "n": "ほのおぐるま",
 "t": "fire",
 "p": 90,
 "d": "",
-"fx": "fire"
+"fx": "flamewheel"
 },
 "marukunaru": {
 "n": "まるくなる",
@@ -180,14 +180,14 @@
 "stat": "def",
 "st": 2,
 "d": "ぼうぎょ ぐーんと↑",
-"fx": "buff"
+"fx": "bubbleshield"
 },
 "aquatackle": {
 "n": "アクアタックル",
 "t": "water",
 "p": 65,
 "d": "",
-"fx": "water"
+"fx": "aquatackle"
 },
 "shizukudama": {
 "n": "しずくだま",
@@ -198,7 +198,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "water"
+"fx": "bubbles"
 },
 "iyashi": {
 "n": "いやしのしずく",
@@ -217,7 +217,7 @@
 "acc": 90,
 "d": "すうターン ダメージ",
 "trapNm": "うずまき",
-"fx": "water"
+"fx": "whirlpool"
 },
 "ishitsubute": {
 "n": "いしつぶて",
@@ -232,7 +232,7 @@
 "p": 90,
 "acc": 95,
 "d": "",
-"fx": "water"
+"fx": "hydro"
 },
 "amaikaori": {
 "n": "あまいかおり",
@@ -308,7 +308,7 @@
 "stat": "acc",
 "st": -1,
 "d": "あいての めいちゅう↓",
-"fx": "glare"
+"fx": "sand"
 },
 "kazekiribane": {
 "n": "かぜきりばね",
@@ -324,7 +324,7 @@
 "p": 40,
 "pri": 1,
 "d": "かならず せんせい",
-"fx": "tackle"
+"fx": "wingdash"
 },
 "hitoyasumi": {
 "n": "ひとやすみ",
@@ -344,7 +344,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "tackle"
+"fx": "peck"
 },
 "ishiotoshi": {
 "n": "いしおとし",
@@ -423,7 +423,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "tackle"
+"fx": "skydive"
 },
 "morinoibuki": {
 "n": "もりの いぶき",
@@ -504,7 +504,7 @@
 "p": 80,
 "flinch": 0.2,
 "d": "たまに ひるませる",
-"fx": "tackle"
+"fx": "quake"
 },
 "gansekiyoroi": {
 "n": "がんせきのよろい",
@@ -539,7 +539,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "tackle"
+"fx": "quake"
 },
 "bakuretsugan": {
 "n": "ばくれつがん",
@@ -618,7 +618,7 @@
 "t": "normal",
 "p": 45,
 "d": "",
-"fx": "tackle"
+"fx": "pinch"
 },
 "kanibasami": {
 "n": "カニばさみ",
@@ -626,7 +626,7 @@
 "p": 75,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "water"
+"fx": "crab"
 },
 "kitsunebi": {
 "n": "きつねび",
@@ -635,7 +635,7 @@
 "status": "brn",
 "acc": 85,
 "d": "あいてを やけど",
-"fx": "glare"
+"fx": "wisp"
 },
 "homuranoyoroi": {
 "n": "ほむらのよろい",
@@ -654,7 +654,7 @@
 "status": "brn",
 "chance": 0.2,
 "d": "たまに やけど",
-"fx": "fire"
+"fx": "heatwave"
 },
 "glenho": {
 "n": "グレンほう",
@@ -663,7 +663,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
-"fx": "fire"
+"fx": "fireball"
 },
 "homuranomai": {
 "n": "ほむらのまい",
@@ -690,7 +690,7 @@
 "stat": "acc",
 "st": -1,
 "d": "あいての めいちゅう↓",
-"fx": "glare"
+"fx": "mist"
 },
 "mizunohado": {
 "n": "みずのさざなみ",
@@ -702,7 +702,7 @@
 "chance": 0.3
 },
 "d": "たまに すばやさ↓",
-"fx": "water"
+"fx": "ripple"
 },
 "shiomichi": {
 "n": "しおみち",
@@ -724,7 +724,7 @@
 "t": "water",
 "p": 100,
 "d": "",
-"fx": "water"
+"fx": "wave"
 },
 "oouzushio": {
 "n": "おおうずしお",
@@ -732,7 +732,7 @@
 "p": 120,
 "acc": 80,
 "d": "めいちゅうが ひくい",
-"fx": "water"
+"fx": "whirlpool"
 },
 "shinkai": {
 "n": "しんかいのいのり",
@@ -849,7 +849,7 @@
 "p": 100,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "tackle"
+"fx": "claw"
 },
 "shinennohane": {
 "n": "しんえんのはね",
@@ -865,7 +865,7 @@
 "p": 80,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "water"
+"fx": "shellslash"
 },
 "yoroikudaki": {
 "n": "よろいくだき",
@@ -877,7 +877,7 @@
 "chance": 0.5
 },
 "d": "たまに ぼうぎょ↓",
-"fx": "tackle"
+"fx": "crush"
 },
 "kanihammer": {
 "n": "カニハンマー",
@@ -885,7 +885,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "water"
+"fx": "crab"
 },
 "daiobasami": {
 "n": "だいおうばさみ",
@@ -894,7 +894,7 @@
 "acc": 85,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "water"
+"fx": "crab"
 },
 "nenriki": {
 "n": "ねんりき",
@@ -991,7 +991,7 @@
 "stat": "atk",
 "st": -1,
 "d": "あいての こうげき↓",
-"fx": "glare"
+"fx": "wisp"
 },
 "yougantackle": {
 "n": "ようがんタックル",
@@ -1000,7 +1000,7 @@
 "status": "brn",
 "chance": 0.2,
 "d": "たまに やけど",
-"fx": "fire"
+"fx": "flamewheel"
 },
 "kazandan": {
 "n": "かざんだん",
@@ -1008,7 +1008,7 @@
 "p": 95,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "fire"
+"fx": "fireball"
 },
 "hisuinoibuki": {
 "n": "ひすいのいぶき",
@@ -1072,7 +1072,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "たまに やけど",
-"fx": "fire"
+"fx": "inferno"
 },
 "daikaishou": {
 "n": "だいかいしょう",
@@ -1080,7 +1080,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "water"
+"fx": "wave"
 },
 "shinrinnoikari": {
 "n": "しんりんのいかり",
@@ -1233,7 +1233,7 @@
 2
 ],
 "d": "2かい こうげき",
-"fx": "tackle"
+"fx": "sound"
 },
 "hibikigoe": {
 "n": "ひびきごえ",
@@ -1242,7 +1242,7 @@
 "stat": "atk",
 "st": -2,
 "d": "あいての こうげき がくっと↓",
-"fx": "glare"
+"fx": "sound"
 },
 "oogoe": {
 "n": "おおごえ",
@@ -1251,7 +1251,7 @@
 "acc": 95,
 "flinch": 0.1,
 "d": "たまに ひるませる",
-"fx": "tackle"
+"fx": "sound"
 },
 "ponpokoodori": {
 "n": "ぽんぽこおどり",
@@ -1278,7 +1278,7 @@
 "acc": 90,
 "flinch": 0.2,
 "d": "たまに ひるませる",
-"fx": "tackle"
+"fx": "slam"
 },
 "nobirushita": {
 "n": "のびるした",
@@ -1290,7 +1290,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての すばやさ↓",
-"fx": "tackle"
+"fx": "tongue"
 },
 "gamanoabura": {
 "n": "がまのあぶら",
@@ -1311,7 +1311,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての すばやさ↓",
-"fx": "tackle"
+"fx": "data"
 },
 "reboot": {
 "n": "リブート",
@@ -1329,7 +1329,7 @@
 "p": 80,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "tackle"
+"fx": "claw"
 },
 "pixelnova": {
 "n": "ピクセルノヴァ",
@@ -1338,7 +1338,7 @@
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターンは うごけない",
-"fx": "tackle"
+"fx": "pixel"
 },
 "hotarubi": {
 "n": "ほたるび",
@@ -1483,7 +1483,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての めいちゅう↓",
-"fx": "water"
+"fx": "hydro"
 },
 "ryuujinha": {
 "n": "りゅうじんは",
@@ -1504,7 +1504,7 @@
 "chance": 0.5
 },
 "d": "さざなみ せんよう。 はんぶんの かくりつで あいての すばやさ↓",
-"fx": "water"
+"fx": "wave"
 },
 "kokuenha": {
 "n": "こくえんは",
@@ -1667,7 +1667,7 @@
 "status": "brn",
 "chance": 0.3,
 "d": "コタロー せんよう。 たまに やけど",
-"fx": "fire"
+"fx": "firedance"
 },
 "geneishuriken": {
 "n": "げんえいしゅりけん",

@@ -25,7 +25,7 @@ await bmsg(who+'の '+mv.n+'！',700);
 const selfOnly=mv.p===0&&(mv.self||mv.heal);
 if(!selfOnly&&!mv.sure){const acc=(mv.acc||100)/100*mult(aS.acc||0)/mult(dS.eva||0);if(Math.random()>acc){await bmsg('しかし、攻撃は外れた！',900);return;}}
 const eff=mv.p>0?effOf(mv.t,def.id):1;
-await fxPlay(fxOf(mv),aM,dM,mv.col,eff);
+B.curMv=mv;await fxPlay(fxOf(mv),aM,dM,mv.col||typeColInt(mv.t),eff);
 if(mv.p>0){const as=stat(att),ds=stat(def);const A=as.atk*mult(aS.atk||0)*(att.st==='brn'?0.5:1),D=ds.def*mult(dS.def||0);const stab=hasType(att.id,mv.t)?1.5:1;
 const P=mv.p+(mv.stackP?mv.stackP*(aS.stack||0):0);const nh=mv.hits?mv.hits[0]+Math.floor(Math.random()*(mv.hits[1]-mv.hits[0]+1)):1;let total=0,anyCrit=false,n=0;
 for(let h=0;h<nh&&def.hp>0;h++){const crit=Math.random()<(mv.crit?0.25:1/16)?1.5:1;anyCrit=anyCrit||crit>1;let dmg=Math.floor((((2*att.lv/5+2)*P*A/D)/50+2)*stab*eff*crit*rnd(0.85,1));dmg=Math.max(1,dmg);total+=dmg;n++;

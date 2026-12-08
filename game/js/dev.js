@@ -124,7 +124,7 @@ async function devPreview(k,use){DEV.lastMv=k;if(DEV.busy)return;DEV.busy=true;t
 if(!await devEnsureBattle()){toast('いまは再生できません');return;}$('devBar').style.display='flex';const sd=DEV.dir;
 if(use){const keep=$('bmT').textContent;await useMove(sd,k);B.ps.acted=B.es.acted=false;B.ps.recharge=B.es.recharge=false;B.ps.flinch=B.es.flinch=false;
 for(const s of ['p','e']){const m=s==='p'?B.p:B.e,mm=s==='p'?B.pm:B.em;if(m.hp<=0){m.hp=stat(m).hp;mm.visible=true;mm.scale.setScalar(1);mm.position.copy(s==='p'?PPOS:EPOS);}}updB();$('bmT').textContent=keep;}
-else{const aM=sd==='p'?B.pm:B.em,dM=sd==='p'?B.em:B.pm;await bmsg('（演出）'+MV[k].n,500);await fxPlay(fxOf(MV[k]),aM,dM,MV[k].col);}}finally{DEV.busy=false;}}
+else{const aM=sd==='p'?B.pm:B.em,dM=sd==='p'?B.em:B.pm;await bmsg('（演出）'+MV[k].n,500);B.curMv=MV[k];await fxPlay(fxOf(MV[k]),aM,dM,MV[k].col||typeColInt(MV[k].t));}}finally{DEV.busy=false;}}
 // ずかんタブ（モデルとステータスを一覧で確認）
 function devMons(el){if(!DEV.monPick)DEV.monPick={title:'ずかん（タップで相手にしてバトル）',q:'',t:'',cb:id=>{DEV.foe=id;devBattle(id);}};DEV.pick=DEV.monPick;devPicker(el);const orig=el.onclick;el.onclick=e=>{if(e.target.closest('[data-a="cancel"]')){DEV.pick=null;devRender('team');return;}orig(e);DEV.pick=null;};}
 async function devBattle(id){if(B.on){toast('バトル中は呼べません');return;}if(!G.team.length){toast('先にモンスターを受け取ってください');return;}const lv=Math.max(1,Math.min(100,DEV.foeLv|0));devClose();await wait(50);startBattle(newMon(id,lv),false);}
