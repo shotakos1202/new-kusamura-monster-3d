@@ -105,7 +105,7 @@ function buildHanasakiCenter(){const mp=newMap();interiorRoom(mp,0xfff4f4);const
   mk(BX(5.2,1.0,0.8),M(0xf0e8e0),0,0.5,-2.0,g);mk(BX(5.4,0.08,1.0),M(0xd84848),0,1.04,-2.0,g);mp.blocks.push([-2.8,2.8,-4.3,-1.5]);
   // 回復の機械
   {const mc=new THREE.Group();mk(BX(1.4,0.9,0.6),M(0xe8e8f0),0,0.45,0,mc);for(let i=0;i<6;i++)mk(SP(0.12,8,6),M(i%2?0xd84848:0xffffff),-0.45+(i%3)*0.45,0.98,-0.12+Math.floor(i/3)*0.24,mc);mk(BX(1.0,0.5,0.05),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.7}),0,1.35,-0.28,mc);mc.position.set(-1.6,0,-3.6);g.add(mc);}
-  const nurse=addNPC(mp,{model:'mob_staff',style:'bun',hair:0xe08aa0,top:0xffffff,topD:0xf0e0e8,dress:true,apron:0xffd0dc,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const nurse=addNPC(mp,{model:'mob_nurse',style:'bun',hair:0xe08aa0,top:0xffffff,topD:0xf0e0e8,dress:true,apron:0xffd0dc,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
   nurse.onTalk=async()=>{const N='センターの お姉さん';await say(['こんにちは！ かいふくセンターへ ようこそ。','モンスターを 元気に しますか？'],N);const i=await choose(['回復する','やめておく']);
     if(i!==0){await say(['またの ご来店を お待ちしています。'],N);return;}await say(['では、モンスターを お預かりしますね。'],N);await healAll({map:'hanasakiC',spawn:'nurse'});await say(['お待たせしました！','モンスターは みんな 元気に なりましたよ。','またの ご来店を お待ちしています。'],N);};
   mp.inter.push({x:0,z:-1.1,fz:-1.5,r:1.2,act:()=>nurse.onTalk()});

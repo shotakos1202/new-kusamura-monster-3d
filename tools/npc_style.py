@@ -3,7 +3,8 @@
   主要人物（--major）は Head の中の顔（肌・目・口など）は減らさず滑らかなまま
 - 色：パレット（--pal の JSON、マテリアル名→sRGBの色）で塗り直す。ラフネスも主人公に合わせる
 - ノード名・親子関係・原点（関節の位置）は変えない
-使い方: python3 tools/npc_style.py 入力.glb 出力.glb [--major] [--cell 0.09] [--pal '{"M_Tops":[200,90,80]}']"""
+使い方: python3 tools/npc_style.py 入力.glb 出力.glb [--major] [--cell 0.09] [--nodec] [--pal '{"M_Tops":[200,90,80]}']
+  --nodec：面を減らさない（最初からローポリで作ってあるモデル用。陰影だけカクカクに）"""
 import sys,struct,json,math,re
 import numpy as np
 sys.path.insert(0,__import__('os').path.dirname(__file__))
@@ -27,7 +28,7 @@ def cluster(T,cell_max):
     k=np.sort(f,1);_,u=np.unique(k,axis=0,return_index=True);f=f[np.sort(u)]
     out.append(rep[f])
   return np.concatenate(out) if out else T[:0]
-def run(src,dst,major=False,cell=0.09,pal=None):
+def run(src,dst,major=False,cell=0.09,pal=None,dec=True):
   j,bb=load(src);pal=pal or {}
   par={}
   for i,n in enumerate(j['nodes']):
@@ -56,7 +57,7 @@ def run(src,dst,major=False,cell=0.09,pal=None):
         N=acc(j,bb,p['attributes']['NORMAL']).astype(np.float32);V=P.astype(np.float32);idx=I.astype(np.uint32);after+=len(I)//3
       else:
         T=P[I.reshape(-1,3)]
-        if not KEEP.search(mat.get('name','')):T=cluster(T,cell)   # 目・ほお・口などの小さい顔のパーツは形を保つ（陰影だけカクカク）
+        if dec and not KEEP.search(mat.get('name','')):T=cluster(T,cell)   # 目・ほお・口などの小さい顔のパーツは形を保つ（陰影だけカクカク）
         after+=len(T)
         fn=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);fn/=np.maximum(np.linalg.norm(fn,axis=1,keepdims=True),1e-12)
         V=T.reshape(-1,3).astype(np.float32);N=np.repeat(fn,3,0).astype(np.float32);idx=np.arange(len(V),dtype=np.uint32)
@@ -77,4 +78,4 @@ if __name__=='__main__':
   a=sys.argv[1:];major='--major' in a;cell=0.09;pal=None
   if '--cell' in a:cell=float(a[a.index('--cell')+1])
   if '--pal' in a:pal=json.loads(a[a.index('--pal')+1])
-  run(a[0],a[1],major,cell,pal)
+  run(a[0],a[1],major,cell,pal,'--nodec' not in a)
