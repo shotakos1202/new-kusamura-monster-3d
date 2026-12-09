@@ -13,6 +13,7 @@ function heroBuild(scene,capeIn){const H={},S=HERO.S;const root=new THREE.Group(
   // 肌：色白のまま、ほんの少し肌色に寄せる（そのままだとゲームの光で白っぽく見える）
   // ゲームの画面は ACES のトーンマップで明るい色ほど色が抜けるので、元の色（明るい肌）では白っぽく見える。少し濃いめの肌色にしておく
   const warm=new THREE.Color(0.70,0.40,0.26),skinDone=new Set();
+  if(typeof personLook==='function')personLook(scene,true);/* 体はカクカク・顔だけ滑らか（肌の色寄せはこのあと。顔用に分けたマテリアルにも効く） */
   const N0={};scene.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
     if(o.material&&/^(Skin|Ear)$/.test(o.material.name)&&!skinDone.has(o.material)){o.material.color.lerp(warm,o.material.name==='Ear'?0.6:0.85);skinDone.add(o.material);}
     // 焼き込みのマント変形は無効（リアルタイム物理で動かす）
