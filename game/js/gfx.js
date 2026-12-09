@@ -10,14 +10,14 @@ const d3=new THREE.Object3D(),cc=new THREE.Color();
 /* ---------- people ---------- */
 // 人物：look.model があれば外部の .glb（assets/models/npc/<名前>.glb）に見た目を差し替える。読み込むまではコードで組んだ人を仮に出す
 function makePerson(o){const c=makePersonBase(o);if(o&&o.model)npcSwap(c,o.model);return c;}
-const NPC_M={},NPC_P={},NPC_S=0.70;// NPC_S：主人公（HERO.S）と同じ倍率で大きさをそろえる
+const NPC_M={},NPC_P={},NPC_S=0.70,NPC_SC={mob_boy:0.55,mob_girl:0.55,mob_staff:0.59};/* NPC_SC：モブは従来のNPCの背（大人約1.45・子ども約1.1）に縮める */// NPC_S：主人公（HERO.S）と同じ倍率で大きさをそろえる
 function npcLoad(name){if(NPC_M[name])return Promise.resolve(NPC_M[name]);if(NPC_P[name])return NPC_P[name];if(typeof THREE.GLTFLoader!=='function')return Promise.resolve(null);
   return NPC_P[name]=new Promise(ok=>{try{new THREE.GLTFLoader().load('models/npc_'+name+'.gltf.json'+(typeof DATA_V==='string'?DATA_V:''),gl=>{const warm=new THREE.Color(0.70,0.40,0.26),done=new Set();
     // 肌：主人公と同じく、ゲームの光で白っぽく見えないよう少し肌色に寄せる
-    gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&/^(Skin|Ear)$/.test(m.name)&&!done.has(m)){m.color.lerp(warm,m.name==='Ear'?0.6:0.85);done.add(m);}}});
+    gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&!done.has(m)){done.add(m);/* 質感は基本カクカク（面ごとの陰影）で統一 */m.flatShading=true;m.needsUpdate=true;if(/^(M_)?(Skin|Ear)$/.test(m.name))m.color.lerp(warm,/Ear$/.test(m.name)?0.6:0.85);}}});
     NPC_M[name]=gl.scene;ok(gl.scene);},undefined,e=>{console.warn('人物モデルの読み込み失敗',name,e);ok(null);});}catch(e){ok(null);}});}
 function npcSwap(c,name){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={};s.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;});
-  const N=k=>N0[k]||N0[THREE.PropertyBinding.sanitizeNodeName(k)];const root=new THREE.Group();root.scale.setScalar(NPC_S);root.add(s);
+  const N=k=>N0[k]||N0[THREE.PropertyBinding.sanitizeNodeName(k)];const root=new THREE.Group();root.scale.setScalar(NPC_SC[name]||NPC_S);root.add(s);
   while(c.inner.children.length)c.inner.remove(c.inner.children[0]);c.inner.add(root);
   // 歩き・腕振り・顔向けは今までと同じ動き（animRig）で動かす。体の上下・前傾は root で
   c.rig={legL:N('Leg.L'),legR:N('Leg.R'),armL:N('Arm.L'),armR:N('Arm.R'),body:root,head:N('Head')};c.glbModel=name;};

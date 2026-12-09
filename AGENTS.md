@@ -18,3 +18,4 @@
 - 試作のテスト開始設定：`prototype/index.html` の `TEST_START`（true＝OPなし・御三家3体所持）。
 
 - 技の演出（NFX）でカメラを寄せた（camGo / c.camA / c.camD）ときは、最後に `await camBack(0.4)` で戻す。忘れても fxPlay が戻すが、演出を足したら `python3 tools/check_cam.py` で確認する。
+- 人物モデルの質感は基本カクカク（面ごとの陰影）で統一する。NPCのglbは読み込み時に flatShading にしている（gfx.js の npcLoad）。主要人物（ライバル・ジムリーダー・長老・黒服の集団）は主人公と同じ4〜5頭身・0.70倍、モブは従来のNPCの背（大人約1.45・子ども約1.1）に合わせて NPC_SC で縮める。
