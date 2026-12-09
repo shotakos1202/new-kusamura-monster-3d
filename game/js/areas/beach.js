@@ -62,7 +62,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   tiers.push(mk(BX(1.6,0.45,1.6),sandM,0,0.22,0,castle));tiers.push((()=>{const t2=new THREE.Group();mk(BX(1.0,0.45,1.0),sandM,0,0.67,0,t2);[[-0.7,-0.7],[0.7,-0.7],[-0.7,0.7],[0.7,0.7]].forEach(([x,z])=>mk(CY(0.2,0.22,0.7,8),sandM,x,0.55,z,t2));castle.add(t2);return t2;})());
   tiers.push((()=>{const t3=new THREE.Group();mk(CY(0.3,0.36,0.6,8),sandM,0,1.18,0,t3);mk(new THREE.ConeGeometry(0.32,0.4,8),sandM,0,1.68,0,t3);mk(BX(0.02,0.4,0.02),M(0x6a4a2a),0,2.05,0,t3,false);mk(BX(0.25,0.16,0.02),M(0xd84848),0.13,2.18,0,t3,false);castle.add(t3);return t3;})());
   tiers.forEach((t,i)=>t.visible=!!F.castle);mp.circles.push([-6,-42.6,0.95]);
-  const kid=addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0xffd84a,topD:0xe0b830,pants:0x3a7ad0,scale:0.75},-4.4,-41.6,-Math.PI/2*1.2,null,(c,dt)=>turnTo(c,-2.0,dt,3));
+  const kid=addNPC(mp,{model:'mob_boy',style:'spiky',hair:0x2a1a12,top:0xffd84a,topD:0xe0b830,pants:0x3a7ad0,scale:0.75},-4.4,-41.6,-Math.PI/2*1.2,null,(c,dt)=>turnTo(c,-2.0,dt,3));
   kid.onTalk=async()=>{const N='砂遊びの 子';if(F.castle){await say(['見て見て！ ぼくたちの お城！','波が 来ても こわれないように、かためたんだ！'],N);return;}
     await say(['ねえねえ、砂の お城 作ってるの！','いっしょに 作って くれない？'],N);if(await choose(['手伝う','また今度'])!==0){await say(['ちぇー。気が 向いたら 来てね！'],N);return;}
     for(let i=0;i<3;i++){await say([['ペタペタ……土台が できた！','ザクザク……塔を 4つ 立てた！','ギュッギュッ……てっぺんに 旗を 立てた！'][i]]);sfx('sel');tiers[i].visible=true;await wait(200);}
@@ -94,7 +94,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   [[5.0,-45.2,3.0],[28.4,-84,0.5],[-30,-19.8,0],[-33.2,-73.4,0.5]].forEach(([x,z,y],i)=>{const sg=new THREE.Group();const s=mk(new THREE.SphereGeometry(0.22,10,6,0,Math.PI*2,0,Math.PI/2),shellM,0,0,0,sg,false);s.scale.set(1,0.5,1.2);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:getDropTexture(),color:0xffe0f0,transparent:true,depthWrite:false}));sp.scale.set(0.7,0.7,1);sp.position.y=0.25;sg.add(sp);sg.position.set(x,y+0.08,z);g.add(sg);sg.visible=!F['shell'+i];mp.shells.push({sg,i,x,z,y});
     mp.inter.push({x,z,y,r:1.1,act:async()=>{if(F['shell'+i])return;F['shell'+i]=1;sg.visible=false;sfx('get');const n=[0,1,2,3,4].filter(k=>F['shell'+k]).length;await say(['きれいな 貝がらを 拾った！（'+n+'／5）']);}});});
-  const shellGirl=addNPC(mp,{style:'bun',hair:0xe0a060,top:0xff8ab0,topD:0xe06a90,dress:true,pants:0xffd2a8,scale:0.82},-1.6,-24.6,Math.PI,null,(c,dt)=>turnTo(c,Math.PI,dt,3));
+  const shellGirl=addNPC(mp,{model:'mob_girl',style:'bun',hair:0xe0a060,top:0xff8ab0,topD:0xe06a90,dress:true,pants:0xffd2a8,scale:0.82},-1.6,-24.6,Math.PI,null,(c,dt)=>turnTo(c,Math.PI,dt,3));
   shellGirl.onTalk=async()=>{const N='貝がら好きの 女の子';const n=[0,1,2,3,4].filter(k=>F['shell'+k]).length;
     if(n>=5&&!F.shellR5){F.shellR5=1;await say(['うわあ……！ 5つ ぜんぶ そろってる！','いりえの 貝まで！ すごい すごい！','わたしの 宝物、あげるね！'],N);await hmGive('candy',1);await hmGive('maxrevive',1);return;}
     if(n>=3&&!F.shellR3){F.shellR3=1;await say(['きれいな 貝がらを 3つも！','これ、お礼に あげる！'],N);await hmGive('ballplus',5);await say(['ビーチには、まだ 貝がらが あるはずよ。','高い ところ、小島、砂丘の おく、防波堤の 先……あと ひみつの 場所にも！'],N);return;}
@@ -172,7 +172,7 @@ async function beachFish(mp){const F=G.flags;if(!F.rod){await say(['いい 釣�
 function buildBeachHouse(){const mp=hmRoom({wall:0xfff4e0,back:'beach',sp:'house',area:'セセラギビーチ'});const g=mp.g,F=G.flags;
   hmTable(mp,-2.6,0.6,true);hmTable(mp,2.8,0.8,true);hmPlant(mp,4.1,2.9);
   {const ct=new THREE.Group();mk(BX(3.6,1,0.8),M(0x8a5a32),0,0.5,0,ct);mk(BX(3.8,0.08,1),M(0xe86a3a),0,1.04,0,ct);mk(BX(0.6,0.5,0.5),M(0xd8e8f8),-1,1.3,0,ct);ct.position.set(-1.2,0,-2.4);g.add(ct);mp.blocks.push([-3.2,0.8,-2.9,-1.9]);}
-  const N='海の家の おばちゃん';const ob=addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0xe86a3a,topD:0xc84a2a,apron:0xffffff,pants:0x3b3b5c},-1.2,-3.3,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const N='海の家の おばちゃん';const ob=addNPC(mp,{model:'mob_staff',style:'bun',hair:0x3a2a1a,top:0xe86a3a,topD:0xc84a2a,apron:0xffffff,pants:0x3b3b5c},-1.2,-3.3,0,null,(c,dt)=>turnTo(c,0,dt,3));
   ob.onTalk=async()=>{await say(['いらっしゃい！ 海の家へ ようこそ！'],N);const i=await choose(['かき氷（300円）','どうぐを 買う','なにも いらない']);
     if(i===0){if((G.money||0)<300){await say(['あら、お金が 足りないみたいね。'],N);return;}G.money-=300;updHud();sfx('heal');await healAll();await say(['シャクシャク……つめたくて おいしい！','モンスターたちも 元気いっぱいに なった！']);return;}
     if(i===1){openShop('town');return;}await say(['また いつでも どうぞ！'],N);};

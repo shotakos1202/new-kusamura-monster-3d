@@ -33,13 +33,13 @@ async function npcTrade(o){const F=G.flags;F.trades=F.trades||{};const N=o.N;
 /* ---------- 1. 笑い声の家（交換の家） ---------- */
 function buildHsLaugh(){const mp=hmRoom({wall:0xfff1dc,back:'hanasaki',sp:'laugh'});
   hmTable(mp,-1.8,-1.4,true);hmShelf(mp,3.3,-3.7,true);hmKitchen(mp,-2.9,-3.75);hmPlant(mp,4.1,2.9);hmRug(mp,1.6,1.2,1.4,0xe09a3a);
-  const boy=addNPC(mp,{style:'spiky',hair:0x3a2414,top:0x4ab0e0,topD:0x2a90c0,scale:0.8},1.9,-1.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const boy=addNPC(mp,{model:'mob_boy',style:'spiky',hair:0x3a2414,top:0x4ab0e0,topD:0x2a90c0,scale:0.8},1.9,-1.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
   boy.onTalk=()=>npcTrade({key:'hsGorota',N:'男の子',want:'piyotto',give:'koroishi',nick:'ゴロタ',
     ask:['ねえねえ、ピヨットって 持ってない？','ぼく、空を飛ぶ モンスターに あこがれてるんだ！','ぼくの コロイシの「ゴロタ」と 交換しない？'],
     none:['ピヨットは 1ばんどうろの 草むらに いるよ！','つかまえたら また 来てね！'],decline:['そっかあ……。気が変わったら 言ってね。'],
     thanks:['やったー！ ピヨット、よろしくね！','ゴロタは がんばりやさんだから、大事に してあげてね！'],
     after:['ピヨットと 毎日 かけっこ してるんだ！','ゴロタは 元気？']});
-  addNPC(mp,{style:'bun',hair:0x3a2414,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8,scale:0.72},-0.4,0.6,Math.PI*0.7,['おにいちゃん、モンスター 交換するの すきなの。','この町の人は みんな、交換が すきなんだって。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI*0.7+Math.sin(t*1.3)*0.5;});
+  addNPC(mp,{model:'mob_girl',style:'bun',hair:0x3a2414,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8,scale:0.72},-0.4,0.6,Math.PI*0.7,['おにいちゃん、モンスター 交換するの すきなの。','この町の人は みんな、交換が すきなんだって。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI*0.7+Math.sin(t*1.3)*0.5;});
   addNPC(mp,{style:'short',hair:0x3a2414,top:0xd8a040,topD:0xb88020,pants:0x3b3b5c},-3.4,0.8,Math.PI/2,['子どもたちが にぎやかで、毎日 笑い声が たえないよ。','モンスターを 交換すると、そのモンスターは 新しい 仲間から いろんなことを 学ぶ。','だから、早く 強く なるんだ。']);
   return mp;}
 
@@ -47,7 +47,7 @@ function buildHsLaugh(){const mp=hmRoom({wall:0xfff1dc,back:'hanasaki',sp:'laugh
 function buildHsFlower(){const mp=hmRoom({wall:0xf4ecf8,back:'hanasaki',sp:'flower'});
   hmPots(mp,-2.6,-3.6,[0xff6a8a,0xffd84a,0xffffff,0xc89aff]);hmPots(mp,2.6,-3.6,[0xff9a3a,0xff6a8a,0xffffff]);hmTable(mp,-2.4,0.4);hmPlant(mp,4.1,2.9,0xb07ac0);hmPlant(mp,-4.1,2.9,0xb07ac0);hmRug(mp,1.8,0.8,1.2,0xc89aff);
   const F=G.flags,N='花屋さん';
-  const fl=addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:0xffd2a8},-0.4,-2.4,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const fl=addNPC(mp,{model:'mob_staff',style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:0xffd2a8},-0.4,-2.4,0,null,(c,dt)=>turnTo(c,0,dt,3));
   fl.onTalk=async()=>{
     if(F.fwDone){await say(['町の 花たち、とっても 元気よ。','また 花壇が しおれたら、お願いね。'],N);return;}
     if(!F.fwQ){await say(['いらっしゃい。ここは 花屋の家よ。','……実はね、町の 花壇の 花が しおれちゃって 困ってるの。','水を あげたくても、腰を いためてしまって……','みずタイプの モンスターが いたら、町の 花壇 6か所に 水を まいて くれないかしら？'],N);
@@ -55,7 +55,7 @@ function buildHsFlower(){const mp=hmRoom({wall:0xf4ecf8,back:'hanasaki',sp:'flow
     const n=[0,1,2,3,4,5].filter(i=>F.fw&(1<<i)).length;
     if(n<6){await say(['水やりは '+n+'か所 おわったのね。','あと '+(6-n)+'か所、お願いね。'],N);return;}
     await say(['まあ！ 町じゅうの 花が 元気に なったわ！','本当に ありがとう。これは お礼よ。'],N);F.fwDone=1;await hmGive('revive',2);await hmGive('ballplus',3);await say(['ボールプラスは、ふつうの ボールより 捕まえやすいの。'],N);};
-  addNPC(mp,{style:'bun',hair:0xe0b060,hair2:0xf0c878,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8,scale:0.82},2.2,0.6,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3)).onTalk=()=>npcTrade({key:'hsJouro',N:'花屋の むすめ',want:'happaru',give:'mizutama',nick:'ジョウロ',
+  addNPC(mp,{model:'mob_girl',style:'bun',hair:0xe0b060,hair2:0xf0c878,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8,scale:0.82},2.2,0.6,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3)).onTalk=()=>npcTrade({key:'hsJouro',N:'花屋の むすめ',want:'happaru',give:'mizutama',nick:'ジョウロ',
     ask:['わたし、くさタイプの モンスターが ほしいの！','花の お世話を 手伝って くれそうでしょ？','わたしの ミズタマの「ジョウロ」と、ハッパルを 交換して くれない？'],
     none:['ハッパルは 1ばんどうろの 草むらで 見かけるわ。'],decline:['うーん、ざんねん。'],
     thanks:['わあい！ ハッパル、いっしょに 花を 育てようね！','ジョウロは 水まきが 得意なの。花壇の 水やりにも ぴったりよ！'],
@@ -133,7 +133,7 @@ function buildTatsuya(){const mp=hmRoom({wall:0xe8eefc,back:'village',sp:'tatsuD
       ['バッジ 7つ！','タツヤ、「次に 会ったら 全力で いく」って。ふふ、楽しみね。'],
       ['バッジ 8つ……！ おめでとう！','タツヤも あなたのことを、本当に 誇りに 思ってるはずよ。']][Math.min(8,b)];
     await say(L,N);F.tmG=F.tmG==null?-1:F.tmG;const st=Math.min(8,b);if(st>F.tmG){const [k,n]=TATSU_GIFT[st];await say(['そうそう、これ 持って いって。タツヤにも 同じのを 送ったのよ。'],N);await hmGive(k,n);F.tmG=st;}};
-  addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0xff8a4a,topD:0xe06a2a,dress:true,pants:0xffd2a8,scale:0.7},1.8,0.8,-Math.PI/2,null,(c,dt,t)=>{c.grp.rotation.y=-Math.PI/2+Math.sin(t*0.8)*0.6;}).onTalk=async()=>{
+  addNPC(mp,{model:'mob_girl',style:'spiky',hair:0x2a1a12,top:0xff8a4a,topD:0xe06a2a,dress:true,pants:0xffd2a8,scale:0.7},1.8,0.8,-Math.PI/2,null,(c,dt,t)=>{c.grp.rotation.y=-Math.PI/2+Math.sin(t*0.8)*0.6;}).onTalk=async()=>{
     await say(G.party?(badgeCount()?['おにいちゃん、バッジ いっぱい あつめてるかな？','「さいきょー！」って いつも 言ってるけど、ほんとに さいきょーなのかなあ。']:['おにいちゃん、行っちゃった……。','ねえ、おにいちゃんに 会ったら、「ちゃんと ごはん 食べて」って 言っといて！']):['おにいちゃん、ゆうべ ワクワクして ねむれなかったんだって。','だから 今 ぐっすり なの。'],'タツヤの いもうと');};
   return mp;}
 

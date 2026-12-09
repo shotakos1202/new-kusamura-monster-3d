@@ -9,8 +9,8 @@ const d3=new THREE.Object3D(),cc=new THREE.Color();
 
 /* ---------- people ---------- */
 // 人物：look.model があれば外部の .glb（assets/models/npc/<名前>.glb）に見た目を差し替える。読み込むまではコードで組んだ人を仮に出す
-function makePerson(o){const c=makePersonBase(o);if(o&&o.model)npcSwap(c,o.model);return c;}
-const NPC_M={},NPC_P={},NPC_S=0.70,NPC_SC={mob_boy:0.55,mob_girl:0.55,mob_staff:0.59};/* NPC_SC：モブは従来のNPCの背（大人約1.45・子ども約1.1）に縮める */// NPC_S：主人公（HERO.S）と同じ倍率で大きさをそろえる
+function makePerson(o){const c=makePersonBase(o);if(o&&o.model)npcSwap(c,o.model,o);return c;}
+const NPC_M={},NPC_P={},NPC_S=0.70,NPC_SC={mob_boy:0.705,mob_girl:0.705,mob_staff:0.59};/* NPC_SC：モブは従来のNPCと同じ背（大人で約1.45）にする倍率。子どもは look の scale（0.7〜0.82）がさらに掛かって約1.0〜1.2になる */// NPC_S：主人公（HERO.S）と同じ倍率で大きさをそろえる
 /* 人物の質感：基本カクカク（面ごとの陰影）。主要人物（主人公・タツヤなど）は顔だけ滑らかにする。モブは顔もカクカク */
 const FACE_RE=/(^|[_ ])(skin|ear|iris|eyes?|eye ?white|white|pupil|catchlight|smile|grin|mouth|lips?|nose|cheek|teeth|tooth)$/i;
 function personLook(scene,smoothFace){const done=new Map();const inHead=o=>{for(let p=o.parent;p;p=p.parent){if(p.name==='Head')return true;}return false;};
@@ -21,14 +21,22 @@ function npcLoad(name){if(NPC_M[name])return Promise.resolve(NPC_M[name]);if(NPC
     // 肌：主人公と同じく、ゲームの光で白っぽく見えないよう少し肌色に寄せる
     gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&!done.has(m)){done.add(m);if(/^(M_)?(Skin|Ear)$/.test(m.name))m.color.lerp(warm,/Ear$/.test(m.name)?0.6:0.85);}}});
     personLook(gl.scene,!NPC_SC[name]);NPC_M[name]=gl.scene;ok(gl.scene);},undefined,e=>{console.warn('人物モデルの読み込み失敗',name,e);ok(null);});}catch(e){ok(null);}});}
-function npcSwap(c,name){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={};s.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;});
+/* モブの色替え：look の色（服・髪・エプロン）をモデルにのせる。昔の明るい色は少し落ち着かせる */
+const MOB_MAT={};
+function mobCol(hex){const c=new THREE.Color(hex),h={};c.getHSL(h);return new THREE.Color().setHSL(h.h,h.s*0.8,Math.min(0.66,Math.max(0.26,h.l))).convertSRGBToLinear();}/* glb の色（リニア）に合わせて sRGB→リニアに直す */
+function mobTint(s,o){const map={};const W=v=>v!=null&&v!==0xffffff&&v!==0xffd2a8;
+  if(W(o.top))map.M_Tops=o.top;if(o.hair!=null)map.M_Hair=o.hair;if(W(o.apron))map.M_Accent=o.apron;
+  if(o.dress){if(W(o.topD))map.M_Bottoms=o.topD;}else if(W(o.pants))map.M_Bottoms=o.pants;
+  s.traverse(m=>{if(!m.isMesh||!m.material)return;const v=map[m.material.name];if(v==null)return;const k=m.material.uuid+'|'+v;
+    if(!MOB_MAT[k]){const mm=m.material.clone();mm.name=m.material.name;mm.color.copy(mobCol(v));MOB_MAT[k]=mm;}m.material=MOB_MAT[k];});}
+function npcSwap(c,name,look){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={};s.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;});if(look&&/^mob_/.test(name))mobTint(s,look);
   const N=k=>N0[k]||N0[THREE.PropertyBinding.sanitizeNodeName(k)];const root=new THREE.Group();root.scale.setScalar(NPC_SC[name]||NPC_S);root.add(s);
   while(c.inner.children.length)c.inner.remove(c.inner.children[0]);c.inner.add(root);
   // 歩き・腕振り・顔向けは今までと同じ動き（animRig）で動かす。体の上下・前傾は root で
   c.rig={legL:N('Leg.L'),legR:N('Leg.R'),armL:N('Arm.L'),armR:N('Arm.R'),body:root,head:N('Head')};c.glbModel=name;};
   if(NPC_M[name])go(NPC_M[name]);else npcLoad(name).then(go);}
 // よく出る人物は先に読み込んでおく（バトルやイベントで仮の姿が見えないように）
-addEventListener('load',()=>setTimeout(()=>['tatsuya','elder'].forEach(npcLoad),1500));
+addEventListener('load',()=>setTimeout(()=>['tatsuya','elder','mob_boy','mob_girl','mob_staff'].forEach(npcLoad),1500));
 function makePersonBase(o){o=Object.assign({skin:0xffd2a8,hair:0x8a4a1e,hair2:0xb5652a,style:'spiky',top:0x2f6fd1,topD:0x2457a8,pants:0x3b3b5c,boot:0x6b4422,cape:false,sword:false,band:false,scarf:false,apron:0,beard:false,dress:false,scale:1},o);
 const F=c=>M(c,{roughness:0.8}),skin=F(o.skin),hairM=F(o.hair),hairL=F(o.hair2),top=F(o.top),topD=F(o.topD),pants=F(o.pants),boot=F(o.boot),bootD=F(0x4a2e16),gold=M(0xe6b84a,{metalness:0.6,roughness:0.35}),red=M(0xd23a3a,{side:THREE.DoubleSide}),redD=M(0xa82a2a,{side:THREE.DoubleSide}),dark=F(0x2a1d14),white=F(0xffffff);
 const grp=new THREE.Group(),inner=new THREE.Group();grp.add(inner);

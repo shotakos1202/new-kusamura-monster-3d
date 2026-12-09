@@ -70,7 +70,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   // 町の人
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0x5ab0ff,topD:0x3a90df,dress:true,pants:0xffd2a8},2.6,-63.2,-Math.PI/2,['ようこそ、セセラギシティへ！','この町は 運河が いっぱい。橋を わたって 移動するのよ。']);
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x4a4a3a},-4.4,-90.4,0,['ジムリーダーの シズクは、流れるような 戦い方じゃ。','くさや でんきの 技を 持っていくと よいぞ。'],(c,dt,t)=>{c.grp.rotation.y=Math.sin(t*0.3)*0.6;});
-  addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,scale:0.78},3.4,-82,0,['噴水の 水は、川から 引いているんだって！'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.55;const r=3.4;c.grp.position.x=Math.cos(c.st.a)*r;c.grp.position.z=-82+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=r*0.55;});
+  addNPC(mp,{model:'mob_boy',style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,scale:0.78},3.4,-82,0,['噴水の 水は、川から 引いているんだって！'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.55;const r=3.4;c.grp.position.x=Math.cos(c.st.a)*r;c.grp.position.z=-82+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=r*0.55;});
   addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5aa84a,topD:0x3a8a3a,pants:0x3b3b5c},6.6,-104,Math.PI,['みずの ジムに 挑むなら、くすりを 多めに 買っておこう。','ジムの中は、水の 高さで 通れる 道が 変わるらしいよ。']);
   // 落とし物の指輪（「水路の家」のサブイベント中だけ光る）
   const ring=new THREE.Group();{const r0=mk(new THREE.TorusGeometry(0.14,0.04,8,16),M(0xffd84a,{metalness:0.8,roughness:0.2,emissive:0x806010,emissiveIntensity:0.4}),0,0,0,ring,false);r0.rotation.x=Math.PI/2;mk(SP(0.06,8,6),M(0x9ae0ff,{emissive:0x4ab0ff,emissiveIntensity:0.8}),0,0.06,0.14,ring,false);
@@ -102,7 +102,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
 function buildSesCenter(){const mp=newMap();interiorRoom(mp,0xf0f6ff);const g=mp.g;mp.area='セセラギシティ';
   mk(BX(5.2,1.0,0.8),M(0xf0e8e0),0,0.5,-2.0,g);mk(BX(5.4,0.08,1.0),M(0x3a8ad8),0,1.04,-2.0,g);mp.blocks.push([-2.8,2.8,-4.3,-1.5]);
   {const mc=new THREE.Group();mk(BX(1.4,0.9,0.6),M(0xe8e8f0),0,0.45,0,mc);for(let i=0;i<6;i++)mk(SP(0.12,8,6),M(i%2?0x3a8ad8:0xffffff),-0.45+(i%3)*0.45,0.98,-0.12+Math.floor(i/3)*0.24,mc);mk(BX(1.0,0.5,0.05),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.7}),0,1.35,-0.28,mc);mc.position.set(-1.6,0,-3.6);g.add(mc);}
-  const nurse=addNPC(mp,{style:'bun',hair:0x5a9ae0,top:0xffffff,topD:0xe0e8f8,dress:true,apron:0xcfe4ff,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const nurse=addNPC(mp,{model:'mob_staff',style:'bun',hair:0x5a9ae0,top:0xffffff,topD:0xe0e8f8,dress:true,apron:0xcfe4ff,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
   nurse.onTalk=async()=>{const N='センターの お姉さん';await say(['こんにちは！ かいふくセンターへ ようこそ。','モンスターを 元気に しますか？'],N);const i=await choose(['回復する','やめておく']);
     if(i!==0){await say(['またの ご来店を お待ちしています。'],N);return;}await say(['では、モンスターを お預かりしますね。'],N);await healAll({map:'sesC',spawn:'nurse'});await say(['お待たせしました！','モンスターは みんな 元気に なりましたよ。'],N);};
   mp.inter.push({x:0,z:-1.1,fz:-1.5,r:1.2,act:()=>nurse.onTalk()});
@@ -129,7 +129,7 @@ function buildSesCanal(){const mp=hmRoom({wall:0xeef4fb,back:'seseragi',sp:'cana
     if(F.scRingGot){await say(['あっ……！ その 青い 石の 指輪！','まちがいない、わたしの 指輪だわ！','ほんとうに ありがとう！ これ、お礼に 受け取って。'],N);F.scRingDone=1;await hmGive('superpotion',3);await hmGive('ballplus',3);return;}
     if(F.scRingQ){await say(['指輪は、運河の 西の はしの ほうで 落としたの。','岸から 石段に 飛びうつれたら、見つかるかも……'],N);return;}
     F.scRingQ=1;await say(['はあ……どうしよう。','運河の そばで 洗い物を していたら、指輪を 落としちゃったの。','西の はしの ほう……水の 中じゃなくて、石の 上に 落ちた 気がするんだけど。','わたしは 跳ぶのが にがてで……もし 見つけたら、持ってきて くれない？'],N);};
-  addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x3a7ad0,topD:0x2a5ab0,scale:0.8},-2.6,1.2,Math.PI/2,['お姉ちゃん、ずっと 窓の 外を 見てるんだ。']);
+  addNPC(mp,{model:'mob_boy',style:'short',hair:0x5a3a1e,top:0x3a7ad0,topD:0x2a5ab0,scale:0.8},-2.6,1.2,Math.PI/2,['お姉ちゃん、ずっと 窓の 外を 見てるんだ。']);
   return mp;}
 /* ---------- 民家2：交換の家（デンムシ → ハサガニ「チョッキン」） ---------- */
 function buildSesTrade(){const mp=hmRoom({wall:0xfff1dc,back:'seseragi',sp:'trade',area:'セセラギシティ'});

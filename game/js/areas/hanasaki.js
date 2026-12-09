@@ -60,7 +60,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   // 町の人
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0xffa0b8,topD:0xe08098,dress:true,pants:0xffd2a8},2.6,-3.2,-Math.PI/2,['ようこそ、ハナサキタウンへ！','この町は、一年中 花が さいているのよ。','回復は「かいふくセンター」、買い物は「どうぐや」でね。']);
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x8a6a4a,topD:0x6a4a2a,beard:true,pants:0x4a4a3a},-4.4,-27.4,0,['ジムの イワイさんは、いわタイプの 使い手じゃ。','いわタイプには みず・くさ・かくとう・エスパーが よく効く。','逆に、ほのおや ひこうでは 苦労するぞ。'],(c,dt,t)=>{c.grp.rotation.y=Math.sin(t*0.3)*0.6;});
-  addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,scale:0.78},3,-13,0,['噴水の まわりを 走るのが 好きなんだ！'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.55;const r=4.4;c.grp.position.x=Math.cos(c.st.a)*r;c.grp.position.z=-19.5+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=r*0.55;});
+  addNPC(mp,{model:'mob_boy',style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,scale:0.78},3,-13,0,['噴水の まわりを 走るのが 好きなんだ！'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.55;const r=4.4;c.grp.position.x=Math.cos(c.st.a)*r;c.grp.position.z=-19.5+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=r*0.55;});
   addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5aa84a,topD:0x3a8a3a,pants:0x3b3b5c},13.6,-8.5,Math.PI,['どうぐやでは、ボールや くすりが 買えるよ。','ジムの バッジが 増えると、品ぞろえも 増えるんだって。']);
   addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8},6.6,-30.5,Math.PI,['ジムの中は 岩だらけなの。','でも、リーダーの イワイさんは とっても やさしい人よ。']);
   // サブイベント：迷子のピヨット
@@ -83,7 +83,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
 /* ---------- サブイベント：迷子のピヨット ---------- */
 // 広場の女の子のピヨットが いなくなった。北西の木かげに隠れているのを見つけて連れて帰ると、お礼がもらえる。
 function hanasakiLostPiyo(mp){const F=G.flags;const done=F.piyoDone,found=F.piyoFound;
-  const girl=addNPC(mp,{style:'bun',hair:0xe0b060,hair2:0xf0c878,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8,scale:0.8},-4,-22.6,Math.PI*0.75,null,null);
+  const girl=addNPC(mp,{model:'mob_girl',style:'bun',hair:0xe0b060,hair2:0xf0c878,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8,scale:0.8},-4,-22.6,Math.PI*0.75,null,null);
   girl.onTalk=async()=>{const N='女の子';
     if(F.piyoDone){await say(['ピヨちゃん、もう 迷子に ならないでね。','ほんとうに ありがとう！'],N);return;}
     if(F.piyoFound){await say(['あっ！ ピヨちゃん！','どこに 行ってたの！ もう……！','見つけてくれて ありがとう！','これ、お礼に あげる！'],N);F.piyoDone=1;F.piyoFound=0;G.bag.ballplus=(G.bag.ballplus||0)+3;sfx('get');await say(['ボールプラスを 3個 もらった！']);await say(['ボールプラスは、ふつうの ボールより 捕まえやすいんだって。'],N);showPiyoAtGirl();return;}
@@ -105,7 +105,7 @@ function buildHanasakiCenter(){const mp=newMap();interiorRoom(mp,0xfff4f4);const
   mk(BX(5.2,1.0,0.8),M(0xf0e8e0),0,0.5,-2.0,g);mk(BX(5.4,0.08,1.0),M(0xd84848),0,1.04,-2.0,g);mp.blocks.push([-2.8,2.8,-4.3,-1.5]);
   // 回復の機械
   {const mc=new THREE.Group();mk(BX(1.4,0.9,0.6),M(0xe8e8f0),0,0.45,0,mc);for(let i=0;i<6;i++)mk(SP(0.12,8,6),M(i%2?0xd84848:0xffffff),-0.45+(i%3)*0.45,0.98,-0.12+Math.floor(i/3)*0.24,mc);mk(BX(1.0,0.5,0.05),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.7}),0,1.35,-0.28,mc);mc.position.set(-1.6,0,-3.6);g.add(mc);}
-  const nurse=addNPC(mp,{style:'bun',hair:0xe08aa0,top:0xffffff,topD:0xf0e0e8,dress:true,apron:0xffd0dc,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const nurse=addNPC(mp,{model:'mob_staff',style:'bun',hair:0xe08aa0,top:0xffffff,topD:0xf0e0e8,dress:true,apron:0xffd0dc,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
   nurse.onTalk=async()=>{const N='センターの お姉さん';await say(['こんにちは！ かいふくセンターへ ようこそ。','モンスターを 元気に しますか？'],N);const i=await choose(['回復する','やめておく']);
     if(i!==0){await say(['またの ご来店を お待ちしています。'],N);return;}await say(['では、モンスターを お預かりしますね。'],N);await healAll({map:'hanasakiC',spawn:'nurse'});await say(['お待たせしました！','モンスターは みんな 元気に なりましたよ。','またの ご来店を お待ちしています。'],N);};
   mp.inter.push({x:0,z:-1.1,fz:-1.5,r:1.2,act:()=>nurse.onTalk()});
