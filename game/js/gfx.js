@@ -28,7 +28,7 @@ function npcSwap(c,name){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={
   c.rig={legL:N('Leg.L'),legR:N('Leg.R'),armL:N('Arm.L'),armR:N('Arm.R'),body:root,head:N('Head')};c.glbModel=name;};
   if(NPC_M[name])go(NPC_M[name]);else npcLoad(name).then(go);}
 // よく出る人物は先に読み込んでおく（バトルやイベントで仮の姿が見えないように）
-addEventListener('load',()=>setTimeout(()=>['tatsuya'].forEach(npcLoad),1500));
+addEventListener('load',()=>setTimeout(()=>['tatsuya','elder'].forEach(npcLoad),1500));
 function makePersonBase(o){o=Object.assign({skin:0xffd2a8,hair:0x8a4a1e,hair2:0xb5652a,style:'spiky',top:0x2f6fd1,topD:0x2457a8,pants:0x3b3b5c,boot:0x6b4422,cape:false,sword:false,band:false,scarf:false,apron:0,beard:false,dress:false,scale:1},o);
 const F=c=>M(c,{roughness:0.8}),skin=F(o.skin),hairM=F(o.hair),hairL=F(o.hair2),top=F(o.top),topD=F(o.topD),pants=F(o.pants),boot=F(o.boot),bootD=F(0x4a2e16),gold=M(0xe6b84a,{metalness:0.6,roughness:0.35}),red=M(0xd23a3a,{side:THREE.DoubleSide}),redD=M(0xa82a2a,{side:THREE.DoubleSide}),dark=F(0x2a1d14),white=F(0xffffff);
 const grp=new THREE.Group(),inner=new THREE.Group();grp.add(inner);
