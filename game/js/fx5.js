@@ -17,14 +17,14 @@ function fistMesh(col){const m=new THREE.Mesh(new THREE.SphereGeometry(0.22,12,1
 /* ---------- かくとう ---------- */
 // せいけんづき（まっすぐな正拳と衝撃の輪）
 NFX.straightpunch=async c=>{await lunge(c,async()=>{const {d,dM,n}=c;meshP(fistMesh(0xffc060),{pos:d.clone().addScaledVector(n,-0.4),life:0.25,s0:0.8,s1:1.8});for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,32),new THREE.MeshBasicMaterial({color:0xffe0a0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));r.lookAt(n);meshP(r,{pos:d.clone().addScaledVector(n,i*0.3),vel:n.clone().multiplyScalar(2),life:0.3,s0:0.6+i*0.3,s1:1.8+i*0.4});}
-  knock(c,0.5,0.3);await c.impact(dM,d,0xffb040,1.3,n);},0.4);};
+  knockFx(c,0.5,0.3);await c.impact(dM,d,0xffb040,1.3,n);},0.4);};
 // がんさいけん（岩もくだく拳）
 NFX.rockfist=async c=>{await lunge(c,async()=>{const {d,dM,n}=c;meshP(fistMesh(0xffa040),{pos:d.clone().addScaledVector(n,-0.4),life:0.25,s0:0.8,s1:1.8});debris(d.clone(),0x8d8578,14,0.1);B.shake=0.35;scrFlash(0.3,60);await c.impact(dM,d,0xffa040,1.4,n);},0.45);};
 // れんぞくげり（すばやいけりを何度も）
 NFX.multikick=async c=>{await lunge(c,async()=>{const {d,dM,n,side}=c;for(let i=0;i<4;i++){const p=d.clone().addScaledVector(side,rnd(-0.4,0.4)).add(V(0,rnd(-0.3,0.4),0));sp({tex:'star',color:0xffd080,pos:p,life:0.2,s0:0.3,s1:1.1});slash(p,0xffd080);battleImpactSound(1);flashMon(dM,0xffffff,0.06);await wait(90);}await c.impact(dM,d,0xffb040,1.1,n);},0.3);};
 // ひっさつのいちげき（気をためて、渾身の一撃）
 NFX.finisher=async c=>{const {aM}=c;c.camA();const back=await dimSky(0.5);flashMon(aM,0xff6020,0.9);await Promise.all([charge(aM.position.clone(),0xffa040,0.6,1.2),swirl(aM.position.clone(),0xff6020,0.6,0.9,1.8)]);B.shake=0.2;
-  await lunge(c,async()=>{const {d,dM,n}=c;meshP(fistMesh(0xffe0a0),{pos:d.clone().addScaledVector(n,-0.4),life:0.35,s0:1,s1:3});scrFlash(0.9,140);for(let i=0;i<30;i++)sp({tex:'glow',color:i%2?0xffa040:0xffffff,pos:d.clone(),vel:V(rnd(-1,1),rnd(-0.3,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(3,7)),life:0.5,s0:0.4,s1:0.04,drag:3});quakeFx(dM.position,0xffa040,1);knock(c,0.8,0.4);await c.impact(dM,d,0xffa040,2,n);},0.6);await back();};
+  await lunge(c,async()=>{const {d,dM,n}=c;meshP(fistMesh(0xffe0a0),{pos:d.clone().addScaledVector(n,-0.4),life:0.35,s0:1,s1:3});scrFlash(0.9,140);for(let i=0;i<30;i++)sp({tex:'glow',color:i%2?0xffa040:0xffffff,pos:d.clone(),vel:V(rnd(-1,1),rnd(-0.3,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(3,7)),life:0.5,s0:0.4,s1:0.04,drag:3});quakeFx(dM.position,0xffa040,1);knockFx(c,0.8,0.4);await c.impact(dM,d,0xffa040,2,n);},0.6);await back();};
 // こころをととのえる・かまえ（静かに気をととのえる）
 NFX.focus=async c=>{const {aM}=c;c.camA();const h=Math.max(1,monH(aM));for(let i=0;i<3;i++){groundRing(aM.position,0xffa040,1.2+i*0.5,0.6);await wait(120);}await emit(0.7,60,()=>sp({tex:'glow',color:0xffc060,c1:0xff4000,pos:aM.position.clone().add(V(rnd(-0.6,0.6),rnd(0,0.3),rnd(-0.6,0.6))),vel:V(0,h*1.6,0),life:0.6,s0:0.25,s1:0.03}));flashMon(aM,0xffa040,0.5);B.shake=0.12;await camBack(0.3);};
 // うけながし（受けの円をえがく）
@@ -55,7 +55,7 @@ NFX.bugswarm=async c=>{c.camD();await swarmAt(c,14,0x6a8a30);await c.impact(c.dM
 // せみしぐれ（虫の大群と音の輪）
 NFX.cicada=async c=>{const {a,d,n,dM}=c;c.camD();const p=swarmAt(c,18,0x5a5030);for(let i=0;i<6;i++){const st=a.clone().addScaledVector(n,0.4);tween(0.4,k=>sp({tex:'ring',color:0xc8e080,pos:st.clone().lerp(d,k),life:0.1,s0:0.5+k,s1:0.6+k,op:0.7}));await wait(120);}await p;B.shake=0.25;await c.impact(dM,d,0x9ac850,1.4,n);for(let i=0;i<3;i++)groundRing(dM.position,0xc8e080,1.4+i*0.7,0.5);};
 // むしのとつげき（緑の気をまとって突っこむ）
-NFX.bugcharge=async c=>{const {aM}=c;const iv=setInterval(()=>sp({tex:'glow',color:0x9ac850,pos:aM.position.clone().add(V(rnd(-0.4,0.4),rnd(0.2,0.9),rnd(-0.4,0.4))),life:0.3,s0:0.35,s1:0.05}),30);await lunge(c,async()=>{clearInterval(iv);for(let i=0;i<14;i++)sp({tex:'glow',color:0xc8f080,pos:c.d.clone(),vel:V(rnd(-3,3),rnd(0,3),rnd(-3,3)),life:0.4,s0:0.3,s1:0.04,drag:3});knock(c,0.5,0.3);await c.impact(c.dM,c.d,0x9ac850,1.3,c.n);},0.45);clearInterval(iv);};
+NFX.bugcharge=async c=>{const {aM}=c;const iv=setInterval(()=>sp({tex:'glow',color:0x9ac850,pos:aM.position.clone().add(V(rnd(-0.4,0.4),rnd(0.2,0.9),rnd(-0.4,0.4))),life:0.3,s0:0.35,s1:0.05}),30);await lunge(c,async()=>{clearInterval(iv);for(let i=0;i<14;i++)sp({tex:'glow',color:0xc8f080,pos:c.d.clone(),vel:V(rnd(-3,3),rnd(0,3),rnd(-3,3)),life:0.4,s0:0.3,s1:0.04,drag:3});knockFx(c,0.5,0.3);await c.impact(c.dM,c.d,0x9ac850,1.3,c.n);},0.45);clearInterval(iv);};
 // かぶとわり（飛び上がって角をたたきつける）
 NFX.hornsmash=async c=>{await leapStrike(c,0x9ac850,async()=>{const m=new THREE.Mesh(new THREE.ConeGeometry(0.25,1,8),new THREE.MeshBasicMaterial({color:0xe0ffc0,transparent:true,blending:THREE.AdditiveBlending}));m.rotation.x=Math.PI;meshP(m,{pos:c.d.clone().add(V(0,0.5,0)),life:0.3,s0:1,s1:1.8});quakeFx(c.dM.position,0x9ac850,1);debris(c.dM.position.clone(),0x7a6448,10,0.09);scrFlash(0.5,90);await c.impact(c.dM,c.d,0x9ac850,1.7,c.n);});};
 // りんぷんのまい（きらめく粉をまいて舞う）

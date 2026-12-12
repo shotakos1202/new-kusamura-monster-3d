@@ -1,3 +1,10 @@
+// エラーの記録：画面の左上に小さく出し、最後の20件を localStorage（ksm3d_errlog）に残す。同じエラーは1回だけ表示する
+const ERRS=[],ERR_SEEN=new Set();
+function errLog(e,where){try{const msg=String(e&&e.message||e),st=String(e&&e.stack||'').split('\n').slice(0,3).join(' / ').replace(/https?:\/\/[^ )]*\//g,''),key=where+msg;console.error('[err]',where,e);
+  if(ERR_SEEN.has(key))return;ERR_SEEN.add(key);ERRS.push({t:new Date().toISOString(),where,msg,st});while(ERRS.length>20)ERRS.shift();try{localStorage.setItem('ksm3d_errlog',JSON.stringify(ERRS));}catch(_){}
+  let box=document.getElementById('errBox');if(!box){box=document.createElement('div');box.id='errBox';box.style.cssText='position:fixed;left:4px;top:4px;max-width:70vw;z-index:9999;font:11px/1.35 sans-serif;color:#fff;background:rgba(160,20,30,.82);padding:4px 7px;border-radius:6px;pointer-events:auto;white-space:pre-wrap;word-break:break-all';box.onclick=()=>box.remove();document.body.appendChild(box);}
+  box.textContent='エラー（'+where+'）：'+msg+'\n'+st.slice(0,220)+'\n（タップで閉じる）';}catch(_){}}
+window.addEventListener('error',ev=>errLog(ev.error||ev.message,'error'));window.addEventListener('unhandledrejection',ev=>errLog(ev.reason,'promise'));
 // core
 const $=id=>document.getElementById(id);
 const stage=$('stage');

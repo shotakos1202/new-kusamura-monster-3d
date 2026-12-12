@@ -77,7 +77,7 @@ NFX.yu_fight=async c=>{const {aM,dM,d,n,side}=c;const col=0xff8050;const W=await
   await lunge(c,async()=>{tgtCam(c,4,1.8,1,0.8,0.15);for(let i=0;i<8;i++){const q=d.clone().addScaledVector(side,rnd(-0.5,0.5)).add(V(0,rnd(-0.3,0.5),0)).addScaledVector(n,-0.4);meshP(fistMesh(i%2?0xffc080:0xffffff),{pos:q,life:0.15,s0:0.6,s1:1.3});const s=starMesh(0xffe0a0,0.12);meshP(s,{pos:q.clone(),vel:V(rnd(-2,2),rnd(0,2),rnd(-2,2)),life:0.4,s0:1,s1:0.3,spin:8});battleImpactSound(0.8);flashMon(dM,0xffffff,0.04);B.shake=0.12;await wait(65);}
     await wait(150);camGo(aM.position.clone().addScaledVector(side,2.5).add(V(0,0.6,0)),d,0.12,false);scrFlash(1,90);await wait(250);tgtCam(c,4,1.5,0.8,0.8,0.1);
     const big=fistMesh(0xffe0a0);big.scale.setScalar(2.4);meshP(big,{pos:d.clone().addScaledVector(n,-0.4),life:0.4,s0:1,s1:2.4});scrFlash(1,170);for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1,0.06,6,48),new THREE.MeshBasicMaterial({color:i%2?col:0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));r.rotation.x=Math.PI/2;meshP(r,{pos:dM.position.clone().add(V(0,0.4+i*0.2,0)),life:0.6,s0:0.5,s1:4+i});}
-    boom(d,0xffc080,0xff4010,40,1.4);quakeFx(dM.position,col,1.3);knock(c,0.9,0.45);await c.impact(dM,d,col,2,n);},0.55);await finish(W.back);};
+    boom(d,0xffc080,0xff4010,40,1.4);quakeFx(dM.position,col,1.3);knockFx(c,0.9,0.45);await c.impact(dM,d,col,2,n);},0.55);await finish(W.back);};
 
 /* ---------- どく：むらさきの ねがい ---------- */
 // 紫の星から毒のしずくがふり、相手の足もとに毒の花がひらいて、毒の霧が渦をまく

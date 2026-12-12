@@ -18,7 +18,7 @@ function debris(pos,col,n,s){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THR
 // 地面のゆれ（画面ゆれ＋輪）
 function quakeFx(pos,col,pow){B.shake=0.5*pow;for(let i=0;i<3;i++)setTimeout(()=>groundRing(pos,col,2.2+i*1.2,0.6),i*90);}
 // 相手が押し流される・のけぞる
-async function knock(c,dist,dur){const o=c.dM.position.clone();await tween(dur||0.35,k=>{c.dM.position.copy(o).addScaledVector(c.n,Math.sin(k*Math.PI)*(dist||0.4));});c.dM.position.copy(o);}
+async function knockFx(c,dist,dur){const o=c.dM.position.clone();await tween(dur||0.35,k=>{c.dM.position.copy(o).addScaledVector(c.n,Math.sin(k*Math.PI)*(dist||0.4));});c.dM.position.copy(o);}
 
 /* ---------- ノーマル ---------- */
 // 大きな爪で3回きりさく
@@ -40,7 +40,7 @@ NFX.wingdash=async c=>{const {aM,dM,d,n,side}=c;const o=aM.position.clone();c.ca
 // 地面をゆらす
 NFX.quake=async c=>{const {aM,dM,d,n}=c;c.camA();const o=aM.position.clone();await tween(0.2,k=>aM.position.y=o.y+Math.sin(k*Math.PI)*0.6);aM.position.copy(o);c.camD();for(let i=0;i<3;i++){quakeFx(dM.position,0xc8a878,0.6);debris(dM.position.clone(),0x8a7458,6,0.1);await wait(160);}await c.impact(dM,d,0xc8a878,1.1,n);await camBack(0.4);};
 // 体ごとぶつかる重い一撃（どすこい）
-NFX.slam=async c=>{await lunge(c,async()=>{const {dM,d,n}=c;quakeFx(dM.position,0xffffff,0.8);await c.impact(dM,d,0xffe8c0,1.4,n);await knock(c,0.6,0.35);},0.5);};
+NFX.slam=async c=>{await lunge(c,async()=>{const {dM,d,n}=c;quakeFx(dM.position,0xffffff,0.8);await c.impact(dM,d,0xffe8c0,1.4,n);await knockFx(c,0.6,0.35);},0.5);};
 // 舌がのびる
 NFX.tongue=async c=>{const {a,d,n,dM}=c;c.camD();const m=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,1,8),new THREE.MeshStandardMaterial({color:0xe86a8a,roughness:0.4}));battleScene.add(m);const st=a.clone().addScaledVector(n,0.3);const L=a.distanceTo(d);
   await tween(0.22,k=>{const len=Math.max(0.01,L*ez(k));m.scale.set(1,len,1);m.position.copy(st).addScaledVector(n,len/2);m.quaternion.setFromUnitVectors(V(0,1,0),n);});await c.impact(dM,d,0xff9ab0,0.9,n);await tween(0.18,k=>{const len=Math.max(0.01,L*(1-k));m.scale.set(1,len,1);m.position.copy(st).addScaledVector(n,len/2);});battleScene.remove(m);};
@@ -84,7 +84,7 @@ NFX.wisp=async c=>{const {dM,d}=c;c.camD();const fs=[];for(let i=0;i<3;i++){cons
 NFX.wave=async c=>{const {a,d,n,side,dM}=c;c.camA();const w=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,3.6,20,1,true,-0.9,1.8),new THREE.MeshStandardMaterial({color:0x3a90e0,transparent:true,opacity:0.75,side:THREE.DoubleSide,emissive:0x0a3a80,emissiveIntensity:0.3,roughness:0.1}));
   const st=a.clone().addScaledVector(n,-0.5);w.rotation.z=Math.PI/2;w.lookAt(st.clone().add(n));w.rotateX(Math.PI/2);battleScene.add(w);c.camD();
   await tween(0.75,k=>{w.position.copy(st).addScaledVector(n,a.distanceTo(d)*1.2*k);w.position.y=0.4+Math.sin(k*Math.PI)*0.8;w.scale.set(0.6+k*0.6,1,0.6+k*0.6);if(Math.random()<0.8)sp({tex:'soft',color:0xffffff,pos:w.position.clone().add(V(rnd(-1,1),1.2,rnd(-1,1))),vel:V(0,rnd(0.5,2),0),life:0.4,s0:0.3,s1:0.6,op:0.7});});
-  await c.impact(dM,d,0x5ab0ff,1.4,n);await knock(c,0.5,0.4);await tween(0.3,k=>w.material.opacity=0.75*(1-k));battleScene.remove(w);};
+  await c.impact(dM,d,0x5ab0ff,1.4,n);await knockFx(c,0.5,0.4);await tween(0.3,k=>w.material.opacity=0.75*(1-k));battleScene.remove(w);};
 // 水をまとって突っこむ
 NFX.aquatackle=async c=>{const {aM}=c;const iv=setInterval(()=>{for(let i=0;i<2;i++)sp({tex:'glow',color:0x7ac8ff,pos:aM.position.clone().add(V(rnd(-0.5,0.5),rnd(0,1),rnd(-0.5,0.5))),vel:V(rnd(-0.5,0.5),rnd(0,1),rnd(-0.5,0.5)),life:0.35,s0:0.25,s1:0.04});},30);
   await lunge(c,async()=>{clearInterval(iv);await c.impact(c.dM,c.d,0x5ab0ff,1.2,c.n);for(let i=0;i<24;i++)sp({tex:'glow',color:0xbfe8ff,pos:c.d.clone(),vel:V(rnd(-3,3),rnd(1,4),rnd(-3,3)),life:0.6,s0:0.2,s1:0.03,g:-8});},0.35);clearInterval(iv);};
@@ -95,7 +95,7 @@ NFX.whirlpool=async c=>{const {dM,d,n}=c;c.camD();const g=dM.position.clone();co
   const s=swirl(g,0x9ad8ff,1.0,1.0,1.8);await tween(1.0,k=>{t.rotation.z+=0.3;t.position.y=g.y+0.1+k*1.2;t.scale.setScalar(1.2-k*0.4);});await s;await c.impact(dM,d,0x5ab0ff,1.1,n);await tween(0.25,k=>t.material.opacity=0.8*(1-k));battleScene.remove(t);await camBack(0.3);};
 // 激しい水流（ハイドロ）
 NFX.hydro=async c=>{const {a,d,n,dM}=c;c.camA();await emit(0.3,40,k=>sp({tex:'glow',color:0x9ad8ff,pos:a.clone().addScaledVector(n,0.5).add(V(Math.cos(k*30)*0.6*(1-k),Math.sin(k*30)*0.6*(1-k),0)),life:0.25,s0:0.2,s1:0.05}));c.camD();const L=a.distanceTo(d);
-  await emit(0.7,180,()=>{const q=a.clone().addScaledVector(n,0.45);sp({tex:Math.random()<0.3?'soft':'glow',color:Math.random()<0.5?0x5ab0ff:0xffffff,pos:q,vel:n.clone().multiplyScalar(L/0.25).add(V(rnd(-0.6,0.6),rnd(-0.4,0.4),rnd(-0.6,0.6))),life:0.25,s0:0.3,s1:0.7,op:0.85});});await c.impact(dM,d,0x5ab0ff,1.5,n);await knock(c,0.6,0.4);};
+  await emit(0.7,180,()=>{const q=a.clone().addScaledVector(n,0.45);sp({tex:Math.random()<0.3?'soft':'glow',color:Math.random()<0.5?0x5ab0ff:0xffffff,pos:q,vel:n.clone().multiplyScalar(L/0.25).add(V(rnd(-0.6,0.6),rnd(-0.4,0.4),rnd(-0.6,0.6))),life:0.25,s0:0.3,s1:0.7,op:0.85});});await c.impact(dM,d,0x5ab0ff,1.5,n);await knockFx(c,0.6,0.4);};
 // 大きなはさみでつかんで、しぶき
 NFX.crab=async c=>{await lunge(c,async()=>{const {d,dM,n,side}=c;for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.ConeGeometry(0.18,0.6,6),new THREE.MeshStandardMaterial({color:0xe05a3a}));m.position.copy(d).addScaledVector(side,s*0.6);m.rotation.z=s*Math.PI/2;battleScene.add(m);tween(0.16,k=>m.position.copy(d).addScaledVector(side,s*0.6*(1-k*0.7))).then(()=>setTimeout(()=>battleScene.remove(m),120));}
   await wait(170);await c.impact(dM,d,0x7ac8ff,1.3,n);for(let i=0;i<26;i++)sp({tex:'glow',color:0xbfe8ff,pos:d.clone(),vel:V(rnd(-3,3),rnd(1,4),rnd(-3,3)),life:0.6,s0:0.2,s1:0.03,g:-8});},0.3);};

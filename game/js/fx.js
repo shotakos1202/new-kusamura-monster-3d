@@ -24,11 +24,12 @@ function flashMon(m,col,dur){m.traverse(o=>{if(o.isMesh&&o.material&&o.material.
 function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],named=[],nlights=[],wide=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
 const nameOf=o=>((o.name||'')+' '+((o.parent&&o.parent.name)||'')).toLowerCase();const fr=new Map();
 m.traverse(o=>{if(!o.isMesh||!o.geometry||!o.material||!o.material.color)return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox);bb.getCenter(c);bb.getSize(sz);c.multiply(o.scale).add(o.position);sz.multiply(o.scale);const mx=Math.max(sz.x,sz.y),col=o.material.color,lum=(col.r+col.g+col.b)/3,nm=nameOf(o);fr.set(o.parent,Math.max(fr.has(o.parent)?fr.get(o.parent):-9,c.z+sz.z/2));
-if(/eye/.test(nm)&&/highlight|shine|glint/.test(nm))nlights.push({o,c:c.clone()});else if(/eye/.test(nm)&&!/brow|lid|lash|socket|mask/.test(nm)&&mx<0.4)named.push({o,c:c.clone(),s:mx,d:sz.z});
+if(/eye/.test(nm)&&/highlight|shine|glint/.test(nm))nlights.push({o,c:c.clone()});else if(/eye/.test(nm)&&!/brow|lid|lash|socket|mask/.test(nm)&&mx<0.4)named.push({o,c:c.clone(),s:mx,d:sz.z,sz:sz.clone()});
 if(lum<0.15&&mx>0.02&&mx<0.24&&Math.abs(c.x)>0.04)eyes.push({o,c:c.clone(),s:mx,d:sz.z});else if(lum>0.8&&mx<0.08)lights.push({o,c:c.clone()});
 if(lum<0.15&&(Math.abs(c.x)<0.04||(/head/.test(nm)&&Math.abs(c.x)<0.25))&&sz.y>0.03&&sz.y<0.3&&sz.x>sz.y*1.35&&sz.x<0.7)wide.push({o,c:c.clone(),w:sz.x,h:sz.y,d:sz.z});});
 let set;
-if(named.length>=2)set=named;
+if(named.length>=2){const by=new Map();named.forEach(e=>{const k=e.o.parent;if(!by.has(k))by.set(k,[]);by.get(k).push(e);});
+  set=[...by.values()].map(L=>{if(L.length===1)return L[0];const mn=new THREE.Vector3(1e9,1e9,1e9),mx2=new THREE.Vector3(-1e9,-1e9,-1e9);L.forEach(e=>{const h=e.sz.clone().multiplyScalar(0.5);mn.min(e.c.clone().sub(h));mx2.max(e.c.clone().add(h));});const sz2=mx2.clone().sub(mn);return {o:L[0].o,os:L.map(e=>e.o),c:mn.clone().add(mx2).multiplyScalar(0.5),s:Math.max(sz2.x,sz2.y),d:sz2.z,sz:sz2};});}
 else{set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
   if(set.length<2&&wide.length){
   // 顔の前面から大きく奥にある黒い横長の部品（耳・髪・角の根元など）は目にしない（例：ラッコロの耳）
@@ -40,7 +41,7 @@ if(named.length>=2)set.forEach(e=>{e.hl=nlights.map(l=>l.o);});else set.forEach(
 function painFace(m,dur){const set=findEyes(m);if(!set.length)return;if(m.userData.painT)clearTimeout(m.userData.painT);
 if(!m.userData.painOv){const mat=M(0x1a1410),ov=[];set.forEach(e=>{const g=new THREE.Group(),L=e.s*1.15,w=Math.max(0.02,e.s*0.24);[1,-1].forEach(k=>{const b=mk(BX(L,w,0.02),mat,0,k*L*0.24,0,g,false);b.rotation.z=-k*0.5;});g.position.set(e.c.x,e.c.y,e.c.z+e.d/2+0.012);g.scale.x=e.modelX>0?-1:1;e.o.parent.add(g);ov.push(g);});
 const r=set.reduce((a,e)=>e.modelX>a.modelX?e:a,set[0]);const sw=mk(SP(0.05,8,6),M(0x9ad8ff,{transparent:true,opacity:0.85,flatShading:false,roughness:0.1}),r.c.x+r.s*1.6,r.c.y+r.s*1.4,r.c.z,r.o.parent,false);sw.scale.set(0.8,1.25,0.8);ov.push(sw);m.userData.painOv=ov;}
-const on=v=>{set.forEach(e=>{e.o.visible=!v;(e.hl||[]).forEach(h=>h.visible=!v);});m.userData.painOv.forEach(o=>o.visible=v);};on(true);m.userData.painT=setTimeout(()=>{on(false);m.userData.painT=null;},(dur||0.7)*1000);}
+const on=v=>{set.forEach(e=>{(e.os||[e.o]).forEach(x=>x.visible=!v);(e.hl||[]).forEach(h=>h.visible=!v);});m.userData.painOv.forEach(o=>o.visible=v);};on(true);m.userData.painT=setTimeout(()=>{on(false);m.userData.painT=null;},(dur||0.7)*1000);}
 function knock(m,n,dist){const base=(m===B.em?EPOS:PPOS).clone();tween(0.08,k=>m.position.copy(base).addScaledVector(n,dist*k)).then(()=>tween(0.3,k=>m.position.copy(base).addScaledVector(n,dist*(1-ez(k)))));}
 function groundRing(pos,col,size,life){const m=new THREE.Mesh(new THREE.RingGeometry(0.8,1,48),new THREE.MeshBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;meshP(m,{pos:pos.clone().add(V(0,0.16,0)),life,s0:0.2,s1:size});}
 function slash(pos,col){const m=new THREE.Mesh(new THREE.TorusGeometry(0.7,0.045,6,28,Math.PI*0.9),new THREE.MeshBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.set(rnd(-0.5,0.5),rnd(-0.7,0.7),rnd(0,6.28));meshP(m,{pos:pos.clone(),life:0.3,s0:0.5,s1:1.6});}
@@ -135,7 +136,7 @@ await emit(0.6,30,()=>sp({tex:'glow',color:0x9a7aff,pos:d.clone().add(V(rnd(-0.6
 const FX_BASE=new Set(['bite','buff','cloud','dragon','dslash','dwave','fire','frost','ghost','glare','horn','ice','kick','leaf','pin','poison','powder','psy','punch','rock','silk','spark','swarm','tackle','throw','water','wind']);
 const FX_TYPE={normal:'tackle',fire:'fire',water:'water',grass:'leaf',elec:'spark',ice:'ice',fighting:'punch',poison:'poison',flying:'wind',psychic:'psy',bug:'swarm',rock:'rock',ghost:'ghost',dragon:'dragon',dark:'bite'};
 function fxOf(mv){if(NFX[mv.fx]||FX_BASE.has(mv.fx))return mv.fx;return mv.p>0?(FX_TYPE[mv.t]||'tackle'):(mv.self?'buff':'glare');}
-async function fxPlay(fx,aM,dM,col,eff=1){try{await fxPlay0(fx,aM,dM,col,eff);}catch(e){console.warn('fx',fx,e);}finally{if(B.cam.w>0.02){B.camLeak=fx;await camBack(0.35);}}}
+async function fxPlay(fx,aM,dM,col,eff=1){const sv=[aM,dM].map(m=>m&&{m,p:m.position.clone(),r:m.rotation.clone(),s:m.scale.clone(),v:m.visible});try{await fxPlay0(fx,aM,dM,col,eff);}catch(e){errLog(e,'技の演出 '+fx);sv.forEach(o=>{if(!o)return;o.m.position.copy(o.p);o.m.rotation.copy(o.r);o.m.scale.copy(o.s);o.m.visible=o.v;});B._jawCtx=null;}finally{if(B.cam.w>0.02){B.camLeak=fx;await camBack(0.35);}}}
 async function fxPlay0(fx,aM,dM,col,eff=1){const a=aM.position.clone().add(V(0,0.55,0)),d=dM.position.clone().add(V(0,0.55,0)),dir=d.clone().sub(a),n=dir.clone().normalize(),side=V(-n.z,0,n.x);
 const behind=a.clone().addScaledVector(n,-2.5).addScaledVector(side,1.2).add(V(0,1.0,0)),near=d.clone().addScaledVector(side,-1.7).addScaledVector(n,-2.3).add(V(0,0.5,0));
 const camA=()=>camGo(behind,d,0.35),camD=()=>camGo(near,d,0.22);

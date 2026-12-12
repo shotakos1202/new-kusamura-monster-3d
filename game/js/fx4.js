@@ -44,7 +44,7 @@ NFX.tailwind=async c=>{const {aM}=c;c.camA();const h=Math.max(1,monH(aM));await 
 NFX.airslash=async c=>{const {n}=c;c.camA();await wait(100);c.camD();const ps=[];for(let i=0;i<2;i++){const m=crescent(0xe8fff4,0.5);m.rotation.z=i?0.6:-0.6;ps.push(shot(c,{mesh:m,col:0xe8fff4,size:0.1,dur:0.3,off:V(0,i*0.2,0),each:mm=>{mm.lookAt(mm.position.clone().add(n));mm.rotateZ(i?0.6:-0.6);}}));await wait(90);}await Promise.all(ps);bigSlash(c.d,0xe8fff4,0.9);await c.impact(c.dM,c.d,0xe8fff4,1.1,n);};
 // とっぷう（強い風で吹き飛ばす）
 NFX.gust=async c=>{const {a,d,n,side,dM}=c;c.camA();flashL(0xe8fff4,2,a,1.2);await wait(120);c.camD();await emit(0.6,140,()=>{const q=a.clone().addScaledVector(n,0.4).addScaledVector(side,rnd(-1,1)).add(V(0,rnd(0,1.2),0));sp({tex:'soft',color:0xf0fff8,pos:q,vel:n.clone().multiplyScalar(rnd(8,11)),life:0.35,s0:0.1,s1:0.5,op:0.5});if(Math.random()<0.1)meshP(leafMesh(0x8ac850),{pos:q,vel:n.clone().multiplyScalar(9),life:0.4,s0:1,s1:0.6,spin:12});});
-  knock(c,0.6,0.4);await c.impact(dM,d,0xe8fff4,1.2,n);};
+  knockFx(c,0.6,0.4);await c.impact(dM,d,0xe8fff4,1.2,n);};
 // はねふぶき（羽根を連射）
 NFX.featherstorm=async c=>{await volley(c,{n:8,col:0xe8fff4,gap:45,make:()=>featherMesh(0xffffff),shot:{col:0xe8fff4,size:0.08,dur:0.32,spin:0.3,tl:0.2}});};
 // おおたつまき（相手を竜巻が包む）
@@ -182,7 +182,7 @@ NFX.zantetsu=async c=>{await dashThrough(c,0xe0e8ff,async()=>{await wait(80);con
 // てんりゅうざん（竜の光をまとって空から斬る）
 NFX.skydragon=async c=>{await leapStrike(c,0x9a7aff,async()=>{bigSlash(c.d,0x9a7aff,1.4,[0.2,0.3,1.4]);bigSlash(c.d,0xff5a8a,1.1,[0.2,-0.3,1.6]);scrFlash(0.5,90);quakeFx(c.dM.position,0x9a7aff,0.8);await c.impact(c.dM,c.d,0x9a7aff,1.6,c.n);});};
 // つのどっこう（つのを突き出して突進）
-NFX.hornram=async c=>{const {aM,n}=c;const iv=setInterval(()=>sp({tex:'glow',color:0x9a7aff,pos:aM.position.clone().add(V(0,0.6,0)).addScaledVector(n,0.4),life:0.25,s0:0.4,s1:0.05}),35);await lunge(c,async()=>{clearInterval(iv);const m=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.9,8),new THREE.MeshBasicMaterial({color:0xd0c0ff,transparent:true,blending:THREE.AdditiveBlending}));m.quaternion.setFromUnitVectors(V(0,1,0),n);meshP(m,{pos:c.d.clone().addScaledVector(n,-0.4),life:0.3,s0:1,s1:1.6});knock(c,0.5,0.35);await c.impact(c.dM,c.d,0x9a7aff,1.3,c.n);},0.5);clearInterval(iv);};
+NFX.hornram=async c=>{const {aM,n}=c;const iv=setInterval(()=>sp({tex:'glow',color:0x9a7aff,pos:aM.position.clone().add(V(0,0.6,0)).addScaledVector(n,0.4),life:0.25,s0:0.4,s1:0.05}),35);await lunge(c,async()=>{clearInterval(iv);const m=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.9,8),new THREE.MeshBasicMaterial({color:0xd0c0ff,transparent:true,blending:THREE.AdditiveBlending}));m.quaternion.setFromUnitVectors(V(0,1,0),n);meshP(m,{pos:c.d.clone().addScaledVector(n,-0.4),life:0.3,s0:1,s1:1.6});knockFx(c,0.5,0.35);await c.impact(c.dM,c.d,0x9a7aff,1.3,c.n);},0.5);clearInterval(iv);};
 // りゅうじんは（うねる竜の形の波動）
 NFX.dragonwave=async c=>{const {a,d,n,side,dM}=c;c.camA();flashL(0x7a5aff,5,a,2);await wait(150);c.camD();const st=a.clone().addScaledVector(n,0.5);
   await tween(0.6,k=>{for(let j=0;j<3;j++){const kk=Math.max(0,k-j*0.04);const p=st.clone().lerp(d,kk).addScaledVector(side,Math.sin(kk*12)*0.5*(1-kk)).add(V(0,Math.cos(kk*10)*0.35*(1-kk),0));sp({tex:'glow',color:j?0x9a7aff:0xff5a8a,pos:p,life:0.35,s0:0.5-j*0.1,s1:0.05});}});await c.impact(dM,d,0x9a7aff,1.5,n);for(let i=0;i<3;i++)groundRing(dM.position,0x9a7aff,1.4+i*0.8,0.5);};

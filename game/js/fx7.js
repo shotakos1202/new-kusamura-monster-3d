@@ -264,11 +264,11 @@ NFX.x_hissatsu=async c=>{const {aM,dM,d,n}=c;const back=await tintSky(0x1a0600,0
   camGo(aM.position.clone().addScaledVector(n,1.4).add(V(0,h*0.7,0)),aM.position.clone().add(V(0,h*0.65,0)),0.15,false);flashMon(aM,0xffffff,0.3);scrFlash(1,80);await wait(450);
   sideCam(c,5,1,0.5,0.15);await lunge(c,async()=>{tgtCam(c,4,1.5,0.8,0.8,0.1);meshP(fistMesh(0xffe0a0),{pos:d.clone().addScaledVector(n,-0.4),life:0.4,s0:1.2,s1:3.5});scrFlash(1,180);
     for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1,0.06,6,48),new THREE.MeshBasicMaterial({color:i%2?0xffa040:0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));r.rotation.x=Math.PI/2;meshP(r,{pos:dM.position.clone().add(V(0,0.4+i*0.2,0)),life:0.6,s0:0.5,s1:4+i});}
-    boom(d,0xffa040,0xff2000,44,1.5);quakeFx(dM.position,0xffa040,1.4);knock(c,1,0.5);await c.impact(dM,d,0xffa040,2,n);},0.6);await finish(back);};
+    boom(d,0xffa040,0xff2000,44,1.5);quakeFx(dM.position,0xffa040,1.4);knockFx(c,1,0.5);await c.impact(dM,d,0xffa040,2,n);},0.6);await finish(back);};
 // がんさいけん：大岩を前に連打し、最後の一撃で岩ごと打ちくだく
 NFX.x_gansai=async c=>{const {aM,dM,d,n}=c;const back=await rise(c,0xffa040,{sky:0x100800,op:0.4,dur:0.6});await lunge(c,async()=>{tgtCam(c,3.8,1.8,1,0.8,0.15);const rk=rockMesh(0.7);rk.position.copy(d).addScaledVector(n,-0.3);battleScene.add(rk);
   for(let i=0;i<5;i++){const p=d.clone().addScaledVector(n,-0.8).add(V(rnd(-0.3,0.3),rnd(-0.2,0.3),0));meshP(fistMesh(0xffc060),{pos:p,life:0.15,s0:0.6,s1:1.2});debris(p,0x8d8578,3,0.06);rk.position.x+=rnd(-0.04,0.04);battleImpactSound(0.8);flashMon(dM,0xffffff,0.05);await wait(80);}
-  await wait(120);battleScene.remove(rk);meshP(fistMesh(0xffe0a0),{pos:d.clone().addScaledVector(n,-0.4),life:0.3,s0:1,s1:2.4});scrFlash(0.8,120);debris(d.clone(),0x8d8578,26,0.15);smoke(d.clone(),0xc8b898,12);B.shake=0.5;knock(c,0.6,0.35);await c.impact(dM,d,0xffa040,2,n);},0.45);await finish(back);};
+  await wait(120);battleScene.remove(rk);meshP(fistMesh(0xffe0a0),{pos:d.clone().addScaledVector(n,-0.4),life:0.3,s0:1,s1:2.4});scrFlash(0.8,120);debris(d.clone(),0x8d8578,26,0.15);smoke(d.clone(),0xc8b898,12);B.shake=0.5;knockFx(c,0.6,0.35);await c.impact(dM,d,0xffa040,2,n);},0.45);await finish(back);};
 // こころをととのえる：静かな陣の上で気をしずめ、目をひらくと闘気がふき上がる
 NFX.x_kokoro=async c=>{const {aM,n}=c;const back=await tintSky(0x0a0604,0.5,0.4);const h=Math.max(1,monH(aM)),a0=angOf(n);const mc=magicCircle(aM.position.clone().add(V(0,0.08,0)),0xffe0a0,1.4);
   await Promise.all([camOrbit(aM.position.clone(),3+h*0.4,1,a0+0.2,a0-0.6,1.6,aM.position.clone().add(V(0,h*0.5,0))),emit(1.5,30,()=>sp({tex:'soft',color:0xfff0d0,pos:aM.position.clone().add(V(rnd(-1.4,1.4),rnd(0,0.2),rnd(-1.4,1.4))),vel:V(0,0.5,0),life:1.2,s0:0.2,s1:0.5,op:0.5}))]);
