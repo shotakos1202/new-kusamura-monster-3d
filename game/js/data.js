@@ -11,7 +11,7 @@ async function loadData(){
   md.monsters.filter(m=>m.id&&m.b&&m.name).forEach(m=>{
     const ls=(m.moves||[]).map(id=>[1,id]).concat(Object.entries(m.learn||{}).map(([l,id])=>[+l,id])).filter(x=>MV[x[1]]).sort((a,b)=>a[0]-b[0]);
     MON[m.id]={id:m.id,code:m.code,dex:m.dex,n:m.name,t:m.type,t2:m.type2||null,b:[m.b.hp,m.b.atk,m.b.def,m.b.spd],x:m.exp||60,cr:m.cr||0.4,ds:m.desc||'',ls,
-      evo:m.evo&&m.evo.to&&m.evo.lv?{lv:m.evo.lv,to:m.evo.to}:null,model:m.model&&m.status!=='予備'?m.model:null,hab:m.habitat||{},stage:m.stage||1,shift:!!m.shift,fsize:m.fsize||null,reserve:m.status==='予備'};});
+      evo:m.evo&&m.evo.to&&m.evo.lv?{lv:m.evo.lv,to:m.evo.to}:null,model:m.model&&m.status!=='予備'?m.model:null,hab:m.habitat||{},stage:m.stage||1,shift:!!m.shift,fsize:m.fsize||null,bs:m.bsize||1,reserve:m.status==='予備'};});
   // 進化先がコードで書かれていても id に直す
   const byCode={};Object.values(MON).forEach(m=>byCode[m.code]=m.id);Object.values(MON).forEach(m=>{if(m.evo&&!MON[m.evo.to])m.evo.to=byCode[m.evo.to]||null;if(m.evo&&!m.evo.to)m.evo=null;});
   DEX=Object.keys(MON).filter(k=>MON[k].dex&&!MON[k].reserve).sort((a,b)=>MON[a].dex-MON[b].dex);

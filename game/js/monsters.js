@@ -13,7 +13,7 @@ function loadModels(ids){return Promise.all(ids.map(loadModel));}
 const KIND_OVR={reiou:{'^spark':'wisp'},voidrem:{'^wing':'flap'}};
 // モンスターごとの動きの追加設定：hover＝体ごとふわふわ浮く高さ、nest＝頭やしっぽにぶら下がった部品も動かす、sym＝「Arm.L」のような名前でも左右対称に動かす
 const ANIM_OVR={yuira:{hover:0.08,sym:true,nest:{'^ear':'sway','^wishseed':'float'}}};
-function glbMon(id){const root=GLB[id].clone(true),g=new THREE.Group(),P={glb:true,parts:[]};g.add(root);const fit=GLB[id].userData.fit||1;if(fit!==1)root.scale.multiplyScalar(fit);P.glow=[];
+function glbMon(id){const root=GLB[id].clone(true),g=new THREE.Group(),P={glb:true,parts:[]};g.add(root);const fit=(GLB[id].userData.fit||1)*((typeof MON!=='undefined'&&MON[id]&&MON[id].bs)||1);// bs：データの bsize（バトル・図鑑での大きさの倍率）if(fit!==1)root.scale.multiplyScalar(fit);P.glow=[];
 root.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.needsUpdate=true;o.castShadow=true;if(o.material.emissive&&o.material.emissive.getHex()!==0){o.material.userData.ei=o.material.emissiveIntensity||1;P.glow.push(o.material);}}});
 const AN=GLB[id].userData.anims||[];if(AN.length){P.mixer=new THREE.AnimationMixer(root);P.animated=new Set();AN.forEach(c=>{P.mixer.clipAction(c).play();c.tracks.forEach(tr=>P.animated.add(tr.name.split('.')[0]));});}const top=root.children.length===1&&!root.children[0].isMesh?root.children[0]:root;let k=0;
 // 体（Body）の下に手足がぶら下がっている作りのモデルは、その子も動かす部位として扱う（ファイルの親子関係はそのまま）
