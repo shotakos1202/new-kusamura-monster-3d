@@ -15,7 +15,7 @@ const starMesh=(col,s)=>{const sh=new THREE.Shape();for(let i=0;i<10;i++){const 
 const shurikenMesh=(col)=>{const sh=new THREE.Shape();for(let i=0;i<8;i++){const r=i%2?0.25:1,a=i/8*Math.PI*2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y);}const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:col||0xc8c8e0,emissive:0x6050c0,emissiveIntensity:0.5,side:THREE.DoubleSide,metalness:0.6,roughness:0.3}));m.scale.setScalar(0.18);return m;};
 // おばけの手
 const handMesh=(col)=>{const g=new THREE.Group();const mt=new THREE.MeshBasicMaterial({color:col||0xa080ff,transparent:true,opacity:0.75,blending:THREE.AdditiveBlending,depthWrite:false});const p=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),mt);p.scale.set(1,1.1,0.5);g.add(p);
-  for(let i=0;i<4;i++){const f=new THREE.Mesh(new THREE.CapsuleGeometry?new THREE.CylinderGeometry(0.035,0.03,0.22,6):new THREE.CylinderGeometry(0.035,0.03,0.22,6),mt);f.position.set(-0.1+i*0.067,0.24,0);f.rotation.z=(1.5-i)*0.12;g.add(f);}const t=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.03,0.18,6),mt);t.position.set(0.16,0.06,0);t.rotation.z=-0.9;g.add(t);return g;};
+  for(let i=0;i<4;i++){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.03,0.22,6),mt);f.position.set(-0.1+i*0.067,0.24,0);f.rotation.z=(1.5-i)*0.12;g.add(f);}const t=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.03,0.18,6),mt);t.position.set(0.16,0.06,0);t.rotation.z=-0.9;g.add(t);return g;};
 // 人魂（ふわふわ光る玉）
 function soulOrb(col){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,10),new THREE.MeshBasicMaterial({color:col||0xbfd8ff,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false}));g.add(m);return g;}
 // うろこ

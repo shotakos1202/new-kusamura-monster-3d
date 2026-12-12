@@ -5,7 +5,8 @@ const YU_BASE=0xff9918;
 const yuCol=t=>t==='normal'?YU_BASE:new THREE.Color(typeColInt(t)).lerp(new THREE.Color(0xffffff),0.22).getHex();
 // モデルの中の光る部品（マテリアル名 TypeLight）の色を変える。dur 秒かけて変える
 function setTypeLight(m,col,dur){const mats=[];m.traverse(o=>{if(o.isMesh&&o.material&&/typelight/i.test(o.material.name||''))mats.push(o.material);});if(!mats.length)return Promise.resolve(false);
-  const to=new THREE.Color(col),fr=mats.map(mt=>mt.color.clone());return tween(dur||0.01,k=>mats.forEach((mt,i)=>{mt.color.copy(fr[i]).lerp(to,k);if(mt.emissive)mt.emissive.copy(fr[i]).lerp(to,k);})).then(()=>true);}
+  const to=new THREE.Color(col),fr=mats.map(mt=>mt.color.clone());// flashMon（光らせる演出）は元の発光色を覚えて戻すので、その覚えている色も新しい色にする（しないと次に光ったとき元の色に戻ってしまう）
+  return tween(dur||0.01,k=>mats.forEach((mt,i)=>{mt.color.copy(fr[i]).lerp(to,k);if(mt.emissive){mt.emissive.copy(fr[i]).lerp(to,k);if(mt.userData.e0)mt.userData.e0.c.copy(mt.emissive);}})).then(()=>true);}
 async function shiftFx(aM,t){const col=yuCol(t),h=Math.max(1,monH(aM));const lit=setTypeLight(aM,col,0.45);flashMon(aM,col,0.35);
   for(let i=0;i<3;i++)setTimeout(()=>groundRing(aM.position,col,1+i*0.5,0.5),i*90);await emit(0.45,60,k=>{const a=k*22;sp({tex:'star',color:col,pos:aM.position.clone().add(V(Math.cos(a)*0.8,k*(h+0.4),Math.sin(a)*0.8)),life:0.4,s0:0.14,s1:0.03});});await lit;}
 
