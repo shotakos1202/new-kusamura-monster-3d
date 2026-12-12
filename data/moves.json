@@ -2228,5 +2228,158 @@
 "col": 12611792,
 "d": "あいてを こんらんさせる",
 "new": true
+},
+"yu_hoshi": {
+"n": "ほしの ねがい",
+"t": "normal",
+"p": 85,
+"sure": true,
+"d": "ユイラ せんよう。 かならず あたる",
+"fx": "yu_normal"
+},
+"yu_homura": {
+"n": "ほむらの ねがい",
+"t": "fire",
+"p": 85,
+"acc": 100,
+"status": "brn",
+"chance": 0.2,
+"d": "ユイラ せんよう。 たまに やけど",
+"fx": "yu_fire"
+},
+"yu_ushio": {
+"n": "うしおの ねがい",
+"t": "water",
+"p": 85,
+"acc": 100,
+"hitStat": {
+"stat": "spd",
+"st": -1,
+"chance": 0.3
+},
+"d": "ユイラ せんよう。 たまに あいての すばやさ↓",
+"fx": "yu_water"
+},
+"yu_komorebi": {
+"n": "こもれびの ねがい",
+"t": "grass",
+"p": 85,
+"acc": 100,
+"drain": true,
+"d": "ユイラ せんよう。 ダメージの はんぶん かいふく",
+"fx": "yu_grass"
+},
+"yu_inabikari": {
+"n": "いなびかりの ねがい",
+"t": "elec",
+"p": 85,
+"acc": 100,
+"status": "par",
+"chance": 0.2,
+"d": "ユイラ せんよう。 たまに まひ",
+"fx": "yu_elec"
+},
+"yu_ginsetsu": {
+"n": "ぎんせつの ねがい",
+"t": "ice",
+"p": 85,
+"acc": 100,
+"status": "frz",
+"chance": 0.15,
+"d": "ユイラ せんよう。 たまに こおり",
+"fx": "yu_ice"
+},
+"yu_kobushi": {
+"n": "こぶしの ねがい",
+"t": "fighting",
+"p": 85,
+"acc": 100,
+"crit": true,
+"d": "ユイラ せんよう。 きゅうしょに あたりやすい",
+"fx": "yu_fight"
+},
+"yu_murasaki": {
+"n": "むらさきの ねがい",
+"t": "poison",
+"p": 85,
+"acc": 100,
+"status": "psn",
+"chance": 0.3,
+"d": "ユイラ せんよう。 たまに どく",
+"fx": "yu_poison"
+},
+"yu_oozora": {
+"n": "おおぞらの ねがい",
+"t": "flying",
+"p": 70,
+"acc": 100,
+"pri": 1,
+"d": "ユイラ せんよう。 かならず せんせい",
+"fx": "yu_flying"
+},
+"yu_yumemi": {
+"n": "ゆめみの ねがい",
+"t": "psychic",
+"p": 85,
+"acc": 100,
+"conf": 0.2,
+"d": "ユイラ せんよう。 たまに こんらん",
+"fx": "yu_psychic"
+},
+"yu_hotaru": {
+"n": "ほたるの ねがい",
+"t": "bug",
+"p": 35,
+"acc": 100,
+"hits": [
+2,
+3
+],
+"d": "ユイラ せんよう。 2〜3かい こうげき",
+"fx": "yu_bug"
+},
+"yu_kohaku": {
+"n": "こはくの ねがい",
+"t": "rock",
+"p": 85,
+"acc": 100,
+"hitStat": {
+"stat": "def",
+"st": -1,
+"chance": 0.3
+},
+"d": "ユイラ せんよう。 たまに あいての ぼうぎょ↓",
+"fx": "yu_rock"
+},
+"yu_tasogare": {
+"n": "たそがれの ねがい",
+"t": "ghost",
+"p": 85,
+"acc": 100,
+"hitStat": {
+"stat": "atk",
+"st": -1,
+"chance": 0.3
+},
+"d": "ユイラ せんよう。 たまに あいての こうげき↓",
+"fx": "yu_ghost"
+},
+"yu_ryuusei": {
+"n": "りゅうせいの ねがい",
+"t": "dragon",
+"p": 100,
+"acc": 90,
+"crit": true,
+"d": "ユイラ せんよう。 めいちゅうが すこし ひくい・きゅうしょ↑",
+"fx": "yu_dragon"
+},
+"yu_yozora": {
+"n": "よぞらの ねがい",
+"t": "dark",
+"p": 85,
+"acc": 100,
+"flinch": 0.2,
+"d": "ユイラ せんよう。 たまに ひるませる",
+"fx": "yu_dark"
 }
 }

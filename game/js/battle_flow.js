@@ -5,7 +5,7 @@ function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?(B.tr?'相手
 async function changeStat(side,k,dv){const S=side==='p'?B.ps:B.es,cur=S[k]||0;if((dv>0&&cur>=6)||(dv<0&&cur<=-6)){await bmsg(bName(side)+'の '+STN[k]+'は もう '+(dv>0?'上がらない！':'下がらない！'),900);return;}
 S[k]=Math.max(-6,Math.min(6,cur+dv));await bmsg(bName(side)+'の '+STN[k]+'が '+(Math.abs(dv)>1?'ぐーんと ':'')+(dv>0?'上がった！':'下がった！'),1000);}
 async function inflict(side,st,quiet){const m=side==='p'?B.p:B.e;if(m.hp<=0)return false;if(m.st){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
-const imm={brn:'fire',par:'elec',psn:'poison',frz:'ice'}[st];if(imm&&hasType(m.id,imm)){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
+const imm={brn:'fire',par:'elec',psn:'poison',frz:'ice'}[st];if(imm&&hasType(m,imm)){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
 m.st=st;if(st==='slp')m.slp=1+Math.floor(Math.random()*3);const mm=side==='p'?B.pm:B.em;flashMon(mm,new THREE.Color(STATUS_NM[st][1]).getHex(),0.35);updB();
 await bmsg(bName(side)+'は '+{brn:'やけどを 負った！',par:'まひして 技が出にくくなった！',psn:'毒に おかされた！',slp:'眠ってしまった！',frz:'凍りついた！'}[st],1100);return true;}
 // こんらん：2〜5ターン。自分を攻撃してしまうことがある（交代すると治る）
@@ -22,11 +22,13 @@ if(att.st==='frz'){if(mv.t==='fire'||Math.random()<0.25){att.st=null;updB();awai
 if(aS.conf>0){if(--aS.conf<=0){updB();await bmsg(who+'の 混乱が 解けた！',900);}else{await bmsg(who+'は 混乱している！',800);if(Math.random()<1/3){const s=stat(att),d=Math.max(1,Math.floor((((2*att.lv/5+2)*40*s.atk*mult(aS.atk||0)/(s.def*mult(aS.def||0)))/50+2)*rnd(0.85,1)));painFace(aM,0.6);sfx('hit');flashMon(aM,0xffffff,0.2);await hpTo(att,Math.max(0,att.hp-d));await bmsg('わけも わからず 自分を 攻撃した！',1000);return;}}}
 if(att.st==='par'&&Math.random()<0.25){flashMon(aM,0xffe040,0.3);await bmsg(who+'は 体が しびれて 動けない！',1000);return;}
 await bmsg(who+'の '+mv.n+'！',700);
+// ユイラ：技を使うと、その技のタイプに変わる（次の技を使うまで）
+if(MON[att.id].shift&&typesOf(att)[0]!==mv.t||MON[att.id].shift&&typesOf(att)[1]){att.tsh=mv.t;if(typeof shiftFx==='function')await shiftFx(aM,mv.t);updB();await bmsg(who+'は '+TYPES[mv.t][0]+'タイプに かわった！',900);}
 const selfOnly=mv.p===0&&(mv.self||mv.heal);
 if(!selfOnly&&!mv.sure){const acc=(mv.acc||100)/100*mult(aS.acc||0)/mult(dS.eva||0);if(Math.random()>acc){await bmsg('しかし、攻撃は外れた！',900);return;}}
-const eff=mv.p>0?effOf(mv.t,def.id):1;
+const eff=mv.p>0?effOf(mv.t,def):1;
 B.curMv=mv;await fxPlay(fxOf(mv),aM,dM,mv.col||typeColInt(mv.t),eff);
-if(mv.p>0){const as=stat(att),ds=stat(def);const A=as.atk*mult(aS.atk||0)*(att.st==='brn'?0.5:1),D=ds.def*mult(dS.def||0);const stab=hasType(att.id,mv.t)?1.5:1;
+if(mv.p>0){const as=stat(att),ds=stat(def);const A=as.atk*mult(aS.atk||0)*(att.st==='brn'?0.5:1),D=ds.def*mult(dS.def||0);const stab=hasType(att,mv.t)?1.5:1;
 const P=mv.p+(mv.stackP?mv.stackP*(aS.stack||0):0);const nh=mv.hits?mv.hits[0]+Math.floor(Math.random()*(mv.hits[1]-mv.hits[0]+1)):1;let total=0,anyCrit=false,n=0;
 for(let h=0;h<nh&&def.hp>0;h++){const crit=Math.random()<(mv.crit?0.25:1/16)?1.5:1;anyCrit=anyCrit||crit>1;let dmg=Math.floor((((2*att.lv/5+2)*P*A/D)/50+2)*stab*eff*crit*rnd(0.85,1));dmg=Math.max(1,dmg);total+=dmg;n++;
 if(h>0){painFace(dM,0.5);battleImpactSound(eff);flashMon(dM,0xffffff,0.15);}await hpTo(def,Math.max(0,def.hp-dmg));if(nh>1&&h<nh-1)await wait(120);}
@@ -92,7 +94,7 @@ function removeBattleTrainer(actor){
 async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
-await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>m.lastMv=0);B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
+await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>{m.lastMv=0;m.tsh=null;});enemy.tsh=null;B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
 const introTrainer=tr?showBattleTrainer(tr):null;
 if(!tr)B.em=await sendOutSilent(enemy,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));
 B.intro=tr?0:1;
@@ -151,7 +153,7 @@ if(B.tr){
   await bmsg(result==='win'?tr.win:(tr.loss||'また 勝負しよう。'),2200,tr.who);
 }
 if(result==='lose'){await bmsg('目の前が真っ暗になった……',1400);const lost=losePenalty();if(lost>0)await bmsg('あわてて '+lost.toLocaleString()+'円を 落としてしまった……',1500);}
-await fade(1);if(closingTrainer)removeBattleTrainer(closingTrainer);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.em=B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;B.on=false;$('bui').style.display='none';
+await fade(1);if(closingTrainer)removeBattleTrainer(closingTrainer);battleScene.remove(B.em);if(B.pm)battleScene.remove(B.pm);B.em=B.pm=null;B.parts.forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.fl.intensity=0;G.team.forEach(m=>m.tsh=null);B.on=false;$('bui').style.display='none';
 if(result==='lose'&&G.lastHeal&&G.lastHeal.map!=='home'&&BUILD[G.lastHeal.map]){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});B.tr=null;await goMap(G.lastHeal.map,G.lastHeal.spawn,true);G.mode='trans';showField(true);await fade(0);await say(['……','目を 覚ますと、かいふくセンターに いた。','モンスターたちは、すっかり 元気に なっている。']);G.mode='field';endBattleSuspend();return result;}
 if(result==='lose'){G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});await goMap('home','mom',true);G.mode='trans';showField(true);const mom=G.map.mom;mom.talking=true;mom.style='face';lookAt(player,mom);await fade(0);await say(['まあ！ 大丈夫？','無理はしないでね。'+mName(G.party)+'は、もう元気になったわよ。'],'ママ');mom.talking=false;mom.style='glance';G.mode='field';}
 else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(result==='win'&&!G.flags.firstWin){G.flags.firstWin=true;}B.tr=null;}endBattleSuspend();return result;}
@@ -175,13 +177,13 @@ async function recall(m){flashMon(m,0xff4040,0.3);for(let i=0;i<10;i++)sp({tex:'
 async function switchMenu(forced){const its=G.team.map(m=>({label:mName(m)+' Lv'+m.lv,sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp+(m===B.p?'　場に出ている':''),dis:m.hp<=0||m===B.p})).concat(forced?[]:[{label:'戻る',back:true}]);
 if(!forced&&its.every(x=>x.dis||x.back)){await bmsg('交代できるモンスターがいない！',900);return 'back';}
 const c=await showMenu($('moves'),its,2,its.findIndex(x=>!x.dis));if(!forced&&c===G.team.length)return 'back';const nm=G.team[c];
-if(!forced){await bmsg(mName(B.p)+'、もどれ！',600);await recall(B.pm);}battleScene.remove(B.pm);B.p=nm;B.ps={};await bmsg('行けっ！ '+mName(nm)+'！',600);B.pm=await sendOut(nm,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);updB();return 'ok';}
+if(!forced){await bmsg(mName(B.p)+'、もどれ！',600);await recall(B.pm);}battleScene.remove(B.pm);B.p.tsh=null;B.p=nm;B.ps={};await bmsg('行けっ！ '+mName(nm)+'！',600);B.pm=await sendOut(nm,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);updB();return 'ok';}
 // 相手の技選び：実際のダメージ式と現在の状態を評価する。野生は判断にばらつきを残す。
 function scoreEnemyMove(v,m,p,aS,dS){
   const a=stat(m),d=stat(p),hp=m.hp/a.hp,ph=p.hp/d.hp;
   const acc=v.sure||(!v.p&&(v.self||v.heal))?1:Math.min(1,(v.acc||100)/100*mult(aS.acc||0)/mult(dS.eva||0));
   const immune={brn:'fire',par:'elec',psn:'poison',frz:'ice'};
-  const canStatus=v.status&&!p.st&&!(immune[v.status]&&hasType(p.id,immune[v.status]));
+  const canStatus=v.status&&!p.st&&!(immune[v.status]&&hasType(p,immune[v.status]));
   const stageValue=(k,dv,self)=>{
     const cur=(self?aS:dS)[k]||0,change=Math.abs(Math.max(-6,Math.min(6,cur+dv))-cur);
     const useful=k==='spd'?(self?spdOf('e')<=spdOf('p'):spdOf('p')>=spdOf('e')):true;
@@ -192,7 +194,7 @@ function scoreEnemyMove(v,m,p,aS,dS){
     const A=a.atk*mult(aS.atk||0)*(m.st==='brn'?.5:1),D=d.def*mult(dS.def||0);
     const power=v.p+(v.stackP||0)*(aS.stack||0);
     const hits=v.hits?(v.hits[0]+v.hits[1])/2:1;
-    const dmg=Math.max(1,Math.floor(((2*m.lv/5+2)*power*A/D/50+2)*(hasType(m.id,v.t)?1.5:1)*effOf(v.t,p.id)*.925))*hits;
+    const dmg=Math.max(1,Math.floor(((2*m.lv/5+2)*power*A/D/50+2)*(hasType(m,v.t)?1.5:1)*effOf(v.t,p)*.925))*hits;
     s=65*Math.min(dmg,p.hp)/d.hp+(dmg>=p.hp?35:0);
     if(v.recharge&&dmg<p.hp)s*=.65;
     if(v.drain)s+=Math.min(a.hp-m.hp,dmg/2)/a.hp*35;
