@@ -1,8 +1,8 @@
 // areas/takane：6ばんどうろ（山道）→ ひびきの どうくつ → タカネシティ（風の町・ジム5 フウカ）
 // 段々の台地（上に草の面）と、手前から上がる階段
-function tkBox(mp,r,top){const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),Math.max(1,(r[1]-r[0])/8),1);mp.solids.push({r,top});
+function tkBox(mp,r,top,capT){const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),Math.max(1,(r[1]-r[0])/8),1);mp.solids.push({r,top});
   mk(BX(r[1]-r[0],top,r[3]-r[2]),M(0xffffff,{map:rockT}),(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,mp.g);
-  const gt=outdoorGround.clone();gt.needsUpdate=true;gt.repeat.set((r[1]-r[0])/4,(r[3]-r[2])/4);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,mp.g,false);c.rotation.x=-Math.PI/2;}
+  const gt=(capT||outdoorGround).clone();gt.needsUpdate=true;gt.repeat.set((r[1]-r[0])/4,(r[3]-r[2])/4);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,mp.g,false);c.rotation.x=-Math.PI/2;}
 // 階段：台地の手前のふち zf（南側）に、x を中心に 幅3。base は 下の高さ
 function tkStairs(mp,x,zf,base){for(let i=0;i<4;i++){const t=base+(i+1)*0.3,z0=zf+0.5*(3-i);mp.solids.push({r:[x-1.5,x+1.5,z0-0.02,z0+0.52],top:t});mk(BX(3,t,0.5),M(0x9a958a),x,t/2,z0+0.25,mp.g);}}
 
@@ -87,7 +87,7 @@ function tkWindmill(mp,x,z,ry){const w=new THREE.Group();mk(CY(1.2,1.8,7,8),M(0x
 function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;groundPlane(mp,72,86,0,-40);mp.sky=0xa8d8ff;const g=mp.g,F=G.flags;
   paveRect(mp,[-2,2,-76,0.6]);paveRect(mp,[-30,30,-38,-34]);paveRect(mp,[-30,30,-64,-60]);
   const CT=townHouse(mp,{x:-12,z:-24,w:8,d:6,h:3.6,roof:0x4a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('takaneC','door')});
-  const SH=townHouse(mp,{x:12,z:-24,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});
+  const SH=townHouse(mp,{x:12,z:-24.2,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});
   const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5ab0e0,wall:0xf4fbff,face:'s',label:'タカネジム',label2:'リーダー フウカ',go:()=>goMap('takaneG','door')});
   const H1=townHouse(mp,{x:-14,z:-50,w:6,d:5,h:3.2,roof:0xb84a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('takaneH1','door')});
   const H2=townHouse(mp,{x:-14.2,z:-72,w:6,d:5,h:3.2,roof:0x6a6a8a,wall:0xf0f0f4,face:'e',go:()=>goMap('takaneH2','door')});

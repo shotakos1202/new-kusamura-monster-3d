@@ -16,4 +16,8 @@ const DEV_SCN=[
  {n:'ミライジム（サトリ戦の前）',map:['miraiG','door'],lv:24,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya'],masked1:1},heal:{map:'miraiC',spawn:'nurse'}},
  {n:'ユノハマジム（ヒバナ戦の前）',map:['yunoG','door'],lv:31,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya'],masked1:1},heal:{map:'yunoC',spawn:'nurse'}},
  {n:'タカネジム（フウカ戦の前）',map:['takaneG','door'],lv:37,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama'],tr:['fo_tatsuya'],masked1:1,caveWall:1},heal:{map:'takaneC',spawn:'nurse'}},
+ {n:'オオアミジム（シラサト戦の前）',map:['oamiG','door'],lv:44,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama','takane'],tr:['fo_tatsuya'],masked1:1,caveWall:1},heal:{map:'oamiC',spawn:'nurse'}},
+ {n:'ぼうそうむらジム（マツナガ戦の前）',map:['bousouG','door'],lv:49,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama','takane','oami'],tr:['fo_tatsuya'],masked1:1,caveWall:1,towerDone:1},heal:{map:'bousouC',spawn:'nurse'}},
+ {n:'カモガワジム（わかしお戦の前）',map:['kamoG','door'],lv:54,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama','takane','oami','bousou'],tr:['fo_tatsuya'],masked1:1,caveWall:1,towerDone:1,matsunagaTold:1},heal:{map:'kamoC',spawn:'nurse'}},
+ {n:'マウントフジ ちゅうふく（地図だけ）',map:['fuji1','south'],lv:60,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama','takane','oami','bousou','kamogawa'],tr:['fo_tatsuya'],masked1:1,caveWall:1,towerDone:1,matsunagaTold:1},heal:{map:'kamoC',spawn:'nurse'}},
 ];

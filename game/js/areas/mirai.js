@@ -53,7 +53,8 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
     mk(CY(1.6,3.2,30,8),tm,0,15,0,tw);mk(CY(4.4,4.4,2.2,16),rm,0,22,0,tw);mk(CY(4.6,4.6,0.3,16),tm,0,23.2,0,tw);mk(CY(0.12,0.3,8,6),tm,0,34,0,tw);mk(SP(0.4,8,6),M(0xff4040,{emissive:0xff2020,emissiveIntensity:1}),0,38,0,tw,false);mk(CY(4.2,4.6,0.6,16),stoneM,0,0.3,0,tw);mp.circles.push([-22,-139,4.4]);}
   sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。展望台は ただいま 改装中。']);
   // 港：フェリー乗り場（まだ動いていない）・船・桟橋
-  {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:'ただいま 運休中',go:async()=>{await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);}});
+  {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:F.matsunagaTold?'カモガワシティ行き':'ただいま 運休中',go:async()=>{if(!G.flags.matsunagaTold){await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);return;}
+      await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0)return;sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
     mp.solids.push({r:[22,30,-131,-127],top:0.35});mk(BX(8,0.25,4),woodM,26,0.25,-129,g);for(let x=22.6;x<30;x+=2.4)[-130.8,-127.2].forEach(z=>mk(CY(0.14,0.14,1,6),woodD,x,-0.1,z,g));
     const ship=(x,z,s,col)=>{const sp=new THREE.Group();mk(BX(3*s,1.2*s,8*s),M(col),0,0.4*s,0,sp);mk(BX(2.4*s,1.2*s,3*s),M(0xffffff),0,1.6*s,-0.6*s,sp);mk(CY(0.3*s,0.3*s,1.2*s,8),M(0xd84848),0,2.8*s,-0.6*s,sp);sp.position.set(x,0,z);g.add(sp);return sp;};
     ship(29.6,-112,1.1,0x2a4a8a);ship(30.6,-137,0.8,0xe8e8e8);}
@@ -85,7 +86,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32,22,-148,-63],2500);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0]};
+  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
   mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};
