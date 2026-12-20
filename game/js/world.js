@@ -110,6 +110,14 @@ function cityBldParts(kind){
   }));
   return cityBldPromises.get(kind);
 }
+// ジムの 外観モデル（本人提供の .glb）。正面（入口）は +z。数字は モデルの 大きさ（後ろ z0・正面 z1・幅 w）
+const GYM_MODELS={gym_water:{w:11.6,z0:-4.8,z1:4.85},gym_grass:{w:11.6,z0:-4.8,z1:4.98},gym_fire:{w:11.6,z0:-4.8,z1:5.65}},gymModelP=new Map();
+function gymModelOn(){return new URLSearchParams(location.search).get('gym')!=='0';}
+function gymModel(kind){if(!gymModelP.has(kind))gymModelP.set(kind,new Promise(res=>{if(typeof THREE.GLTFLoader!=='function'){res(null);return;}
+  try{new THREE.GLTFLoader().load('props/'+kind+'.glb'+DATA_V,gl=>{try{const sc=gl.scene;sc.traverse(o=>{if(!o.isMesh)return;const om=o.material,n=om.name||'',c=om.color?om.color.getHex():0xffffff;
+      o.material=/neon/i.test(n)?M(c,{emissive:c,emissiveIntensity:0.8}):/glass/i.test(n)?M(c,{roughness:0.15,metalness:0.3,emissive:c,emissiveIntensity:0.15}):M(c,{roughness:0.7});o.castShadow=o.receiveShadow=true;});res(sc);}catch(e){res(null);}},undefined,()=>res(null));}catch(e){res(null);}}));return gymModelP.get(kind);}
+// townHouse の 仮の家を、モデルが 読めたら 差しかえる（読めないときは 仮の家のまま）
+function gymSwap(g,kind,k,dz){if(!gymModelOn())return;gymModel(kind).then(sc=>{if(!sc)return;const m=sc.clone(true);m.scale.setScalar(k);m.position.z=dz;g.children.forEach(c=>c.visible=false);g.add(m);});}
 const cityBldMat={glass:M(0x3c6f9e,{roughness:0.18,metalness:0.35,emissive:0x0c2238,emissiveIntensity:0.5}),base:M(0x9a968c),equip:M(0xb8bab6,{roughness:0.6})};
 // o: {kind, ry, wall, w:当たり判定の幅（省略時はモデルの大きさ）, apron:歩道の幅, ground:false で床なし}。入れない建物（背景のビル）。当たり判定は四角
 function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wall:0xe6e0d2},o||{});

@@ -21,7 +21,7 @@ function buildKamoSea(){const mp=newMap();mp.area='カモガワシティ';mp.bou
   paveRect(mp,[-2,2,-52,2]);paveRect(mp,[-24,24,-30,-26]);
   const CT=townHouse(mp,{x:-12,z:-16,w:8,d:6,h:3.6,roof:0x2a8ab0,wall:0xf4fbff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('kamoC','door')});
   const SH=townHouse(mp,{x:12,z:-16,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf3f8f6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('kamoS','door')});
-  const GY=townHouse(mp,{x:-12,z:-44,w:11,d:9,h:5,roof:0x1a5a9a,wall:0xe8f4ff,face:'s',label:'カモガワジム',label2:'リーダー わかしお',go:()=>goMap('kamoG','door')});
+  const GY=townHouse(mp,{x:-12,z:-44,w:11,d:9,h:5,roof:0x1a5a9a,wall:0xe8f4ff,face:'s',model:'gym_water',label:'カモガワジム',label2:'リーダー わかしお',go:()=>goMap('kamoG','door')});
   const H1=townHouse(mp,{x:16,z:-40,w:6,d:5,h:3.2,roof:0x5a8ab0,wall:0xf0f4f8,face:'w',go:()=>goMap('kamoH','door')});
   paveRect(mp,[-13,-11,-13,-8],'#c8c4bc');paveRect(mp,[11,13,-13.5,-8],'#c8c4bc');paveRect(mp,[-13,-11,-39.5,-30]);paveRect(mp,[2,12.5,-41,-39],'#c8c4bc');paveRect(mp,[-13,13,-9,-7],'#c8c4bc');
   // 深海の 遺跡の 入口（まだ 入れない）

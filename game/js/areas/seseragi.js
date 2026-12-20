@@ -45,7 +45,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   const CT=townHouse(mp,{x:-12.5,z:-72,w:8,d:6,h:3.6,roof:0x3a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('sesC','door')});
   {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0x3a8ad8),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-12.5,3.1,-68.9);g.add(cr);}
   const SH=townHouse(mp,{x:8.5,z:-72,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('sesS','door')});
-  const GY=townHouse(mp,{x:0,z:-119,w:11,d:9,h:4.6,roof:0x2a6ab0,wall:0xe0ecf4,face:'s',label:'セセラギジム',label2:'リーダー シズク',go:()=>goMap('sesG','door')});
+  const GY=townHouse(mp,{x:0,z:-119,w:11,d:9,h:4.6,roof:0x2a6ab0,wall:0xe0ecf4,face:'s',model:'gym_water',label:'セセラギジム',label2:'リーダー シズク',go:()=>goMap('sesG','door')});
   const H1=townHouse(mp,{x:-23,z:-86.5,w:5,d:4,h:2.8,roof:0x5a8ad0,wall:0xf4f0e6,face:'s',go:()=>goMap('sesCanal','door')});
   const H2=townHouse(mp,{x:-16,z:-110,w:6,d:5,h:3,roof:0xd08a3a,wall:0xfff4e0,face:'s',go:()=>goMap('sesTrade','door')});
   const H3=townHouse(mp,{x:15,z:-110,w:6,d:5,h:3,roof:0x7a6ab0,wall:0xf4ecf8,face:'s',go:()=>goMap('sesOld','door')});

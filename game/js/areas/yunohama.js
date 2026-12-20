@@ -86,7 +86,7 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   paveRect(mp,[-36,33.6,-16,-12]);paveRect(mp,[-2,2,-78,-16]);paveRect(mp,[-30,30,-48,-44]);paveRect(mp,[-8,8,-52,-40],'#c8bca8');
   const CT=townHouse(mp,{x:-14,z:-24,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('yunoC','door')});
   const SH=townHouse(mp,{x:12,z:-24,w:6,d:5,h:3.2,roof:0x3a8ad8,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('yunoS','door')});
-  const GY=townHouse(mp,{x:-16,z:-62,w:11,d:9,h:5,roof:0xe86a2a,wall:0xfff0e0,face:'s',label:'ユノハマジム',label2:'リーダー ヒバナ',go:()=>goMap('yunoG','door')});
+  const GY=townHouse(mp,{x:-16,z:-62,w:11,d:9,h:5,roof:0xe86a2a,wall:0xfff0e0,face:'s',model:'gym_fire',label:'ユノハマジム',label2:'リーダー ヒバナ',go:()=>goMap('yunoG','door')});
   const ON=townHouse(mp,{x:16,z:-62,w:12,d:8,h:4,roof:0x5a3a2a,wall:0xf4e8d0,face:'s',label:'ユノハマおんせん',label2:'どなたでも どうぞ',go:()=>goMap('yunoOnsen','door')});
   const H1=townHouse(mp,{x:-26,z:-34,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'e',go:()=>goMap('yunoH1','door')});
   const H2=townHouse(mp,{x:26,z:-34,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'w',go:()=>goMap('yunoH2','door')});

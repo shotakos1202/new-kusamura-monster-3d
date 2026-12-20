@@ -40,7 +40,7 @@ function mtInfo(key,mp){const areas=mp.areas||[mp.bounds];const x0=Math.min(...a
   const doors=mp.triggers.map(t=>{const s=String(t.go||'');const m=s.match(/goMap\(\s*['"]([^'"]+)['"]\s*(?:,\s*['"]([^'"]*)['"])?/);const to=t.to||(m?m[1]:null);return{r:t.r,to,sp:t.sp||(m?(m[2]||''):''),label:to?'→ '+mtName(to):'イベント'};});
   const inter=mp.inter.map(o=>{const s=String(o.act||'');const k=/flags\.items/.test(s)?'落ちているアイテム':/openShop/.test(s)?'ショップ':/openBox/.test(s)?'ボックス（パソコン）':/鍵/.test(s)?'鍵のかかった家':/say\(/.test(s)?'看板・調べる所':'調べる所';return{x:o.x,z:o.z,k};});
   const tallA=mp.tall.length?(mp.zones?(mp.zones.find(zn=>mp.tall.some(a=>{const q=a.e?[a.e[0],a.e[1]]:Array.isArray(a)?[(a[0]+a[1])/2,(a[2]+a[3])/2]:a.a;return inR(zn.r,q[0],q[1]);}))||{}).area||mp.area:(mp.area||'1ばんどうろ')):null,deepA=mp.deep.length?(mp.deepArea||'まよいの もり'):null;
-  return{key,name:mtName(key),areas:MT_AREAS[key]||(mp.area?[mp.area]:[]),interior:!!mp.interior,box:[x0,x1,z0,z1],w:x1-x0,d:z1-z0,npcs,doors,inter,spawns:Object.assign({},mp.spawns||{}),
+  return{key,name:mtName(key),areas:MT_AREAS[key]||[...new Set([mp.area].concat((mp.zones||[]).map(z=>z.area)).filter(Boolean))],interior:!!mp.interior,box:[x0,x1,z0,z1],w:x1-x0,d:z1-z0,npcs,doors,inter,spawns:Object.assign({},mp.spawns||{}),
     tallA,deepA,wild:tallA?wildTable(tallA):[],deepWild:deepA?wildTable(deepA):[],nTall:mp.tall.length,nDeep:mp.deep.length,water:mp.water.length,camOff:mp.camOff||[0,11,12]};}
 async function mtAll(){for(const k of mtKeys()){if(MT.info[k])continue;try{const mp=BUILD[k]();MT.info[k]=mtInfo(k,mp);mtDispose(mp.g);}catch(e){console.error(k,e);}await new Promise(r=>setTimeout(r,0));}}
 
@@ -159,11 +159,11 @@ mtGest($('mt2d'),{pan(dx,dy){MT.s2.cx-=dx/MT.s2.sc;MT.s2.cz-=dy/MT.s2.sc;mtDraw2
 /* ---------- 一覧（3D版のマップ・エリアの進み具合・トレーナー） ---------- */
 function mtHabAreas(){const s=new Set();Object.values(MON).forEach(m=>{if(!m.reserve)Object.keys(m.hab||{}).forEach(k=>s.add(k));});return[...s];}
 function mtWildOf(name,keys){return keys.filter(k=>k===name||k.startsWith(name+' '));}
-function mtDone(){const s=new Set();Object.values(MT.info).forEach(I=>I.areas.forEach(a=>s.add(a)));return s;}
+function mtDone(){const s=new Set();Object.values(MT.info).forEach(I=>I.areas.forEach(a=>s.add(wmBase(a))));return s;}
 function mtAreaRows(){const keys=mtHabAreas(),used=new Set(),done=mtDone();const rows=WMAP.map(([n,x,y,k],i)=>{const ks=mtWildOf(n,keys);ks.forEach(k=>used.add(k));return{i,n,k,ks,done:done.has(n)};});
   const extra=keys.filter(k=>!used.has(k)).map(n=>({n,k:'x',ks:[n],done:done.has(n)}));return{rows,extra};}
 function mtRowHtml(r,id){const all=[].concat(...r.ks.map(k=>wildTable(k)));const lv=all.length?'Lv'+Math.min(...all.map(e=>e.lo))+'〜'+Math.max(...all.map(e=>e.hi)):'';const nsp=new Set(all.map(e=>e.id)).size;const kd=MT_KIND[r.k];
-  const maps=Object.values(MT.info).filter(I=>I.areas.includes(r.n)).map(I=>I.key);
+  const maps=Object.values(MT.info).filter(I=>I.areas.some(a=>wmBase(a)===r.n)).map(I=>I.key);
   let h='<tr class="r" data-row="'+id+'"><td>'+mtEsc(r.n)+'</td><td>'+(kd?'<span class="mtTag" style="background:'+kd[1]+'">'+kd[0]+'</span>':'<span class="mtTag" style="background:#888">クリア後など</span>')+'</td><td>'+(r.done?'<span class="ok">✅ あり</span>':'<span class="no">— まだ</span>')+'</td><td>'+(nsp?nsp+'種 '+lv:'<span class="no">—</span>')+'</td></tr>';
   if(MT.open[id])h+='<tr><td class="det" colspan="4">'+(r.ks.length?r.ks.map(k=>mtWildHtml(wildTable(k),k)).join(''):'<span class="mtHint">野生のデータはまだありません（data/monsters.json の habitat）</span>')+(maps.length?'<div style="margin-top:6px">'+maps.map(k=>'<button class="mtB" data-open="'+k+'" style="margin:2px">'+mtEsc(mtName(k))+' を3Dで見る</button>').join('')+'</div>':'')+'</td></tr>';return h;}
 async function mtList(){const el=$('mtListIn');if(!Object.keys(MT.info).length||mtKeys().some(k=>!MT.info[k])){el.innerHTML='集計中…';await mtAll();}
@@ -187,9 +187,9 @@ function mtDrawW(){if(MT.view!=='world')return;const c=$('mtW'),dpr=Math.min(dev
   g.strokeStyle='#9bb08f';g.lineWidth=4;WLINK.forEach(([a,b])=>{const p=P(WMAP[a][1],WMAP[a][2]),q=P(WMAP[b][1],WMAP[b][2]);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();});
   g.font='bold '+(W<500?10:12)+'px sans-serif';g.textAlign='center';
   WMAP.forEach(([n,x,y,k],i)=>{const [px,py]=P(x,y),d=done.has(n),r=k==='t'?9:7;g.fillStyle=d?(MT_KIND[k]||MT_KIND.r)[1]:'#c4ccbf';g.strokeStyle=MT.w.sel===i?'#e33':'#fff';g.lineWidth=MT.w.sel===i?4:2;g.beginPath();if(k==='t')g.rect(px-r,py-r,r*2,r*2);else g.arc(px,py,r,0,6.2832);g.fill();g.stroke();
-    if(d){g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText('✓',px,py+4);g.font='bold '+(W<500?10:12)+'px sans-serif';}g.fillStyle=d?'#24302a':'rgba(36,48,42,.55)';g.fillText(n,px,py+r+13);});g.textAlign='left';
+    if(d){g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText('✓',px,py+4);g.font='bold '+(W<500?10:12)+'px sans-serif';}g.fillStyle=d?'#24302a':'rgba(36,48,42,.55)';const nb=WLINK.filter(l=>l.includes(i)).map(l=>WMAP[l[0]===i?l[1]:l[0]]),vert=k==='r'&&nb.length&&nb.every(q=>Math.abs(q[1]-x)<3)&&!WMAP.some(q=>q[1]>x+3&&q[1]<x+20&&Math.abs(q[2]-y)<8);if(vert){g.textAlign='left';g.fillText(n,px+r+5,py+4);g.textAlign='center';}else g.fillText(n,px,k==='r'?py-r-5:py+r+13);});g.textAlign='left';
   const I=MT.w.sel,el=$('mtWInfo');if(I==null){el.innerHTML='<b>ワールドマップ</b>　色つき＝3D版にあるエリア、灰色＝まだのエリア。■町 ●道路など。点をタップするとくわしく見られます。';return;}
-  const [n,,,k]=WMAP[I],keys=mtWildOf(n,mtHabAreas()),maps=Object.values(MT.info).filter(x=>x.areas.includes(n)).map(x=>x.key);
+  const [n,,,k]=WMAP[I],keys=mtWildOf(n,mtHabAreas()),maps=Object.values(MT.info).filter(x=>x.areas.some(a=>wmBase(a)===n)).map(x=>x.key);
   el.innerHTML='<b style="font-size:15px">'+mtEsc(n)+'</b> <span class="mtTag" style="background:'+(MT_KIND[k]||MT_KIND.r)[1]+'">'+(MT_KIND[k]||MT_KIND.r)[0]+'</span> '+(done.has(n)?'<span class="ok">✅ 3D版にあり</span>':'<span class="no">— まだ</span>')+
     (keys.length?keys.map(k2=>mtWildHtml(wildTable(k2),k2)).join(''):'<div class="mtHint">野生のデータなし</div>')+(maps.length?'<div style="margin-top:6px">'+maps.map(k2=>'<button class="mtB" data-open="'+k2+'" style="margin:2px">'+mtEsc(mtName(k2))+' を3Dで見る</button>').join('')+'</div>':'');}
 mtGest($('mtW'),{tap(x,y){const B=mtWBox();let best=null,bd=22;WMAP.forEach(([n,wx,wy],i)=>{const d=Math.hypot(B.ox+wx*B.s-x,B.oy+wy*B.s*0.9-y);if(d<bd){bd=d;best=i;}});MT.w.sel=best;mtDrawW();}});

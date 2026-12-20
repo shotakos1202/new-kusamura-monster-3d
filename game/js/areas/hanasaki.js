@@ -7,8 +7,10 @@ function paveRect(mp,r,col){mp.paths.push(r);const t=tex(64,64,(g,w,h)=>{g.fillS
   const m=M(0xffffff,{map:t,flatShading:false,roughness:0.95});/* 重なる石畳がちらつかないよう、あとから敷いたものを少し上・手前に描く */const k=mp.paveN=(mp.paveN||0)+1;m.polygonOffset=true;m.polygonOffsetFactor=-4-k;m.polygonOffsetUnits=-4-k*4;const p=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),m,(r[0]+r[1])/2,0.012+k*0.004,(r[2]+r[3])/2,mp.g,false);p.renderOrder=k;p.rotation.x=-Math.PI/2;}
 // 建物。face は入口の向き（s 南・n 北・e 東・w 西）。入口の前に出入りの判定を置く
 function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const g=makeHouse(w,d,h,roof,wall);const ry={s:0,n:Math.PI,e:Math.PI/2,w:-Math.PI/2}[face||'s'];g.position.set(x,0,z);g.rotation.y=ry;mp.g.add(g);
-  const ns=face==='e'||face==='w';const hw=(ns?d:w)/2,hd=(ns?w:d)/2;
-  const blk={s:[x-hw-0.3,x+hw+0.3,z-hd-0.3,z+hd+0.1],n:[x-hw-0.3,x+hw+0.3,z-hd-0.1,z+hd+0.3],e:[x-hw-0.3,x+hw+0.1,z-hd-0.3,z+hd+0.3],w:[x-hw-0.1,x+hw+0.3,z-hd-0.3,z+hd+0.3]}[face||'s'];mp.blocks.push(blk);
+  const ns=face==='e'||face==='w';const hw=(ns?d:w)/2;let hd=(ns?w:d)/2;const hb=hd;
+  /* o.model：ジムの 外観モデル（南向きだけ）。幅を w に合わせ、後ろを そろえる。正面が 出っぱるぶん 入口を 前へ */
+  if(o.model&&(face||'s')==='s'&&typeof GYM_MODELS!=='undefined'&&GYM_MODELS[o.model]){const Mo=GYM_MODELS[o.model],k=w/Mo.w,dz=-hd-Mo.z0*k;gymSwap(g,o.model,k,dz);if(gymModelOn())hd=dz+Mo.z1*k;}
+  const blk={s:[x-hw-0.3,x+hw+0.3,z-hb-0.3,z+hd+0.1],n:[x-hw-0.3,x+hw+0.3,z-hd-0.1,z+hd+0.3],e:[x-hw-0.3,x+hw+0.1,z-hd-0.3,z+hd+0.3],w:[x-hw-0.1,x+hw+0.3,z-hd-0.3,z+hd+0.3]}[face||'s'];mp.blocks.push(blk);
   const door={s:[x,z+hd],n:[x,z-hd],e:[x+hw,z],w:[x-hw,z]}[face||'s'];const out={s:[0,1],n:[0,-1],e:[1,0],w:[-1,0]}[face||'s'];
   const trig=out[1]?[door[0]-0.8,door[0]+0.8,Math.min(door[1],door[1]+out[1]*0.7),Math.max(door[1],door[1]+out[1]*0.7)]:[Math.min(door[0],door[0]+out[0]*0.7),Math.max(door[0],door[0]+out[0]*0.7),door[1]-0.8,door[1]+0.8];
   const spawn=[door[0]+out[0]*1.5,door[1]+out[1]*1.5,Math.atan2(out[0],out[1])];
@@ -35,7 +37,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   const C=townHouse(mp,{x:-11,z:-12.6,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('hanasakiC','door')});
   {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0xd84848),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-11,3.1,-9.5);g.add(cr);}
   const S=townHouse(mp,{x:10,z:-12.1,w:6,d:5,h:3.2,roof:0x3a6ad0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('hanasakiS','door')});
-  const GY=townHouse(mp,{x:10,z:-35.6,w:10,d:8,h:4.4,roof:0x7a6450,wall:0xd8cfc0,face:'s',label:'ハナサキジム',label2:'リーダー イワイ',go:()=>goMap('hanasakiG','door')});
+  const GY=townHouse(mp,{x:10,z:-35.6,w:10,d:8,h:4.4,roof:0x7a6450,wall:0xd8cfc0,face:'s',model:'gym_grass',label:'ハナサキジム',label2:'リーダー イワイ',go:()=>goMap('hanasakiG','door')});
   {const rk=M(0x8d8578);[[3.8,-33,0.8],[16.2,-33,0.8],[3.7,-36.6,0.6],[16.3,-36.6,0.6]].forEach(([x,z,s])=>{const r=mk(new THREE.DodecahedronGeometry(s,0),rk,x,s*0.6,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);mp.circles.push([x,z,s*0.9]);});}
   const H=townHouse(mp,{x:-10,z:-34.1,w:6,d:5,h:3,roof:0x4a9a5a,wall:0xfff1dc,face:'s',go:()=>goMap('hanasakiH','door')});
   const H1=townHouse(mp,{x:-18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xe09a3a,wall:0xfff4e0,face:'s',go:()=>goMap('hsLaugh','door')});
