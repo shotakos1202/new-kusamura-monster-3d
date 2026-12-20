@@ -12,4 +12,6 @@ const DEV_SCN=[
  {ch:'第2章',n:'セセラギシティに着いた',map:['seseragi','south'],lv:16,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
  {n:'セセラギジム（シズク戦の前）',map:['sesG','door'],lv:18,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
  {n:'セセラギかいがん（バッジ2こ）',map:['beach','east'],lv:20,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+ {n:'4ばんどうろ（あせる仮面の男）',map:['seseragi','north'],lv:20,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+ {n:'ミライジム（サトリ戦の前）',map:['miraiG','door'],lv:24,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya'],masked1:1},heal:{map:'miraiC',spawn:'nurse'}},
 ];

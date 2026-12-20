@@ -140,7 +140,7 @@ const b=e.target.closest('button[data-scn]');if(!b||B.on)return;devClose();await
 // シナリオワープ本体（開発モードの「シナリオ」タブと、URL の ?scn=番号&s=相棒 から）
 async function devWarp(i,st){const s=DEV_SCN[i];if(!s)return;await fade(1);
 const F=s.f,f={starter:null,firstWin:!!s.lv,items:{},trainers:{}};if(F.elderMet)f.elderMet=true;if(F.starter)f.starter=st;if(F.rival)f.rivalTook={hinokon:'mizutama',mizutama:'happaru',happaru:'hinokon'}[st];
-if(F.badges){f.badges={};F.badges.forEach(k=>f.badges[k]=1);}if(F.tr){f.trainers={};F.tr.forEach(k=>f.trainers[k]=1);}
+Object.keys(F).forEach(k=>{if(!['elderMet','starter','rival','badges','tr'].includes(k))f[k]=F[k];});/* そのほかのフラグはそのまま */if(F.badges){f.badges={};F.badges.forEach(k=>f.badges[k]=1);}if(F.tr){f.trainers={};F.tr.forEach(k=>f.trainers[k]=1);}
 G.flags=f;G.team=[];G.box=[];if(s.lv){const m=newMon(devEvo(st,s.lv),s.lv);m.fr=90;G.team.push(m);
   if(s.lv>=9)G.team.push(newMon(devEvo('piyotto',s.lv-1),s.lv-1));if(s.lv>=12)G.team.push(newMon(devEvo('koroishi',s.lv-1),s.lv-1));G.team.forEach(x=>dexCaught(x.id));}
 G.bag=Object.assign({},G.bag||{});if(s.lv){G.bag.ball=Math.max(G.bag.ball||0,10);G.bag.potion=Math.max(G.bag.potion||0,5);}
