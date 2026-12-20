@@ -123,6 +123,18 @@ def run(src,dst):
     elif b>r*1.6 and b>g*1.05 and c[3]<1:pb['roughnessFactor']=0.12   # 透ける水
     elif b>r*1.8 and b>0.35:pb['roughnessFactor']=0.3   # 水っぽい青
     elif g>r*1.25 and g>b*1.25:pb['roughnessFactor']=0.5  # 葉
+  # 動き（アニメーション）の データも 新しい 置き場へ 写す（写さないと 古い 番号の まま 別の データを 指してしまい、読み込みで 固まる）
+  amap={}
+  for an in j.get('animations',[]):
+    for s in an['samplers']:
+      for key in ('input','output'):
+        i=s[key]
+        if i not in amap:
+          a=dict(j['accessors'][i]);arr=acc(j,bb,i)
+          while len(out)%4:out+=b'\0'
+          off=len(out);out+=arr.tobytes();views.append({'buffer':0,'byteOffset':off,'byteLength':arr.nbytes})
+          a['bufferView']=len(views)-1;a.pop('byteOffset',None);a.pop('sparse',None);accs.append(a);amap[i]=len(accs)-1
+        s[key]=amap[i]
   j['meshes']=meshes;j['accessors']=accs;j['bufferViews']=views;j['buffers']=[{'byteLength':len(out)}]
   j.setdefault('asset',{}).setdefault('extras',{})['smoothNormals']=True
   # 検査：元のノード名・階層・原点が変わっていないこと

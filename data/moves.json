@@ -33,7 +33,7 @@
 "n": "つむじかぜ",
 "t": "normal",
 "p": 50,
-"fx": "tackle"
+"fx": "tsumuji"
 },
 "ishinage": {
 "n": "いしなげ",
@@ -57,7 +57,7 @@
 "n": "ずつき",
 "t": "normal",
 "p": 55,
-"fx": "tackle"
+"fx": "zutsuki"
 },
 "suitoru": {
 "n": "すいとる",
@@ -106,7 +106,7 @@
 "p": 40,
 "pri": 1,
 "d": "かならず せんせい",
-"fx": "tackle"
+"fx": "quickscratch"
 },
 "honoonokiba": {
 "n": "ほむらのキバ",
@@ -170,7 +170,7 @@
 "stat": "def",
 "st": 1,
 "d": "じぶんの ぼうぎょ↑",
-"fx": "bubbleshield"
+"fx": "curlup"
 },
 "awanotate": {
 "n": "あわのたて",
@@ -267,7 +267,7 @@
 "status": "slp",
 "acc": 75,
 "d": "あいてを ねむらせる",
-"fx": "pollen",
+"fx": "sleeppowder",
 "col": 10139903
 },
 "hinatabokko": {
@@ -293,7 +293,7 @@
 "t": "rock",
 "p": 60,
 "d": "",
-"fx": "pebbles"
+"fx": "stoneseed"
 },
 "oosuitori": {
 "n": "おおすいとり",
@@ -301,7 +301,7 @@
 "p": 75,
 "drain": true,
 "d": "HPを すいとる",
-"fx": "absorb"
+"fx": "oosuitori"
 },
 "sunakake": {
 "n": "すなかけ",
@@ -346,7 +346,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "peck"
+"fx": "tsutsukimakuru"
 },
 "ishiotoshi": {
 "n": "いしおとし",
@@ -387,7 +387,7 @@
 "stat": "def",
 "st": -2,
 "d": "ぼうぎょ がくっと↓",
-"fx": "glare"
+"fx": "niramioro"
 },
 "toppu": {
 "n": "とっぷう",
@@ -475,7 +475,7 @@
 "stat": "def",
 "st": 1,
 "d": "じぶんの ぼうぎょ↑",
-"fx": "rockshell"
+"fx": "harden"
 },
 "gorogoro": {
 "n": "ごろごろアタック",
@@ -524,7 +524,7 @@
 "p": 90,
 "acc": 90,
 "d": "",
-"fx": "boulderdrop"
+"fx": "ooiwa"
 },
 "gansekiho": {
 "n": "がんせきだん",
@@ -541,7 +541,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "quake"
+"fx": "earthrage"
 },
 "bakuretsugan": {
 "n": "ばくれつがん",
@@ -766,7 +766,7 @@
 "t": "grass",
 "p": 90,
 "d": "",
-"fx": "petals"
+"fx": "sakura"
 },
 "hananokanmuri": {
 "n": "はなのかんむり",
@@ -776,7 +776,7 @@
 "stat": "atk",
 "st": 2,
 "d": "こうげき ぐーんと↑",
-"fx": "flowerveil"
+"fx": "crown"
 },
 "nemurinouta": {
 "n": "ねむりのうた",
@@ -828,7 +828,7 @@
 "p": 110,
 "acc": 85,
 "d": "",
-"fx": "leafblade"
+"fx": "senba"
 },
 "kagenotsubasa": {
 "n": "かげのつばさ",
@@ -887,7 +887,7 @@
 "p": 100,
 "acc": 90,
 "d": "",
-"fx": "crab"
+"fx": "crabhammer"
 },
 "daiobasami": {
 "n": "だいおうばさみ",
@@ -993,7 +993,7 @@
 "stat": "atk",
 "st": -1,
 "d": "あいての こうげき↓",
-"fx": "wisp"
+"fx": "tomoshibi"
 },
 "yougantackle": {
 "n": "ようがんタックル",
@@ -1002,7 +1002,7 @@
 "status": "brn",
 "chance": 0.2,
 "d": "たまに やけど",
-"fx": "flamewheel"
+"fx": "lavatackle"
 },
 "kazandan": {
 "n": "かざんだん",
@@ -1082,7 +1082,7 @@
 "p": 110,
 "acc": 85,
 "d": "めいちゅうが すこし ひくい",
-"fx": "tsunami"
+"fx": "daikaishou"
 },
 "shinrinnoikari": {
 "n": "しんりんのいかり",
@@ -1184,7 +1184,7 @@
 5
 ],
 "d": "2〜5かい こうげき",
-"fx": "rockslide"
+"fx": "iwanoame"
 },
 "suishounokabe": {
 "n": "すいしょうのかべ",
@@ -1244,7 +1244,7 @@
 "stat": "atk",
 "st": -2,
 "d": "あいての こうげき がくっと↓",
-"fx": "sound"
+"fx": "resonate"
 },
 "oogoe": {
 "n": "おおごえ",
@@ -1253,7 +1253,7 @@
 "acc": 95,
 "flinch": 0.1,
 "d": "たまに ひるませる",
-"fx": "sound"
+"fx": "roar"
 },
 "ponpokoodori": {
 "n": "ぽんぽこおどり",
@@ -1331,7 +1331,7 @@
 "p": 80,
 "crit": true,
 "d": "きゅうしょに あたりやすい",
-"fx": "claw"
+"fx": "holoslash"
 },
 "pixelnova": {
 "n": "ピクセルノヴァ",
@@ -1485,7 +1485,7 @@
 "chance": 0.3
 },
 "d": "たまに あいての めいちゅう↓",
-"fx": "hydro"
+"fx": "mizuchi"
 },
 "ryuujinha": {
 "n": "りゅうじんは",
@@ -1532,7 +1532,7 @@
 "status": "brn",
 "chance": 0.1,
 "d": "たまに やけど",
-"fx": "wisp",
+"fx": "mayoibi",
 "col": 10139903
 },
 "urameshiya": {
@@ -1770,7 +1770,7 @@
 "p": 0,
 "stat": "spd",
 "st": -1,
-"fx": "glare",
+"fx": "coldgaze",
 "col": 10479359,
 "d": "あいての すばやさ↓",
 "new": true
@@ -1979,7 +1979,7 @@
 "status": "psn",
 "chance": 1,
 "acc": 90,
-"fx": "pollen",
+"fx": "spores",
 "col": 11559136,
 "d": "あいてを どくに する",
 "new": true
@@ -1988,7 +1988,7 @@
 "n": "ちくり",
 "t": "bug",
 "p": 40,
-"fx": "pin",
+"fx": "chikuri",
 "d": "",
 "new": true
 },
@@ -2005,7 +2005,7 @@
 "t": "bug",
 "p": 70,
 "crit": true,
-"fx": "pinch",
+"fx": "jawpinch",
 "col": 10143824,
 "d": "きゅうしょに あたりやすい",
 "new": true
@@ -2145,7 +2145,7 @@
 "p": 0,
 "stat": "atk",
 "st": -1,
-"fx": "intimidate",
+"fx": "odosu",
 "col": 8409343,
 "d": "あいての こうげき↓",
 "new": true

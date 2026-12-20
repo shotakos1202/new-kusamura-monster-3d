@@ -50,7 +50,7 @@ async function cineIn(c){const {aM,n}=c;const col=c.col||0xffffff;const back=awa
   return async()=>{c.camD();const p=c.dM.position.clone();for(let i=0;i<3;i++)setTimeout(()=>groundRing(p,col,1.6+i*0.9,0.6),i*110);await emit(0.6,40,()=>sp({tex:'glow',color:col,pos:p.clone().add(V(rnd(-0.9,0.9),rnd(0,0.4),rnd(-0.9,0.9))),vel:V(0,rnd(0.6,1.6),0),life:0.7,s0:0.18,s1:0.02}));await back(0.5);await camBack(0.4);};}
 // 専用技（最上級演出）と強い技用に作り直したものの名前
 const SIG_FX=new Set(['oceanking','kokuen','yamishio','shidenryuga','karyuzan','genryujin','baikasenkou','shakunetsu','genei','utsuro','kourin','tamabi','reioukan']);
-const STRONG_SELF=new Set(['tsunami','demonclaw','absolutezero']);
+const STRONG_SELF=new Set(['tsunami','demonclaw','absolutezero','daikaishou','earthrage','senba','crabhammer']);
 
 /* ---------- 強い技の作り直し ---------- */
 // つなみ・だいかいしょう（大きな水の壁が押しよせる）

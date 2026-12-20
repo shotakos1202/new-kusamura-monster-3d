@@ -21,21 +21,26 @@ function camBack(dur){const c=B.cam,w0=c.w,id=c.seq=(c.seq||0)+1;return tween(du
 async function camSafe(dur){B.intro=0;if(B.cam.w>0.02)await camBack(dur||0.3);}
 function flashMon(m,col,dur){m.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){const mt=o.material;if(!mt.userData.e0)mt.userData.e0={c:mt.emissive.clone(),i:mt.emissiveIntensity};mt.emissive.set(col);mt.emissiveIntensity=1.1;}});setTimeout(()=>m.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.e0){const e=o.material.userData.e0;o.material.emissive.copy(e.c);o.material.emissiveIntensity=e.i;}}),dur*1000);}
 // 目を探す（痛がる顔・まばたき用）。①名前に Eye が付いた部品 ②左右対称の黒い小さな部品 ③両目が1つにまとまった横長の黒い部品、の順で探す
-function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],named=[],nlights=[],wide=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
+function findEyes(m){if(m.userData.eyeSet)return m.userData.eyeSet;const eyes=[],lights=[],named=[],nlights=[],wide=[],cyc=[],bb=new THREE.Box3(),c=new THREE.Vector3(),sz=new THREE.Vector3();
 const nameOf=o=>((o.name||'')+' '+((o.parent&&o.parent.name)||'')).toLowerCase();const fr=new Map();
 m.traverse(o=>{if(!o.isMesh||!o.geometry||!o.material||!o.material.color)return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox);bb.getCenter(c);bb.getSize(sz);c.multiply(o.scale).add(o.position);sz.multiply(o.scale);const mx=Math.max(sz.x,sz.y),col=o.material.color,lum=(col.r+col.g+col.b)/3,nm=nameOf(o);fr.set(o.parent,Math.max(fr.has(o.parent)?fr.get(o.parent):-9,c.z+sz.z/2));
 if(/eye/.test(nm)&&/highlight|shine|glint/.test(nm))nlights.push({o,c:c.clone()});else if(/eye/.test(nm)&&!/brow|lid|lash|socket|mask/.test(nm)&&mx<0.4)named.push({o,c:c.clone(),s:mx,d:sz.z,sz:sz.clone()});
 if(lum<0.15&&mx>0.02&&mx<0.24&&Math.abs(c.x)>0.04)eyes.push({o,c:c.clone(),s:mx,d:sz.z});else if(lum>0.8&&mx<0.08)lights.push({o,c:c.clone()});
+if(lum<0.15&&Math.abs(c.x)<0.04&&sz.y>0.06&&sz.y<0.5&&Math.abs(sz.x-sz.y)<Math.max(sz.x,sz.y)*0.35)cyc.push({o,c:c.clone(),s:Math.max(sz.x,sz.y),d:sz.z});
 if(lum<0.15&&(Math.abs(c.x)<0.04||(/head/.test(nm)&&Math.abs(c.x)<0.25))&&sz.y>0.03&&sz.y<0.3&&sz.x>sz.y*1.35&&sz.x<0.7)wide.push({o,c:c.clone(),w:sz.x,h:sz.y,d:sz.z});});
 let set;
-if(named.length>=2){const by=new Map();named.forEach(e=>{const k=e.o.parent;if(!by.has(k))by.set(k,[]);by.get(k).push(e);});
+/* 名前が Eye でも、顔の 前面から 大きく 奥に あるもの（耳の 房・まゆ など、名前の 付け方が ちがう モデル）は 目に しない（フクロウジ・ラッコロ・ホタデン） */
+const behind=e=>wide.some(w=>w.o.parent===e.o.parent&&(w.c.z+w.d/2)-(e.c.z+e.d/2)>0.12&&w.c.y<e.c.y);
+{const keep=named.filter(e=>!behind(e));named.splice(0,named.length,...keep);}
+m.updateWorldMatrix(true,true);const mbb=new THREE.Box3().setFromObject(m),mH=Math.max(0.01,mbb.max.y-mbb.min.y),upper=e=>(e.o.parent.localToWorld(e.c.clone()).y-mbb.min.y)/mH>0.2;
+if(named.length>=2){const by=new Map();named.forEach(e=>{/* 同じ親でも 左右は 別の 目（右目・左目が 1つに まとまって 大きな ×が 顔の まん中に 出ていた） */const k=e.o.parent.uuid+(e.c.x>0.015?'R':e.c.x<-0.015?'L':'C');if(!by.has(k))by.set(k,[]);by.get(k).push(e);});
   set=[...by.values()].map(L=>{if(L.length===1)return L[0];const mn=new THREE.Vector3(1e9,1e9,1e9),mx2=new THREE.Vector3(-1e9,-1e9,-1e9);L.forEach(e=>{const h=e.sz.clone().multiplyScalar(0.5);mn.min(e.c.clone().sub(h));mx2.max(e.c.clone().add(h));});const sz2=mx2.clone().sub(mn);return {o:L[0].o,os:L.map(e=>e.o),c:mn.clone().add(mx2).multiplyScalar(0.5),s:Math.max(sz2.x,sz2.y),d:sz2.z,sz:sz2};});}
-else{set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
+else{const fe=eyes.filter(e=>!behind(e));eyes.splice(0,eyes.length,...fe);set=eyes.filter(e=>eyes.some(f=>f!==e&&f.o.parent===e.o.parent&&Math.abs(f.c.x+e.c.x)<0.06&&Math.abs(f.c.y-e.c.y)<0.06));
   if(set.length<2&&wide.length){
   // 顔の前面から大きく奥にある黒い横長の部品（耳・髪・角の根元など）は目にしない（例：ラッコロの耳）
-  const fw=wide.filter(w=>fr.get(w.o.parent)-(w.c.z+w.d/2)<0.2),W=fw.length?fw:wide;const w=W.reduce((a,b)=>b.c.y>a.c.y?b:a,W[0]);const off=Math.max(w.h*0.5,w.w/2-w.h/2);set=[-1,1].map(k=>({o:w.o,c:w.c.clone().add(new THREE.Vector3(k*off,0,0)),s:w.h,d:w.d}));}}
+  const fw=wide.filter(w=>fr.get(w.o.parent)-(w.c.z+w.d/2)<0.2&&upper(w)),W=fw.length?fw:wide.filter(upper);if(W.length){const w=W.reduce((a,b)=>b.c.y>a.c.y?b:a,W[0]);const off=Math.max(w.h*0.5,w.w/2-w.h/2);set=[-1,1].map(k=>({o:w.o,c:w.c.clone().add(new THREE.Vector3(k*off,0,0)),s:w.h,d:w.d}));}}
+  if(set.length<2){/* 目が 1つの モンスター：まん中の 前面に ある 黒い 丸い 部品 */const one=cyc.filter(e=>fr.get(e.o.parent)-(e.c.z+e.d/2)<0.12&&upper(e)&&e.s<0.3);if(one.length){const e=one.reduce((a,b)=>b.s>a.s?b:a,one[0]);set=[e];}}}
 // 目の中心は親ノード基準。左右の判定だけはモンスター共通の座標にそろえる。
-m.updateWorldMatrix(true,true);
 set.forEach(e=>{e.modelX=m.worldToLocal(e.o.parent.localToWorld(e.c.clone())).x;});
 if(named.length>=2)set.forEach(e=>{e.hl=nlights.map(l=>l.o);});else set.forEach(e=>{e.hl=lights.filter(l=>l.o.parent===e.o.parent&&l.c.distanceTo(e.c)<Math.max(0.1,e.s*0.9)).map(l=>l.o);});m.userData.eyeSet=set;return set;}
 function painFace(m,dur){const set=findEyes(m);if(!set.length)return;if(m.userData.painT)clearTimeout(m.userData.painT);
