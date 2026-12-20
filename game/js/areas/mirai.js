@@ -63,12 +63,11 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   bench(mp,-24.4,-96,Math.PI/2);bench(mp,-24.4,-108,Math.PI/2);bench(mp,-11.6,-96,-Math.PI/2);bench(mp,-11.6,-108,-Math.PI/2);
   flowerBed(mp,[-29,-26,-114,-113],[0xd84a8a,0xffffff,0xb06ad8]);flowerBed(mp,[-10,-7,-114,-113],[0xffffff,0xd84a8a]);
   [[-2.8,-64],[2.8,-64],[-2.8,-82],[2.8,-82],[-2.8,-90],[2.8,-90],[-2.8,-114],[2.8,-114],[-2.8,-122],[2.8,-122],[-20,-86],[16,-86],[-20,-118],[16,-118]].forEach(([x,z])=>lampPost(mp,x,z));
-  // 町の出口：西＝ミライの おか、北＝5ばんどうろ（工事中）
+  // 町の出口：西＝ミライの おか、北＝5ばんどうろ
   entranceGate(mp,-33.4,-102,-Math.PI/2,'ミライの おか','星の 見える 丘','ミライポート','');paveRect(mp,[-34,-30,-104,-100]);
   mp.triggers.push({r:[-34,-33.6,-104,-100],go:()=>goMap('miraiHill','east')});
   entranceGate(mp,0,-148.4,0,'5ばんどうろ','この先','ミライポート','');
-  const w5=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0xf0a030,topD:0xd08020,cap:0xf0d040,pants:0x3a3a4a},0,-147.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
-  w5.onTalk=async()=>{await say(['この先は 5ばんどうろ……の 予定 なんだ。','工事中で 通れないよ。ごめんね！','道が できたら、新しい 町へ 行けるぞ。'],'工事の 人');};mp.blocks.push([-3,3,-149.4,-148.2]);
+  mp.triggers.push({r:[-1.8,1.8,-150,-149.6],go:()=>goMap('route5','south')});
   // 町の人
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x4a4a3a},4.2,-66.6,-Math.PI/2,['ミライポートは 船の 町。いろんな ところへ 船が 出る。','いつか 遠くの 島へも 行けるように なるじゃろう。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,pants:0x3b3b5c},-4.4,-128,Math.PI/2,['あの 高い 塔が ミライタワーさ。','この 町の シンボルなんだ。']);
@@ -81,12 +80,12 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   for(let x=-31;x<=20;x+=2.4)if(Math.abs(x)>4.4)tp.push([x,-61+rnd(-0.4,0.4)]);for(let x=-31;x<=20;x+=2.6)if(Math.abs(x)>4.4)tp.push([x,-149+rnd(-0.3,0.3)]);
   [[-24,-4],[-14,-28],[-26,-30],[-10,-44],[8,-4],[10,-26],[-27,-62+-0],[18,-92],[-6,-92],[-6,-112]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-35,-32.8,-151,-104],[-35,-32.8,-100,1],[33.6,35,-151,1],[-35,35,-151,-149.6]);
+  mp.blocks.push([-35,-32.8,-151,-104],[-35,-32.8,-100,1],[33.6,35,-151,1],[-35,-1.8,-151,-149.6],[1.8,35,-151,-149.6]);
   addTall(mp,null,18);addDeep(mp);
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32,22,-148,-63],2500);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,hill:[-31.6,-102,Math.PI/2]};
+  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0]};
   mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};

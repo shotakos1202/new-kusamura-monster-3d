@@ -14,4 +14,5 @@ const DEV_SCN=[
  {n:'セセラギかいがん（バッジ2こ）',map:['beach','east'],lv:20,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
  {n:'4ばんどうろ（あせる仮面の男）',map:['seseragi','north'],lv:20,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
  {n:'ミライジム（サトリ戦の前）',map:['miraiG','door'],lv:24,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya'],masked1:1},heal:{map:'miraiC',spawn:'nurse'}},
+ {n:'ユノハマジム（ヒバナ戦の前）',map:['yunoG','door'],lv:31,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya'],masked1:1},heal:{map:'yunoC',spawn:'nurse'}},
 ];
