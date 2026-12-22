@@ -57,8 +57,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const TX=0,TZ=-98;const big=new THREE.Group();g.add(big);big.position.set(TX,0,TZ);
   const bigBark=M(0x6a4c34,{transparent:true,opacity:1,map:tex(32,64,(c,w,h)=>{noise(c,w,h,'#6a4c34',['#5a3e28','#7a5a3e','#4e3622']);c.strokeStyle='rgba(40,25,12,.55)';c.lineWidth=2;for(let x=0;x<w;x+=5){c.beginPath();c.moveTo(x,0);c.lineTo(x+rnd(-3,3),h);c.stroke();}},6,3)});mk(CY(4.4,6,22,16),bigBark,0,11,0,big);mp.circles.push([TX,TZ,5.6]);
   for(let i=0;i<7;i++){const a=i/7*6.28+0.3;const r=mk(BX(1.4,1.2,5.2),barkM,Math.sin(a)*6.4,0.4,Math.cos(a)*6.4,big);r.rotation.y=a;r.rotation.x=0.12;}
-  const canM=M(0x2f6a34,{transparent:true,opacity:1,flatShading:true});const canM2=M(0x3a7a3a,{transparent:true,opacity:1,flatShading:true});
-  [[0,23,0,9],[6,21,3,6.5],[-6,21.5,-2,6.8],[2,22,-7,6.2],[-3,25.5,3,6],[4,24,6,5.5]].forEach(([x,y,z,r],i)=>mk(new THREE.IcosahedronGeometry(r,1),i%2?canM2:canM,x,y,z,big,false));
+  const canM=leafMat(0x2f7a3a,{transparent:true,opacity:1}),canM2=leafMat(0x3f8f44,{transparent:true,opacity:1});/* 大きな木の 葉：かたまりを まとめて 1つの 形に */const bigLeaf=(bl,mt,par,sd)=>leafMk(leafBlobs(bl,{size:3.6,den:3.2,seed:sd}),mt,0,0,0,par,false);
+  {const bb=[[0,23,0,9],[6,21,3,6.5],[-6,21.5,-2,6.8],[2,22,-7,6.2],[-3,25.5,3,6],[4,24,6,5.5]];bigLeaf(bb.filter((_,i)=>i%2===0),canM,big,51);bigLeaf(bb.filter((_,i)=>i%2),canM2,big,53);}
   // らせん階段（南から東・北を回って西の展望台へ）
   for(let i=0;i<15;i++){const a=i*18*Math.PI/180,x=TX+Math.sin(a)*6.7,z=TZ+Math.cos(a)*6.7,t=0.3*(i+1);mp.solids.push({c:[x,z,1.08],top:t});const st=mk(BX(2.1,0.22,1.5),woodM,x,t-0.11,z,g);st.rotation.y=a;mk(CY(0.1,0.1,t,6),woodD,x+Math.sin(a)*0.8,t/2,z+Math.cos(a)*0.8,g);}
   // 展望台・つり橋・西の木の上
@@ -69,7 +69,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   [BR[2]+0.05,BR[3]-0.05].forEach(z=>{mk(BX(BR[1]-BR[0],0.05,0.05),ropeM,(BR[0]+BR[1])/2,5.4,z,g,false);for(let x=BR[0];x<=BR[1];x+=2)mk(BX(0.06,1,0.06),ropeM,x,4.95,z,g,false);});
   mp.blocks.push([BR[0],BR[1],BR[2]-0.3,BR[2]+0.05],[BR[0],BR[1],BR[3]-0.05,BR[3]+0.3]);
   mk(BX(WP[1]-WP[0],0.3,WP[3]-WP[2]),woodM,(WP[0]+WP[1])/2,4.35,(WP[2]+WP[3])/2,g);mk(CY(1.8,2.4,4.4,10),barkM,-30.5,2.2,-100,g);
-  const wpTree=new THREE.Group();wpTree.position.set(-30.5,0,-100);g.add(wpTree);mk(CY(1.5,1.8,11,10),barkM,0,9.8,0,wpTree);[[0,14,0,5],[2.5,13,2,3.6],[-2.6,13.4,-1.4,3.8]].forEach(([x,y,z,r])=>mk(new THREE.IcosahedronGeometry(r,1),canM2,x,y,z,wpTree,false));
+  const wpTree=new THREE.Group();wpTree.position.set(-30.5,0,-100);g.add(wpTree);mk(CY(1.5,1.8,11,10),barkM,0,9.8,0,wpTree);bigLeaf([[0,14,0,5],[2.5,13,2,3.6],[-2.6,13.4,-1.4,3.8]],canM2,wpTree,57);
   fenceRect(mp,WP,4.5,{e:[BR[2],BR[3]],w:[-100.8,-99.2]},woodD);fenceRect(mp,DK,4.5,{w:[BR[2],BR[3]],e:[-103.2,-96.8]},woodD);
   mp.ladders.push({r:[-35.7,-34.6,-100.6,-99.4],dir:[1,0],top:4.5});[-100.55,-99.45].forEach(z=>mk(BX(0.08,4.8,0.08),woodD,-34.75,2.4,z,g));for(let y=0.3;y<4.6;y+=0.32)mk(BX(0.06,0.06,1.1),woodM,-34.75,y,-100,g);
   // 橋の下は深い谷（歩けない）
@@ -94,7 +94,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const roots=new THREE.Group();roots.position.set(0,0,-153.2);g.add(roots);
   [[-0.6,0.5,0.4],[0.5,0.9,-0.5],[0,1.4,0.15],[-0.2,0.25,-0.9]].forEach(([x,y,rz])=>{const r=mk(CY(0.32,0.38,4.4,8),barkM,x,y,0,roots);r.rotation.z=Math.PI/2+rz;});
   const hollowTree=new THREE.Group();hollowTree.position.set(0,0,-163);g.add(hollowTree);mk(CY(4,5.6,16,14),barkM,0,8,0,hollowTree);mk(BX(2.4,3.2,0.6),M(0x0a120a),0,1.6,3.95,hollowTree,false);
-  [[0,18,0,7.5],[4,16.5,2,5],[-4,17,-1,5.4]].forEach(([x,y,z,r])=>mk(new THREE.IcosahedronGeometry(r,1),canM,x,y,z,hollowTree,false));mp.circles.push([0,-163,4.6]);
+  bigLeaf([[0,18,0,7.5],[4,16.5,2,5],[-4,17,-1,5.4]],canM,hollowTree,59);mp.circles.push([0,-163,4.6]);
   if(!F.hisuiOpen)mp.blocks.push([-1.6,1.6,-154.2,-152.2]);else{roots.position.y=-2;roots.visible=false;}
   // ほこらの まわりの白い花
   makeFlowers(g,160,[-12,12,-149,-130],(x,z)=>{const d=Math.hypot(x/12,(z+139)/10);return d>0.62&&d<0.96&&!blockedPt(mp,x,z,0.3)&&!onTrail(mp,x,z,0.3);});
@@ -151,14 +151,14 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const camSide=(x,z)=>{for(let d=1;d<=7.5;d+=0.75)if(inWalk(x,z-d,0.2))return true;return false;};
   const near=[],far=[],low=[];for(let x=-49;x<=49;x+=2.7)for(let z=1.5;z>=-191;z-=2.7){const px=x+rnd(-0.9,0.9),pz=z+rnd(-0.9,0.9);if(inWalk(px,pz,0.9)||busy(px,pz))continue;if(camSide(px,pz)){low.push([px,pz,rnd(0.9,1.3)]);continue;}(inWalk(px,pz,7)?near:far).push([px,pz,rnd(1.05,1.55)]);}
   addForest(mp,near,false);addBushes(mp,low,false);
-  {const lc=leafMs.map(m=>m.color.clone()),T=[],Cn=[[],[]];far.forEach(([x,z,sc])=>{T.push({m:mtx(x,0,z,0,rnd(0,6),0,sc*1.1)});const k=Math.floor(Math.random()*4);Cn[0].push({m:mtx(x,0,z,0,rnd(0,6),0,sc*1.2),c:lc[k].clone().multiplyScalar(0.8)});Cn[1].push({m:mtx(x,0,z,0,rnd(0,6),0,sc*1.15),c:lc[(k+1)%4].clone().multiplyScalar(0.8)});});
-    chunkInst(g,TG.trunk,trunkM,T,false);chunkInst(g,TG.can[0],canM0(),Cn[0],false);chunkInst(g,TG.can[1],canM0(),Cn[1],false);}
+  {const lc=leafMs.map(m=>m.color.clone()),K=TREE_KINDS.map(()=>[]);far.forEach(([x,z,sc])=>K[treeKindAt(x,z,0.25)].push({m:mtx(x,0,z,0,rnd(0,6),0,sc*1.15),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(0.72)}));
+    K.forEach((q,i)=>{if(!q.length)return;chunkInst(g,TREE_KINDS[i].trunk,trunkM,q.map(o=>({m:o.m})),false);const n0=g.children.length;chunkInst(g,TREE_KINDS[i].leaf,leafM,q,false);for(let j=n0;j<g.children.length;j++)g.children[j].userData.far=1;});}
   // 木の根もとの 下草（シダ）・キノコ・倒木・岩
   const fern=[],shroom=[],cap=[],glowS=[],glowC=[];
   mp.walk.forEach(w=>{if(Array.isArray(w)||w===W.mb1||w===W.mb1b||w===W.mb1e)return;const pts=w.a?(()=>{const o=[];const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=0;d<L;d+=1.6){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L;[-1,1].forEach(s=>o.push([x+nx*s*(w.w+rnd(0.1,0.7)),z+nz*s*(w.w+rnd(0.1,0.7))]));}return o;})():(()=>{const o=[];const e=w.e,n=Math.floor((e[2]+e[3])*2.4);for(let i=0;i<n;i++){const a=i/n*6.28,k=rnd(1,1.12);o.push([e[0]+Math.cos(a)*e[2]*k,e[1]+Math.sin(a)*e[3]*k]);}return o;})();
-    pts.forEach(([x,z])=>{if(inWalk(x,z,-0.05)||busy(x,z))return;const sc=rnd(0.7,1.3);for(let j=0;j<3;j++)fern.push({m:mtx(x+rnd(-0.3,0.3),0,z+rnd(-0.3,0.3),rnd(-0.5,0.5),rnd(0,6),rnd(-0.5,0.5),0.18*sc,0.9*sc,0.55*sc),c:new THREE.Color().setHSL(rnd(0.27,0.33),0.55,rnd(0.22,0.32))});
+    pts.forEach(([x,z])=>{if(inWalk(x,z,-0.05)||busy(x,z))return;const sc=rnd(0.7,1.3);fern.push({m:mtx(x+rnd(-0.3,0.3),0,z+rnd(-0.3,0.3),rnd(-0.12,0.12),rnd(0,6),rnd(-0.12,0.12),0.85*sc,0.95*sc,0.85*sc),c:new THREE.Color().setHSL(rnd(0.27,0.33),0.55,rnd(0.22,0.32))});
       if(Math.random()<0.12){const h=rnd(0.15,0.3);shroom.push({m:mtx(x,0,z,0,0,0,0.06,h,0.06)});cap.push({m:mtx(x,h,z,0,0,0,0.2,0.1,0.2),c:new THREE.Color(Math.random()<0.5?0xd04a3a:0xe8c070)});}});});
-  forestDeco(mp,fern,new THREE.ConeGeometry(1,1,3).translate(0,0.5,0),M(0xffffff,{flatShading:true}),false);forestDeco(mp,shroom,TG.box,M(0xf0e8d8),false);forestDeco(mp,cap,new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),M(0xffffff,{flatShading:false}),false);
+  forestDeco(mp,fern,FERN_GEO,lkFx(M(0xffffff,{vertexColors:true,side:THREE.DoubleSide}),'leaf'),false);forestDeco(mp,shroom,TG.box,M(0xf0e8d8),false);forestDeco(mp,cap,new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),M(0xffffff,{flatShading:false}),false);
   // 霧の谷の 正しい道しるべ：青く光るキノコ
   [W.m0,W.mb,W.mb2,W.mout].forEach(w=>{const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);for(let d=1;d<L;d+=2.2){const k=d/L,x=w.a[0]+(w.b[0]-w.a[0])*k,z=w.a[1]+(w.b[1]-w.a[1])*k,nx=-(w.b[1]-w.a[1])/L,nz=(w.b[0]-w.a[0])/L,s=(Math.floor(d/2.2)%2)?1:-1;const px=x+nx*s*(w.w-0.25),pz=z+nz*s*(w.w-0.25);glowS.push({m:mtx(px,0,pz,0,0,0,0.05,0.22,0.05)});glowC.push({m:mtx(px,0.22,pz,0,0,0,0.16,0.08,0.16)});}});
   // 隠れた脇道の入口は茂みでふさがって見える（通り抜けられる）。奥にひとつだけ青いキノコ
@@ -189,7 +189,6 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     flies.forEach(f=>{f.s.position.set(f.x+Math.sin(t*f.sp+f.ph)*1.2,f.y+Math.sin(t*1.3+f.ph)*0.4,f.z+Math.cos(t*f.sp*0.8+f.ph)*1.2);f.s.material.opacity=0.5+0.5*Math.sin(t*3+f.ph);});};
   mp.spawns={north:[22.4,-189.6,0],south:[0,0.2,Math.PI],hollow:[0,-155.2,0],shrine:[0,-136,Math.PI]};
   mp.camOff=[0,11,12];mp.song='forest';return mp;}
-function canM0(){return M(0xffffff,{roughness:0.95});}
 
 /* ---------- イベント：タツヤ（1回目） ---------- */
 async function forestTatsuya(mp){const tat=mp.tatsuya,N='タツヤ';G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];

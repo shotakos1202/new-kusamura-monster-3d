@@ -13,8 +13,7 @@ function tideState(t){const p=t%TIDE.period;if(p<TIDE.fall)return {k:p/TIDE.fall
 let beachClock=0;
 
 function makePalm(g,x,z,h,lean,ry){const p=new THREE.Group();const trunkM=M(0x9a7a52);let px=0,py=0;for(let i=0;i<6;i++){const s=mk(CY(0.16-i*0.012,0.2-i*0.012,h/6+0.05,7),trunkM,px,py+h/12,0,p);s.rotation.z=-lean*(i/6);px+=Math.sin(lean*(i/6))*h/6;py+=Math.cos(lean*(i/6))*h/6;}
-  const fr=M(0x3f9a3a,{flatShading:true});for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const f=mk(BX(0.5,0.06,2.2),fr,px+Math.cos(a)*0.9,py-0.1,Math.sin(a)*0.9,p,false);f.rotation.y=-a+Math.PI/2;f.rotation.x=0.45;}
-  mk(SP(0.16,6,5),M(0x6a4a2a),px+0.1,py-0.25,0.1,p,false);p.position.set(x,0,z);p.rotation.y=ry||0;g.add(p);return p;}
+  palmTop(p,px,py,0,2.3);p.position.set(x,0,z);p.rotation.y=ry||0;g.add(p);return p;}
 
 function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepArea='セセラギビーチ';mp.bounds=[-36,44,-96,-18];/* 2026-12-07 広すぎたので南を22・西を8せまくした */mp.natureCap=0;mp.nature=false;const g=mp.g,F=G.flags;
   mp.sky=0x9fdcff;

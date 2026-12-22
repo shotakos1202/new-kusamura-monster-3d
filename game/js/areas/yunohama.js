@@ -69,7 +69,7 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
   addNPC(mp,{style:'short',hair:0x2a1a12,top:0x40c0e0,topD:0x20a0c0,pants:0x3b3b5c,scale:0.8},-24,-20,0,['この 島には、ときどき 光る ものが うちあげられるんだ。']);
   yhItems(mp,[['s5a',38,-26,0,'hyperpotion',1],['s5b',-32,-32,0,'revive',1],['s5c',60,-22,0,'ball',5]]);
   // ヤシの木
-  const palm=(x,z)=>{const p=new THREE.Group();const tr=mk(CY(0.18,0.26,3.6,6),M(0x9a6e44),0,1.8,0,p);tr.rotation.z=0.12;const lm=M(0x3a8a2e);for(let i=0;i<7;i++){const h=new THREE.Group();h.position.y=3.6;h.rotation.y=i/7*Math.PI*2;const l=mk(BX(0.42,0.05,1.7),lm,0,-0.25,0.75,h);l.rotation.x=0.45;p.add(h);}mk(SP(0.3,6,5),M(0x6a4a2a),0,3.55,0,p);p.position.set(x,0,z);g.add(p);mp.circles.push([x,z,0.4]);};
+  const palm=(x,z)=>{const p=new THREE.Group();const tr=mk(CY(0.18,0.26,3.6,6),M(0x9a6e44),0,1.8,0,p);tr.rotation.z=0.12;palmTop(p,-0.2,3.58,0,2.0);p.position.set(x,0,z);g.add(p);mp.circles.push([x,z,0.4]);};
   [[55,-12],[64,-23],[40,-13],[26,-27],[25,3],[39,2.6],[-5,-25],[11,-9],[-33,-15],[-21,-33],[-67,-13],[-51,-21]].forEach(([x,z])=>palm(x,z));
   addTall(mp,null,18);
   mp.blocks.push([-71,71,5.6,7]);

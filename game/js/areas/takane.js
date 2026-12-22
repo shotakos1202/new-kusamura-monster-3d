@@ -7,7 +7,7 @@ function tkBox(mp,r,top,capT){const cliffT=rockT('#8a7e6a',Math.max(1,(r[1]-r[0]
 function tkStairs(mp,x,zf,base){for(let i=0;i<4;i++){const t=base+(i+1)*0.3,z0=zf+0.5*(3-i);mp.solids.push({r:[x-1.5,x+1.5,z0-0.02,z0+0.52],top:t});mk(BX(3,t,0.5),M(0x9a958a),x,t/2,z0+0.25,mp.g);}}
 
 /* ---------- 6ばんどうろ：川を わたって 2段の 台地を 上り、どうくつの 入口へ ---------- */
-function buildRoute6(){const mp=newMap();mp.area='6ばんどうろ';mp.deepArea='6ばんどうろ';mp.bounds=[-30,30,-92,0.6];mp.natureCap=30;groundPlane(mp,64,96,0,-46);const g=mp.g,F=G.flags;
+function buildRoute6(){const mp=newMap();mp.area='6ばんどうろ';mp.deepArea='6ばんどうろ';mp.bounds=[-30,30,-92,0.6];mp.natureCap=30;mp.pine=0.3;groundPlane(mp,64,96,0,-46);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   // 川と 橋
   mp.water.push({r:[-30,30,-30,-26]});mk(BX(60,0.04,4),yhWaterM(),0,0.03,-28,g,false);yhDeck(mp,[-1.6,1.6,-30.6,-25.4]);
@@ -84,7 +84,7 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
 function tkWindmill(mp,x,z,ry){const w=new THREE.Group();mk(CY(1.2,1.8,7,8),M(0xf4ecd8),0,3.5,0,w);mk(new THREE.ConeGeometry(1.6,1.6,8),M(0xb84a3a),0,7.8,0,w);const hub=new THREE.Group();hub.position.set(0,6.2,1.4);w.add(hub);
   for(let i=0;i<4;i++){const b=new THREE.Group();b.rotation.z=i*Math.PI/2;mk(BX(0.5,3.6,0.08),M(0xffffff),0,2,0,b);mk(BX(0.1,3.6,0.12),M(0x8a5a32),0,2,0.02,b);hub.add(b);}mk(CY(0.3,0.3,0.4,8),M(0x6a4a2a),0,0,0,hub).rotation.x=Math.PI/2;
   w.position.set(x,0,z);w.rotation.y=ry||0;mp.g.add(w);mp.circles.push([x,z,1.9]);(mp.mills=mp.mills||[]).push(hub);return w;}
-function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;groundPlane(mp,72,86,0,-40);mp.sky=0xa8d8ff;const g=mp.g,F=G.flags;
+function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;mp.pine=0.4;groundPlane(mp,72,86,0,-40);mp.sky=0xa8d8ff;const g=mp.g,F=G.flags;
   paveRect(mp,[-2,2,-76,0.6]);paveRect(mp,[-30,30,-38,-34]);paveRect(mp,[-30,30,-64,-60]);
   const CT=townHouse(mp,{x:-12,z:-24,w:8,d:6,h:3.6,roof:0x4a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('takaneC','door')});
   const SH=townHouse(mp,{x:12,z:-24.2,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});

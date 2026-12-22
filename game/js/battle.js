@@ -41,14 +41,14 @@ function battleVenueFor(map,deep){
 function buildBattleVenue(kind){
   const group=new THREE.Group();
   if(kind==='forest'){
-    const canopy=M(0x193c34);
+    const canopy=leafMat(0x1f4c40),crownG=leafBlobs([[0,0,0,2.4],[1.4,-0.2,0.5,1.6],[-1.3,-0.1,-0.6,1.6]],{size:2.0,den:2.6,seed:61});
     for(let i=0;i<14;i++){
       const a=i/14*Math.PI*2,r=10+(i%3);
       const tree=makeTree(1.8+(i%3)*0.25);
       tree.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
       group.add(tree);
-      const crown=mk(new THREE.IcosahedronGeometry(2.7,0),canopy,Math.cos(a)*r,5+0.6*(i%3),Math.sin(a)*r,group,false);
-      crown.scale.set(1.4,0.5,1.4);
+      const crown=leafMk(crownG,canopy,Math.cos(a)*r,5+0.6*(i%3),Math.sin(a)*r,group,false);
+      crown.scale.set(1.4,0.5,1.4);crown.rotation.y=i*1.7;
     }
     return group;
   }

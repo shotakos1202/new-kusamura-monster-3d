@@ -78,7 +78,7 @@ function buildBousouGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('bousou','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';return mp;}
 
 /* ---------- とがった いわの やま：段々の 山を 階段と はしごで 登り、てっぺんの りゅうの 祭だんへ ---------- */
-function buildCrag(){const mp=newMap();mp.area='とがった いわの やま';mp.deepArea='とがった いわの やま';mp.bounds=[-30,30,-92,0.6];mp.natureCap=24;groundPlane(mp,64,96,0,-46);mp.sky=0xb8c8d8;mp.fog=[0xb8c8d8,26,60];mp.noBirds=true;const g=mp.g,F=G.flags;
+function buildCrag(){const mp=newMap();mp.pine=0.6;mp.area='とがった いわの やま';mp.deepArea='とがった いわの やま';mp.bounds=[-30,30,-92,0.6];mp.natureCap=24;groundPlane(mp,64,96,0,-46);mp.sky=0xb8c8d8;mp.fog=[0xb8c8d8,26,60];mp.noBirds=true;const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   tkBox(mp,[-28,28,-92,-30],1.2);tkStairs(mp,-10,-30,0);
   tkBox(mp,[-28,10,-92,-52],2.4);tkStairs(mp,0,-52,1.2);

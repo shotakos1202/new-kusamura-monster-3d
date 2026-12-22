@@ -85,7 +85,7 @@ if(r.tails)E(r.tails.rotation,'x',0.25+lift*1.1+Math.sin(t*9)*0.12,k*0.8);if(r.s
 
 /* ---------- props ---------- */
 const leafMs=[0x2f8a3a,0x3f9e44,0x56b84e,0x2c7d34].map(c=>lkFx(M(c,{roughness:0.9}),'leaf')),trunkM=M(0x6b4422);
-function makeTree(s){const g=new THREE.Group();mk(CY(0.25,0.38,1.8,6),trunkM,0,0.9,0,g);const i=Math.floor(Math.random()*4);[[1.6,2.4],[1.25,3.4],[0.85,4.2]].forEach(([r,y],k)=>{const c=mk(new THREE.IcosahedronGeometry(r,0),leafMs[(i+k)%4],0,y,0,g);c.rotation.set(Math.random(),Math.random()*6,0);});g.scale.setScalar(s);g.rotation.y=Math.random()*6;return g;}
+/* makeTree（木）は trees.js */
 // 屋根がわら：1枚ずつ 明るさを 変え、下の ふちに 影・上に 光（くり返しは 8列×8段）
 const roofT=tex(256,256,(g,w,h)=>{g.fillStyle='#6f6f74';g.fillRect(0,0,w,h);const n=8,s=w/n;for(let y=-1;y<=n;y++)for(let x=-1;x<=n;x++){const ox=((y%2+2)%2)*s/2,X=x*s+ox,Y=y*s;const v=Math.floor(206+((((x+n)%n)*37+((y+n)%n)*71)%50)-12);const gr=g.createLinearGradient(0,Y,0,Y+s);gr.addColorStop(0,'rgb('+(v-46)+','+(v-46)+','+(v-40)+')');gr.addColorStop(0.35,'rgb('+v+','+v+','+v+')');gr.addColorStop(1,'rgb('+Math.min(255,v+22)+','+Math.min(255,v+22)+','+Math.min(255,v+20)+')');g.fillStyle=gr;g.beginPath();g.moveTo(X+1.5,Y);g.lineTo(X+s-1.5,Y);g.lineTo(X+s-1.5,Y+s*0.72);g.quadraticCurveTo(X+s/2,Y+s*1.14,X+1.5,Y+s*0.72);g.closePath();g.fill();}});
 // しっくいの 壁：うすい むらと 筆あと

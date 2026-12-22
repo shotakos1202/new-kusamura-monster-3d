@@ -47,9 +47,9 @@ function addTrails(mp){const P=[],Nn=[],T=[],U=[],Ix=[];mp.trails.forEach((t,n)=
   /* 三角形が 上を 向くように 並べ直す */const c=(v(1)[0]-v(0)[0])*(v(2)[2]-v(0)[2])-(v(1)[2]-v(0)[2])*(v(2)[0]-v(0)[0]);if(c>0){for(let q=0;q<Ix.length;q+=3){const x=Ix[q+1];Ix[q+1]=Ix[q+2];Ix[q+2]=x;}g.setIndex(Ix);}
   const m=mk(g,trailM,0,0,0,mp.g,false);m.renderOrder=-5;}
 function chunkInst(par,geo,mat,items,shadow,rad){const ch={};items.forEach(it=>{const e=it.m.elements;const k=Math.floor(e[12]/16)+','+Math.floor(e[14]/16);(ch[k]=ch[k]||[]).push(it);});
-Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(it=>{cx+=it.m.elements[12];cz+=it.m.elements[14];});cx/=list.length;cz/=list.length;const g=geo.clone();g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,2.5,0),rad||18);const I=new THREE.InstancedMesh(g,mat,list.length);I.position.set(cx,0,cz);I.castShadow=!!shadow;I.receiveShadow=true;const off=new THREE.Matrix4().makeTranslation(-cx,0,-cz);
+Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(it=>{cx+=it.m.elements[12];cz+=it.m.elements[14];});cx/=list.length;cz/=list.length;const g=geo.clone();g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,2.5,0),rad||18);const I=new THREE.InstancedMesh(g,mat,list.length);I.position.set(cx,0,cz);I.castShadow=!!shadow;I.receiveShadow=true;if(mat.userData&&mat.userData.leafy)leafSetup(I,shadow);const off=new THREE.Matrix4().makeTranslation(-cx,0,-cz);
 list.forEach((it,i)=>{I.setMatrixAt(i,it.m.clone().premultiply(off));if(it.c)I.setColorAt(i,it.c);});par.add(I);});}
-const TG={trunk:CY(0.25,0.38,1.8,6).translate(0,0.9,0),can:[[1.6,2.4],[1.25,3.4],[0.85,4.2]].map(([r,y])=>new THREE.IcosahedronGeometry(r,0).translate(0,y,0)),bush:new THREE.IcosahedronGeometry(0.85,0).translate(0,0.45,0),box:BX(1,1,1).translate(0,0.5,0)},canM=lkFx(M(0xffffff,{roughness:0.9}),'leaf');
+const TG={box:BX(1,1,1).translate(0,0.5,0)};
 const mtx=(x,y,z,rx,ry,rz,sx,sy,sz)=>{d3.position.set(x,y,z);d3.rotation.set(rx,ry,rz);d3.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);d3.updateMatrix();return d3.matrix.clone();};
 // Quaternius の木（CommonTree_1・CommonTree_5・Willow_5）を、元の木に混ぜて植える（2026-12-07 採用）。読み込むまでは元の木を出しておく。?nature=0 で元の木だけ
 // 混ぜ方：場所から決まる乱数で約35%を差し替え（毎回同じ場所が同じ木になる・かたまらない）。種類は 4:3.5:2.5、水辺の近くは柳を多めに。重さを抑えるため1マップ48本まで（森ぜんたいに散らす）
@@ -69,7 +69,7 @@ function natureTreeParts(kind){
         gl.scene.traverse(o=>{if(o.isMesh&&o.geometry&&!Array.isArray(o.material)){
           const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);
           const wood=/wood|trunk|bark/i.test(o.material.name||'');
-          const mat=wood?trunkM:canM;
+          const mat=wood?trunkM:leafM;
           parts.push({geo,mat,wood});
         }});
         if(!parts.length){resolve(null);return;}
@@ -80,7 +80,7 @@ function natureTreeParts(kind){
         // Match the original tree envelope, with feet at ground level.
         const center=bounds.getCenter(new THREE.Vector3());
         parts.forEach(p=>{p.geo.translate(-center.x,-bounds.min.y,-center.z);
-          p.geo.scale(3.2/size.x,5.05/size.y,3.2/size.z);
+          p.geo.scale(3.2/size.x,5.05/size.y,3.2/size.z);if(!p.wood)p.geo=leafWrap(p.geo,{seed:natureTreeKinds.indexOf(kind)*9+5});
           p.geo.computeBoundingBox();p.geo.computeBoundingSphere();});
         resolve(parts);
       }catch(e){console.warn('Nature tree: using original',e);resolve(null);}
@@ -158,34 +158,32 @@ function cityBldGround(mp,x,z,w,ry,ap){const g=mp.g,a=w/2+(ap==null?1.8:ap),c=Ma
   paveRect(mp,R(-w*0.22,w*0.22,w/2+0.1,a-0.1),'#b3a998');
   [[-1,1],[1,1]].forEach(([k])=>{const r=R(k*w*0.24-0.65,k*w*0.24+0.65,w/2+0.25,w/2+1.05);flowerBed(mp,r,[0xffffff,0xf2c84a,0xe86a6a]);});
   [[-1,1],[1,1]].forEach(([k,f])=>{const [px,pz]=P(k*(a-0.6),f*(a-0.6));lampPost(mp,px,pz);});
-  const bush=M(0x5f9a4a);[[-1,-1],[1,-1]].forEach(([k,f])=>{const [px,pz]=P(k*(a-0.8),f*(a-0.8));const b=mk(new THREE.IcosahedronGeometry(0.75,0),bush,px,0.55,pz,g);b.scale.set(1,0.8,1);mk(CY(0.85,0.9,0.3,10),curb,px,0.15,pz,g,false);mp.circles.push([px,pz,0.9]);});
+  [[-1,-1],[1,-1]].forEach(([k,f])=>{const [px,pz]=P(k*(a-0.8),f*(a-0.8));leafMk(BUSH_GEO,leafMC[1],px,0.22,pz,g).scale.setScalar(0.95);mk(CY(0.85,0.9,0.3,10),curb,px,0.15,pz,g,false);mp.circles.push([px,pz,0.9]);});
 }
 function addForest(mp,trees,collide){
   trees=trees.filter(t=>!inClear(mp,t[0],t[1]));
-  const lc=leafMs.map(m=>m.color.clone()),normal={T:[],Cn:[[],[],[]]},points=[];
-  const groups=natureTreeKinds.map(()=>({T:[],Cn:[[],[],[]],points:[]}));
+  const lc=leafMs.map(m=>m.color.clone()),bag=()=>TREE_KINDS.map(()=>({T:[],C:[]})),normal=bag(),groups=natureTreeKinds.map(()=>({b:bag(),points:[]}));
   // 上限があるので、森ぜんたいに散らばるよう割合を本数に合わせて下げる（前の方だけに固まらない）
   const ratio=Math.min(mp.natureRatio||0.35,Math.max(0,(mp.natureCap||48)-(mp.natureN||0))/Math.max(1,trees.length));
-  trees.forEach(([x,z,sc],i)=>{sc=sc||rnd(0.85,1.15);
-    const pick=naturePick(mp,x,z,ratio),kind=pick?natureKindAt(mp,x,z):0;
-    const dst=pick?groups[kind]:normal,k=Math.floor(Math.random()*4),ry=rnd(0,6.28);
-    dst.T.push({m:mtx(x,0,z,0,ry,0,sc)});
-    dst.Cn.forEach((a,j)=>a.push({m:mtx(x,0,z,rnd(-0.3,0.3)*0.3,rnd(0,6.28),rnd(-0.3,0.3)*0.3,sc),c:lc[(k+j)%4]}));
-    if(pick){const p=[x,z,sc,ry];points.push(p);dst.points.push(p);}
+  trees.forEach(([x,z,sc])=>{sc=sc||rnd(0.85,1.15);
+    const kd=treeKindAt(x,z,mp.pine),pick=kd!==2&&naturePick(mp,x,z,ratio),kind=pick?natureKindAt(mp,x,z):0,ry=rnd(0,6.28),lean=rnd(-0.04,0.04);
+    const dst=(pick?groups[kind].b:normal)[kd],m=mtx(x,0,z,lean,ry,-lean,sc,sc*rnd(0.94,1.08));
+    dst.T.push({m});dst.C.push({m,c:lc[Math.floor(natureHash(x,z,3)*4)].clone().multiplyScalar(kd===2?0.78:rnd(0.92,1.08))});
+    if(pick)groups[kind].points.push([x,z,sc,ry]);
     if(collide)mp.circles.push([x,z,0.55*sc]);
   });
-  const draw=(par,b)=>{chunkInst(par,TG.trunk,trunkM,b.T,true);b.Cn.forEach((a,j)=>chunkInst(par,TG.can[j],canM,a,true));};
+  const draw=(par,b)=>b.forEach((q,i)=>{if(!q.T.length)return;chunkInst(par,TREE_KINDS[i].trunk,trunkM,q.T,true);chunkInst(par,TREE_KINDS[i].leaf,leafM,q.C,true);});
   draw(mp.g,normal);
-  groups.forEach((group,i)=>{if(!group.points.length)return;const fallback=new THREE.Group();draw(fallback,group);mp.g.add(fallback);queueNatureTrees(mp,fallback,group.points,natureTreeKinds[i]);});
+  groups.forEach((group,i)=>{if(!group.points.length)return;const fallback=new THREE.Group();draw(fallback,group.b);mp.g.add(fallback);queueNatureTrees(mp,fallback,group.points,natureTreeKinds[i]);});
 }
-function addBushes(mp,list,collide){list=list.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,TG.bush,canM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
+function addBushes(mp,list,collide){list=list.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,BUSH_GEO,leafM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
 function fenceLine(mp,x0,z0,x1,z1,y){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.4)),ry=Math.atan2(x1-x0,z1-z0);mp.fp=mp.fp||[];mp.fr=mp.fr||[];for(let i=0;i<=n;i++){const k=i/n;mp.fp.push({m:mtx(x0+(x1-x0)*k,y,z0+(z1-z0)*k,0,ry,0,0.13,0.85,0.13)});}[0.36,0.68].forEach(h=>mp.fr.push({m:mtx((x0+x1)/2,y+h,(z0+z1)/2,0,ry,0,0.07,0.08,L)}));}
 function finishFences(mp,m){if(mp.fp){chunkInst(mp.g,TG.box,m,mp.fp,true,12);chunkInst(mp.g,TG.box,m,mp.fr,true,14);}}
 function fenceRect(mp,r,y,gaps,m){/* gaps: {w:[z0,z1],e:[..],n:[x0,x1],s:[..]} n=min z edge, s=max z edge */const t=0.25;
 const side=(fixed,a0,a1,g,vert,inner)=>{const segs=g?[[a0,g[0]],[g[1],a1]]:[[a0,a1]];segs.forEach(([u0,u1])=>{if(u1-u0<0.2)return;if(vert){fenceLine(mp,fixed,u0,fixed,u1,y);mp.blocks.push(inner>0?[fixed,fixed+t,u0,u1]:[fixed-t,fixed,u0,u1]);}else{fenceLine(mp,u0,fixed,u1,fixed,y);mp.blocks.push(inner>0?[u0,u1,fixed,fixed+t]:[u0,u1,fixed-t,fixed]);}});};
 side(r[0]+0.12,r[2],r[3],gaps.w,true,1);side(r[1]-0.12,r[2],r[3],gaps.e,true,-1);side(r[2]+0.12,r[0],r[1],gaps.n,false,1);side(r[3]-0.12,r[0],r[1],gaps.s,false,-1);}
 function inClear(mp,x,z){return !!(mp.clear&&mp.clear.some(r=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]));}
-function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const sc=s||rnd(0.8,1.15),t=makeTree(sc);t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);if(naturePick(mp,x,z))queueNatureTrees(mp,t,[[x,z,sc,t.rotation.y]],natureTreeKinds[natureKindAt(mp,x,z)]);return t;}
+function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const sc=s||rnd(0.8,1.15),t=makeTree(sc,treeKindAt(x,z,mp.pine));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);if(naturePick(mp,x,z))queueNatureTrees(mp,t,[[x,z,sc,t.rotation.y]],natureTreeKinds[natureKindAt(mp,x,z)]);return t;}
 function addNPC(mp,opts,x,z,ry,lines,behave){const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
 function interiorRoom(mp,wallC){mp.interior=true;mp.bounds=[-4.5,4.5,-3.5,3.6];const fl=tex(64,64,(g,w,h)=>{g.fillStyle='#b98a55';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.fillStyle='#a87a48';g.fillRect(0,y,w,1);for(let x=(y/8%2)*16;x<w;x+=32){g.fillRect(x,y,1,8);}}noise(g,w,h,'rgba(0,0,0,0)',['#c49660','#a97b49'],0.08);},3,2.5);
 const f=mk(new THREE.PlaneGeometry(10,8.4),M(0xffffff,{map:fl,flatShading:false}),0,0,0,mp.g,false);f.rotation.x=-Math.PI/2;const wm=M(wallC,{flatShading:false}),tr=M(0x7a5232);
