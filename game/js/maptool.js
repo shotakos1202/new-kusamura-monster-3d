@@ -33,7 +33,7 @@ function mtDispose(g){g.traverse(o=>{if(o.geometry&&o.geometry!==shortBlade&&o.g
 function mtLoad(key){if(!BUILD[key])key='village';if(G.map){fieldScene.remove(G.map.g);mtDispose(G.map.g);}
   const mp=BUILD[key]();G.map=mp;G.mapName=key;MT.key=key;MT.mp=mp;fieldScene.add(mp.g);
   fieldScene.background=new THREE.Color(mp.interior?0x1a1410:0x9fd8ff);hemi.intensity=mp.interior?0.55:0.7;sun.intensity=mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior);
-  MT.info[key]=mtInfo(key,mp);mtFogSet();mtBuildOv();MT.sel=null;mtFit();mtFit2();$('mtSel').value=key;try{history.replaceState(null,'','#'+key);}catch(e){}mtCard();mtDraw2();}
+  lookMap(mp);fieldSky.visible=false;motes.visible=false;MT.info[key]=mtInfo(key,mp);mtFogSet();mtBuildOv();MT.sel=null;mtFit();mtFit2();$('mtSel').value=key;try{history.replaceState(null,'','#'+key);}catch(e){}mtCard();mtDraw2();}
 function mtInfo(key,mp){const areas=mp.areas||[mp.bounds];const x0=Math.min(...areas.map(a=>a[0])),x1=Math.max(...areas.map(a=>a[1])),z0=Math.min(...areas.map(a=>a[2])),z1=Math.max(...areas.map(a=>a[3]));
   const npcs=mp.npcs.map(n=>{const T=n.trainer;return{x:n.grp.position.x,z:n.grp.position.z,ry:n.trRy!=null?n.trRy:n.grp.rotation.y,
     tr:T?{id:T.id,who:T.cls+'の '+T.name,team:T.team,sight:T.sight,prize:Math.max(...T.team.map(x=>x[1]))*T.rate}:null,lines:Array.isArray(n.lines)?n.lines:null};});

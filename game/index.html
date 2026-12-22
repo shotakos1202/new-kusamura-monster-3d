@@ -133,6 +133,41 @@ body{text-wrap:pretty}
 @media(max-height:440px){#levelUpCard{padding:8px 14px}#levelUpCard .luTitle{font-size:20px}#levelUpCard .luLv{margin:3px 0 5px}#levelUpCard .luRow{padding:3px 7px;margin:3px 0}#levelUpCard button{margin-top:6px;padding:5px}}
 @media(prefers-reduced-motion:reduce){#levelUpCard,#levelUpCard .luRow{animation:none}}
 
+
+/* ===== 2026-12-22 見た目の 仕上げ（寸法は 上の まま、色・光・形だけ） ===== */
+:root{--line:rgba(255,244,214,.72);--gold:#ffd166}
+.box{background:linear-gradient(180deg,rgba(34,50,92,.90),rgba(13,20,44,.93));border-color:var(--line);box-shadow:0 6px 18px rgba(4,8,24,.42),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 24px rgba(0,0,0,.16)}
+#dlg{border-width:2px;border-radius:16px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#dlg .nm{background:linear-gradient(180deg,#f0604e,#c22f3a);border:2px solid #fff3da;border-radius:999px;padding:0 14px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+#dlg .nx{color:var(--gold);animation:nxt .9s ease-in-out infinite}@keyframes nxt{50%{transform:translateY(4px)}}
+#choice,#cmd,#moves{border-width:2px;border-radius:14px}#choice button,#cmd button,#moves button{border-radius:9px;transition:background .12s}
+#choice button.sel{background:rgba(255,209,102,.20)}#choice button.sel::before,#moves button.sel::before{color:var(--gold)}
+#cmd,#moves{gap:5px;padding:6px}
+#cmd button{font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(0,0,0,.20)}
+#cmd button:nth-child(1){background:linear-gradient(180deg,#f06a4e,#cc3b3a)}#cmd button:nth-child(2){background:linear-gradient(180deg,#e8a63a,#c57a1c)}
+#cmd button:nth-child(3){background:linear-gradient(180deg,#4fb56a,#2b8a52)}#cmd button:nth-child(4){background:linear-gradient(180deg,#5a8fdc,#3563b4)}
+#cmd button.sel{outline:2px solid #fff3c4;box-shadow:0 0 14px rgba(255,220,120,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+#moves button{background:rgba(255,255,255,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}#moves button.sel{background:rgba(255,209,102,.20);outline:2px solid rgba(255,220,140,.9)}
+#ebox,#pbox{background:linear-gradient(180deg,rgba(38,54,98,.88),rgba(14,21,46,.90));border-color:var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(4,8,24,.45),inset 0 1px 0 rgba(255,255,255,.20)}
+.tp{box-shadow:inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.bar{background:#0b1022;border-color:rgba(0,0,0,.65);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}.bar i{position:relative;border-radius:3px}.bar i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%,rgba(0,0,0,.18))}
+#ebox .bar,#pbox .bar{height:7px}#pbox .xbar{height:4px}
+#bmsg{border-width:2px;border-radius:14px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#base{background:radial-gradient(circle,rgba(20,28,56,.18) 40%,rgba(20,28,56,.42));border-color:rgba(255,255,255,.45)}#knob{background:radial-gradient(circle at 35% 30%,#fff,#cfd8ec);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.ab{background:radial-gradient(circle at 35% 28%,rgba(255,150,165,.62),rgba(190,48,78,.55));box-shadow:0 3px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);border-color:rgba(255,255,255,.72)}
+#bB{background:radial-gradient(circle at 35% 28%,rgba(150,190,255,.62),rgba(48,88,190,.55));border-color:rgba(255,255,255,.72)}#bJ{background:radial-gradient(circle at 35% 28%,rgba(150,235,170,.62),rgba(36,140,80,.55));border-color:rgba(255,255,255,.72)}#bC{background:radial-gradient(circle at 35% 28%,rgba(210,180,255,.62),rgba(120,72,190,.55));border-color:rgba(255,255,255,.72)}
+/* タイトル：ロゴを 上、ボタンを 下に 分けて、まん中の 主人公たちを 見せる */
+#title{justify-content:flex-start;gap:8px;padding:max(18px,3.5vh) 20px max(12px,2.4vh);background:linear-gradient(180deg,rgba(10,40,90,.20),transparent 34%,transparent 66%,rgba(8,24,20,.42))}
+#title .logo{color:#8fe656;filter:drop-shadow(0 6px 10px rgba(0,20,0,.40));font-weight:800;animation:logoIn .9s cubic-bezier(.2,1.3,.4,1) both}
+#title .logo b{font-weight:800}
+#title .logo i{background:linear-gradient(180deg,#f0604e,#c22f3a)}
+@keyframes logoIn{from{opacity:0;transform:translateY(-24px) scale(.9)}to{opacity:1;transform:none}}
+#title .sub{background:rgba(8,18,40,.42);font-size:12px}#title #opHelp{font-size:11.5px!important;max-width:96vw;color:rgba(255,255,255,.88)}
+#title .logo+.sub{margin-bottom:auto}
+.big{background:linear-gradient(180deg,#f4705c,#c62f3c);border:2px solid #fff3da;border-radius:999px;font-weight:800;padding:9px 40px;text-shadow:0 2px 3px rgba(80,0,0,.5);box-shadow:0 5px 0 #7c1a24,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.38)}
+#cont{background:linear-gradient(180deg,#5cc46e,#2b8f52);box-shadow:0 5px 0 #165a32,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.38)}
+@media (max-height:480px){#title .logo{font-size:min(11vw,52px);line-height:1}#title .logo b{display:inline;margin-left:.15em}#title .big{font-size:17px;padding:5px 34px}}
+@media(prefers-reduced-motion:reduce){#title .logo,.big,#dlg .nx{animation:none}}
 </style>
 </head>
 <body>
@@ -167,6 +202,7 @@ body{text-wrap:pretty}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="js/core.js"></script>
+<script src="js/looks.js"></script>
 <script src="js/version.js"></script>
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>

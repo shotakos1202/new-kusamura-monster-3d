@@ -56,6 +56,15 @@ function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend
 #mnu .rhint{opacity:.6;text-align:center;padding:40px 10px;font-size:14px;line-height:1.7}
 #mnuConf .msub{font-size:12px;opacity:.75}#mnuConf .msel{outline:3px solid #ffd447;outline-offset:1px}#mnuConf .pk{display:flex;flex-direction:column;gap:8px;margin-top:14px}#mnuConf .pk .btn{text-align:left;font-weight:normal;display:flex;justify-content:space-between;gap:8px}
 #mnuConf input{font:inherit;font-size:17px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;width:100%;box-sizing:border-box;margin-top:12px;text-align:center}
+#mnu{background:radial-gradient(120% 90% at 85% 0%,rgba(70,120,170,.55),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(40,120,90,.45),transparent 60%),linear-gradient(160deg,rgba(20,32,66,.97),rgba(9,14,32,.985))}
+#mnu .mh{background:rgba(6,10,26,.30);border-bottom-color:rgba(255,226,160,.28)}#mnu .mbk,#mnu .mx{border-radius:999px}
+#mnu .tile{background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border-color:rgba(255,255,255,.20);box-shadow:0 5px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .1s}#mnu .tile:active{transform:scale(.975)}
+#mnu .tile .ic{width:42px;height:42px;font-size:22px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(180deg,#6f8fc8,#40599a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.28)}
+#mnu .tile:nth-child(1) .ic{background:linear-gradient(180deg,#f58a62,#cf4a3c)}#mnu .tile:nth-child(2) .ic{background:linear-gradient(180deg,#e86a7c,#b03058)}#mnu .tile:nth-child(3) .ic{background:linear-gradient(180deg,#f2bc4e,#c98322)}#mnu .tile:nth-child(4) .ic{background:linear-gradient(180deg,#5cc47e,#2b8a56)}#mnu .tile:nth-child(5) .ic{background:linear-gradient(180deg,#5cb0e8,#2f6fc0)}#mnu .tile:nth-child(6) .ic{background:linear-gradient(180deg,#9aa6bc,#5c6880)}#mnu .tile:nth-child(7) .ic{background:linear-gradient(180deg,#5cc8cc,#26868e)}#mnu .tile:nth-child(8) .ic{background:linear-gradient(180deg,#b48ae8,#7248b4)}
+#mnu .card,#mnu .mv,#mnu .dx{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}#mnu .btn,#mnuConf .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 8px rgba(0,0,0,.22)}
+#mnu .seg button.on{background:linear-gradient(180deg,#4a78cc,#2c4a8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#mnu .view{background:radial-gradient(circle at 50% 72%,rgba(170,220,255,.38),rgba(50,90,160,.20) 45%,rgba(0,0,0,.18))}
+#mnuBtn{background:radial-gradient(circle at 35% 28%,rgba(120,150,210,.80),rgba(28,42,84,.80));box-shadow:0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<button id="mnuBtn" aria-label="メニュー">≡</button><div id="mnu"><div class="mh"><button class="mbk" id="mnuBk">← もどる</button><b id="mnuT">メニュー</b><button class="mx" id="mnuX">とじる</button></div><div class="mb" id="mnuB"></div></div><div id="mnuConf"><div id="mnuConfB"></div></div>');
 const stop=e=>e.stopPropagation();['pointerdown','touchstart'].forEach(ev=>{$('mnu').addEventListener(ev,stop);$('mnuConf').addEventListener(ev,stop);});
@@ -256,11 +265,13 @@ if(c!==cur&&sl[c]&&!(await confirmBox('データ'+(c+1)+'の記録に 上書き�
 // 設定
 function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><div class="seg" style="margin:6px 0 14px">'+[1,2,3].map(v=>'<button data-sp="'+v+'" class="'+(SET.bspd===v?'on':'')+'">×'+v+'</button>').join('')+'</div>'+
 '<div class="msub">文字の速さ（会話）</div><div class="seg" style="margin:6px 0 14px">'+[['slow','おそい'],['mid','ふつう'],['fast','はやい'],['max','いっしゅん']].map(x=>'<button data-ts="'+x[0]+'" class="'+(SET.tspd===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+'<div class="msub">画質</div><div class="seg" style="margin:6px 0 14px">'+[['auto','おまかせ'],['high','きれい'],['low','軽さ優先']].map(x=>'<button data-gfx="'+x[0]+'" class="'+(SET.gfx===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="msub">音</div><div class="row"><button class="btn g" id="stSnd" data-nav>BGM・効果音：'+(muted?'OFF':'ON')+'</button></div>'+
 '<div class="msub" style="margin-top:14px">引き継ぎコード（ほかの端末やブラウザへデータを移す）</div><div class="row"><button class="btn g" id="stEx" data-nav>コードを書き出す</button><button class="btn g" id="stIm" data-nav>コードを読み込む</button></div><div id="stCode"></div>'+
 '<div class="msub" style="margin-top:14px">そうさ</div><div class="note">'+opHelpHTML('<br>')+'</div>'+
 '<div class="row" style="margin-top:14px"><button class="btn w" id="stDel" data-nav>レポートを消す</button></div>';
 el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();sfx('sel');render();});
+el.querySelectorAll('[data-gfx]').forEach(b=>b.onclick=()=>{SET.gfx=b.dataset.gfx;saveSettings();lookQuality();sfx('sel');render();});
 el.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{SET.tspd=b.dataset.ts;saveSettings();sfx('sel');render();});
 $('stSnd').onclick=()=>{$('mute').onclick();render();};
 $('stEx').onclick=async()=>{sfx('sel');const c=exportCode();$('stCode').innerHTML='<textarea readonly id="stTa">'+esc(c)+'</textarea><div class="row"><button class="btn" id="stCp">コピー</button></div>';$('stCp').onclick=async()=>{try{await navigator.clipboard.writeText(c);toast('コピーしました',1200);}catch(e){$('stTa').select();document.execCommand('copy');toast('コピーしました',1200);}};};

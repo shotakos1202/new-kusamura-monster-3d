@@ -25,8 +25,8 @@ function addSunflowers(mp,pts){const st=[],pe=[],ce=[],lf=[];pts.forEach(([x,z])
 
 function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.natureCap=40;mp.bounds=[-32,32,-150,0];if(!merged)groundPlane(mp,74,160,0,-75);const g=mp.g;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
-  const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650);
-  const grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#5aa63e',['#6ab84a','#4f9636']),1,1);const capM=(w,h)=>{const t=grassTop.clone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
+  const rockT=rockMap('#8a7e6a',2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650);
+  const grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#5aa63e',['#6ab84a','#4f9636']),1,1);const capM=(w,h)=>{const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
   const box=(r,top,mat,cap)=>{mp.solids.push({r,top});mk(BX(r[1]-r[0],top,r[3]-r[2]),mat,(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,g);if(cap){const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),cap,(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,g,false);c.rotation.x=-Math.PI/2;}};
   const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
   mp.keep=[];mp.clear=[[-6,6,-6,1],[-6,6,-151,-141]];

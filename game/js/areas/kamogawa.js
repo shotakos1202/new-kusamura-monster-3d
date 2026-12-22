@@ -14,7 +14,7 @@ function buildKamogawa(){const mp=newMap();mp.area='カモガワシティ';mp.bo
 
 /* ---------- カモガワシティ（海の 底）：空気の ドームに 守られた 町 ---------- */
 function buildKamoSea(){const mp=newMap();mp.area='カモガワシティ';mp.bounds=[-30,30,-62,4];mp.sky=0x0a2a4a;mp.fog=[0x0a2a4a,30,70];mp.light=[0.45,0.55];mp.noBirds=true;mp.nature=false;const g=mp.g,F=G.flags;
-  const sandT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#7a9aa4',['#86a6ae','#6a8a96','#90aab0']),16,18);{const f=mk(new THREE.PlaneGeometry(160,160),M(0xffffff,{map:sandT,flatShading:false}),0,0,-30,g,false);f.rotation.x=-Math.PI/2;}
+  const sandT=sandMap('#7a9aa4',32,36);{const f=mk(new THREE.PlaneGeometry(160,160),M(0xffffff,{map:sandT,flatShading:false}),0,0,-30,g,false);f.rotation.x=-Math.PI/2;}
   mp.walk.push({e:[0,-29,30,33]});
   {const dm=mk(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M(0x9ad8ff,{transparent:true,opacity:0.14,side:THREE.DoubleSide,flatShading:false,depthWrite:false}),0,0,-29,g,false);dm.scale.set(31,22,34);
     const rim=mk(new THREE.TorusGeometry(1,0.012,6,64),M(0x6ac8ff,{emissive:0x2a8ad8,emissiveIntensity:0.8}),0,0.2,-29,g,false);rim.rotation.x=Math.PI/2;rim.scale.set(31,34,1);}
@@ -70,20 +70,20 @@ function buildKamoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('kamoSea','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';return mp;}
 
 /* ---------- マウントフジ ちゅうふく：溶岩の 川と 石の 橋、湯気の 出る 坂 ---------- */
-function fjGround(mp,w,d,cx,cz){const t=tex(32,32,(gg,ww,hh)=>noise(gg,ww,hh,'#5a4a44',['#6a5850','#4a3c36','#74625a']),w/4,d/4);const f=mk(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:t,flatShading:false,roughness:1}),cx,0,cz,mp.g,false);f.rotation.x=-Math.PI/2;}
-const fjLavaM=()=>M(0xff5a10,{emissive:0xff3a00,emissiveIntensity:0.9,flatShading:false});
+function fjGround(mp,w,d,cx,cz){const t=rockT('#5e4c44',w/5,d/5);const f=mk(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:t,flatShading:false,roughness:1}),cx,0,cz,mp.g,false);f.rotation.x=-Math.PI/2;}
+const fjLavaM=()=>lkFx(M(0xff5a10,{emissive:0xff3a00,flatShading:false}),'lava');
 function buildFuji1(){const mp=newMap();mp.area='マウントフジ ちゅうふく';mp.deepArea='マウントフジ ちゅうふく';mp.bounds=[-30,30,-92,0.6];mp.sky=0x8a6a6a;mp.fog=[0x8a6a6a,24,58];mp.noBirds=true;mp.nature=false;fjGround(mp,64,96,0,-46);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   // 溶岩の 川（2本）と 石の 橋
   mp.water.push({r:[-30,30,-26,-22]},{r:[-30,30,-60,-56]});mk(BX(60,0.06,4),fjLavaM(),0,0.03,-24,g,false);mk(BX(60,0.06,4),fjLavaM(),0,0.03,-58,g,false);
   const stone=M(0x7a7268);[[-14,-24],[16,-58]].forEach(([x,z])=>{mp.solids.push({r:[x-1.6,x+1.6,z-2.6,z+2.6],top:0.3});mk(BX(3.2,0.4,5.2),stone,x,0.1,z,g);});
   // 段（坂）：2つの 高台
-  tkBox(mp,[-28,28,-92,-66],1.2,tex(32,32,(gg,ww,hh)=>noise(gg,ww,hh,'#5a4a44',['#6a5850','#4a3c36']),1,1));tkStairs(mp,0,-66,0);
+  tkBox(mp,[-28,28,-92,-66],1.2,rockT('#5e4c44',1,1));tkStairs(mp,0,-66,0);
   mp.tall.push(E(10,-12,6,4),E(-18,-40,6,4),E(16,-44,6,4),E(-14,-50,5,3));mp.deep.push({a:E(-16,-80,6,4),y:1.2},{a:E(16,-82,6,4),y:1.2});
   addTrainer(mp,'fj_ren',6,-36,-Math.PI/2,5);addTrainer(mp,'fj_aya',-10,-78,Math.PI/2,5);
   // 湯気の 穴・岩
   mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.3,flatShading:false});[[-22,-8],[22,-30],[-24,-62],[24,-74],[8,-42]].forEach(([x,z])=>{mk(CY(0.6,0.8,0.3,10),M(0x3a3030),x,0.15,z,g);mp.circles.push([x,z,0.8]);for(let i=0;i<5;i++){const s=mk(SP(0.5,8,6),stM.clone(),x,1,z,g,false);mp.steam.push({m:s,x,z,ph:i/5});}});
-  const rk=M(0x4a3c36);for(let i=0;i<26;i++){const x=rnd(-28,28),z=rnd(-90,-2);if(Math.abs(x)<5||Math.abs(x+14)<4.5||Math.abs(x-16)<4.5||Math.abs(z+50)<3||Math.abs(z+24)<4||Math.abs(z+58)<4||Math.abs(z+66)<3)continue;const r=rnd(0.7,1.4);const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.5+(z<-66?1.2:0),z,g);mp.circles.push([x,z,r*0.9]);}
+  const rk=M(0x4a3c36);for(let i=0;i<26;i++){const x=rnd(-28,28),z=rnd(-90,-2);if(z>-22&&x<3&&x>-19)continue;/* 入口から 橋までの 道は あけておく */if(Math.abs(x)<5||Math.abs(x+14)<4.5||Math.abs(x-16)<4.5||Math.abs(z+50)<3||Math.abs(z+24)<4||Math.abs(z+58)<4||Math.abs(z+66)<3)continue;const r=rnd(0.7,1.4);const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.5+(z<-66?1.2:0),z,g);mp.circles.push([x,z,r*0.9]);}
   yhItems(mp,[['fja',26,-10,0,'maxrevive',1],['fjb',-26,-46,0,'hyperpotion',3],['fjc',26,-88,1.2,'ballultra',3]]);
   yhSign(mp,4,-4,0,'マウントフジ','ちゅうふく',['看板に書いてある。','「マウントフジ ちゅうふく」 溶岩の 川は 石の 橋を わたること']);
   {const fj=new THREE.Group();mk(new THREE.ConeGeometry(50,40,8),M(0x5a4a4a),0,10,0,fj,false);mk(new THREE.ConeGeometry(14,10,8),M(0xffffff),0,26,0,fj,false);fj.position.set(0,0,-150);g.add(fj);}
@@ -98,7 +98,7 @@ function buildFuji1(){const mp=newMap();mp.area='マウントフジ ちゅうふ
 /* ---------- マウントフジ さんちょう：火口の まわりの 雪の 輪と、三神の 祭だん ---------- */
 function buildFuji2(){const mp=newMap();mp.area='マウントフジ さんちょう';mp.deepArea='マウントフジ さんちょう';mp.bounds=[-30,30,-64,0.6];mp.sky=0x4a4a6a;mp.fog=[0x4a4a6a,24,60];mp.noBirds=true;mp.nature=false;const g=mp.g,F=G.flags;
   const E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
-  const snowT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#c8d0dc',['#d8e0ea','#b8c2d0']),16,16);{const f=mk(new THREE.PlaneGeometry(64,68),M(0xffffff,{map:snowT,flatShading:false}),0,0,-32,g,false);f.rotation.x=-Math.PI/2;}
+  const snowT=sandMap('#c8d0dc',16,16);{const f=mk(new THREE.PlaneGeometry(64,68),M(0xffffff,{map:snowT,flatShading:false}),0,0,-32,g,false);f.rotation.x=-Math.PI/2;}
   // 火口（まん中は 溶岩の 湖。ふちを ぐるりと 歩ける）
   mp.water.push({e:[0,-34,12,10]});{const lv=mk(CY(1,1,0.06,32),fjLavaM(),0,0.03,-34,g,false);lv.scale.set(12,1,10);const rim=mk(new THREE.TorusGeometry(1,0.06,6,40),M(0x3a3030),0,0.1,-34,g);rim.rotation.x=Math.PI/2;rim.scale.set(12.4,10.4,6);}
   // 三神の 祭だん（北）

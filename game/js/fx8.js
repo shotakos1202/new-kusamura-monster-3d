@@ -2,8 +2,8 @@
 
 // あご（歯の並んだU字）。apex（前歯）が +z。up=true なら上あご（歯が下向き）
 function makeJaw(col,tooth,s,up){const g=new THREE.Group();const r=0.55*s,pts=[];for(let i=0;i<=12;i++){const t=-0.62*Math.PI+i/12*1.24*Math.PI;pts.push(V(Math.sin(t)*r,0,Math.cos(t)*r));}
-  const gum=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.07*s,6),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false}));g.add(gum);
-  for(let i=0;i<7;i++){const t=-0.52*Math.PI+i/6*1.04*Math.PI;const big=(i===1||i===5);const L=(big?0.36:0.2)*s;const th=new THREE.Mesh(new THREE.ConeGeometry((big?0.07:0.05)*s,L,6),new THREE.MeshBasicMaterial({color:tooth,transparent:true,opacity:0.95}));
+  const gum=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.07*s,6),fxBasic({color:col,transparent:true,opacity:0.9,blending:FX_ADD,depthWrite:false}));g.add(gum);
+  for(let i=0;i<7;i++){const t=-0.52*Math.PI+i/6*1.04*Math.PI;const big=(i===1||i===5);const L=(big?0.36:0.2)*s;const th=new THREE.Mesh(new THREE.ConeGeometry((big?0.07:0.05)*s,L,6),fxBasic({color:tooth,transparent:true,opacity:0.95}));
     th.position.set(Math.sin(t)*r,up?-L/2:L/2,Math.cos(t)*r);if(up)th.rotation.x=Math.PI;g.add(th);}return g;}
 // ガブッ：相手の位置で上下のあごがひらいて閉じ、くわえて振る。onSnap は閉じた瞬間、times は噛む回数
 async function chomp(c,o){const {d,dM,n}=c;const s=(o.s||1)*Math.max(0.9,Math.min(1.8,monH(dM)*0.75));const col=o.col||0xffffff,tooth=o.tooth||0xffffff;const up=makeJaw(col,tooth,s,true),lo=makeJaw(col,tooth,s,false);

@@ -102,6 +102,12 @@
 - マウントフジ ちゅうふく：溶岩の川2本と石の橋・湯気の穴・高台。さんちょう：雪・火口の溶岩の湖・三神の祭だん。行き方（さざなみで飛ぶ）はストーリー作りのときに。今は開発メニューのシナリオワープから
 - 確認：tools/check_kamogawa.py、tools/check_kamogawa_play.py
 
+## 画面ぜんたいの 描き方（2026-12-22 クオリティアップ）
+- `game/js/looks.js` に まとめた。色の 変換（M() の 0xRRGGBB は 見たままの 色）、草地・道・石畳・草・木の葉・水・溶岩の シェーダー、空の ドーム、ただよう 光の つぶ、草地の かざり（lkDress）、仕上げ（ブルーム・ふちの 暗さ＝POST）、技の 色（fxBasic・fxStd・fxSprite・FX_ADD）
+- 新しい マップを 作るとき：水は `M(青い色,{transparent:true,roughness:0.08,flatShading:false})` に すると 自動で 水の 描き方に なる。草地は `grassClone()`、岩は `rockMap(色,横,縦)`、砂・雪は `sandMap(色,横,縦)`、溶岩は `lkFx(M(...),'lava')`
+- 新しい 技の 演出では `new THREE.MeshBasicMaterial` などを 直接 使わず `fxBasic({...})` を 使う。光らせるときは `blending:FX_ADD`（足し算だと 明るい 草原で 白く なる）
+- せってい →「画質」：おまかせ（重いと 自動で 下げる）・きれい・軽さ優先。アドレスに `?nopost` で 仕上げなし
+
 ## 確認の道具
 - マップ管理ツール：公開サイトの `maptool.html`（3Dで自由に見回す・真上の図・タップで座標と中身を調べてコピー・エリアの進み具合と野生の出現表・ワールドマップ）
 - `python3 tools/mapview.py マップ名` で真上から見た図（配置・道・草むら・当たり判定）

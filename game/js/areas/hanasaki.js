@@ -3,8 +3,13 @@
 
 /* ---------- 町の中で使う部品 ---------- */
 // 石畳（道として登録するので、草むら・エンカウントは出ない）
-function paveRect(mp,r,col){mp.paths.push(r);const t=tex(64,64,(g,w,h)=>{g.fillStyle=col||'#bdb3a2';g.fillRect(0,0,w,h);g.strokeStyle='rgba(90,80,65,.45)';g.lineWidth=2;for(let y=0;y<h;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();for(let x=((y/16)%2)*16;x<w;x+=32){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+16);g.stroke();}}noise(g,w,h,'rgba(0,0,0,0)',['#c9bfae','#aea392'],0.1);},(r[1]-r[0])/2.4,(r[3]-r[2])/2.4);
-  const m=M(0xffffff,{map:t,flatShading:false,roughness:0.95});/* 重なる石畳がちらつかないよう、あとから敷いたものを少し上・手前に描く */const k=mp.paveN=(mp.paveN||0)+1;m.polygonOffset=true;m.polygonOffsetFactor=-4-k;m.polygonOffsetUnits=-4-k*4;const p=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),m,(r[0]+r[1])/2,0.012+k*0.004,(r[2]+r[3])/2,mp.g,false);p.renderOrder=k;p.rotation.x=-Math.PI/2;}
+/* 石畳の 模様（色ごとに 1枚 作って 使い回す）。砂浜の 色なら 砂の 模様 */
+const paveTex={};function paveT(col){if(paveTex[col])return paveTex[col];const c0=new THREE.Color(col),sand=col==='#e8d8a8';const css=(k)=>'#'+c0.clone().multiplyScalar(k).getHexString();const nz=(g,w,h,n,a)=>{for(let i=0;i<n;i++){g.globalAlpha=a;g.fillStyle=i%2?'#ffffff':'#4a4030';g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(0.6,2),0,7);g.fill();}g.globalAlpha=1;};
+  return paveTex[col]=tex(256,256,(g,w,h)=>{if(sand){g.fillStyle=col;g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){g.globalAlpha=0.10;g.strokeStyle=y%32?'#ffffff':'#a8895a';g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+Math.sin(x/w*Math.PI*4+y)*5);g.stroke();}g.globalAlpha=1;nz(g,w,h,900,0.14);return;}
+    g.fillStyle=css(0.62);g.fillRect(0,0,w,h);const rh=64,bw=128,R=(x,y,a,b,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+a,y,x+a,y+b,r);g.arcTo(x+a,y+b,x,y+b,r);g.arcTo(x,y+b,x,y,r);g.arcTo(x,y,x+a,y,r);g.closePath();};
+    for(let j=0;j<4;j++)for(let i=-1;i<2;i++){const X=i*bw+(j%2)*bw/2,Y=j*rh,k=0.90+(((i+2)%2)*3+j*5)%7*0.032;const gr=g.createLinearGradient(X,Y,X,Y+rh);gr.addColorStop(0,css(k*1.10));gr.addColorStop(0.2,css(k));gr.addColorStop(1,css(k*0.90));g.fillStyle=gr;R(X+2.5,Y+2.5,bw-5,rh-5,7);g.fill();}nz(g,w,h,700,0.07);});}
+function paveRect(mp,r,col){mp.paths.push(r);col=col||'#bdb3a2';const t=paveT(col).clone();t.needsUpdate=true;t.repeat.set((r[1]-r[0])/2.4,(r[3]-r[2])/2.4);
+  const m=lkFx(M(0xffffff,{map:t,flatShading:false,roughness:0.95}),'land');/* 重なる石畳がちらつかないよう、あとから敷いたものを少し上・手前に描く */const k=mp.paveN=(mp.paveN||0)+1;m.polygonOffset=true;m.polygonOffsetFactor=-4-k;m.polygonOffsetUnits=-4-k*4;const p=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),m,(r[0]+r[1])/2,0.012+k*0.004,(r[2]+r[3])/2,mp.g,false);p.renderOrder=k;p.rotation.x=-Math.PI/2;}
 // 建物。face は入口の向き（s 南・n 北・e 東・w 西）。入口の前に出入りの判定を置く
 function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const g=makeHouse(w,d,h,roof,wall);const ry={s:0,n:Math.PI,e:Math.PI/2,w:-Math.PI/2}[face||'s'];g.position.set(x,0,z);g.rotation.y=ry;mp.g.add(g);
   const ns=face==='e'||face==='w';const hw=(ns?d:w)/2;let hd=(ns?w:d)/2;const hb=hd;

@@ -3,11 +3,18 @@
 const bLights={sun:new THREE.DirectionalLight(0xfff4e0,1.3),hemi:new THREE.HemisphereLight(0xbfe3ff,0x557733,0.75)};bLights.sun.position.set(6,12,8);bLights.sun.castShadow=true;bLights.sun.shadow.mapSize.set(1024,1024);Object.assign(bLights.sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});battleScene.add(bLights.sun,bLights.hemi);battleScene.background=new THREE.Color(0x9fd8ff);battleScene.fog=new THREE.Fog(0x9fd8ff,18,40);
 const outdoorStage=new THREE.Group();
 battleScene.add(outdoorStage);
-{const t=outdoorGround.clone();t.needsUpdate=true;t.repeat.set(12,12);const gr=mk(new THREE.CircleGeometry(40,40),M(0xffffff,{map:t,flatShading:false}),0,0,0,outdoorStage,false);gr.rotation.x=-Math.PI/2;
-for(let i=0;i<34;i++){const a=i/34*6.28+rnd(-0.05,0.05),r=rnd(13,18);const tr=makeTree(rnd(1,1.4));tr.position.set(Math.cos(a)*r,0,Math.sin(a)*r-3);outdoorStage.add(tr);}
-[[1.9,-1.9,1.5],[-1.7,1.7,1.4]].forEach(([x,z,r])=>{mk(CY(r,r+0.1,0.12,32),M(0x8fbf5a,{flatShading:false}),x,0.06,z,outdoorStage,false);mk(new THREE.RingGeometry(r-0.12,r,32),M(0x6a9a3a,{side:THREE.DoubleSide}),x,0.125,z,outdoorStage,false).rotation.x=-Math.PI/2;});
-const pts=[];for(let i=0;i<1500;i++){const a=rnd(0,6.28),r=rnd(2.3,11);const x=Math.cos(a)*r,z=Math.sin(a)*r-1;if(Math.hypot(x-1.9,z+1.9)<1.7||Math.hypot(x+1.7,z-1.7)<1.6)continue;pts.push([x,z]);}const I=new THREE.InstancedMesh(tallBlade,tallM,pts.length);pts.forEach(([x,z],i)=>{d3.position.set(x,0,z);d3.rotation.set(rnd(-0.2,0.2),rnd(0,6.28),0);d3.scale.set(1.2,rnd(0.5,1.1),1.2);d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,cc.setHSL(rnd(0.27,0.32),0.6,rnd(0.36,0.5)));});I.frustumCulled=false;outdoorStage.add(I);
-for(let i=0;i<6;i++){const c=new THREE.Group();for(let j=0;j<4;j++)mk(SP(rnd(1,1.8),8,6),M(0xffffff,{flatShading:false,roughness:1}),j*1.4,rnd(-0.3,0.3),0,c,false);c.position.set(rnd(-16,16),rnd(9,13),rnd(-25,-18));outdoorStage.add(c);}}
+{const t=grassClone();t.repeat.set(16,16);const gr=mk(new THREE.CircleGeometry(60,48),M(0xffffff,{map:t,flatShading:false}),0,0,0,outdoorStage,false);gr.rotation.x=-Math.PI/2;
+// 遠くの 丘（3重。奥ほど 空の色に とける）
+[[30,0x5f9a4a,3.4,9],[40,0x6fa878,6.2,8],[52,0x86b0b0,10,7]].forEach(([r,c,h,n],k)=>{for(let i=0;i<n;i++){const a=Math.PI*(1.02+0.98*(i+0.5)/n)+k*0.13,w=r*0.42;const hl=mk(SP(1,18,10),lkFx(M(c,{flatShading:false,roughness:1}),'leaf'),Math.cos(a)*r,-h*0.35,Math.sin(a)*r,outdoorStage,false);hl.scale.set(w,h*(0.75+((i*7)%5)*0.12),w*0.5);hl.rotation.y=-a+Math.PI/2;}});
+// 木：両わきに 寄せて 重ね、まん中は 遠くの 丘と 空を 見せる
+for(let i=0;i<30;i++){const a=i/30*6.283+rnd(-0.06,0.06),back=Math.sin(a)<-0.55&&Math.abs(Math.cos(a))<0.6,r=back?rnd(24,30):rnd(14.5,20);const tr=makeTree(back?rnd(0.8,1.05):rnd(0.95,1.35));tr.position.set(Math.cos(a)*r,0,Math.sin(a)*r-3);outdoorStage.add(tr);}
+// 足場：刈った 草の まるい 広場と、ふちの 小石
+[[1.9,-1.9,1.5],[-1.7,1.7,1.4]].forEach(([x,z,r],k)=>{const tp=grassClone();tp.repeat.set(1.1,1.1);const top=mk(new THREE.CylinderGeometry(r,r+0.12,0.12,40),M(0xffffff,{map:tp,flatShading:false,roughness:1,emissive:0x4a6a28,emissiveIntensity:0.7}),x,0.06,z,outdoorStage,false);top.rotation.y=k;
+  const N=26,I=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.11,0),M(0xffffff,{roughness:0.95}),N);I.castShadow=I.receiveShadow=true;for(let i=0;i<N;i++){const a=i/N*6.283+rnd(-0.05,0.05),q=r+0.05;d3.position.set(x+Math.cos(a)*q,0.09,z+Math.sin(a)*q);d3.rotation.set(rnd(0,3),rnd(0,3),0);const c=rnd(0.7,1.35);d3.scale.set(c*1.15,c*0.8,c);d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,cc.setHSL(0.11,0.08,rnd(0.36,0.6)));}I.frustumCulled=false;outdoorStage.add(I);});
+const clr=(x,z,m)=>Math.hypot(x-1.9,z+1.9)>1.62+m&&Math.hypot(x+1.7,z-1.7)>1.52+m;
+const pts=[];for(let i=0;i<2600;i++){const a=rnd(0,6.28),r=2+Math.pow(Math.random(),0.7)*14;const x=Math.cos(a)*r,z=Math.sin(a)*r-1;if(!clr(x,z,0.05))continue;/* カメラの 手前と 相手との あいだは 低く して、モンスターを かくさない */const near=Math.hypot(x+2.6,z-4.2)<3||Math.hypot(x-0.2,z)<2.4;pts.push([x,z,near?rnd(0.22,0.4):rnd(0.45,0.95)]);}
+const I=new THREE.InstancedMesh(tallBlade,tallM,pts.length);pts.forEach(([x,z,h],i)=>{d3.position.set(x,0,z);d3.rotation.set(rnd(-0.2,0.2),rnd(0,6.28),0);d3.scale.set(1.2,h,1.2);d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,cc.setHSL(rnd(0.25,0.32),rnd(0.5,0.65),rnd(0.38,0.56)));});I.frustumCulled=false;I.receiveShadow=true;outdoorStage.add(I);
+makeFlowers(outdoorStage,90,[-9,9,-11,3],(x,z)=>clr(x,z,0.15)&&Math.hypot(x+2.6,z-4.2)>2);}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const B={on:false,e:null,p:null,em:null,pm:null,es:{},ps:{},parts:[],ems:[],shake:0,freeze:0,camBase:V(-3.6,2.4,6.2),look:V(0.3,0.7,-0.6),cam:{w:0,pos:V(0,0,0),look:V(0,0,0),tp:V(0,0,0),tl:V(0,0,0)},lastPos:V(0,0,0),lastLook:V(0,0,0),fl:new THREE.PointLight(0xffffff,0,9,2),flD:5};battleScene.add(B.fl);
 const EPOS=new THREE.Vector3(1.9,0.12,-1.9),PPOS=new THREE.Vector3(-1.7,0.12,1.7);
@@ -117,7 +124,7 @@ function buildBattleVenue(kind){
   return group;
 }
 const battleVenueLighting={
-  field:[0x9fd8ff,0xfff4e0,1.3,0xbfe3ff,0x557733,0.75,18,40],
+  field:[0xa8dcff,0xfff0d8,1.35,0xbfe3ff,0x6a8840,0.78,20,74],
   forest:[0x466c65,0xf1ffe0,1.04,0xc3e3ae,0x365450,0.82,11,31],
   gym:[0x2a3442,0xffe2ae,1.16,0xbccdeb,0x645954,0.76,18,38],
   cave:[0x1d2335,0xcbdcff,1.05,0xb5a4d4,0x3f4b66,0.72,8,22]
@@ -133,7 +140,7 @@ function setBattleVenue(kind){
   }
   const [bg,key,keyPower,sky,ground,fillPower,near,far]=battleVenueLighting[kind];
   battleScene.background.set(bg);
-  battleScene.fog.color.set(bg);
+  battleScene.fog.color.set(bg);battleSky.visible=true;skySet(battleSky,bg);
   battleScene.fog.near=near;
   battleScene.fog.far=far;
   bLights.sun.color.set(key);

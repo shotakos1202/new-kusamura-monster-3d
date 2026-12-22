@@ -7,11 +7,11 @@ r.triggers.forEach(t=>t.go&&String(t.go).includes('hanasaki')&&mp.triggers.push(
 r.inter.forEach(o=>mp.inter.push(Object.assign({},o,{z:o.z+OZ,fz:o.fz!=null?o.fz+OZ:undefined})));
 r.npcs.slice().forEach(n=>{r.g.remove(n.grp);n.grp.position.z+=OZ;mp.g.add(n.grp);mp.npcs.push(n);});mp.areas=[mp.bounds,[-28,28,-166.2,-14.6]];}
 function buildRoute(merged){const mp=newMap();mp.natureCap=40;mp.clear=[[-7,7,-9,1],[-7,7,-151,-139]];entranceGate(mp,0,-1.6,0,'1ばんどうろ','ハナサキタウン まで 一本道','とよっちょむら','');entranceGate(mp,0,-147.6,0,'ハナサキタウン','この先','1ばんどうろ','');mp.area='1ばんどうろ';mp.deepArea='まよいの もり';mp.bounds=[-28,28,-150,0.9];if(!merged)groundPlane(mp,70,170,0,-75);const g=mp.g;
-const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650),grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4f9a38',['#5fb043','#468a30']),1,1);
+const rockT=rockMap('#8a7e6a',2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a),woodM=M(0x9a6e44),woodD=M(0x6b4422),fenceM=M(0xa07650),grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4f9a38',['#5fb043','#468a30']),1,1);
 const water=M(0x3f8fe0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
 const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
 const box=(r,top,mat,cap)=>{mp.solids.push({r,top});mk(BX(r[1]-r[0],top,r[3]-r[2]),mat,(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,g);if(cap){const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),cap,(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,g,false);c.rotation.x=-Math.PI/2;}};
-const capM=(w,h)=>{const t=grassTop.clone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
+const capM=(w,h)=>{const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
 mp.keep=[[1.3,4,-10.5,-7.5],[-4,-1.3,-23.5,-20.5],[1.3,4,-61.5,-58.5],[-4,-1.3,-101.5,-98.5],[-4,0,-143,-140]];/* rects kept clear of decoration */
 /* road + side trails */
 mp.paths=[[-1.2,1.2,-34.6,merged?0.2:2],[-1.2,1.2,-148,-43.4]];addPaths(mp);

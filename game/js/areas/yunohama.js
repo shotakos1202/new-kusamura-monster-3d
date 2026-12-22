@@ -21,7 +21,7 @@ function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea=
   yhDeck(mp,[-39,-29.6,-87.2,-84.8]);yhBoat(mp,-37.6,-82.6,0);
   mp.trails.push(C(0,0.6,0,-12,1.35),C(0,-12,-14,-24,1.35),C(-14,-24,-14,-40,1.35),C(-14,-40,10,-52,1.35),C(10,-52,10,-66,1.35),C(10,-66,-6,-78,1.35),C(-6,-78,-22,-86,1.35),C(-22,-86,-29.6,-86,1.35));addTrails(mp);
   // 段差の 尾根（東の 高台）：階段で 上がれる
-  mp.solids.push({r:[18,38,-46,-26],top:1.2});{const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58']),3,1);mk(BX(20,1.2,20),M(0xffffff,{map:rockT}),28,0.6,-36,g);const gt=outdoorGround.clone();gt.needsUpdate=true;gt.repeat.set(5,5);const cp=mk(new THREE.PlaneGeometry(20,20),M(0xffffff,{map:gt,flatShading:false}),28,1.21,-36,g,false);cp.rotation.x=-Math.PI/2;}
+  mp.solids.push({r:[18,38,-46,-26],top:1.2});{const rockT=rockMap('#8a7e6a',3,1);mk(BX(20,1.2,20),M(0xffffff,{map:rockT}),28,0.6,-36,g);const gt=grassClone();gt.needsUpdate=true;gt.repeat.set(5,5);const cp=mk(new THREE.PlaneGeometry(20,20),M(0xffffff,{map:gt,flatShading:false}),28,1.21,-36,g,false);cp.rotation.x=-Math.PI/2;}
   for(let i=0;i<4;i++){const t=(i+1)*0.3;mp.solids.push({r:[16+0.5*i-0.02,16.5+0.5*i+0.02,-37.5,-34.5],top:t});mk(BX(0.5,t,3),M(0x9a958a),16.25+0.5*i,t/2,-36,g);}
   mp.tall.push(E(-24,-10,6,4),E(16,-16,7,5),E(-28,-50,5,6),E(26,-62,6,5),E(-4,-90,6,3),E(24,-86,6,4),E(-26,-30,4,4));mp.deep.push({a:E(30,-40,3.4,2.6),y:1.2});
   addTrainer(mp,'r5_riku',-5,-14,Math.PI/2,5);addTrainer(mp,'r5_sakura',-20,-32,-Math.PI/2,4);addTrainer(mp,'r5_yamada',4,-46,Math.PI,5);addTrainer(mp,'r5_misa',16,-70,Math.PI/2,4);addTrainer(mp,'r5_gen',-26,-90.6,0,3);
@@ -50,9 +50,9 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
   const inIsle=(x,z)=>isles.some(r=>x>=r[0]&&x<r[1]&&z>=r[2]&&z<r[3]);
   for(let z=-40;z<6;z+=2){let s=null;for(let x=-70;x<=70;x+=2){const w=x<70&&!inIsle(x+1,z+1);if(w&&s===null)s=x;if(!w&&s!==null){mp.water.push({r:[s,x,z,z+2]});s=null;}}}
   {const sea=mk(new THREE.PlaneGeometry(260,140),yhWaterM(),0,0.02,-17,g,false);sea.rotation.x=-Math.PI/2;}
-  const sandT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#e8d8a8',['#f0e2b8','#dccb98']),1,1);
+  const sandT=sandMap('#e8d8a8',1,1);
   isles.forEach((r,i)=>{const w=r[1]-r[0],d=r[3]-r[2];const t=sandT.clone();t.needsUpdate=true;t.repeat.set(w/4,d/4);const s=mk(BX(w,0.3,d),M(0xffffff,{map:t,flatShading:false}),(r[0]+r[1])/2,-0.1,(r[2]+r[3])/2,g);
-    if(i>0&&i<5){const gt=outdoorGround.clone();gt.needsUpdate=true;gt.repeat.set((w-3)/4,(d-3)/4);const gp=mk(new THREE.PlaneGeometry(w-3,d-3),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,0.06,(r[2]+r[3])/2,g,false);gp.rotation.x=-Math.PI/2;}});
+    if(i>0&&i<5){const gt=grassClone();gt.needsUpdate=true;gt.repeat.set((w-3)/4,(d-3)/4);const gp=mk(new THREE.PlaneGeometry(w-3,d-3),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,0.06,(r[2]+r[3])/2,g,false);gp.rotation.x=-Math.PI/2;}});
   // 桟橋：本道は z=-17 を 東から西へ。北の 小島と 南の 島への 枝道
   [[42,52,-18.2,-15.8],[12,26,-18.2,-15.8],[-20,-6,-18.2,-15.8],[-50,-34,-18.2,-15.8],[30.8,33.2,-12,-6]].forEach(r=>yhDeck(mp,r));
   yhDeck(mp,[66,70,-18.2,-15.8]);yhBoat(mp,67.6,-21,0);yhDeck(mp,[-70,-66,-18.2,-15.8]);
@@ -155,7 +155,7 @@ function buildYunoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   const wm=M(0x6a3a2a,{flatShading:false});mk(BX(15.4,3,0.4),wm,0,1.5,-14.6,g);mk(BX(0.4,3,26),wm,-7.6,1.5,-1.5,g);mk(BX(0.4,3,26),wm,7.6,1.5,-1.5,g);[[-4.3],[4.3]].forEach(([x])=>mk(BX(6.2,1,0.3),wm,x,0.5,11.6,g));
   const L=new THREE.PointLight(0xffb080,1.1,30,1.4);L.position.set(0,4,-2);g.add(L);
   // 溶岩の 帯（見た目）と 火の柱の 列。列ごとに 時間が ずれる
-  const lavaM=M(0xff6a20,{emissive:0xff4a00,emissiveIntensity:0.8,flatShading:false});
+  const lavaM=lkFx(M(0xff6a20,{emissive:0xff4a00,flatShading:false}),'lava');
   const rows=[{z:6,ph:0},{z:1,ph:1.6},{z:-4,ph:3.2},{z:-9,ph:0.8}];mp.jets=[];
   const fireM=M(0xff8a2a,{emissive:0xff5a00,emissiveIntensity:1,transparent:true,opacity:0.85,flatShading:false});
   rows.forEach((r,ri)=>{mk(BX(14.2,0.03,1.4),lavaM,0,0.02,r.z,g,false);for(let x=-6;x<=6;x+=2){const ph=r.ph+(ri%2?-x:x)*0.35;const m=mk(new THREE.ConeGeometry(0.55,2.4,8),fireM,x,1.2,r.z,g,false);mp.jets.push({x,z:r.z,ph,m,row:ri});}});

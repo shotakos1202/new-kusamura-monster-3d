@@ -16,7 +16,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18.3,50.3];mp.noBirds=true;mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   {const t=forestFloorT.clone();t.needsUpdate=true;t.repeat.set(110/4,200/4);const p=mk(new THREE.PlaneGeometry(110,200),M(0xffffff,{map:t,flatShading:false,roughness:1}),0,0,-95,g,false);p.rotation.x=-Math.PI/2;}
-  const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#7a7464',['#8a8472','#6a6456','#5f7a4a']),2,1),rockM=M(0xffffff,{map:rockT}),mossM=M(0x4f8a3a,{flatShading:false});
+  const rockT=rockMap('#7a7464',2,1),rockM=M(0xffffff,{map:rockT}),mossM=M(0x4f8a3a,{flatShading:false});
   const woodM=M(0x8a6040),woodD=M(0x5a3a20),barkM=M(0x5e4430),ropeM=M(0xc8b080);
   const water=M(0x3f8fb0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a4a60,emissiveIntensity:0.3});
   const box=(r,top,mat,cap)=>{mp.solids.push({r,top});mk(BX(r[1]-r[0],top,r[3]-r[2]),mat,(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,g);if(cap){const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),cap,(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,g,false);c.rotation.x=-Math.PI/2;}};

@@ -10,6 +10,7 @@ class O3{constructor(){this.name='';this.children=[];this.parent=null;this.posit
 global.THREE={Group:O3,Object3D:O3,Vector3:V3,AnimationMixer:function(){}};
 const src=fs.readFileSync(path.join(R,'game/js/monsters.js'),'utf8');const a=src.indexOf('const KIND_OVR'),e=src.indexOf('function makeMon(');
 const DATA=JSON.parse(fs.readFileSync(path.join(R,'data/monsters.json'),'utf8')).monsters;global.MON={};DATA.forEach(m=>{if(m.id)MON[m.id]={bs:m.bsize||1};});global.GLB={};
+global.rimFx=m=>m;
 eval(src.slice(a,e).replace(/^const /gm,'var ').replace(/^let /gm,'var '));
 let bad=0,n=0;
 for(const m of DATA){if(!m.id||!m.model)continue;const f=path.join(R,'assets/models/monsters',m.model+'.glb');if(!fs.existsSync(f))continue;n++;

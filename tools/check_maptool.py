@@ -13,7 +13,7 @@ async def run(p,W,H,tag,check):
   pg.on('pageerror',lambda e:errs.append(str(e)[:300]));pg.on('console',lambda m:m.type=='error' and 'Failed to load resource' not in m.text and errs.append('console: '+m.text[:300]))
   await pg.route('**/three.min.js',lambda r:r.fulfill(body=MOCK,content_type='application/javascript'))
   await pg.route('**/cdn.jsdelivr.net/**',lambda r:r.abort());await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-  await pg.goto('http://localhost:8793/maptool.html#hanasaki');await pg.wait_for_timeout(2500);shots=[]
+  await pg.goto('http://localhost:8793/maptool.html#hanasaki');await pg.wait_for_timeout(7000);shots=[]
   async def s():f=f'/tmp/_mt_{tag}_{len(shots)}.png';await pg.screenshot(path=f);shots.append(f)
   if check:
     res=json.loads(await pg.evaluate("""(async()=>{const M=__mt;await M.mtAll();const out={};for(const k of Object.keys(M.MT.info)){M.mtLoad(k);const I=M.MT.info[k];

@@ -144,8 +144,8 @@ function buildMiraiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym'
 /* ---------- ミライの おか（寄り道）：段々の丘と、てっぺんの 星の石 ---------- */
 function buildMiraiHill(){const mp=newMap();mp.area='ミライの おか';mp.deepArea='ミライの おか';mp.bounds=[-30,30,-72,2];mp.natureCap=30;groundPlane(mp,66,80,0,-35);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
-  const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a);
-  const grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#5aa63e',['#6ab84a','#4f9636']),1,1);const capM=(w,h)=>{const t=grassTop.clone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
+  const rockT=rockMap('#8a7e6a',2,1),rockM=M(0xffffff,{map:rockT}),stoneM=M(0x9a958a);
+  const grassTop=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#5aa63e',['#6ab84a','#4f9636']),1,1);const capM=(w,h)=>{const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,h/4);return M(0xffffff,{map:t,flatShading:false});};
   const box=(r,top)=>{mp.solids.push({r,top});mk(BX(r[1]-r[0],top,r[3]-r[2]),rockM,(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,g);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),capM(r[1]-r[0],r[3]-r[2]),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,g,false);c.rotation.x=-Math.PI/2;};
   // 道：東の入口から西へ、丘のふもとを回って北へ
   mp.trails.push(C(29,-40,14,-40,1.3),C(14,-40,4,-30,1.3),C(4,-30,-10,-34,1.3),C(-10,-34,-14,-50,1.2));addTrails(mp);

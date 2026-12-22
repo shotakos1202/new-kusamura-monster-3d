@@ -29,7 +29,7 @@ function reach(mp,sp){G.map=mp;const npcs0=mp.npcs;mp.npcs=[];/* モックでは
     for(const l of mp.ladders)if(inR(l.r,x,z,0.3)&&y<l.top-0.3){const nx=x+l.dir[0]*1.0,nz=z+l.dir[1]*1.0;if(walkable(nx,nz,player))push(nx,nz,l.top);}}
   mp.npcs=npcs0;return st;}
 const near=(st,x,z,y,r,dy)=>st.some(p=>Math.hypot(p[0]-x,p[1]-z)<r&&(y==null||Math.abs(p[2]-y)<(dy||1.1)));
-const inside=(st,r)=>st.some(p=>inR(r,p[0],p[1]));
+const inside=(st,r)=>st.some(p=>inR(r,p[0],p[1],0.25));/* 歩幅0.5で 細い 入口を 飛びこすことが あるので 少し 余裕を 見る */
 // 2ばんどうろ（町から）
 G.mapName='hanasaki';let hs=BUILD.hanasaki();G.map=hs;player.grp.position.set(0,0,-100);
 ok(areaAt(hs,0,-100)==='2ばんどうろ'&&areaAt(hs,0,-20)==='ハナサキタウン','地名：町と2ばんどうろ');ok(wildTable('2ばんどうろ').length>=5,'2ばんどうろの野生の表 '+wildTable('2ばんどうろ').map(e=>e.id).join(','));

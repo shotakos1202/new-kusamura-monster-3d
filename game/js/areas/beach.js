@@ -37,7 +37,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
     // 小島の北の崖と、岩のすき間（ひみつの いりえへ）
     mk(BX(22,7,3),rk,23,3.5,-97.6,g);mk(BX(3.6,1.6,1.2),M(0x1a1a18),23,0.8,-96.1,g,false);mk(BX(5,1.2,1.6),rk,23,2.2,-95.4,g);mk(BX(22.4,0.4,3.4),moss,23,7.1,-97.6,g,false);
     // 潮だまり
-    [[18.5,-83],[27.5,-88.5]].forEach(([x,z])=>{const tp=mk(CY(1.2,1.2,0.04,16),M(0x5ac0e8,{transparent:true,opacity:0.85,flatShading:false,emissive:0x1a6aa0,emissiveIntensity:0.3}),x,0.53,z,g,false);mp.circles.push([x,z,1.2]);for(let i=0;i<8;i++){const a=i/8*6.28;mk(new THREE.DodecahedronGeometry(0.25,0),rk,x+Math.cos(a)*1.3,0.6,z+Math.sin(a)*1.3,g);}});}
+    [[18.5,-83],[27.5,-88.5]].forEach(([x,z])=>{const tp=mk(CY(1.2,1.2,0.04,16),M(0x5ac0e8,{transparent:true,opacity:0.85,flatShading:false,roughness:0.08,emissive:0x1a6aa0,emissiveIntensity:0.3}),x,0.53,z,g,false);mp.circles.push([x,z,1.2]);for(let i=0;i<8;i++){const a=i/8*6.28;mk(new THREE.DodecahedronGeometry(0.25,0),rk,x+Math.cos(a)*1.3,0.6,z+Math.sin(a)*1.3,g);}});}
   mp.lowPassages.push([21,25,-95.6,-92.2]);mp.triggers.push({r:[21.6,24.4,-95.6,-95.0],go:()=>goMap('cove','door')});
   mp.deep.push({a:E(18.6,-89.4,2.6,2.2),y:0.5});
   /* ---------- 桟橋（釣り） ---------- */
@@ -185,7 +185,7 @@ function buildBeachHouse(){const mp=hmRoom({wall:0xfff4e0,back:'beach',sp:'house
 function buildCove(){const mp=newMap();mp.area='セセラギビーチ';mp.bounds=[-11,11,-14,7];mp.sky=0x9fdcff;mp.nature=false;const g=mp.g,F=G.flags;
   mp.walk.push({e:[0,-3.5,9.6,8.4]},{a:[0,3],b:[0,7],w:1.2});
   const sandT=tex(64,64,(c,w,h)=>noise(c,w,h,'#d8c090',['#e0c89a','#ccb07c']),6,6);const fl=mk(new THREE.CircleGeometry(12,32),M(0xffffff,{map:sandT,flatShading:false}),0,0,-3.5,g,false);fl.rotation.x=-Math.PI/2;
-  const lag=M(0x40d0e0,{transparent:true,opacity:0.85,flatShading:false,emissive:0x1aa0c0,emissiveIntensity:0.35});mp.water.push({e:[1.5,-4,4.5,3.6]});const lp=mk(CY(1,1,0.04,28),lag,1.5,0.03,-4,g,false);lp.scale.set(4.5,1,3.6);
+  const lag=M(0x40d0e0,{transparent:true,opacity:0.85,flatShading:false,roughness:0.08,emissive:0x1aa0c0,emissiveIntensity:0.35});mp.water.push({e:[1.5,-4,4.5,3.6]});const lp=mk(CY(1,1,0.04,28),lag,1.5,0.03,-4,g,false);lp.scale.set(4.5,1,3.6);
   const rk=M(0x8a8478);for(let i=0;i<22;i++){const a=i/22*6.28;if(Math.sin(a)>0.75)continue;const r=mk(new THREE.DodecahedronGeometry(rnd(2,3.2),0),rk,Math.cos(a)*11,rnd(1,2.5),-3.5+Math.sin(a)*10,g);r.scale.y=rnd(1.2,1.8);}
   makePalm(g,-7,-9,4.5,0.3,1);makePalm(g,7.5,-8,4.2,0.25,3);mp.circles.push([-7,-9,0.35],[7.5,-8,0.35]);
   const L=new THREE.PointLight(0xc0ffff,0.6,16,1.6);L.position.set(1.5,2,-4);g.add(L);

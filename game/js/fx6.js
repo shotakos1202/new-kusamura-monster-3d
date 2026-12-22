@@ -6,20 +6,20 @@ async function camOrbit(center,r,h,a0,a1,dur,look){const L=(look||center).clone(
   await tween(dur,k=>{const [p,l]=camFit(P(a0+(a1-a0)*ez(k)),L.clone());B.cam.tp.copy(p);B.cam.tl.copy(l);});}
 const angOf=v=>Math.atan2(v.z,v.x);
 // 色つきの空（返り値で戻す）
-async function tintSky(col,op,dur){const s=new THREE.Mesh(new THREE.SphereGeometry(30,24,16),new THREE.MeshBasicMaterial({color:col,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));s.renderOrder=-1;battleScene.add(s);await tween(dur||0.4,k=>s.material.opacity=k*op);
+async function tintSky(col,op,dur){const s=new THREE.Mesh(new THREE.SphereGeometry(30,24,16),fxBasic({color:col,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));s.renderOrder=-1;battleScene.add(s);await tween(dur||0.4,k=>s.material.opacity=k*op);
   const back=async(d2)=>{await tween(d2||0.4,k=>s.material.opacity=op*(1-k));battleScene.remove(s);};back.mesh=s;return back;}
 // 星空（宇宙のような背景の粒）
 function starField(center,n,col){const ms=[];for(let i=0;i<(n||60);i++){const a=rnd(0,6.28),e=rnd(0.05,1.2),r=rnd(10,16);ms.push(sp({tex:'star',color:col||0xffffff,pos:center.clone().add(V(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r)),life:3,s0:rnd(0.1,0.3),s1:0.05,op:0.8}));}return ms;}
 // 魔法陣（地面や空に平らに置く。返り値の stop() で消す）
-function magicCircle(pos,col,r,flat){const g=new THREE.Group();const mt=()=>new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+function magicCircle(pos,col,r,flat){const g=new THREE.Group();const mt=()=>fxBasic({color:col,transparent:true,opacity:0,blending:FX_ADD,depthWrite:false,side:THREE.DoubleSide});
   for(const [r0,r1] of [[0.92,1],[0.72,0.76],[0.36,0.4]]){const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64),mt());g.add(m);}
-  for(let t=0;t<2;t++){const pts=[];for(let i=0;i<=3;i++){const a=i/3*Math.PI*2+t*Math.PI/3+Math.PI/2;pts.push(V(Math.cos(a)*0.72,Math.sin(a)*0.72,0));}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending}));g.add(l);}
+  for(let t=0;t<2;t++){const pts=[];for(let i=0;i<=3;i++){const a=i/3*Math.PI*2+t*Math.PI/3+Math.PI/2;pts.push(V(Math.cos(a)*0.72,Math.sin(a)*0.72,0));}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),fxLine({color:col,transparent:true,opacity:0,blending:FX_ADD}));g.add(l);}
   for(let i=0;i<12;i++){const a=i/12*6.28;const m=new THREE.Mesh(new THREE.CircleGeometry(0.05,6),mt());m.position.set(Math.cos(a)*0.84,Math.sin(a)*0.84,0);g.add(m);}
   if(flat!==false)g.rotation.x=-Math.PI/2;g.position.copy(pos);g.scale.setScalar(r||1.5);battleScene.add(g);let op=0,tgt=0.85,alive=true;
   const iv=setInterval(()=>{if(!alive)return;g.rotateZ(0.02);g.children.forEach((m,i)=>{op+=(tgt-op)*0.02;if(m.material)m.material.opacity=op*(i<3?1:0.8);if(i===1)m.rotation.z-=0.05;});},16);
   return {g,show:()=>tgt=0.85,stop:async()=>{tgt=0;await wait(450);alive=false;clearInterval(iv);battleScene.remove(g);}};}
 // 竜（粒の帯が path(k) に沿って進む）
-async function serpent(path,o){const L=o.dur||0.8,head=new THREE.Mesh(new THREE.ConeGeometry((o.w||0.3)*0.9,(o.w||0.3)*2.4,8),new THREE.MeshBasicMaterial({color:o.head||o.col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));battleScene.add(head);let prev=path(0);
+async function serpent(path,o){const L=o.dur||0.8,head=new THREE.Mesh(new THREE.ConeGeometry((o.w||0.3)*0.9,(o.w||0.3)*2.4,8),fxBasic({color:o.head||o.col,transparent:true,blending:FX_ADD,depthWrite:false}));battleScene.add(head);let prev=path(0);
   await tween(L,k=>{const p=path(k);const dir=p.clone().sub(prev);if(dir.lengthSq()>1e-6)head.quaternion.setFromUnitVectors(V(0,1,0),dir.normalize());head.position.copy(p);
     for(let i=0;i<4;i++){const q=prev.clone().lerp(p,i/4);sp({tex:'glow',color:o.col,c1:o.c1,pos:q,life:o.life||0.45,s0:(o.w||0.3)*1.6,s1:0.04});}if(o.each)o.each(p,k);if(Math.random()<0.4)sp({tex:o.tex2||'glow',color:o.col2||o.col,pos:p.clone().add(V(rnd(-0.3,0.3),rnd(-0.3,0.3),rnd(-0.3,0.3))),vel:V(rnd(-0.6,0.6),rnd(-0.2,0.8),rnd(-0.6,0.6)),life:0.5,s0:0.15,s1:0.02});prev=p;});battleScene.remove(head);}
 // らせんの道（中心のまわりをまわりながら上がる）
@@ -27,18 +27,18 @@ const helix=(cen,r,h,turns,a0)=>k=>cen.clone().add(V(Math.cos((a0||0)+k*turns*6.
 // 放物線の道（a→b、高さ h）
 const arcPath=(a,b,h)=>k=>a.clone().lerp(b,k).add(V(0,Math.sin(k*Math.PI)*h,0));
 // 残像（モンスターの光る影を置いて消す）
-function afterimage(m,col,pos,life,op){let g=null;try{g=m.clone(true);}catch(e){return;}if(!g)return;silhouette(g,true,col);g.traverse(o=>{if(o.isMesh&&o.material){o.material.opacity=op||0.6;o.material.blending=THREE.AdditiveBlending;o.material.depthWrite=false;}});if(pos)g.position.copy(pos);battleScene.add(g);
+function afterimage(m,col,pos,life,op){let g=null;try{g=m.clone(true);}catch(e){return;}if(!g)return;silhouette(g,true,col);g.traverse(o=>{if(o.isMesh&&o.material){o.material.opacity=op||0.6;o.material.blending=FX_ADD;o.material.depthWrite=false;}});if(pos)g.position.copy(pos);battleScene.add(g);
   tween(life||0.5,k=>g.traverse(o=>{if(o.isMesh&&o.material)o.material.opacity=(op||0.6)*(1-k);})).then(()=>battleScene.remove(g));return g;}
 // 炎の点（たましいの火・ちょうちん火）
 function flameAt(pos,col,c1,s){sp({tex:'glow',color:col,c1:c1,pos:pos.clone().add(V(rnd(-0.05,0.05),0,rnd(-0.05,0.05))),vel:V(0,rnd(0.8,1.4),0),life:0.35,s0:s||0.3,s1:0.03});}
 // 大きな水の壁（from→to に進んで、最後に前へ倒れる）
-async function waterWall(c,o){const {n,side}=c;const W=o.w||5,H=o.h||3;const g=new THREE.Group();const wall=new THREE.Mesh(new THREE.BoxGeometry(W,H,0.5),new THREE.MeshStandardMaterial({color:o.col||0x3a8ad8,emissive:0x1050a0,emissiveIntensity:0.35,transparent:true,opacity:0.75,roughness:0.05}));wall.position.y=H/2;g.add(wall);
+async function waterWall(c,o){const {n,side}=c;const W=o.w||5,H=o.h||3;const g=new THREE.Group();const wall=new THREE.Mesh(new THREE.BoxGeometry(W,H,0.5),fxStd({color:o.col||0x3a8ad8,emissive:0x1050a0,emissiveIntensity:0.35,transparent:true,opacity:0.75,roughness:0.05}));wall.position.y=H/2;g.add(wall);
   g.position.copy(o.from);g.lookAt(o.from.clone().add(n));battleScene.add(g);g.scale.set(1,0.01,1);
   await tween(o.rise||0.5,k=>{g.scale.y=Math.max(0.01,ezo(k));for(let i=0;i<3;i++)sp({tex:'soft',color:0xffffff,pos:g.position.clone().addScaledVector(side,rnd(-W/2,W/2)).add(V(0,H*g.scale.y,0)),vel:V(0,rnd(0.5,1.5),0),life:0.4,s0:0.3,s1:0.6,op:0.8});});
   await tween(o.dur||0.7,k=>{g.position.lerpVectors(o.from,o.to,k);g.rotation.x=0;g.lookAt(g.position.clone().add(n));g.rotateX(k>0.6?(k-0.6)/0.4*1.1:0);for(let i=0;i<4;i++)sp({tex:'soft',color:0xffffff,pos:g.position.clone().addScaledVector(side,rnd(-W/2,W/2)).add(V(0,H*Math.cos(g.rotation.x)*0.95,0)).addScaledVector(n,H*0.4*Math.max(0,k-0.6)),vel:n.clone().multiplyScalar(2).add(V(0,1,0)),life:0.4,s0:0.35,s1:0.7,op:0.8});});
   battleScene.remove(g);for(let i=0;i<50;i++)sp({tex:i%3?'soft':'glow',color:i%2?0xffffff:0x80c8ff,pos:o.to.clone().addScaledVector(side,rnd(-W/2,W/2)).add(V(0,rnd(0,1),0)),vel:V(rnd(-3,3),rnd(1,5),rnd(-3,3)),life:0.8,s0:0.3,s1:0.9,op:0.85,g:-6});}
 // 竜の牙（上下から閉じる大きな牙）
-async function jaws(pos,col,s){const ms=[];for(const sg of [1,-1])for(let i=-1;i<=1;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(0.14*s,0.7*s,6),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending}));m.rotation.z=sg>0?Math.PI:0;m.userData.o=V(i*0.32*s,sg*1.1*s,0);battleScene.add(m);ms.push(m);}
+async function jaws(pos,col,s){const ms=[];for(const sg of [1,-1])for(let i=-1;i<=1;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(0.14*s,0.7*s,6),fxBasic({color:col,transparent:true,opacity:0.9,blending:FX_ADD}));m.rotation.z=sg>0?Math.PI:0;m.userData.o=V(i*0.32*s,sg*1.1*s,0);battleScene.add(m);ms.push(m);}
   await tween(0.25,k=>ms.forEach(m=>{m.position.copy(pos).add(V(m.userData.o.x,m.userData.o.y*(1-ez(k)*0.7),0));}));await wait(60);ms.forEach(m=>battleScene.remove(m));}
 
 /* ---------- 強い技（威力100以上）の溜めと余韻 ---------- */
@@ -58,12 +58,12 @@ NFX.tsunami=async c=>{const {aM,dM,d,n}=c;c.camA();await swirl(aM.position.clone
   camGo(aM.position.clone().addScaledVector(c.side,4).addScaledVector(n,1).add(V(0,1.8,0)),aM.position.clone().lerp(dM.position,0.5),0.4);await waterWall(c,{from,to,w:5,h:3,rise:0.5,dur:0.8});B.shake=0.5;await c.impact(dM,d,0x60b0ff,1.7,n);await bubbleUp(dM.position.clone(),0xc0e8ff,1.2,0.5);};
 // まおうのつめ（赤黒い巨大な爪あと）
 NFX.demonclaw=async c=>{const {aM}=c;c.camA();const back=await tintSky(0x200008,0.5,0.3);flashMon(aM,0xff2040,0.6);await emit(0.4,50,()=>sp({tex:'soft',color:0x300010,add:false,pos:aM.position.clone().add(V(rnd(-0.7,0.7),rnd(0,1.2),rnd(-0.7,0.7))),vel:V(0,1.4,0),life:0.6,s0:0.3,s1:0.7,op:0.7}));
-  await lunge(c,async()=>{const {d,dM,n,side}=c;for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(0.07,2.6,0.07),new THREE.MeshBasicMaterial({color:i%2?0xff3050:0xffa0b0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.copy(d).addScaledVector(side,(i-2)*0.28);m.lookAt(m.position.clone().add(n));m.rotateX(Math.PI/2);m.rotateZ(0.55);meshP(m,{pos:m.position.clone(),life:0.5,s0:0.2,s1:1.2});await wait(25);}
+  await lunge(c,async()=>{const {d,dM,n,side}=c;for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(0.07,2.6,0.07),fxBasic({color:i%2?0xff3050:0xffa0b0,transparent:true,blending:FX_ADD,depthWrite:false}));m.position.copy(d).addScaledVector(side,(i-2)*0.28);m.lookAt(m.position.clone().add(n));m.rotateX(Math.PI/2);m.rotateZ(0.55);meshP(m,{pos:m.position.clone(),life:0.5,s0:0.2,s1:1.2});await wait(25);}
     scrFlash(0.6,90);B.shake=0.4;await c.impact(dM,d,0xff3050,1.7,n);},0.45);await back();};
 // ごっかんのいぶき（凍える息で氷に閉じこめ、砕く）
 NFX.absolutezero=async c=>{const {a,d,n,dM}=c;c.camA();const back=await tintSky(0x60a0d0,0.3,0.3);flashL(0xa0e0ff,4,a,1.5);await wait(150);c.camD();const L=a.distanceTo(d);
   await emit(0.8,140,()=>{const q=a.clone().addScaledVector(n,0.45);const v=n.clone().multiplyScalar(L/0.45).add(V(rnd(-0.6,0.6),rnd(-0.3,0.6),rnd(-0.6,0.6)));if(Math.random()<0.2)meshP(iceMesh(0.06),{pos:q,vel:v,life:0.45,s0:1,s1:0.6,spin:10});else sp({tex:'soft',color:0xd8f6ff,pos:q,vel:v,life:0.45,s0:0.2,s1:0.9,op:0.7});});
-  const h=Math.max(1,monH(dM));const ice=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0xd8f6ff,emissive:0x60c8ff,emissiveIntensity:0.4,transparent:true,opacity:0.7,roughness:0.05,flatShading:true}));ice.position.copy(dM.position).add(V(0,h*0.5,0));ice.scale.set(0.01,0.01,0.01);battleScene.add(ice);
+  const h=Math.max(1,monH(dM));const ice=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),fxStd({color:0xd8f6ff,emissive:0x60c8ff,emissiveIntensity:0.4,transparent:true,opacity:0.7,roughness:0.05,flatShading:true}));ice.position.copy(dM.position).add(V(0,h*0.5,0));ice.scale.set(0.01,0.01,0.01);battleScene.add(ice);
   await tween(0.45,k=>ice.scale.set(h*0.8*ezo(k)+0.01,h*0.75*ezo(k)+0.01,h*0.8*ezo(k)+0.01));for(let i=0;i<10;i++)sp({tex:'star',color:0xffffff,pos:ice.position.clone().add(V(rnd(-0.6,0.6),rnd(-0.6,0.6),rnd(-0.6,0.6))),life:0.4,s0:0.1,s1:0.5});await wait(450);
   battleScene.remove(ice);scrFlash(0.6,90);for(let i=0;i<26;i++)meshP(iceMesh(rnd(0.06,0.14)),{pos:dM.position.clone().add(V(rnd(-0.4,0.4),rnd(0.2,h),rnd(-0.4,0.4))),vel:V(rnd(-3.5,3.5),rnd(1,4.5),rnd(-3.5,3.5)),life:0.8,s0:1,s1:0.5,g:-9,spin:10});await c.impact(dM,d,0xbfe8ff,1.8,n);await back();};
 
@@ -72,7 +72,7 @@ NFX.absolutezero=async c=>{const {a,d,n,dM}=c;c.camA();const back=await tintSky(
 NFX.oceanking=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x061a3a,0.5,0.4);const a0=angOf(n),h=Math.max(1,monH(aM));
   const orb=camOrbit(aM.position.clone(),3+h*0.5,0.5,a0+1.2,a0-0.3,1.6,aM.position.clone().add(V(0,h*0.5,0)));await Promise.all([swirl(aM.position.clone(),0x80d8ff,1.4,1.1,h+1.6,0x2060ff),swirl(aM.position.clone(),0xffffff,1.4,0.7,h+1,0x60b0ff),orb]);
   flashMon(aM,0x60c0ff,0.8);const mid=aM.position.clone().lerp(dM.position,0.5);camGo(mid.clone().addScaledVector(side,6).add(V(0,3.2,0)),mid,0.5);
-  const sea=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0x2a70c0,emissive:0x0a3070,emissiveIntensity:0.4,transparent:true,opacity:0.7,roughness:0.05,depthWrite:false}));sea.rotation.x=-Math.PI/2;sea.position.copy(mid).add(V(0,-0.4,0));sea.position.y=aM.position.y-0.4;battleScene.add(sea);
+  const sea=new THREE.Mesh(new THREE.CircleGeometry(9,48),fxStd({color:0x2a70c0,emissive:0x0a3070,emissiveIntensity:0.4,transparent:true,opacity:0.7,roughness:0.05,depthWrite:false}));sea.rotation.x=-Math.PI/2;sea.position.copy(mid).add(V(0,-0.4,0));sea.position.y=aM.position.y-0.4;battleScene.add(sea);
   await Promise.all([tween(0.7,k=>sea.position.y=aM.position.y-0.4+k*0.55),bubbleUp(mid.clone(),0xc0e8ff,4,0.7)]);
   for(let i=0;i<3;i++){sp({tex:'glow',color:0xd0f0ff,pos:aM.position.clone().add(V(0,0.4,0)),life:0.4,s0:0.4,s1:2.5,op:0.6});await wait(90);}
   await waterWall(c,{from:aM.position.clone().addScaledVector(n,-2),to:dM.position.clone().addScaledVector(n,0.4),w:7,h:4.2,rise:0.6,dur:1.0,col:0x2a80e0});scrFlash(0.7,140);B.shake=0.6;
@@ -88,10 +88,10 @@ NFX.kokuen=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x1a0004,
   await emit(0.6,30,()=>sp({tex:'glow',color:0xff6030,pos:dM.position.clone().add(V(rnd(-1,1),rnd(2,3),rnd(-1,1))),vel:V(0,-1.5,0),life:0.8,s0:0.1,s1:0.02}));await back(0.5);await camBack(0.4);};
 // やみしお（ウミボウズ）：黒い海から大入道の影が立ちあがり、黒い潮を浴びせる
 NFX.yamishio=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x08061a,0.6,0.4);const p=dM.position.clone();c.camA();
-  const sea=new THREE.Mesh(new THREE.CircleGeometry(6,40),new THREE.MeshStandardMaterial({color:0x1a1030,emissive:0x100830,emissiveIntensity:0.4,transparent:true,opacity:0,roughness:0.1,depthWrite:false}));sea.rotation.x=-Math.PI/2;sea.position.copy(aM.position.clone().lerp(p,0.5)).add(V(0,0.12,0));battleScene.add(sea);
+  const sea=new THREE.Mesh(new THREE.CircleGeometry(6,40),fxStd({color:0x1a1030,emissive:0x100830,emissiveIntensity:0.4,transparent:true,opacity:0,roughness:0.1,depthWrite:false}));sea.rotation.x=-Math.PI/2;sea.position.copy(aM.position.clone().lerp(p,0.5)).add(V(0,0.12,0));battleScene.add(sea);
   await Promise.all([tween(0.6,k=>sea.material.opacity=0.75*k),emit(0.8,50,()=>sp({tex:'soft',color:0x403060,add:false,pos:sea.position.clone().add(V(rnd(-4,4),0.1,rnd(-4,4))),vel:V(0,0.4,0),life:1,s0:0.6,s1:1.4,op:0.4}))]);
-  const H=Math.max(2.4,monH(dM)*2.2);const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:0x0a0614,transparent:true,opacity:0.88,depthWrite:false}));body.scale.set(H*0.45,H*0.6,H*0.35);ghost.add(body);
-  const eyes=[];for(const s of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(H*0.06,10,8),new THREE.MeshBasicMaterial({color:0x9ad8ff,transparent:true,opacity:0}));e.position.set(s*H*0.15,H*0.18,H*0.33);ghost.add(e);eyes.push(e);}
+  const H=Math.max(2.4,monH(dM)*2.2);const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),fxBasic({color:0x0a0614,transparent:true,opacity:0.88,depthWrite:false}));body.scale.set(H*0.45,H*0.6,H*0.35);ghost.add(body);
+  const eyes=[];for(const s of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(H*0.06,10,8),fxBasic({color:0x9ad8ff,transparent:true,opacity:0}));e.position.set(s*H*0.15,H*0.18,H*0.33);ghost.add(e);eyes.push(e);}
   ghost.position.copy(p).addScaledVector(n,1.6).add(V(0,-H*0.7,0));ghost.lookAt(ghost.position.clone().addScaledVector(n,-1));battleScene.add(ghost);
   camGo(p.clone().addScaledVector(n,-4.5).addScaledVector(side,1.5).add(V(0,0.4,0)),p.clone().add(V(0,H*0.6,0)),0.5,false);
   await tween(1.1,k=>{ghost.position.y=p.y-H*0.7+ezo(k)*H*0.85;});await tween(0.25,k=>eyes.forEach(e=>e.material.opacity=k));B.shake=0.25;await wait(450);
@@ -124,7 +124,7 @@ NFX.genryujin=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x0a06
   for(let i=0;i<7;i++){const a=i/7*6.28*1.3+0.3;const st=p.clone().add(V(Math.cos(a)*2.2,0,Math.sin(a)*2.2)),en=p.clone().add(V(-Math.cos(a)*2.2,0,-Math.sin(a)*2.2));afterimage(aM,0x9a7aff,st,0.25,0.7);
     await tween(0.08,k=>sp({tex:'glow',color:0xb0a0ff,pos:st.clone().lerp(en,k).add(V(0,0.6,0)),life:0.3,s0:0.4,s1:0.05}));afterimage(aM,0xb0a0ff,en,0.3,0.5);bigSlash(d,0xb0a0ff,0.9,[rnd(-0.5,0.5),a,rnd(0,3)]);battleImpactSound(1);flashMon(dM,0xffffff,0.06);B.shake=0.12;await wait(90);}
   await sv;c.camD();aM.position.copy(p).addScaledVector(n,-1);aM.visible=true;afterimage(aM,0xffffff,null,0.3,0.8);await wait(200);
-  const m1=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,4),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending}));const m2=m1.clone();[[m1,0.7],[m2,-0.7]].forEach(([m,r])=>{m.position.copy(d);m.lookAt(d.clone().add(side));m.rotateX(r);meshP(m,{pos:d.clone(),life:0.5,s0:0.3,s1:1.2});});
+  const m1=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,4),fxBasic({color:0xffffff,transparent:true,blending:FX_ADD}));const m2=m1.clone();[[m1,0.7],[m2,-0.7]].forEach(([m,r])=>{m.position.copy(d);m.lookAt(d.clone().add(side));m.rotateX(r);meshP(m,{pos:d.clone(),life:0.5,s0:0.3,s1:1.2});});
   scrFlash(0.9,150);quakeFx(p,0x9a7aff,0.9);await c.impact(dM,d,0x9a7aff,2,n);const cur=aM.position.clone();await tween(0.35,k=>aM.position.lerpVectors(cur,o,ez(k)));aM.position.copy(o);await back(0.5);await camBack(0.4);};
 // ばいかせんこう（コウメ）：梅の花の陣に、花びらごとに雷が落ちる
 NFX.baikasenkou=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x14060e,0.55,0.4);const p=dM.position.clone(),h=Math.max(1,monH(aM));
@@ -154,14 +154,14 @@ NFX.genei=async c=>{const {aM,dM,d,n,side}=c;const back=await tintSky(0x0a0618,0
   for(let i=0;i<4;i++)bigSlash(d,0xb0a0ff,1.2,[rnd(-0.5,0.5),i*0.8,rnd(0,3)]);quakeFx(dM.position,0xb0a0ff,0.7);await c.impact(dM,d,0xb0a0ff,1.9,n);await back(0.5);await camBack(0.4);};
 // うつろのかくほう（ヴォイドレム）：宇宙のような闇に虚ろの球が生まれ、すべてを撃ちぬく
 NFX.utsuro=async c=>{const {a,aM,dM,d,n,side}=c;const back=await tintSky(0x020008,0.8,0.5);const mid=aM.position.clone().lerp(dM.position,0.5);starField(mid,70,0xd0c0ff);const h=Math.max(1,monH(aM)),a0=angOf(n);
-  const core=new THREE.Mesh(new THREE.SphereGeometry(0.3,20,14),new THREE.MeshBasicMaterial({color:0x000000}));core.position.copy(a).addScaledVector(n,1).add(V(0,0.5,0));core.scale.setScalar(0.01);battleScene.add(core);
-  const disks=[];for(let i=0;i<2;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(0.6+i*0.25,0.035,6,48),new THREE.MeshBasicMaterial({color:i?0xff60c0:0xb090ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));r.position.copy(core.position);r.rotation.set(1.2+i*0.3,0.3*i,0);r.scale.setScalar(0.01);battleScene.add(r);disks.push(r);}
+  const core=new THREE.Mesh(new THREE.SphereGeometry(0.3,20,14),fxBasic({color:0x000000}));core.position.copy(a).addScaledVector(n,1).add(V(0,0.5,0));core.scale.setScalar(0.01);battleScene.add(core);
+  const disks=[];for(let i=0;i<2;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(0.6+i*0.25,0.035,6,48),fxBasic({color:i?0xff60c0:0xb090ff,transparent:true,blending:FX_ADD,depthWrite:false}));r.position.copy(core.position);r.rotation.set(1.2+i*0.3,0.3*i,0);r.scale.setScalar(0.01);battleScene.add(r);disks.push(r);}
   const orb=camOrbit(core.position.clone(),3.6+h*0.4,0.2,a0+2.2,a0+0.9,2.0,core.position.clone());
   await Promise.all([orb,emit(2.0,110,k=>{core.scale.setScalar(0.01+ezo(k)*1.5);disks.forEach((r,i)=>{r.scale.setScalar(0.01+ezo(k)*1.6);r.rotation.z+=0.12*(i?-1:1);});const q=core.position.clone().add(V(rnd(-2.5,2.5),rnd(-1.5,2.5),rnd(-2.5,2.5)));if(Math.random()<0.15)meshP(rockMesh(rnd(0.04,0.09),0x302838),{pos:q,vel:core.position.clone().sub(q).multiplyScalar(1.8),life:0.55,s0:1,s1:0.2,spin:6});else sp({tex:'glow',color:Math.random()<0.5?0x8060ff:0xff60c0,pos:q,vel:core.position.clone().sub(q).multiplyScalar(2),life:0.48,s0:0.18,s1:0.02});if(k>0.5)B.shake=0.1+k*0.25;})]);
   for(let i=0;i<3;i++){sp({tex:'ring',color:0xd0b0ff,pos:core.position.clone(),life:0.4,s0:3.2,s1:0.3,op:0.8});await wait(120);}scrFlash(0.5,80);
   camGo(core.position.clone().addScaledVector(side,5.5).addScaledVector(n,1).add(V(0,1.6,0)),mid,0.3);
   await beam(c,{from:core.position.clone(),col:0x8060ff,core:0x100020,w:0.55,dur:1.3,wob:0.35,each:(k,st,dir)=>{const L=st.distanceTo(d);for(let i=0;i<2;i++){const t=rnd(0,L),a=k*30+t*3;sp({tex:'glow',color:i?0xff60c0:0xb090ff,pos:st.clone().addScaledVector(dir,t).addScaledVector(side,Math.cos(a)*0.7).add(V(0,Math.sin(a)*0.7,0)),life:0.25,s0:0.2,s1:0.03});}B.shake=0.35;}});
-  battleScene.remove(core);disks.forEach(r=>battleScene.remove(r));c.camD();const bh=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.92}));bh.position.copy(d);bh.scale.setScalar(0.01);battleScene.add(bh);
+  battleScene.remove(core);disks.forEach(r=>battleScene.remove(r));c.camD();const bh=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),fxBasic({color:0x000000,transparent:true,opacity:0.92}));bh.position.copy(d);bh.scale.setScalar(0.01);battleScene.add(bh);
   await tween(0.4,k=>bh.scale.setScalar(0.01+ezo(k)*1.6*Math.max(1,monH(dM)*0.7)));await wait(150);await tween(0.15,k=>bh.scale.multiplyScalar(0.8));battleScene.remove(bh);scrFlash(1,220);quakeFx(dM.position,0x8060ff,1.3);
   for(let i=0;i<5;i++)groundRing(dM.position,i%2?0xff60c0:0x8060ff,1.5+i*0.9,0.7);for(let i=0;i<40;i++)sp({tex:'glow',color:i%2?0xb090ff:0xffffff,pos:d.clone(),vel:V(rnd(-1,1),rnd(-0.3,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(4,8)),life:0.6,s0:0.5,s1:0.04,drag:3});
   await c.impact(dM,d,0x8060ff,2.2,n);await wait(300);await back(0.6);await camBack(0.4);};
@@ -189,10 +189,10 @@ NFX.reioukan=async c=>{const {aM,n,side}=c;const back=await tintSky(0x020614,0.7
   const orb=camOrbit(aM.position.clone(),3.2+h*0.5,0.3,a0+0.7,a0-0.7,2.6,aM.position.clone().add(V(0,h*0.75,0)));
   const fl=[];for(let i=0;i<14;i++){const a=rnd(0,6.28),r=rnd(2.5,4);fl.push([aM.position.clone().add(V(Math.cos(a)*r,rnd(0.3,2.5),Math.sin(a)*r)),i]);}
   await tween(1.1,k=>fl.forEach(([s0,i])=>{const kk=Math.max(0,Math.min(1,k*1.4-i*0.03));const tg=top.clone().add(V(Math.cos(i/14*6.28)*0.55,0,Math.sin(i/14*6.28)*0.55));flameAt(s0.clone().lerp(tg,ez(kk)),0x9ad8ff,0x3050ff,0.3);}));
-  const crown=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.05,8,40),new THREE.MeshBasicMaterial({color:0x9ad8ff,transparent:true,blending:THREE.AdditiveBlending}));ring.rotation.x=Math.PI/2;crown.add(ring);
-  for(let i=0;i<7;i++){const a=i/7*6.28;const sp0=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.35,6),new THREE.MeshBasicMaterial({color:0xd0f0ff,transparent:true,blending:THREE.AdditiveBlending}));sp0.position.set(Math.cos(a)*0.5,0.17,Math.sin(a)*0.5);crown.add(sp0);}crown.position.copy(top);battleScene.add(crown);
+  const crown=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.05,8,40),fxBasic({color:0x9ad8ff,transparent:true,blending:FX_ADD}));ring.rotation.x=Math.PI/2;crown.add(ring);
+  for(let i=0;i<7;i++){const a=i/7*6.28;const sp0=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.35,6),fxBasic({color:0xd0f0ff,transparent:true,blending:FX_ADD}));sp0.position.set(Math.cos(a)*0.5,0.17,Math.sin(a)*0.5);crown.add(sp0);}crown.position.copy(top);battleScene.add(crown);
   const iv=setInterval(()=>{for(let i=0;i<7;i++){const a=i/7*6.28+crown.rotation.y;flameAt(crown.position.clone().add(V(Math.cos(a)*0.5,0.35,Math.sin(a)*0.5)),0x9ad8ff,0x3050ff,0.22);}},40);
   await tween(0.8,k=>{crown.rotation.y+=0.05;crown.scale.setScalar(0.6+0.4*ezo(k));});await tween(0.5,k=>{crown.position.lerpVectors(top,head,ez(k));crown.rotation.y+=0.05;});await orb;
   scrFlash(0.6,110);B.shake=0.3;flashMon(aM,0x9ad8ff,0.9);pillar(aM.position.clone(),0x6080ff,h+4,1.2,1);groundRing(aM.position,0x9ad8ff,2.6,0.7);sfx('heal');
-  for(let r=0;r<3;r++){for(let i=0;i<3;i++){const q=aM.position.clone().add(V((i-1)*0.6,0.3,0)).addScaledVector(side,0);const m=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.3,3),new THREE.MeshBasicMaterial({color:[0xff9a60,0x9ad8ff,0xfff080][r],transparent:true,blending:THREE.AdditiveBlending}));meshP(m,{pos:q.clone().addScaledVector(side,(i-1)*0.6),vel:V(0,2.4,0),life:0.6,s0:1,s1:0.6});}await wait(160);}
+  for(let r=0;r<3;r++){for(let i=0;i<3;i++){const q=aM.position.clone().add(V((i-1)*0.6,0.3,0)).addScaledVector(side,0);const m=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.3,3),fxBasic({color:[0xff9a60,0x9ad8ff,0xfff080][r],transparent:true,blending:FX_ADD}));meshP(m,{pos:q.clone().addScaledVector(side,(i-1)*0.6),vel:V(0,2.4,0),life:0.6,s0:1,s1:0.6});}await wait(160);}
   await tween(0.8,()=>crown.rotation.y+=0.05);clearInterval(iv);await tween(0.3,k=>crown.scale.setScalar(1-k));battleScene.remove(crown);await back(0.5);await camBack(0.4);};

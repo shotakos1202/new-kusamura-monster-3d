@@ -17,7 +17,7 @@ beachClock=8;tick(2);put(22,-58.5);let r=await go([[22,-62],[22,-70],[22,-78],[2
 inp.crouch=true;r=await go([[23,-91.5],[23,-94],[23,-95.3]]);await new Promise(res=>setTimeout(res,2500));out.push('しゃがんで 岩のすき間へ → map='+G.mapName+' ok='+(G.mapName==='cove'));inp.crouch=false;
 await goMap('beach','east',true);G.mode='field';beachClock=50;tick(2);put(22,-58.5);r=await go([[22,-62],[22,-66]],{max:300});out.push('満ち潮では海へ入れない '+r+' ok='+(P.z>-60.5));
 await goMap('beach','east',true);G.mode='field';beachClock=TIDE.fall+TIDE.low-0.5;tick(2);put(22,-66);r=await go([[22,-67]]);tick(120);await new Promise(res=>setTimeout(res,2500));out.push('砂の道の上で満ちてくると岸へ '+[P.x.toFixed(1),P.z.toFixed(1)]+' ok='+(P.z>-60));
-put(-28.4,-60.6);r=await go([[-29.4,-61.2,1.2],[-30,-61.6],[-31.4,-62.7,1.2],[-32.2,-63.5],[-33.2,-64.9,1.2],[-33.8,-65.8],[-34.7,-67.3,1.2],[-35.2,-68.2],[-36.1,-69.6,1.2],[-36.6,-70.6],[-37.5,-72.2,1.3],[-38.2,-73.4]]);out.push('防波堤の先 '+r+' ok='+(Math.hypot(P.x+38.2,P.z+73.4)<1.2&&S.y>0.4));
+put(-23.4,-60.6);r=await go([[-24.28,-61.15,1.2],[-25,-61.6],[-26.21,-62.65,1.2],[-27.2,-63.5],[-28.08,-64.77,1.2],[-28.8,-65.8],[-29.57,-67.12,1.2],[-30.2,-68.2],[-30.97,-69.52,1.2],[-31.6,-70.6],[-32.48,-72.14,1.2],[-33.2,-73.4]]);out.push('防波堤の先 '+r+' ok='+(Math.hypot(P.x+33.2,P.z+73.4)<1.2&&S.y>0.4));
 put(4,-42.6);r=await go([[4,-43.8],[4,-44.4]]);for(let f=0;f<200&&!(S.y>2.9);f++){inp.jx=0;inp.jz=-1;T+=1/60;FU(1/60,T);}inp.jz=0;tick(60);out.push('見張り台 はしご '+[P.x.toFixed(1),P.z.toFixed(1),S.y.toFixed(2)]+' ok='+(S.y>2.9));
 return out.join('\n');})()"""
 async def main():

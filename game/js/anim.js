@@ -2,10 +2,10 @@
 
 /* ---------- 共通 ---------- */
 // モンスターを一色の光のシルエットにする（on=false で元の見た目に戻す）
-function silhouette(m,on,col){m.traverse(o=>{if(!o.isMesh)return;if(on){if(!o.userData.mat0)o.userData.mat0=o.material;o.material=new THREE.MeshBasicMaterial({color:col||0xffffff,transparent:true,opacity:1});}else if(o.userData.mat0){o.material.dispose&&o.material.dispose();o.material=o.userData.mat0;delete o.userData.mat0;}});}
+function silhouette(m,on,col){m.traverse(o=>{if(!o.isMesh)return;if(on){if(!o.userData.mat0)o.userData.mat0=o.material;o.material=fxBasic({color:col||0xffffff,transparent:true,opacity:1});}else if(o.userData.mat0){o.material.dispose&&o.material.dispose();o.material=o.userData.mat0;delete o.userData.mat0;}});}
 function silOpacity(m,a){m.traverse(o=>{if(o.isMesh&&o.userData.mat0)o.material.opacity=a;});}
 // 画面を暗くする大きな球（カメラもモンスターも中に入る）
-function darkDome(){const s=new THREE.Mesh(new THREE.SphereGeometry(30,24,16),new THREE.MeshBasicMaterial({color:0x05060c,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));s.renderOrder=-1;battleScene.add(s);return s;}
+function darkDome(){const s=new THREE.Mesh(new THREE.SphereGeometry(30,24,16),fxBasic({color:0x05060c,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));s.renderOrder=-1;battleScene.add(s);return s;}
 // 「やめる」ボタン（進化を止めるとき）
 function animCancelBtn(label){const b=document.createElement('button');b.textContent=label;b.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;min-height:0;padding:8px 22px;font-size:15px;border-radius:14px;border:2px solid rgba(255,255,255,.8);background:rgba(20,22,36,.55);color:#fff';
   const st={hit:false,el:b};const f=e=>{e&&e.preventDefault&&e.preventDefault();st.hit=true;b.style.opacity=.4;};b.addEventListener('pointerdown',f);st.key=e=>{if(e.key==='x'||e.key==='X'||e.key==='Backspace'||e.key==='Escape')f(e);};addEventListener('keydown',st.key);document.body.appendChild(b);
@@ -20,7 +20,7 @@ function evolutionStage(pos,r,h,color){
   const light=new THREE.PointLight(color,0,7*h,2);
   light.position.set(0,h,0);
   stage.add(light);
-  const orbitMaterial=col=>new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+  const orbitMaterial=col=>fxBasic({color:col,transparent:true,opacity:0,depthWrite:false,toneMapped:false,blending:FX_ADD});
   const seal=new THREE.Group();
   seal.position.y=0.035;
   stage.add(seal);
@@ -60,7 +60,7 @@ function evolutionStage(pos,r,h,color){
     ribbons.push(orbit);
   }
   const seeds=Array.from({length:30},(_,i)=>{
-    const material=new THREE.SpriteMaterial({map:i%5===0?TX.star:TX.glow,color:i%3===0?gold:color,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+    const material=fxSprite({map:i%5===0?TX.star:TX.glow,color:i%3===0?gold:color,transparent:true,opacity:0,depthWrite:false,blending:FX_ADD});
     const seed=new THREE.Sprite(material);
     stage.add(seed);
     return seed;
@@ -228,22 +228,22 @@ async function evoAnim(p,to){
 function makeBall2(k){k=k||'ball';const g=new THREE.Group();const R=0.16;
   const C={ball:{top:0xe03030,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballplus:{top:0x2f6fd8,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballultra:{top:0x1a1a22,bot:0xf2f0ea,band:0xd8a830,btn:0x6ae0ff,met:0.55}}[k]||{};
   // ふたが開いたとき内側が透けないよう、殻は両面を描き、切り口に内側のふたをつける
-  const topM=new THREE.MeshStandardMaterial({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met,side:THREE.DoubleSide});const botM=new THREE.MeshStandardMaterial({color:C.bot,roughness:0.35,side:THREE.DoubleSide});
-  const inM=new THREE.MeshStandardMaterial({color:0x2a2a32,roughness:0.6,side:THREE.DoubleSide});
-  const gold=new THREE.MeshStandardMaterial({color:0xe0b040,roughness:0.25,metalness:0.85,emissive:0x302000,emissiveIntensity:0.4});const bandM=k==='ballultra'?gold:new THREE.MeshStandardMaterial({color:C.band,roughness:0.5});
+  const topM=fxStd({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met,side:THREE.DoubleSide});const botM=fxStd({color:C.bot,roughness:0.35,side:THREE.DoubleSide});
+  const inM=fxStd({color:0x2a2a32,roughness:0.6,side:THREE.DoubleSide});
+  const gold=fxStd({color:0xe0b040,roughness:0.25,metalness:0.85,emissive:0x302000,emissiveIntensity:0.4});const bandM=k==='ballultra'?gold:fxStd({color:C.band,roughness:0.5});
   const hinge=new THREE.Group();hinge.position.set(0,0,-R);g.add(hinge);const topG=new THREE.Group();topG.position.z=R;hinge.add(topG);
   topG.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI/2),topM));
   g.add(new THREE.Mesh(new THREE.SphereGeometry(R,24,14,0,Math.PI*2,Math.PI/2,Math.PI/2),botM));
   [g,topG].forEach(o=>{const d=new THREE.Mesh(new THREE.CircleGeometry(R*0.99,24),inM);d.rotation.x=-Math.PI/2;o.add(d);});
   const band=new THREE.Mesh(new THREE.TorusGeometry(R,k==='ballultra'?0.026:0.018,8,32),bandM);band.rotation.x=Math.PI/2;g.add(band);
-  if(k==='ballplus'){[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.TorusGeometry(R*0.995,0.012,6,32,Math.PI),new THREE.MeshStandardMaterial({color:0xe03030,roughness:0.4}));st.rotation.set(0,Math.PI/2,0);st.position.x=sd*0.06;st.scale.set(1,1,0.94);topG.add(st);});}
+  if(k==='ballplus'){[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.TorusGeometry(R*0.995,0.012,6,32,Math.PI),fxStd({color:0xe03030,roughness:0.4}));st.rotation.set(0,Math.PI/2,0);st.position.x=sd*0.06;st.scale.set(1,1,0.94);topG.add(st);});}
   if(k==='ballultra'){
     // 上半分の左右に盛り上がった金の飾り（H字）と、帯のまわりの鋲
     [-1,1].forEach(sd=>{const arc=new THREE.Mesh(new THREE.TorusGeometry(R*1.01,0.016,8,24,Math.PI*0.42),gold);arc.rotation.set(0,Math.PI/2,0);arc.position.x=sd*0.075;arc.rotation.z=Math.PI*0.04;topG.add(arc);
       const fin=new THREE.Mesh(new THREE.BoxGeometry(0.022,0.05,0.07),gold);fin.position.set(sd*0.11,0.1,0);fin.rotation.z=-sd*0.7;topG.add(fin);});
     const crest=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.016,0.03),gold);crest.position.set(0,R*0.97,0.01);topG.add(crest);
     for(let i=0;i<10;i++){const a=i/10*Math.PI*2;if(Math.abs(Math.sin(a))>0.9&&Math.cos(a)>0)continue;const rv=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),gold);rv.position.set(Math.sin(a)*(R+0.018),0,Math.cos(a)*(R+0.018));g.add(rv);}}
-  const btnM=new THREE.MeshStandardMaterial({color:C.btn,emissive:k==='ballultra'?0x1a6a80:0x000000,emissiveIntensity:1,roughness:0.2,metalness:k==='ballultra'?0.3:0});
+  const btnM=fxStd({color:C.btn,emissive:k==='ballultra'?0x1a6a80:0x000000,emissiveIntensity:1,roughness:0.2,metalness:k==='ballultra'?0.3:0});
   let btn;if(k==='ballultra'){const bz=new THREE.Mesh(CY(0.06,0.065,0.03,16),gold);bz.rotation.x=Math.PI/2;bz.position.z=R+0.006;g.add(bz);btn=new THREE.Mesh(new THREE.OctahedronGeometry(0.04,0),btnM);btn.scale.set(1,1,0.55);btn.position.z=R+0.03;}
   else{btn=new THREE.Mesh(CY(0.045,0.045,0.03,14),btnM);btn.rotation.x=Math.PI/2;btn.position.z=R+0.005;const ring=new THREE.Mesh(new THREE.TorusGeometry(0.048,0.008,6,16),bandM);ring.position.z=R+0.012;g.add(ring);}
   g.add(btn);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});g.userData={hinge,btnM,btnE:btnM.emissive.getHex()};return g;}
@@ -321,12 +321,12 @@ async function ballAnim(k,ok,shakes){
 // びんが現れて傾き、しずくが降りかかる → 緑（元気回復は金色）の光がらせんに昇る
 async function itemAnim(k,m3){const it=ITEMS[k]||{};const rev=!!it.revive,col=rev?0xffd860:(it.cure?0x8ad8ff:0x7dff9a);const pos=m3.position.clone(),h=Math.max(1,monH(m3));
   camGo(pos.clone().add(V(1.6,0.9+h*0.4,2.4+h*0.4)),pos.clone().add(V(0,h*0.5,0)),0.45);
-  const bt=new THREE.Group();const glass=new THREE.MeshStandardMaterial({color:rev?0xffe8a0:0xb8ffd0,transparent:true,opacity:0.75,roughness:0.1,emissive:col,emissiveIntensity:0.25});
+  const bt=new THREE.Group();const glass=fxStd({color:rev?0xffe8a0:0xb8ffd0,transparent:true,opacity:0.75,roughness:0.1,emissive:col,emissiveIntensity:0.25});
   mk(CY(0.12,0.14,0.3,12),glass,0,0,0,bt);mk(CY(0.05,0.08,0.1,10),glass,0,0.2,0,bt);mk(CY(0.055,0.055,0.06,10),M(rev?0xd8a020:0xd84848),0,0.28,0,bt);bt.position.copy(pos).add(V(0,h+0.7,0));bt.scale.setScalar(0.01);battleScene.add(bt);
   await tween(0.25,t=>bt.scale.setScalar(Math.sin(t*Math.PI/2)*1.4));sfx('sel');await tween(0.3,t=>bt.rotation.z=t*2.2);sfx('spray');
   await emit(0.6,50,()=>sp({tex:'glow',color:col,pos:bt.position.clone().add(V(-0.25,-0.05,0)),vel:V(rnd(-0.5,0.5),rnd(-2.6,-1.6),rnd(-0.5,0.5)),life:0.5,s0:0.13,s1:0.04,g:-3}));
   await tween(0.2,t=>bt.scale.setScalar(1.4*(1-t)));battleScene.remove(bt);
-  if(rev){const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,h*3,20,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.4,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));pl.position.copy(pos).add(V(0,h*1.5,0));battleScene.add(pl);tween(0.9,t=>pl.material.opacity=0.4*(1-t)).then(()=>battleScene.remove(pl));}
+  if(rev){const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,h*3,20,1,true),fxBasic({color:col,transparent:true,opacity:0.4,blending:FX_ADD,depthWrite:false,side:THREE.DoubleSide}));pl.position.copy(pos).add(V(0,h*1.5,0));battleScene.add(pl);tween(0.9,t=>pl.material.opacity=0.4*(1-t)).then(()=>battleScene.remove(pl));}
   flashMon(m3,col,0.35);sfx('heal');groundRing(pos,col,1.9,0.6);
   await emit(0.8,60,t=>{const a=t*16,r=0.75*(1-t*0.4);sp({tex:Math.random()<0.25?'star':'glow',color:col,pos:pos.clone().add(V(Math.cos(a)*r,0.1+t*h*1.3,Math.sin(a)*r)),vel:V(0,0.6,0),life:0.6,s0:0.17,s1:0.02});});
   await camBack(0.35);}

@@ -1,8 +1,8 @@
 // areas/takane：6ばんどうろ（山道）→ ひびきの どうくつ → タカネシティ（風の町・ジム5 フウカ）
 // 段々の台地（上に草の面）と、手前から上がる階段
-function tkBox(mp,r,top,capT){const rockT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#8a7e6a',['#9a8e78','#766a58','#a89c84']),Math.max(1,(r[1]-r[0])/8),1);mp.solids.push({r,top});
-  mk(BX(r[1]-r[0],top,r[3]-r[2]),M(0xffffff,{map:rockT}),(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,mp.g);
-  const gt=(capT||outdoorGround).clone();gt.needsUpdate=true;gt.repeat.set((r[1]-r[0])/4,(r[3]-r[2])/4);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,mp.g,false);c.rotation.x=-Math.PI/2;}
+function tkBox(mp,r,top,capT){const cliffT=rockT('#8a7e6a',Math.max(1,(r[1]-r[0])/5),0.5);mp.solids.push({r,top});
+  mk(BX(r[1]-r[0],top,r[3]-r[2]),M(0xffffff,{map:cliffT}),(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,mp.g);
+  const gt=(capT?capT.clone():grassClone());gt.needsUpdate=true;gt.repeat.set((r[1]-r[0])/4,(r[3]-r[2])/4);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,mp.g,false);c.rotation.x=-Math.PI/2;}
 // 階段：台地の手前のふち zf（南側）に、x を中心に 幅3。base は 下の高さ
 function tkStairs(mp,x,zf,base){for(let i=0;i<4;i++){const t=base+(i+1)*0.3,z0=zf+0.5*(3-i);mp.solids.push({r:[x-1.5,x+1.5,z0-0.02,z0+0.52],top:t});mk(BX(3,t,0.5),M(0x9a958a),x,t/2,z0+0.25,mp.g);}}
 
@@ -44,13 +44,13 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
     // おく：水晶の かべの 向こう
     C(0,-76,0,-88,2.4),E(0,-96,14,8),C(10,-102,22,-108,2),E(26,-108,6,5),C(-8,-102,-22,-106,2),E(-26,-106,6,5.4),C(0,-103,0,-114,1.8)];
   W.forEach(a=>mp.walk.push(a));
-  const caveT=tex(32,32,(gg,w,h)=>noise(gg,w,h,'#4a4652',['#56525e','#3e3a46','#5e5868']),18,30);{const f=mk(new THREE.PlaneGeometry(76,118),M(0xffffff,{map:caveT,flatShading:false,roughness:1}),0,0,-56,g,false);f.rotation.x=-Math.PI/2;}
+  {const f=mk(new THREE.PlaneGeometry(76,118),lkFx(M(0xffffff,{map:rockT('#4e4a5a',15,23),flatShading:false,roughness:1}),'land'),0,0,-56,g,false);f.rotation.x=-Math.PI/2;}
   // かべ：2マス刻みで、歩ける所の となりに 岩を 置く
   const isF=(x,z)=>W.some(a=>inA(a,x,z));const wallPts=[];
   for(let x=-36;x<=36;x+=2)for(let z=0;z>=-114;z-=2){if(isF(x,z))continue;if([[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[2,-2],[-2,2]].some(([dx,dz])=>isF(x+dx,z+dz)))wallPts.push([x+rnd(-0.4,0.4),rnd(-0.3,0.2),z+rnd(-0.4,0.4),rnd(1.6,2.8),rnd(1.3,1.8),new THREE.Color().setHSL(0.7,0.06,rnd(0.22,0.32))]);}
   inst(g,new THREE.DodecahedronGeometry(1,0),M(0xffffff),wallPts,false);
   // 地底の 湖と 橋
-  mp.water.push({e:[0,-58,16,9]});{const lk=mk(CY(1,1,0.04,32),M(0x2a5ab0,{transparent:true,opacity:0.85,flatShading:false,emissive:0x1a3a90,emissiveIntensity:0.5}),0,0.03,-58,g,false);lk.scale.set(16,1,9);}
+  mp.water.push({e:[0,-58,16,9]});{const lk=mk(CY(1,1,0.04,32),M(0x2a5ab0,{transparent:true,opacity:0.85,flatShading:false,roughness:0.08,emissive:0x1a3a90,emissiveIntensity:0.5}),0,0.03,-58,g,false);lk.scale.set(16,1,9);}
   yhDeck(mp,[-1.2,1.2,-68,-48]);yhDeck(mp,[-18,0,-59.2,-56.8]);
   // でこぼこの 地面（モンスターが ひそむ）
   const rub=[E(-6,-8,3,2.4),E(24,-24,4,3),E(-24,-26,4,3.4),E(-22,-48,5,3),E(22,-68,6,3),E(20,-46,5,3),E(-20,-70,5,3),E(0,-96,5,3),E(26,-108,3,2.4)];
