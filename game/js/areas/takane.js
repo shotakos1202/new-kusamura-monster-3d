@@ -29,7 +29,7 @@ function buildRoute6(){const mp=newMap();mp.area='6ばんどうろ';mp.deepArea=
   addTall(mp,null,18);addDeep(mp);addGrass(mp,[-28,28,-50,-1],4000);
   entranceGate(mp,0,-1.2,0,'6番道路','山道','ユノハマシティ','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('yunohama','north')},{r:[-1.8,1.8,-92,-91.4],go:()=>goMap('cave','south')});
-  mp.spawns={south:[0,-2.4,Math.PI],cave:[0,-89.4,0]};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],cave:[0,-89.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
 
 /* ---------- ひびきの どうくつ：入口 → おおひろま（地底の湖と 橋）→ おく。ひびき石 3つで 水晶の かべが くだける ---------- */
 // 歩ける所は mp.walk（部屋と 通路）。まわりの マスに 岩の かべを 立てる
@@ -76,7 +76,7 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   mp.inter.push({x:-26,z:-103,r:1.6,act:()=>say(['どうくつの いちばん おく……','かべの すき間から、ふしぎな 光が もれている。','……今は 何も 起こらない。'])});
   yhSign(mp,-2.6,-104,0,'↑ タカネシティ','出口',['看板に書いてある。','「↑ 出口 タカネシティ」']);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route6','cave')},{r:[-1.8,1.8,-114,-113.4],go:()=>goMap('takane','south')});
-  mp.spawns={south:[0,-1.8,Math.PI],north:[0,-111.6,0]};mp.camOff=[0,11,12];mp.song='forest';
+  mp.spawns={south:[0,-1.8,Math.PI],north:[0,-111.6,0]};mp.camOff=[0,11,12];mp.song='cave';
   mp.update=(dt,t)=>{mp.t+=dt;mp.echo.forEach(e=>{const k=mp.t-e.at;e.m.emissiveIntensity=F.caveWall?0.8:k<mp.echoTime?Math.max(0.15,1-k/mp.echoTime)*(0.8+Math.sin(t*6)*0.2):0;});};
   return mp;}
 
@@ -119,7 +119,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('cave','north')});
   mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.2,0]};
   mp.update=(dt,t)=>{mp.mills.forEach((h,i)=>h.rotation.z+=dt*(1.2+i*0.15));mp.clouds.forEach(c=>{c.position.x+=dt*1.5;if(c.position.x>70)c.position.x=-70;});};
-  mp.camOff=[0,11,12];mp.song='town';return mp;}
+  mp.camOff=[0,11,12];mp.song='takane';return mp;}
 
 function buildTakaneCenter(){return buildCenterFor({key:'takaneC',area:'タカネシティ',back:'takane',sp:'center',lines:['タカネジムは ひこうタイプ。いわや でんきの 技を 用意しよう。']});}
 function buildTakaneShop(){return buildShopFor({area:'タカネシティ',back:'takane',sp:'shop',wall:0xf4fbff,lines2:['山の 上は 風が 強いから、帽子が 飛ばされないように ね。']});}

@@ -40,7 +40,7 @@ function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea=
   addGrass(mp,[-37,37,-95,-1],6500);
   entranceGate(mp,0,-1.2,0,'5番道路','','ミライポート','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('mirai','north')});
-  mp.spawns={south:[0,-2.4,Math.PI],pier:[-30.6,-86,Math.PI/2]};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],pier:[-30.6,-86,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
 
 /* ---------- 5ばんどうろ（うみ）：島と 桟橋を わたって ユノハマへ ---------- */
 // 陸の島は 水の 四角を 島のまわりだけ 抜いて 作る（2マス刻みのグリッド）
@@ -75,7 +75,7 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
   mp.blocks.push([-71,71,5.6,7]);
   mp.triggers.push({r:[-70,-69.6,-18.2,-15.8],go:()=>goMap('yunohama','sea')});
   mp.spawns={east:[66.8,-17,-Math.PI/2],west:[-67.6,-17,Math.PI/2]};
-  mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.camOff=[0,11,12];mp.song='routeSea';return mp;}
 
 /* ---------- ユノハマシティ：湯けむりと 海の 観光地 ---------- */
 function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bounds=[-40,40,-82,0.6];mp.natureCap=34;groundPlane(mp,84,88,0,-40);const g=mp.g,F=G.flags;
@@ -121,7 +121,7 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   mp.triggers.push({r:[39.6,40,-14.2,-11.8],go:()=>goMap('sea5','west')});
   mp.spawns={sea:[37.6,-13,-Math.PI/2],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,onsen:ON.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.4,0]};
   mp.update=(dt,t)=>{mp.steam.forEach(s=>{const k=(t*0.35+s.ph)%1;s.m.position.set(s.x+Math.sin(t+s.ph*6)*0.3*k,0.5+k*4.5,s.z);s.m.scale.setScalar(0.6+k*1.6);s.m.material.opacity=0.4*(1-k);});};
-  mp.camOff=[0,11,12];mp.song='town';return mp;}
+  mp.camOff=[0,11,12];mp.song='yunohama';return mp;}
 
 function buildYunoCenter(){return buildCenterFor({key:'yunoC',area:'ユノハマシティ',back:'yunohama',sp:'center',lines:['ユノハマジムは ほのおタイプ。みずや いわの 技を 用意しよう。','温泉に 入っても、モンスターは 元気に なるよ。']});}
 function buildYunoShop(){return buildShopFor({area:'ユノハマシティ',back:'yunohama',sp:'shop',wall:0xfff4ea,lines2:['やけどには 気を つけてね。ヒバナさんの ほのおは 熱いわよ。']});}

@@ -91,7 +91,7 @@ function removeBattleTrainer(actor){
   });
   for(const material of materials)material.dispose();
 }
-async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm('battle');sfx('enc');
+async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm(opt.god?'legend':!tr?'battle':tr.cls==='ジムリーダー'?'leader':tr.cls==='ライバル'?'rival':'trainer');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>{m.lastMv=0;m.tsh=null;});enemy.tsh=null;B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
@@ -134,14 +134,13 @@ for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='
 if(!result&&!sw){await endTurn();const r=await settle();if(r&&r!=='switched')result=r;}
 if(!result&&B.god){B.gt++;if(B.gt>=3||B.p.hp<=Math.max(1,stat(B.p).hp*0.15))result='god';}}
 if(result==='god'){for(const l of opt.end||[])await bmsg(l,1700);if(B.em){const e0=B.em.scale.x;await tween(1.2,k=>{B.em.scale.setScalar(e0*(1-k));B.em.position.y=EPOS.y+k*1.2;});}if(opt.vanish)await bmsg(opt.vanish,1600);}
-if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);sfx('win');await gainExp();await benchEvolve();}
+if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);bgm('victory');await gainExp();await benchEvolve();}
 let closingTrainer=null;
 if(B.tr){
   const tr=B.tr;
   if(result==='win'){
     await benchEvolve();
-    bgm('');
-    sfx('win');
+    bgm('victory');
     await bmsg(tr.who+'との 勝負に 勝った！',1400);
     G.money+=tr.prize;
     await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);
@@ -268,11 +267,11 @@ async function learnMove(p,id,learned=false){
   }
 }
 async function evolveMon(p){const M0=MON[p.id];if(!M0.evo||p.lv<M0.evo.lv||!MON[M0.evo.to])return;const to=M0.evo.to,oldN=M0.n;
-await bmsg('おや！？ '+oldN+'の 様子が……！',1600);bgm('');
+await bmsg('おや！？ '+oldN+'の 様子が……！',1600);const bg0=bgmName;bgm('');
 const ok=await evoAnim(p,to);
-if(!ok){await bmsg('あれ……？ '+oldN+'の 変化が 止まった！',1500);bgm('battle');return;}
+if(!ok){await bmsg('あれ……？ '+oldN+'の 変化が 止まった！',1500);bgm(bg0);return;}
 const before=stat(p);p.id=to;dexCaught(to);const after=stat(p);p.hp=Math.min(after.hp,p.hp+after.hp-before.hp);updB();
-await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);await camBack(0.4);bgm('battle');
+await bmsg('おめでとう！ '+oldN+'は '+MON[to].n+'に 進化した！',2000);await camBack(0.4);bgm(bg0);
 for(const [l,id] of MON[to].ls)if(l===p.lv)await learnMove(p,id);}
 // 経験値：戦ったモンスター（先頭）は今まで通り。ほかの手持ち（元気で、戦っていない仲間）は基本経験値の3分の1（前作と同じ）
 // トレーナー戦は さらに1.5倍（前作どおり。仲間の分にもかかる）

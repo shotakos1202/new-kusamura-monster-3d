@@ -21,7 +21,7 @@ function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-
   addTall(mp,null,18);makeFlowers(g,200,[-27,27,-94,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[-28,28,-95,-1],5500);
   entranceGate(mp,0,-1.2,0,'7番道路','','タカネシティ','');entranceGate(mp,0,-94.6,0,'オオアミシティ','この先','7番道路','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('takane','north')},{r:[-1.8,1.8,-96,-95.6],go:()=>goMap('oami','south')});
-  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
 
 /* ---------- オオアミシティ ---------- */
 function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds=[-40,40,-100,0.6];mp.natureCap=30;groundPlane(mp,84,104,0,-50);const g=mp.g,F=G.flags;
@@ -66,7 +66,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   entranceGate(mp,0,-1.2,0,'オオアミシティ','道の 集まる 町','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route7','north')});
   mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,east:[36,-40,-Math.PI/2]};
-  mp.camOff=[0,11,12];mp.song='town';return mp;}
+  mp.camOff=[0,11,12];mp.song='oami';return mp;}
 
 function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。','あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。']});}
 function buildOamiShop(){return buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:['大きな 町だから、品ぞろえも 自慢なの！']});}

@@ -90,11 +90,11 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};
-  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='4ばんどうろ'?'village':'town';},configurable:true});
+  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='4ばんどうろ'?'routeSea':'mirai';},configurable:true});
   mp.camOff=[0,11,12];return mp;}
 
 /* ---------- イベント：あせる仮面の男 ---------- */
-async function miraiMasked(mp){const mm=mp.masked,N='？？？';G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];mm.talking=true;
+async function miraiMasked(mp){const mm=mp.masked,N='？？？';G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];mm.talking=true;bgm('shadow');
   await say(['……まずい、まずいぞ……','「あの方」の 計画が 動きだしたら……じいさんが……','……くそっ、どうすれば……'],N);
   const ex=exclaim(mm);sfx('enc');mm.grp.rotation.y=0;await wait(700);mm.grp.remove(ex);
   await say(['！！','……なに 見てんだよ！'],N);G.flags.masked1=1;
@@ -182,4 +182,4 @@ function buildMiraiHill(){const mp=newMap();mp.area='ミライの おか';mp.dee
   addGrass(mp,[-27,27,-69,-1],7000);
   entranceGate(mp,28.4,-40,Math.PI/2,'ミライの おか','','ミライの おか','ミライポート へ');
   mp.triggers.push({r:[29.6,30,-42,-38],go:()=>goMap('mirai','hill')});mp.spawns={east:[27.4,-40,-Math.PI/2]};
-  mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.camOff=[0,11,12];mp.song='route';return mp;}

@@ -46,6 +46,6 @@ function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=
     return nm+'は レベル'+m.lv+'に 上がった！'+(MON[m.id].evo&&m.lv>=MON[m.id].evo.lv?'（次のバトルに勝つと進化）':'');}
   return null;}
 // 回復（ママ・回復施設）
-async function healAll(where){await fade(1);G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});sfx('heal');updHud();await wait(600);await fade(0);if(where)G.lastHeal=where;}
+async function healAll(where){await fade(1);G.team.forEach(m=>{m.hp=stat(m).hp;m.st=null;});sfx('healAll');updHud();await wait(600);await fade(0);if(where)G.lastHeal=where;}
 // 古いセーブの持ち物の名前をそろえる
 function bagFix(){ITEM_ORDER.forEach(k=>{if(G.bag[k]==null)G.bag[k]=0;});}

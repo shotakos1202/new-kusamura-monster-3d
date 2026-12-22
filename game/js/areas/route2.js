@@ -131,6 +131,6 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   /* 動くもの：風車の羽根・たき火 */
   mp.update=(dt,t)=>{hub.rotation.z-=dt*0.9;flames.forEach((f,i)=>{const k=1+Math.sin(t*(9+i*3)+i)*0.18;f.scale.set(k,1+Math.sin(t*7+i*2)*0.25,k);});fireL.intensity=1.1+Math.sin(t*13)*0.15+Math.sin(t*7.3)*0.1;};
   if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,3],go:()=>goMap('hanasaki','north')});
-  mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.camOff=[0,11,12];mp.song='route';return mp;}
 // ハナサキタウンに2番道路をつなげる（町の北の門の先）
-function mergeRoute2(mp){const r=buildRoute2(true);mergeSub(mp,r,R2_OZ);mp.zones=[{r:[-32,32,-48.5-151,-48.5],area:'2ばんどうろ',song:'village'}];mp.areas=[mp.bounds,[-32,32,-48.5-151,-48.4]];}
+function mergeRoute2(mp){const r=buildRoute2(true);mergeSub(mp,r,R2_OZ);mp.zones=[{r:[-32,32,-48.5-151,-48.5],area:'2ばんどうろ',song:'route'}];mp.areas=[mp.bounds,[-32,32,-48.5-151,-48.4]];}

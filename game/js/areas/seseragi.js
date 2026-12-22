@@ -94,7 +94,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('forest','north')});
   mp.spawns={north:[0,-129.6,0],beach:[-27.8,-101.5,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
   mp.update=(dt,t)=>{flowT.forEach(f=>{const k=1+Math.sin(t*4)*0.15;f.scale.set(k,1/k,k);});if(ring.visible){ring.rotation.y=t*2;ring.position.y=0.42+Math.sin(t*3)*0.05;}if(G.mode==='field')bgm(mp.song);};
-  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='3ばんどうろ'?'village':'town';},configurable:true});
+  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='3ばんどうろ'?'routeSea':'seseragi';},configurable:true});
   mp.camOff=[0,11,12];return mp;}
 
 /* ---------- かいふくセンター・どうぐや（ハナサキと同じつくり） ---------- */

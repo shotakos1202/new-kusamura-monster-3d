@@ -10,7 +10,7 @@ function buildKamogawa(){const mp=newMap();mp.area='カモガワシティ';mp.bo
   addNPC(mp,{style:'bun',hair:0x2a6ab0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x2a6ab0},4,-6,Math.PI,['ここは カモガワシティの 海上 エレベーター。','エレベーターで 海の 底の 町へ 下りられるわ。']);
   yhBoat(mp,0,10.6,Math.PI/2);yhBoatman(mp,-3,5.4,0,['ミライポートへ もどるかい？'],()=>goMap('mirai','ferry'));
   yhSign(mp,-4,-6,0,'カモガワシティ','海の 底の 町',['看板に書いてある。','「カモガワシティ」 ↑エレベーターで 海の 底へ']);
-  mp.spawns={dock:[0,4,Math.PI],elev:[0,-5.4,Math.PI]};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={dock:[0,4,Math.PI],elev:[0,-5.4,Math.PI]};mp.camOff=[0,11,12];mp.song='routeSea';return mp;}
 
 /* ---------- カモガワシティ（海の 底）：空気の ドームに 守られた 町 ---------- */
 function buildKamoSea(){const mp=newMap();mp.area='カモガワシティ';mp.bounds=[-30,30,-62,4];mp.sky=0x0a2a4a;mp.fog=[0x0a2a4a,30,70];mp.light=[0.45,0.55];mp.noBirds=true;mp.nature=false;const g=mp.g,F=G.flags;
@@ -40,7 +40,7 @@ function buildKamoSea(){const mp=newMap();mp.area='カモガワシティ';mp.bou
   mp.triggers.push({r:[-1.8,1.8,3.4,4],go:()=>goMap('kamogawa','elev')});
   mp.spawns={elev:[0,1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};
   mp.update=(dt,t)=>{mp.fish.forEach(f=>{f.a+=f.sp*dt;f.g.position.set(Math.cos(f.a)*f.r,f.y+Math.sin(t+f.r)*0.5,-29+Math.sin(f.a)*f.r);f.g.rotation.y=-f.a+(f.sp>0?-Math.PI/2:Math.PI/2);});mp.weeds.forEach((w,i)=>{w.rotation.z=Math.sin(t*1.2+i)*0.25;});};
-  mp.camOff=[0,11,12];mp.song='town';return mp;}
+  mp.camOff=[0,11,12];mp.song='kamogawa';return mp;}
 function buildKamoCenter(){return buildCenterFor({key:'kamoC',area:'カモガワシティ',back:'kamoSea',sp:'center',lines:['カモガワジムは みずと ドラゴン。でんきや くさ、ドラゴンの 技が 効くよ。']});}
 function buildKamoShop(){return buildShopFor({area:'カモガワシティ',back:'kamoSea',sp:'shop',wall:0xeef8fb,lines2:['海の 底でも、品ぞろえは 地上に 負けないわよ。']});}
 function buildKamoHouse(){return buildSimpleHouse({back:'kamoSea',sp:'h1',area:'カモガワシティ',wall:0xeef4fb,rug:0x2a6ab0,people:[
@@ -92,7 +92,7 @@ function buildFuji1(){const mp=newMap();mp.area='マウントフジ ちゅうふ
   entranceGate(mp,0,-90.6,0,'マウントフジ','さんちょう','ちゅうふく','');
   mp.triggers.push({r:[-1.8,1.8,-92,-91.6],go:()=>goMap('fuji2','south')});
   mp.inter.push({x:0,z:-0.6,r:1.6,act:()=>say(['ここから 下は、けわしい がけに なっている。','……歩いて 下りるのは むりそうだ。'])});
-  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-89.4,0]};mp.camOff=[0,11,12];mp.song='forest';
+  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-89.4,0]};mp.camOff=[0,11,12];mp.song='fuji';
   mp.update=(dt,t)=>{mp.steam.forEach(s=>{const k=(t*0.35+s.ph)%1;s.m.position.set(s.x,0.5+k*4,s.z);s.m.scale.setScalar(0.6+k*1.4);s.m.material.opacity=0.35*(1-k);});};return mp;}
 
 /* ---------- マウントフジ さんちょう：火口の まわりの 雪の 輪と、三神の 祭だん ---------- */
@@ -112,5 +112,5 @@ function buildFuji2(){const mp=newMap();mp.area='マウントフジ さんちょ
   addTall(mp,null,16);addDeep(mp);
   entranceGate(mp,0,-1.2,0,'マウントフジ','さんちょう','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('fuji1','north')});
-  mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='forest';
+  mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='fuji';
   mp.update=(dt,t)=>{mp.snow.forEach((s,i)=>{s.position.y-=dt*(0.8+i%3*0.3);s.position.x+=Math.sin(t+i)*dt*0.3;if(s.position.y<0)s.position.y=12;});};return mp;}

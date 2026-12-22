@@ -124,4 +124,4 @@ addNPC(mp,{style:'short',hair:0x5a3a1e,top:0xe8e0c0,topD:0xc8b890,cap:0x6aa84f},
 addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,cap:0xd8c090},-6,-35.2,Math.PI,['いい川だろう？ 橋の向こうにも、草むらが続いてるぞ。','西の小島には、何か落ちてるって話だ。']);
 addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe080a0,topD:0xc06080},-12,-56.2,0,['この迷路、子供のころはよく迷ったわ。','いちばん奥まで行けたら、いいことがあるかも。']);
 addNPC(mp,{style:'spiky',hair:0x2a2a2a,hair2:0x4a4a4a,top:0xd06030,topD:0xa04020},12,-60,0,['ここからの眺めは最高だろ！','柵があるから、落ちる心配はないぞ。','奥の背の高い草むらには、強いモンスターがいるぞ。']);
-mp.triggers.push({r:[-1.6,1.6,-151,-149.6],go:()=>goMap('hanasaki','south')});mp.spawns={south:[0,-0.6,Math.PI],north:[0,-148.4,0]};if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,5],go:()=>goMap('village','north')});mp.camOff=[0,11,12];mp.song='village';return mp;}
+mp.triggers.push({r:[-1.6,1.6,-151,-149.6],go:()=>goMap('hanasaki','south')});mp.spawns={south:[0,-0.6,Math.PI],north:[0,-148.4,0]};if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,5],go:()=>goMap('village','north')});mp.camOff=[0,11,12];mp.song='route';return mp;}

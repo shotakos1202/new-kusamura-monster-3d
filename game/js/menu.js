@@ -218,7 +218,7 @@ if(P&&keys.includes(P.k)){const k=P.k,pr=buy?ITEMS[k].price:Math.floor(ITEMS[k].
 $('shAct').innerHTML='<div class="note" style="position:sticky;bottom:0;margin-top:10px;background:#1c2a52;border:1px solid #6f95dd"><div class="row" style="margin:0 0 8px"><b>'+ITEMS[k].n+'</b></div><div class="row" style="margin:0;justify-content:space-between"><span class="row" style="margin:0"><button class="btn g" id="shM10" data-nav>-10</button><button class="btn g" id="shM" data-nav>−</button><b style="min-width:2.5em;text-align:center;font-size:18px">'+P.n+'</b><button class="btn g" id="shP" data-nav>＋</button><button class="btn g" id="shP10" data-nav>+10</button></span><b>'+(pr*P.n).toLocaleString()+' 円</b></div>'+
 '<div class="row" style="margin:10px 0 0"><button class="btn" id="shGo" data-nav style="flex:1"'+(P.n<1?' disabled':'')+'>'+(buy?'買う':'売る')+'</button><button class="btn g" id="shCan" data-nav>やめる</button></div>'+(buy&&max<1?'<div class="msub" style="margin-top:6px">'+(G.money<pr?'おかねが たりない。':'これ以上もてない。')+'</div>':'')+'</div>';
 const set=n=>{P.n=Math.max(1,Math.min(max,n));sfx('sel');render();};$('shM').onclick=()=>set(P.n-1);$('shP').onclick=()=>set(P.n+1);$('shM10').onclick=()=>set(P.n-10);$('shP10').onclick=()=>set(P.n+10);$('shCan').onclick=()=>{MENU.pick=null;render();};
-$('shGo').onclick=()=>{if(P.n<1)return;if(buy){G.money-=pr*P.n;G.bag[k]=(G.bag[k]||0)+P.n;toast(ITEMS[k].n+'を '+P.n+'こ 買った！',1500);}else{G.money+=pr*P.n;G.bag[k]-=P.n;toast(ITEMS[k].n+'を '+P.n+'こ 売った！',1500);}sfx('get');MENU.pick=null;updHud();render();};
+$('shGo').onclick=()=>{if(P.n<1)return;if(buy){G.money-=pr*P.n;G.bag[k]=(G.bag[k]||0)+P.n;toast(ITEMS[k].n+'を '+P.n+'こ 買った！',1500);}else{G.money+=pr*P.n;G.bag[k]-=P.n;toast(ITEMS[k].n+'を '+P.n+'こ 売った！',1500);}sfx('ok');MENU.pick=null;updHud();render();};
 $('shAct').scrollIntoView({behavior:'smooth',block:'nearest'});}}
 function openShop(id){menuOpenAt('shop',{shop:id||'town',shopTab:'buy',pick:null});}
 // マップ（前作のエリアを、訪れた場所とその隣だけ表示）
@@ -249,7 +249,7 @@ const chk=async()=>{VER.checking=true;render();await verCheck(true);VER.checking
 $('verRe').onclick=()=>{sfx('sel');chk();};$('verGo').onclick=async()=>{sfx('sel');if(!(await askReport(newer?'最新版にします。':'ゲームを 読みこみ直します。','更新')))return;verApply();};
 if(!L&&!VER.err&&!VER.checking)chk();}
 // レポートを書くか聞く（やめたら false）
-async function askReport(head,verb){const c=await pickBox(head+'<br><span class="msub">レポートに書いていない進み具合は 消えます。</span>',['レポートを書いて '+verb,'書かずに '+verb]);if(c<0)return false;if(c===0&&!saveGame('manual'))return false;if(c===0){sfx('get');toast('レポートに書きこみました！',1200);}return true;}
+async function askReport(head,verb){const c=await pickBox(head+'<br><span class="msub">レポートに書いていない進み具合は 消えます。</span>',['レポートを書いて '+verb,'書かずに '+verb]);if(c<0)return false;if(c===0&&!saveGame('manual'))return false;if(c===0){sfx('ok');toast('レポートに書きこみました！',1200);}return true;}
 // 最新版にする：画面とプログラムの保存分を消して読みこみ直す（3Dモデルの保存分は残す）
 async function verApply(){G.noSuspend=true;toast('最新版を 読みこんでいます……',4000);try{const ks=await caches.keys();for(const k of ks){const c=await caches.open(k);for(const q of await c.keys())if(!/\/models\//.test(q.url))await c.delete(q);}}catch(e){}
 try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update();}catch(e){}location.replace(location.pathname+'?u='+Date.now());}
@@ -259,20 +259,23 @@ function pReport(el){const d=dexCount(),cur=G.slot==null?0:G.slot,s=readSlot(cur
 el.innerHTML='<div class="note"><div class="row" style="justify-content:space-between;margin:0"><span>場所</span><b>'+esc(areaName())+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>プレイ時間</span><b>'+fmtTime(G.playTime)+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>ずかん</span><b>見つけた '+d.s+'／捕まえた '+d.c+'</b></div><div class="row" style="justify-content:space-between;margin:0"><span>おかね</span><b>'+G.money.toLocaleString()+' 円</b></div></div>'+
 '<div class="row" style="justify-content:space-between;margin:12px 0 4px"><b>書きこむデータ：データ'+(cur+1)+'</b><button class="btn g" id="rpSl" data-nav style="min-height:36px;padding:6px 12px">変える</button></div>'+
 '<div class="msub" style="margin-bottom:10px">'+(s?'前回：'+esc(slotInfo(s)):'まだ書いていない。')+'<br>町に入ったときにも、このデータに自動でレポートします。</div><button class="btn" id="rpW" data-nav style="width:100%">レポートを書く</button>';
-$('rpW').onclick=async()=>{sfx('sel');if(s&&!(await confirmBox('データ'+(cur+1)+'に 上書きしますか？','上書きする')))return;G.slot=cur;if(saveGame('manual')){sfx('get');toast('データ'+(cur+1)+'に 書きこみました！',1600);render();}};
+$('rpW').onclick=async()=>{sfx('sel');if(s&&!(await confirmBox('データ'+(cur+1)+'に 上書きしますか？','上書きする')))return;G.slot=cur;if(saveGame('manual')){sfx('ok');toast('データ'+(cur+1)+'に 書きこみました！',1600);render();}};
 $('rpSl').onclick=async()=>{sfx('sel');const sl=[0,1,2].map(readSlot);const c=await pickBox('<b>どのデータに 書きこみますか？</b>',sl.map((x,i)=>slotLine('データ'+(i+1)+(i===cur?'（いま）':''),x)));if(c<0)return;
-if(c!==cur&&sl[c]&&!(await confirmBox('データ'+(c+1)+'の記録に 上書きして、これからは データ'+(c+1)+'で遊びますか？','上書きする')))return;G.slot=c;if(saveGame('manual')){sfx('get');toast('データ'+(c+1)+'に 書きこみました！',1600);}render();};}
+if(c!==cur&&sl[c]&&!(await confirmBox('データ'+(c+1)+'の記録に 上書きして、これからは データ'+(c+1)+'で遊びますか？','上書きする')))return;G.slot=c;if(saveGame('manual')){sfx('ok');toast('データ'+(c+1)+'に 書きこみました！',1600);}render();};}
 // 設定
 function pSettings(el){el.innerHTML='<div class="msub">バトルの速さ</div><div class="seg" style="margin:6px 0 14px">'+[1,2,3].map(v=>'<button data-sp="'+v+'" class="'+(SET.bspd===v?'on':'')+'">×'+v+'</button>').join('')+'</div>'+
 '<div class="msub">文字の速さ（会話）</div><div class="seg" style="margin:6px 0 14px">'+[['slow','おそい'],['mid','ふつう'],['fast','はやい'],['max','いっしゅん']].map(x=>'<button data-ts="'+x[0]+'" class="'+(SET.tspd===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="msub">画質</div><div class="seg" style="margin:6px 0 14px">'+[['auto','おまかせ'],['high','きれい'],['low','軽さ優先']].map(x=>'<button data-gfx="'+x[0]+'" class="'+(SET.gfx===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
-'<div class="msub">音</div><div class="row"><button class="btn g" id="stSnd" data-nav>BGM・効果音：'+(muted?'OFF':'ON')+'</button></div>'+
+'<div class="msub">音</div><div class="row"><button class="btn g" id="stSnd" data-nav>BGM・効果音：'+(muted?'OFF':'ON')+'</button><button class="btn g" id="stMus" data-nav>♪ おんがく室</button></div>'+
+'<div class="msub">BGMの 大きさ</div><div class="seg" style="margin:6px 0 14px">'+[['off','なし'],['low','小'],['mid','中'],['high','大']].map(x=>'<button data-bv="'+x[0]+'" class="'+(SET.bgmV===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="msub" style="margin-top:14px">引き継ぎコード（ほかの端末やブラウザへデータを移す）</div><div class="row"><button class="btn g" id="stEx" data-nav>コードを書き出す</button><button class="btn g" id="stIm" data-nav>コードを読み込む</button></div><div id="stCode"></div>'+
 '<div class="msub" style="margin-top:14px">そうさ</div><div class="note">'+opHelpHTML('<br>')+'</div>'+
 '<div class="row" style="margin-top:14px"><button class="btn w" id="stDel" data-nav>レポートを消す</button></div>';
 el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SET.bspd=+b.dataset.sp;saveSettings();sfx('sel');render();});
 el.querySelectorAll('[data-gfx]').forEach(b=>b.onclick=()=>{SET.gfx=b.dataset.gfx;saveSettings();lookQuality();sfx('sel');render();});
 el.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{SET.tspd=b.dataset.ts;saveSettings();sfx('sel');render();});
+el.querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{SET.bgmV=b.dataset.bv;saveSettings();bgmVolSet();sfx('sel');render();});
+$('stMus').onclick=()=>{sfx('sel');musicRoom();};
 $('stSnd').onclick=()=>{$('mute').onclick();render();};
 $('stEx').onclick=async()=>{sfx('sel');const c=exportCode();$('stCode').innerHTML='<textarea readonly id="stTa">'+esc(c)+'</textarea><div class="row"><button class="btn" id="stCp">コピー</button></div>';$('stCp').onclick=async()=>{try{await navigator.clipboard.writeText(c);toast('コピーしました',1200);}catch(e){$('stTa').select();document.execCommand('copy');toast('コピーしました',1200);}};};
 $('stIm').onclick=()=>{sfx('sel');$('stCode').innerHTML='<textarea id="stTa" placeholder="ここにコードを貼りつけ"></textarea><div class="row"><button class="btn" id="stGo">読み込む</button></div>';$('stGo').onclick=async()=>{const s=importCode($('stTa').value);if(!s){toast('コードが正しくありません',1800);return;}
@@ -280,6 +283,10 @@ if(!(await confirmBox('データ'+((G.slot==null?0:G.slot)+1)+'を、このコ�
 $('stDel').onclick=async()=>{sfx('sel');const sl=[0,1,2].map(readSlot);if(!sl.some(Boolean)){toast('消せるレポートが ありません',1400);return;}
 const ids=[0,1,2].filter(i=>sl[i]);const c=await pickBox('<b>どのデータを 消しますか？</b>',ids.map(i=>slotLine('データ'+(i+1)+(i===G.slot?'（いま遊んでいるデータ）':''),sl[i])));if(c<0)return;const i=ids[c];
 if(!(await confirmBox('データ'+(i+1)+'を 消しますか？<br>この操作は元に もどせません。','消す')))return;deleteSlot(i);toast('データ'+(i+1)+'を 消しました',1500);render();};}
+// おんがく室：ゲームの 曲を ぜんぶ 聴ける。とじると もとの 曲に もどる
+async function musicRoom(){const back=bgmName,ks=Object.keys(BGM_LIST);if(muted)$('mute').onclick();
+for(;;){const p=pickBox('<b>♪ おんがく室</b><br><span class="msub">'+(BGM_LIST[bgmName]?'いまの曲：'+BGM_LIST[bgmName].t:'曲を えらんでください')+'</span>',ks.map(k=>(k===bgmName?'▶ ':'')+BGM_LIST[k].t),'とじる'),i=ks.indexOf(bgmName),el=i>=0&&$('mnuConfB').querySelector('[data-pk="'+i+'"]');if(el)el.scrollIntoView({block:'center'});const c=await p;if(c<0)break;delete BGM.pos[ks[c]];if(bgmName===ks[c])bgm('');bgm(ks[c]);}
+bgm(back);}
 // 縦に並んだ選択肢（決めた番号、やめたら -1）
 function pickBox(html,opts,cancel){return new Promise(res=>{MENU.sel=0;$('mnuConfB').innerHTML=html+'<div class="pk">'+opts.map((o,i)=>'<button class="btn" data-pk="'+i+'">'+o+'</button>').join('')+'<button class="btn g" data-pk="-1">'+(cancel||'やめる')+'</button></div>';$('mnuConf').style.display='flex';
 $('mnuConfB').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{sfx('sel');$('mnuConf').style.display='none';res(+b.dataset.pk);});});}

@@ -39,3 +39,8 @@
 - `assets/video/opening-v9.mp4`（公開時に `video/kusamon3d-opening-v9.mp4`） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。BGMは tools/opening/bgm.py でコードから合成したオリジナル（外部の音源は使っていない）。作り方は docs/opening.md。
 
 | 長老・町の人（スタッフ・少年・少女）の3Dモデル | Muse（本人の依頼で作成）。tools/npc_style.py でカクカク・色を調整 | assets/models/npc/elder.glb, mob_*.glb |
+
+## BGM（2026-12-22）
+
+- `assets/bgm/*.m4a`（公開時に `audio/`） — 29曲と 短い曲6つ。作曲・編曲は すべて このゲームの ための オリジナル（楽譜は `tools/bgm/songs.py`）。くわしくは docs/bgm.md。
+- 演奏の 楽器の音：MuseScore_General SoundFont（MIT License。© 2018-2021 S. Christian Collins。Fluid (R3) Mono GM © 2014-2017 Michael Cowgill、Fluid R3 GM © 2000-2002, 2008 Frank Wen、Temple Blocks © 2002 Ethan Winer を 土台に したもの。一部は CC0／パブリックドメイン）。音源ファイルそのものは リポジトリに 入れていない（録音した 曲だけ）。

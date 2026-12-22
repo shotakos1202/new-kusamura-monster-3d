@@ -26,16 +26,71 @@ watchPageVisibility(hidden=>{
   syncAudioVisibility();
 });
 
-const SONGS={town:{bpm:120,mel:[[76,.5],[79,.5],[84,1],[83,.5],[81,.5],[79,1],[77,.5],[76,.5],[74,.5],[76,.5],[77,1],[79,1],[81,.5],[79,.5],[77,.5],[76,.5],[74,1],[72,.5],[74,.5],[76,2],[79,.5],[81,.5],[83,1],[84,.5],[83,.5],[81,1],[79,.5],[77,.5],[76,.5],[74,.5],[72,2]],bass:[[48,1],[52,1],[55,1],[52,1],[53,1],[57,1],[55,1],[52,1],[50,1],[53,1],[55,1],[59,1],[48,2],[55,2],[48,1],[52,1],[55,1],[57,1],[53,1],[55,1],[48,2]]},
-gym:{bpm:138,mel:[[69,.5],[69,.5],[72,.5],[69,.5],[74,.5],[72,.5],[71,1],[69,.5],[69,.5],[72,.5],[74,.5],[76,1],[74,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,.5],[71,.5],[69,1],[67,.5],[69,.5],[71,.5],[72,.5],[71,1],[69,1]],bass:[[45,.5],[45,.5],[52,.5],[45,.5],[45,.5],[45,.5],[52,.5],[45,.5],[43,.5],[43,.5],[50,.5],[43,.5],[41,.5],[41,.5],[48,.5],[41,.5],[40,.5],[40,.5],[47,.5],[40,.5],[45,.5],[45,.5],[52,.5],[45,.5],[45,1]]},
-village:{bpm:112,mel:[[72,.5],[76,.5],[79,1],[77,.5],[76,.5],[74,1],[72,.5],[74,.5],[76,.5],[79,.5],[77,2],[76,.5],[77,.5],[79,1],[81,.5],[79,.5],[77,1],[76,.5],[74,.5],[72,.5],[74,.5],[72,2]],bass:[[48,1],[55,1],[53,1],[55,1],[48,1],[55,1],[53,2],[53,1],[60,1],[55,1],[52,1],[53,1],[55,1],[48,2]]},
-battle:{bpm:150,mel:[[69,.5],[72,.5],[76,.5],[72,.5],[74,.5],[77,.5],[76,1],[69,.5],[72,.5],[76,.5],[79,.5],[77,.5],[76,.5],[74,1],[71,.5],[74,.5],[77,.5],[74,.5],[76,.5],[79,.5],[81,1],[79,.5],[77,.5],[76,.5],[74,.5],[72,.5],[71,.5],[69,1]],bass:[].concat(Array(8).fill([45,.5]),Array(8).fill([41,.5]),Array(8).fill([43,.5]),Array(4).fill([40,.5]),Array(4).fill([44,.5]))},
-beach:{bpm:124,mel:[[72,.5],[76,.5],[79,1],[77,.5],[76,.5],[74,1],[72,.5],[74,.5],[76,1],[72,1],[69,.5],[72,.5],[74,1],[76,.5],[74,.5],[72,2],[79,.5],[81,.5],[79,.5],[76,.5],[77,1],[76,.5],[74,.5],[72,3]],bass:[[48,1],[55,1],[53,1],[55,1],[48,1],[55,1],[57,1],[55,1],[53,1],[57,1],[55,1],[52,1],[53,1],[55,1],[48,2]]},
-forest:{bpm:88,mel:[[69,1],[72,.5],[76,.5],[74,1],[72,1],[71,.5],[72,.5],[74,1],[69,2],[67,1],[69,.5],[72,.5],[71,1],[67,1],[64,.5],[67,.5],[69,2.5],[76,.5],[77,1],[76,.5],[74,.5],[72,1],[74,.5],[76,.5],[69,3]],bass:[[45,2],[41,2],[43,2],[45,2],[45,2],[40,2],[41,2],[45,2],[45,2],[41,2],[43,2],[45,2]]},
-inside:{bpm:96,mel:[[67,1],[72,1],[71,.5],[69,.5],[67,1],[65,1],[67,.5],[69,.5],[67,2],[64,1],[65,1],[67,.5],[69,.5],[71,1],[72,3]],bass:[[48,2],[53,2],[55,2],[48,2],[45,2],[50,2],[43,2],[48,2]]}};
 function note(m,t,d,type,g){if(!AC||muted||audioPageHidden)return;const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+0.01);v.gain.exponentialRampToValueAtTime(0.0008,t+d*0.95);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d);}
-function bgm(name){if(bgmName===name)return;bgmName=name;if(bgmT){clearInterval(bgmT);bgmT=null;}if(!AC||!name)return;const s=SONGS[name],sp=60/s.bpm;const tr=[{a:s.mel,i:0,t:AC.currentTime+0.1,ty:'triangle',g:0.07},{a:s.bass,i:0,t:AC.currentTime+0.1,ty:'square',g:0.025}];
-bgmT=setInterval(()=>{if(audioPageHidden)return;tr.forEach(k=>{while(k.t<AC.currentTime+0.25){const [m,b]=k.a[k.i];note(m,k.t,b*sp*0.9,k.ty,k.g);k.t+=b*sp;k.i=(k.i+1)%k.a.length;}});},80);}
+/* ---------- BGM（2026-12-22 作り直し：tools/bgm/ で 作曲・演奏した 曲の ファイルを ながす） ----------
+   曲の 一覧と 長さは bgm_list.js（tools/bgm/make_bgm.py が 書きだす）。ファイルは くり返し1周＋のりしろ なので、
+   なかほどの 0.3秒〜0.3秒＋1周 を くり返すと つなぎ目が 聞こえない。フィールドの 曲は バトルから もどると つづきから 鳴る */
+const BGM={bus:null,jbus:null,cur:null,buf:new Map(),wait:new Map(),pos:{},fail:{}};
+const BGM_KEEP=['battle','victory'],BGM_NOPOS=/^(battle|trainer|leader|rival|legend|victory|shadow|title)$/;
+const bgmVol=()=>({off:0,low:.2,mid:.42,high:.68})[SETV('bgmV','mid')]??.42;
+function SETV(k,d){return (typeof SET!=='undefined'&&SET[k])||d;}
+function audioInit(){
+  if(AC)return AC;
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+  BGM.bus=AC.createGain();BGM.bus.gain.value=bgmVol();BGM.bus.connect(AC.destination);
+  BGM.jbus=AC.createGain();BGM.jbus.gain.value=.5;BGM.jbus.connect(AC.destination);
+  if(audioPageHidden)syncAudioVisibility();
+  for(const j of BGM_JINGLES)bgmLoad('j_'+j);
+  return AC;
+}
+function bgmVolSet(){if(BGM.bus)BGM.bus.gain.setTargetAtTime(bgmVol(),AC.currentTime,.05);}
+function bgmLoad(n){
+  if(BGM.buf.has(n)){const b=BGM.buf.get(n);BGM.buf.delete(n);BGM.buf.set(n,b);return Promise.resolve(b);}
+  if(BGM.wait.has(n))return BGM.wait.get(n);
+  const v=n.startsWith('j_')?BGM_JV:BGM_LIST[n].v;
+  const p=fetch('audio/'+n+'.m4a?v='+v).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+    .then(d=>new Promise((ok,ng)=>{const q=AC.decodeAudioData(d,ok,ng);if(q&&q.catch)q.catch(ng);}))
+    .then(b=>{BGM.wait.delete(n);BGM.buf.set(n,b);bgmTrim();return b;})
+    .catch(e=>{BGM.wait.delete(n);BGM.fail[n]=(BGM.fail[n]||0)+1;return null;});
+  BGM.wait.set(n,p);return p;
+}
+// ほどいた 曲は 大きい（1曲 30MB ほど）ので、いまの曲・ひとつ前の曲・野生バトル・勝利 だけ のこす
+function bgmTrim(){
+  const ks=[...BGM.buf.keys()].filter(k=>!k.startsWith('j_')&&!BGM_KEEP.includes(k)&&k!==bgmName&&!(BGM.cur&&BGM.cur.n===k));
+  while(ks.length>1)BGM.buf.delete(ks.shift());
+}
+function bgmStop(fade){
+  const c=BGM.cur;if(!c)return;BGM.cur=null;const t=AC.currentTime;
+  if(!BGM_NOPOS.test(c.n))BGM.pos[c.n]=(c.off+t-c.t0)%BGM_LIST[c.n].L;
+  c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+fade);
+  try{c.s.stop(t+fade+.05);}catch(e){}
+}
+function bgmPlay(n,b){
+  const t=AC.currentTime+.02,L=BGM_LIST[n].L,s=AC.createBufferSource(),g=AC.createGain(),off=(BGM.pos[n]||0)%L,soft=off>0;
+  s.buffer=b;s.loop=true;s.loopStart=.3;s.loopEnd=.3+L;
+  g.gain.setValueAtTime(soft?0:1,t);if(soft)g.gain.linearRampToValueAtTime(1,t+.8);
+  s.connect(g);g.connect(BGM.bus);s.start(t,off);BGM.cur={n,s,g,t0:t,off};
+}
+function bgm(name){
+  if(bgmName===name)return;bgmName=name;
+  if(!AC)return;
+  bgmStop(name&&/^(battle|trainer|leader|rival|legend)$/.test(name)?.12:.6);
+  if(muted||!name||!BGM_LIST[name])return;
+  bgmLoad(name).then(b=>{
+    if(bgmName!==name||muted||BGM.cur)return;
+    if(b){bgmPlay(name,b);bgmTrim();for(const k of BGM_KEEP)if(k!==name)bgmLoad(k);}
+    else if(BGM.fail[name]<4)setTimeout(()=>{if(bgmName===name&&!BGM.cur){bgmName='';bgm(name);}},4000*BGM.fail[name]);
+  });
+}
+// 短い 曲（回復・道具・レベルアップ など）。鳴っている 間は BGM を 少し 下げる。まだ 読めていなければ false
+function jingle(n){
+  if(!AC||muted||audioPageHidden)return false;const b=BGM.buf.get('j_'+n);if(!b)return false;
+  const s=AC.createBufferSource(),t=AC.currentTime;s.buffer=b;s.connect(BGM.jbus);s.start(t);
+  const v=bgmVol(),g=BGM.bus.gain;g.cancelScheduledValues(t);g.setTargetAtTime(v*.3,t,.04);g.setTargetAtTime(v,t+Math.max(.6,b.duration-1.6),.35);return true;
+}
+// タイトル：音を 出してよいのは 画面に さわってから（ブラウザの きまり）
+function titleBgm(){if(typeof G!=='undefined'&&G.mode==='title'&&!window.MAPTOOL&&audioInit()){if(AC.state==='suspended'&&!audioPageHidden)AC.resume().catch(()=>{});bgm('title');}}
+addEventListener('pointerdown',titleBgm,{once:true,capture:true});addEventListener('keydown',titleBgm,{once:true,capture:true});
 // 通常の命中音と同じノイズを使い、相性に応じて音の帯域と歯切れを変える。
 function impactNoise(time,duration,volume,filter){
   const frames=Math.floor(AC.sampleRate*duration);
@@ -75,7 +130,10 @@ function battleImpactSound(eff=1){
     impactNoise(t+.058,.18,.60,{type:'lowpass',from:490,to:135,q:1.55});
   }
 }
+const SFX_J={get:'get',win:'win',lvl:'levelUp',levelUp:'levelUp',catch:'catch',badge:'badge',healAll:'heal'};
 function sfx(n){if(!AC||muted||audioPageHidden)return;const t=AC.currentTime;
+if(SFX_J[n]){if(jingle(SFX_J[n]))return;if(n==='badge')n='get';if(n==='healAll')n='heal';}
+if(n==='ok')n='get';
 if(n==='lvl'||n==='levelUp'){
   // 短い上昇アルペジオと明るい和音、ベルの余韻。
   const phrase=[[72,0,.18],[76,.08,.18],[79,.16,.20],[84,.25,.25],[88,.37,.48],[72,.37,.42],[79,.37,.42],[96,.49,.35]];
@@ -95,4 +153,4 @@ if(n==='evoGather'||n==='evoRise'||n==='evoReveal'){
 }
 if(n==='hit')impactNoise(t,.18,.25);}
 
-$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(!muted)bgm(n);else if(bgmT){clearInterval(bgmT);bgmT=null;}};
+$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(muted){if(AC)bgmStop(.1);bgmName=n;}else bgm(n);};

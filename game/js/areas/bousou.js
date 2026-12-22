@@ -18,7 +18,7 @@ function buildRoute8(){const mp=newMap();mp.area='8ばんどうろ';mp.bounds=[-
   addTall(mp,null,18);makeFlowers(g,160,[0,94,-21,1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[0,94,-22,1],5000);
   entranceGate(mp,0.2,0,-Math.PI/2,'8番道路','','オオアミシティ','');entranceGate(mp,94,0,Math.PI/2,'ぼうそうむら','りゅうの さと','8番道路','');
   mp.triggers.push({r:[-2,-1.6,-2,2],go:()=>goMap('oami','east')},{r:[95.6,96,-2,2],go:()=>goMap('bousou','west')});
-  mp.spawns={west:[1.6,0,-Math.PI/2],east:[92.6,0,Math.PI/2]};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={west:[1.6,0,-Math.PI/2],east:[92.6,0,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeSea';return mp;}
 
 /* ---------- ぼうそうむら：りゅうの さと ---------- */
 function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=[-36,36,-72,0.6];mp.natureCap=30;groundPlane(mp,76,76,0,-36);const g=mp.g,F=G.flags;
@@ -44,7 +44,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   flowerBed(mp,[-4,4,-12,-11],[0xb06ad8,0xffffff]);makeFlowers(g,180,[-33,33,-69,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5));addGrass(mp,[-33,33,-69,-2],3500);
   entranceGate(mp,-35.4,-30,-Math.PI/2,'ぼうそうむら','りゅうの さと','8番道路','');entranceGate(mp,0,-70.6,0,'とがった いわの 山','','ぼうそうむら','');
   mp.triggers.push({r:[-36,-35.6,-32,-28],go:()=>goMap('route8','east')},{r:[-1.8,1.8,-72,-71.6],go:()=>goMap('crag','south')});
-  mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};mp.camOff=[0,11,12];mp.song='village';return mp;}
+  mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};mp.camOff=[0,11,12];mp.song='bousou';return mp;}
 function buildBousouCenter(){return buildCenterFor({key:'bousouC',area:'ぼうそうむら',back:'bousou',sp:'center',lines:['ドラゴンには ドラゴンの 技が よく効くんだ。こおりも いいぞ。']});}
 function buildBousouShop(){return buildShopFor({area:'ぼうそうむら',back:'bousou',sp:'shop',wall:0xf4f0ea,lines2:['とがった いわの 山へ 行くなら、げんきのつぶを 持っていきな。']});}
 function buildBousouHouse(){return buildSimpleHouse({back:'bousou',sp:'h1',area:'ぼうそうむら',wall:0xf6ead0,rug:0x5a2a6a,kitchen:true,people:[
@@ -101,4 +101,4 @@ function buildCrag(){const mp=newMap();mp.area='とがった いわの やま';m
   addTall(mp,null,18);addDeep(mp);addGrass(mp,[-28,28,-29,-1],2500);
   entranceGate(mp,0,-1.2,0,'とがった いわの 山','りゅうの すみか','ぼうそうむら','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('bousou','north')});
-  mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='forest';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='crag';return mp;}

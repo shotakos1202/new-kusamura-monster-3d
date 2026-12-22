@@ -81,9 +81,9 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   addGrass(mp,[-24,24,-48,1],4200);
   mp.triggers.push({r:[-1.6,1.6,0.6,1.2],go:()=>goMap('village','hanasakiSouth')});
   mp.spawns={north:[0,-49.6,0],south:[0,-0.4,Math.PI],center:C.spawn,shop:S.spawn,gym:GY.spawn,house:H.spawn,laugh:H1.spawn,flower:H2.spawn,dex:H3.spawn,nap:H4.spawn,wood:H5.spawn,piyo:[-9,-44.6,Math.PI]};
-  mp.camOff=[0,11,12];mp.song='town';mergeRoute2(mp);
+  mp.camOff=[0,11,12];mp.song='hanasaki';mergeRoute2(mp);
   // 町と2番道路で曲を切りかえる（場所で決まる）
-  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='2ばんどうろ'?'village':'town';},configurable:true});
+  Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='2ばんどうろ'?'route':'hanasaki';},configurable:true});
   {const u0=mp.update;mp.update=(dt,t)=>{if(u0)u0(dt,t);if(G.mode==='field')bgm(mp.song);};}
   return mp;}
 
@@ -123,7 +123,7 @@ function buildHanasakiCenter(){const mp=newMap();interiorRoom(mp,0xfff4f4);const
   {const so=new THREE.Group();mk(BX(2.4,0.45,0.9),M(0xd85a6a),0,0.22,0,so);mk(BX(2.4,0.6,0.25),M(0xc04a5a),0,0.6,-0.35,so);so.position.set(-3.4,0,1.2);so.rotation.y=Math.PI/2;g.add(so);mp.blocks.push([-4.6,-2.9,-0.1,2.5]);}
   [[-4.2,-3.6],[4.2,3.0]].forEach(([x,z])=>{const pl=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(0xc87a4a),0,0.25,0,pl);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,pl);pl.position.set(x,0,z);g.add(pl);mp.circles.push([x,z,0.45]);});
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,pants:0x3b3b5c},2.6,1.6,Math.PI/2,['手持ちに 入りきらない モンスターは、あの パソコンの ボックスに 送られるんだ。','ボックスから 手持ちに 戻すことも できるよ。']);
-  mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('hanasaki','center')});mp.spawns={door:[0,2.9,Math.PI],nurse:[0,-0.8,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
+  mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('hanasaki','center')});mp.spawns={door:[0,2.9,Math.PI],nurse:[0,-0.8,Math.PI]};mp.camOff=[0,8,8];mp.song='center';return mp;}
 
 /* ---------- どうぐや ---------- */
 function buildHanasakiShop(){const mp=newMap();interiorRoom(mp,0xeef2ff);const g=mp.g;mp.area='ハナサキタウン';
@@ -133,7 +133,7 @@ function buildHanasakiShop(){const mp=newMap();interiorRoom(mp,0xeef2ff);const g
   clerk.onTalk=async()=>{await say(['いらっしゃいませ！ なにを お探しですか？'],'どうぐやの 店員');openShop('town');};
   mp.inter.push({x:-2.2,z:-1.2,fz:-1.7,r:1.2,act:()=>clerk.onTalk()});
   addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,pants:0xffd2a8},2.4,0.6,-Math.PI/2,['ボールは 多めに 持っておくと 安心ね。','いいくすりは、ジムの バッジが 2つに なると 並ぶみたい。']);
-  mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('hanasaki','shop')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
+  mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('hanasaki','shop')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='shop';return mp;}
 
 /* ---------- 民家（げんきのつぶを くれる おじいさん） ---------- */
 function buildHanasakiHouse(){const mp=newMap();interiorRoom(mp,0xf6ead0);const g=mp.g;mp.area='ハナサキタウン';

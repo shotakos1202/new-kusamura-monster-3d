@@ -98,9 +98,9 @@ function playOpening(){
 }
 
 let started=false;
-async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();if(audioPageHidden)syncAudioVisibility();}catch(e){}sfx('get');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
+async function startGame(cont,data){if(started)return;started=true;try{await DATA_READY;}catch(e){started=false;return;}audioInit();sfx('ok');if(cont&&data){bgmName='';return continueGame(data);}bgmName='';
 $('title').style.display='none';G.mode='trans';
-await playOpening();
+bgm('');await playOpening();
 await fade(1);await goMap('home','start',true);showField(true);bgm('inside');await fade(0);G.mode='trans';
 const mom=G.map.mom;await wait(600);mom.talking=true;await say([G.playerName+'、起きなさーい！ 朝ごはんできるわよー！'],'ママ');await wait(200);await walkPlayer(0.35,-1.55,0.55);lookAt(player,mom);await wait(250);
 await say(['おはよう！ よく眠れた？','ちょっと待っててね、いま目玉焼き焼いてるところだから。'],'ママ');mom.style='face';await wait(600);

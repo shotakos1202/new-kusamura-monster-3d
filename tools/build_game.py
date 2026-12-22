@@ -18,6 +18,7 @@ with open(os.path.join(R,'assets','video','opening-v9.mp4'),'rb') as f:buf=f.rea
 if hashlib.sha256(buf).hexdigest()!='2a3e820123d7989ed58f094ac5eace919f076928e32ba9f12e74a620f2f0652a':
   raise ValueError('オープニング動画の内容が想定と一致しません')
 open(os.path.join(OUT,'video','kusamon3d-opening-v9.mp4'),'wb').write(buf)
+shutil.copytree(os.path.join(R,'assets','bgm'),os.path.join(OUT,'audio'))  # BGM（tools/bgm/ で 作る）
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
 for f in ['monsters.json','moves.json','types.json']:shutil.copy(os.path.join(R,'data',f),os.path.join(OUT,'data',f))
 M=json.load(open(os.path.join(R,'data','monsters.json')))['monsters'];n=0;miss=[]

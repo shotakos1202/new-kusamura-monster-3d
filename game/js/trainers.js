@@ -14,7 +14,7 @@ const TRAINERS={
   hs_iwai:{cls:'ジムリーダー',name:'イワイ',rate:100,team:[['kirakoro',9],['koroishi',10],['iwamogu',12]],look:{style:'short',hair:0x5a4a3a,top:0xa0805a,topD:0x806040,pants:0x4a3a2a,boot:0x3a2a1a,beard:true},
     pre:['よく来たな。わしが ハナサキジムの リーダー、イワイだ。','岩は かたく、動じない。','おまえの モンスターとの きずな、この岩で ためさせてもらおう！'],win:'……見事！ わしの 岩が 砕かれるとはな。',
     after:['ガンセキバッジは、おまえが 一人前の トレーナーに なった 証だ。','北の まよいの もりは、道が 入り組んでおる。','モンスターと 力を 合わせて 進むのだぞ。'],
-    onWin:async()=>{const N='ジムリーダーの イワイ';G.flags.badges=G.flags.badges||{};G.flags.badges.hanasaki=1;await say(['見事な 戦いだった。','この ガンセキバッジを 受け取るがよい。'],N);sfx('get');await say(['ガンセキバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの イワイ';G.flags.badges=G.flags.badges||{};G.flags.badges.hanasaki=1;await say(['見事な 戦いだった。','この ガンセキバッジを 受け取るがよい。'],N);sfx('badge');await say(['ガンセキバッジを 手に入れた！']);
       G.bag.superpotion=(G.bag.superpotion||0)+2;await say(['それと、これも 持っていけ。']);sfx('get');await say(['いいくすりを 2個 もらった！']);await say(['バッジが 増えるほど、どうぐやの 品ぞろえも 増える。','また 強くなったら、いつでも 顔を 見せに来い。'],N);}},
   // 2ばんどうろ
   r2_hana:{cls:'ピクニックガール',name:'ハナ',rate:30,team:[['happaru',7],['mizutama',7]],look:{style:'bun',hair:0xd89a5a,top:0xffa0b8,topD:0xe080a0,dress:true,pants:0xffd2a8,cap:0xfff0c0},
@@ -48,7 +48,7 @@ const TRAINERS={
   sg_shizuku:{cls:'ジムリーダー',name:'シズク',rate:100,team:[['rakkoro',16],['hasagani',17],['namitama',19]],look:{style:'bun',hair:0x3a86e0,hair2:0x5aa0f0,top:0x1c3c90,topD:0x142c70,dress:true,pants:0xffd2a8,boot:0x1c1820},
     pre:['ようこそ セセラギジムへ。わたしが リーダーの シズク。','水のように しなやかな わたしの 戦い、受けてみて！'],win:'……見事な 流れ だったわ。',
     after:['強い 水は 形を 変えて、どこまでも 流れていくのよ。','あなたの 旅も、きっと そう。'],
-    onWin:async()=>{const N='ジムリーダーの シズク';G.flags.badges=G.flags.badges||{};G.flags.badges.seseragi=1;await say(['あなたの 戦い、流れるようで きれいだった。','この アクアバッジを 受け取って。'],N);sfx('get');await say(['アクアバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの シズク';G.flags.badges=G.flags.badges||{};G.flags.badges.seseragi=1;await say(['あなたの 戦い、流れるようで きれいだった。','この アクアバッジを 受け取って。'],N);sfx('badge');await say(['アクアバッジを 手に入れた！']);
       G.bag.ballplus=(G.bag.ballplus||0)+3;await say(['それと、これも どうぞ。']);sfx('get');await say(['ボールプラスを 3個 もらった！']);await say(['帰りは 石の 道も いかだも 使えるように しておくわね。'],N);if(G.map&&G.map.openAll)G.map.openAll();}},
   // セセラギビーチ
   bc_gou:{cls:'海の男',name:'ゴウ',rate:34,team:[['umidory',17],['hasagani',18]],look:{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x2a4a8a,cap:0x2a4a8a},
@@ -71,7 +71,7 @@ const TRAINERS={
   mg_satori:{cls:'ジムリーダー',name:'サトリ',rate:110,team:[['yumemi',24],['powan',25],['lunapowan',27]],look:{style:'bun',hair:0x8a6ae0,hair2:0xa88af0,top:0x3a2a6a,topD:0x2a1a4a,dress:true,pants:0xffd2a8,boot:0x1c1820},
     pre:['……きみが 来ることは、ずっと 前から 見えていたわ。','わたしは ミライジムの リーダー サトリ。心の 力、見せて！'],win:'……この 未来は、見えなかった。',
     after:['未来は 決まっているようで、決まっていないの。','あなたの 選ぶ 道が、未来を 作るのよ。'],
-    onWin:async()=>{const N='ジムリーダーの サトリ';G.flags.badges=G.flags.badges||{};G.flags.badges.mirai=1;await say(['見事だったわ。この ミライバッジを 受け取って。'],N);sfx('get');await say(['ミライバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの サトリ';G.flags.badges=G.flags.badges||{};G.flags.badges.mirai=1;await say(['見事だったわ。この ミライバッジを 受け取って。'],N);sfx('badge');await say(['ミライバッジを 手に入れた！']);
       G.bag.hyperpotion=(G.bag.hyperpotion||0)+2;await say(['それと、これも。']);sfx('get');await say(['すげーくすりを 2個 もらった！']);await say(['……近いうちに、あなたの 大切な 場所で 何かが 起きる。','気を つけて。'],N);}},
   mh_miko:{cls:'エスパー',name:'ミコ',rate:34,team:[['powan',20],['yumemi',21]],look:{style:'bun',hair:0x3a2a4a,top:0x8a5ad0,topD:0x6a3ab0,dress:true,pants:0xffd2a8},
     pre:['あなたが 来ることは、わかっていたわ……'],win:'……そこまでは 見えなかった。',after:['石の 輪の 石は、順番が 大事なの。']},
@@ -98,7 +98,7 @@ const TRAINERS={
   yg_hibana:{cls:'ジムリーダー',name:'ヒバナ',rate:120,team:[['kagaribi',31],['magumajiro',31],['hyouen',32],['glencon',33]],look:{style:'bun',hair:0xe84828,hair2:0xf86838,top:0xf8c030,topD:0xd8a010,dress:true,pants:0x7a1a0a,boot:0x3a1a0a},
     pre:['ようこそ ユノハマジムへ！ あたしが リーダーの ヒバナ！','この 町の 温泉より 熱い 勝負に しようね！'],win:'あちち……！ 負けちゃった！',
     after:['もえる 心が あれば、どこまでも 行けるよ！'],
-    onWin:async()=>{const N='ジムリーダーの ヒバナ';G.flags.badges=G.flags.badges||{};G.flags.badges.yunohama=1;await say(['かった あかしに、この ホムラバッジを あげる！'],N);sfx('get');await say(['ホムラバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの ヒバナ';G.flags.badges=G.flags.badges||{};G.flags.badges.yunohama=1;await say(['かった あかしに、この ホムラバッジを あげる！'],N);sfx('badge');await say(['ホムラバッジを 手に入れた！']);
       G.bag.hyperpotion=(G.bag.hyperpotion||0)+2;sfx('get');await say(['すげーくすりを 2個 もらった！']);await say(['そうそう、北の 山道を ふさいでた 岩、あたしの 子たちで どかしておくね！','6ばんどうろの 先には、ひびきの どうくつが あるよ。'],N);}},
   r6_gou:{cls:'やまおとこ',name:'ゴウ',rate:34,team:[['goroiwa',31],['ishigaeru',33]],look:{style:'short',hair:0x3a2a1a,top:0x8a5a2a,topD:0x6a3a1a,beard:true,cap:0x5a7a3a,pants:0x4a4a3a},
     pre:['山道で 鍛えた 足腰を 見せてやる！'],win:'まいった！',after:['この 先の どうくつは、声が よく ひびくんじゃ。']},
@@ -129,7 +129,7 @@ const TRAINERS={
   tg_fuuka:{cls:'ジムリーダー',name:'フウカ',rate:130,team:[['umidory',37],['kazandori',38],['umidory',39],['kazekirio',40]],look:{style:'bun',hair:0x78c8f0,hair2:0x98e0ff,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x3a5a8a,boot:0x3a5a8a},
     pre:['ようこそ、風の ジムへ。わたしは フウカ。','空を 飛ぶ ものたちの 力、見せてあげる！'],win:'……いい 風が ふいたわ。',
     after:['風は 目に 見えないけれど、たしかに そこに ある。','あなたの 強さも、きっと そういう ものね。'],
-    onWin:async()=>{const N='ジムリーダーの フウカ';G.flags.badges=G.flags.badges||{};G.flags.badges.takane=1;await say(['あなたに この ツバサバッジを。'],N);sfx('get');await say(['ツバサバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの フウカ';G.flags.badges=G.flags.badges||{};G.flags.badges.takane=1;await say(['あなたに この ツバサバッジを。'],N);sfx('badge');await say(['ツバサバッジを 手に入れた！']);
       G.bag.ballultra=(G.bag.ballultra||0)+3;sfx('get');await say(['ボールウルトラを 3個 もらった！']);await say(['さいきん、空を 黒い 影が 飛ぶのを よく 見るの。','それと……北の がけくずれは、わたしの 子たちで かたづけたわ。','7ばんどうろを ぬければ オオアミシティよ。気を つけてね。'],N);}},
   r7_ryuji:{cls:'ドラゴンつかい',name:'リュウジ',rate:44,team:[['tsurugidora',39],['kazekirio',40]],look:{style:'spiky',hair:0x8a2a2a,top:0x5a2a6a,topD:0x3a1a4a,pants:0x2a2a3a,boot:0x1c1820},
     pre:['ドラゴンの 力、思い知れ！'],win:'ドラゴンが……負けた……。',after:['東の ぼうそうむらには、ドラゴンの 使い手が いるらしい。']},
@@ -148,7 +148,7 @@ const TRAINERS={
   og_shirasato:{cls:'ジムリーダー',name:'シラサト',rate:140,team:[['hibikimimi',45],['puraguru',45],['tanuoyabun',46],['raidenga',47],['inabikari',48]],look:{style:'short',hair:0xf0c830,hair2:0xf8e060,top:0xf0c830,topD:0xd0a810,pants:0x2a2a3a},
     pre:['ようこそ オオアミジムへ。ぼくは シラサト。','ふつうの 力と、ひらめきの でんき。両方 見せて あげるよ！'],win:'……まいった。きみの 力は ほんもの だね。',
     after:['この 町は、むかしから 道が 集まる 町なんだ。','いろんな 人と 出会って、きみは 強く なったんだね。'],
-    onWin:async()=>{const N='ジムリーダーの シラサト';G.flags.badges=G.flags.badges||{};G.flags.badges.oami=1;await say(['この イナズマバッジを 受け取って。'],N);sfx('get');await say(['イナズマバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの シラサト';G.flags.badges=G.flags.badges||{};G.flags.badges.oami=1;await say(['この イナズマバッジを 受け取って。'],N);sfx('badge');await say(['イナズマバッジを 手に入れた！']);
       G.bag.maxrevive=(G.bag.maxrevive||0)+1;sfx('get');await say(['げんきのけっしょうを 1個 もらった！']);await say(['あの 黒い 塔の こと……何か あったら、いつでも 力を 貸すよ。'],N);}},
   r8_shion:{cls:'つりびと',name:'シオン',rate:40,team:[['daiogani',45],['tobiuon',46]],look:{style:'short',hair:0xdddddd,top:0x2a4a80,topD:0x1a3a60,beard:true,cap:0xf4f4f4,pants:0x3a3a4a},
     pre:['大物が かかった……と 思ったら、トレーナーか！'],win:'ボウズだ……。',after:['この 海は、ぼうそうむらの 漁場なんだ。']},
@@ -169,7 +169,7 @@ const TRAINERS={
   bg_matsunaga:{cls:'ジムリーダー',name:'マツナガ',rate:150,team:[['zantetsuryu',51],['mizuchi',51],['soutenryuu',52],['ootsunoryuu',53]],look:{style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x2a2a3a,boot:0x1c1820},
     pre:['ほう……おまえが あいつの まごか。','わしは マツナガ。この 村で りゅうと ともに 生きてきた。','りゅうの 力を、受けとめて みせい！'],win:'……見事じゃ。りゅうも おまえを みとめたようじゃ。',
     after:['じいさんを たのんだぞ。'],
-    onWin:async()=>{const N='ジムリーダーの マツナガ';G.flags.badges=G.flags.badges||{};G.flags.badges.bousou=1;G.flags.matsunagaTold=1;await say(['この リュウバッジを 持っていけ。'],N);sfx('get');await say(['リュウバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの マツナガ';G.flags.badges=G.flags.badges||{};G.flags.badges.bousou=1;G.flags.matsunagaTold=1;await say(['この リュウバッジを 持っていけ。'],N);sfx('badge');await say(['リュウバッジを 手に入れた！']);
       await say(['三神の 言い伝えを 知っておるか。','空の 神、森の 神、そして 海の 神……。','海の 神は、海の 底の 町 カモガワシティの 遺跡に ねむると いう。','ミライポートから カモガワシティへ フェリーが 出ておる。船長には わしから 話して おこう。'],N);}},
   kg_umi:{cls:'ジムトレーナー',name:'ウミ',rate:50,team:[['daiogani',53],['tobiuon',54]],look:{style:'bun',hair:0x2a4a8a,top:0x2a8ab0,topD:0x1a6a90,dress:true,pants:0xf4f4f4},
     pre:['うずしおに のまれないでね！'],win:'あわあわ……。',after:['うずしおは 動いているの。すきまを ねらって！']},
@@ -180,7 +180,7 @@ const TRAINERS={
   kg_wakashio:{cls:'ジムリーダー',name:'わかしお',rate:160,team:[['daiogani',55],['tobiuon',55],['mizuchi',56],['ootsunoryuu',57],['soutenryuu',58]],look:{style:'bun',hair:0x2a6ab0,hair2:0x4a8ad0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x2a6ab0,boot:0x1c1820},
     pre:['ようこそ、海の 底の ジムへ。わたしは わかしお。','海の 神さまに 仕える 者として……あなたの 心、見せて もらいます！'],win:'……あなたの 心は、すきとおった 海のよう。',
     after:['海の 神さまは、心を 見る。うそは 通じないの。','あなたなら……きっと。'],
-    onWin:async()=>{const N='ジムリーダーの わかしお';G.flags.badges=G.flags.badges||{};G.flags.badges.kamogawa=1;await say(['この シオサイバッジを。'],N);sfx('get');await say(['シオサイバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの わかしお';G.flags.badges=G.flags.badges||{};G.flags.badges.kamogawa=1;await say(['この シオサイバッジを。'],N);sfx('badge');await say(['シオサイバッジを 手に入れた！']);
       G.bag.maxrevive=(G.bag.maxrevive||0)+2;sfx('get');await say(['げんきのけっしょうを 2個 もらった！']);await say(['町の 奥の 深海の 遺跡……あそこには、海の 神さまが ねむっているの。'],N);}},
   fj_ren:{cls:'エリート',name:'レン',rate:56,team:[['zantetsuryu',59],['hyouen',59],['inabikari',60]],look:{style:'short',hair:0x2a2a4a,top:0x8a2a2a,topD:0x6a1a1a,pants:0x2a2a3a},
     pre:['ここまで 登って くるとはな。'],win:'……山の 上は、やっぱり 甘くない。',after:['山頂には、三神の 祭だんが ある。']},
