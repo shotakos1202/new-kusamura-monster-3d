@@ -27,8 +27,8 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   sign(10,-32.4,0,'岬の 灯台','海が 見える',['看板に書いてある。','「岬の 灯台」','晴れた日には、ずっと 遠くの 島まで 見えるそうだ。']);
   mp.inter.push({x:21,z:-30.5,r:1.4,act:()=>say(['灯台の そばから 海を ながめた……','東の 水平線の 向こうに、小さな 島の 影が 見える。','風が 気持ちいい。'])});
   // あせる仮面の男（村の襲撃より前、1回だけ）
-  if(!F.masked1&&!F.villageAttack){const mm=addNPC(mp,{style:'spiky',hair:0x2a2a2a,hair2:0x3a3a3a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,cap:0x111111},0,-16,Math.PI,null,(c,dt,t)=>{if(c.talking)return;c.grp.rotation.y=Math.PI+Math.sin(t*1.5)*0.9;});
-    {const mask=mk(BX(0.34,0.16,0.08),M(0xf0f0f0),0,1.38,0.2,mm.grp,false);mask.name='mask';}mp.masked=mm;
+  if(!F.masked1&&!F.villageAttack){const mm=addNPC(mp,{model:'kamen',style:'spiky',hair:0x2a2a2a,hair2:0x3a3a3a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,cap:0x111111},0,-16,Math.PI,null,(c,dt,t)=>{if(c.talking)return;c.grp.rotation.y=Math.PI+Math.sin(t*1.5)*0.9;});
+    {const mask=mk(BX(0.34,0.16,0.08),M(0xf0f0f0),0,1.38,0.2,mm.inner,false);mask.name='mask';}/* 仮の仮面。3Dモデルが 読めたら 体ごと 差し替わる */mp.masked=mm;
     mp.triggers.push({r:[-6,6,-8.4,-6],go:()=>{if(!G.flags.masked1&&G.mapName==='mirai'&&mp.masked)miraiMasked(mp);}});}
   /* ---------- 落ちている どうぐ ---------- */
   const items=[['r4a',28.6,-30.4,0,'superpotion',2],['r4b',-27,-8,0,'ball',3],['r4c',-28,-50,0,'ballplus',2],['mpa',-31,-110,0,'hyperpotion',1],['mpb',8,-144,0,'revive',1]];

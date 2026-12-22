@@ -20,3 +20,4 @@
 - `game/js/monsters.js`（モンスターの読み込み・動き）を変えたら `node tools/check_mon_anim.js` で全モデルを動かして確認する（エラー0件にしてから push）。1行に詰めて書いたコードの途中に `//` コメントを入れると、その行の残りが消えるので、行の途中のコメントは `/* */` にする。
 - 技の演出（NFX）でカメラを寄せた（camGo / c.camA / c.camD）ときは、最後に `await camBack(0.4)` で戻す。忘れても fxPlay が戻すが、演出を足したら `python3 tools/check_cam.py` で確認する。
 - 人物モデルの質感は基本カクカク（面ごとの陰影）で統一する。主要人物（主人公・タツヤなど）は顔だけ滑らか、モブは顔もカクカク。読み込み時に gfx.js の personLook が切り替える（顔＝Head の中の肌・目・口などのマテリアル）。主要人物（ライバル・ジムリーダー・長老・黒服の集団）は主人公と同じ4〜5頭身・0.70倍、モブは従来のNPCの背（大人約1.45、子どもは look の scale が掛かって約1.0〜1.2）に合わせて NPC_SC で縮める。モブ（mob_*）は look の top・hair・apron・pants（ワンピースは topD）で色替えされる（gfx.js の mobTint）。
+- 黒服の集団の人物モデル（assets/models/npc/ の kuro_m・kuro_f・kodama・osugi・kamen・morita・ueno・kiyoshi・anokata）は `tools/make_kurofuku.py` で組み立てている。見た目を変えるときは .glb を直接いじらず、スクリプトを直して作り直す（部品は `tools/npc_build.py`。ほかの人物にも使える）。コートのすそは Leg.L / Leg.R に付けて歩きに合わせてゆらす。外せる部品は別の関節にしてある（kamen の Mask、anokata の Hood・Flute）。

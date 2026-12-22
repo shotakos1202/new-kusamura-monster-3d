@@ -39,7 +39,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
     mk(BX(16,4,12),bm,0,2,0,tw);mk(BX(11,46,9),bm,0,23,-1,tw);for(let y=6;y<46;y+=4){mk(BX(11.1,0.3,0.1),gl,0,y,3.55,tw,false);}mk(BX(3,3,0.2),M(0x0a0a10),0,1.5,6.05,tw,false);
     mk(new THREE.ConeGeometry(2,6,4),bm,0,49,-1,tw);mp.blocks.push([-8.2,8.2,-90.2,-77.8]);}
   yhSign(mp,5,-74,0,'ブラックタワー','',['看板が ある。','「ブラックタワー 関係者 以外 立ち入り 禁止」']);
-  const gd=addNPC(mp,{style:'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},0,-76.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  const gd=addNPC(mp,{model:'kuro_m',style:'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},0,-76.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
   gd.onTalk=async()=>{await say(['ここは ブラックタワー。','子どもの 来る ところじゃ ねえ！ 帰った 帰った！'],'黒服の 男');};
   // 屋台の 通り
   const stall=(x,z,col,label,lines)=>{const s=new THREE.Group();mk(BX(3,1,1.4),M(0x9a6e44),0,0.5,0,s);[[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]].forEach(([a,b])=>mk(CY(0.06,0.06,2.4,6),M(0x6b4422),a,1.2,b,s));const rf=mk(BX(3.4,0.12,1.8),M(col),0,2.4,0,s);rf.rotation.x=0.12;s.position.set(x,0,z);g.add(s);mp.blocks.push([x-1.6,x+1.6,z-0.8,z+0.8]);mp.inter.push({x,z:z+1.4,fz:z,r:1.3,act:()=>say(lines)});};
@@ -49,7 +49,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   {const st=mk(CY(0.6,0.8,2.2,6),M(0x9a958a),8,1.1,-34,g);mp.circles.push([8,-34,0.8]);mp.inter.push({x:8,z:-32.6,fz:-34,r:1.4,act:()=>say(['道しるべの 石だ。','「北 ブラックタワー（旧 星見の 丘）  東 8ばんどうろ・ぼうそうむら  南 7ばんどうろ・タカネシティ」','この 町は、むかしから 道が 集まる 町らしい。'])});}
   // 東の 出口：8ばんどうろ（黒服が ふさいでいる。塔の 事件の あとで 通れる）
   entranceGate(mp,39.4,-40,-Math.PI/2,'8ばんどうろ','ぼうそうむら へ','オオアミシティ','');
-  if(!F.towerDone){[[37.6,-41.2],[37.6,-38.8]].forEach(([x,z],i)=>{const b=addNPC(mp,{style:i?'bun':'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,dress:!!i},x,z,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));b.onTalk=async()=>{await say(['……ここは 通さない。','あの方の 命令だ。'],i?'黒服の 女':'黒服の 男');};});mp.blocks.push([38.4,40,-42,-38]);}
+  if(!F.towerDone){[[37.6,-41.2],[37.6,-38.8]].forEach(([x,z],i)=>{const b=addNPC(mp,{model:i?'kuro_f':'kuro_m',style:i?'bun':'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,dress:!!i},x,z,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));b.onTalk=async()=>{await say(['……ここは 通さない。','あの方の 命令だ。'],i?'黒服の 女':'黒服の 男');};});mp.blocks.push([38.4,40,-42,-38]);}
   else mp.triggers.push({r:[39.6,40,-42,-38],go:()=>goMap('route8','west')});
   // 町の人
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a5a8a,topD:0x3a3a6a,beard:true,pants:0x4a4a3a},4.6,-58,Math.PI/2,['オオアミシティは むかしから 道が 集まる 町じゃ。','あの 黒い 塔は ある日 とつぜん 建ったんじゃよ……']);
