@@ -74,11 +74,11 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   yhItems(mp,[['c1a',-28,-24,0,'hyperpotion',1],['c1b',28,-28,0,'revive',1],['c2a',0,-66,0.3,'candy',1],['c2b',-26,-58,0,'hyperpotion',1],['c2d',16,-72,0,'ballultra',2],['c3a',28,-110,0,'maxrevive',1],['c3b',-28,-108,0,'ballultra',2]]);
   // おくの おく：ふしぎな 気配（あとで 隠しの モンスター）
   mp.inter.push({x:-26,z:-103,r:1.6,act:()=>say(['どうくつの いちばん おく……','かべの すき間から、ふしぎな 光が もれている。','……今は 何も 起こらない。'])});
-  yhSign(mp,-2.6,-104,0,'↑ タカネシティ','出口',['看板に書いてある。','「↑ 出口 タカネシティ」']);
+  yhSign(mp,-4.2,-101.4,0,'↑ タカネシティ','出口',['看板に書いてある。','「↑ 出口 タカネシティ」']);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route6','cave')},{r:[-1.8,1.8,-114,-113.4],go:()=>goMap('takane','south')});
   mp.spawns={south:[0,-1.8,Math.PI],north:[0,-111.6,0]};mp.camOff=[0,11,12];mp.song='cave';
   mp.update=(dt,t)=>{mp.t+=dt;mp.echo.forEach(e=>{const k=mp.t-e.at;e.m.emissiveIntensity=F.caveWall?0.8:k<mp.echoTime?Math.max(0.15,1-k/mp.echoTime)*(0.8+Math.sin(t*6)*0.2):0;});};
-  return mp;}
+  kfCave(mp);return mp;}
 
 /* ---------- タカネシティ：山の上の 風の 町 ---------- */
 function tkWindmill(mp,x,z,ry){const w=new THREE.Group();mk(CY(1.2,1.8,7,8),M(0xf4ecd8),0,3.5,0,w);mk(new THREE.ConeGeometry(1.6,1.6,8),M(0xb84a3a),0,7.8,0,w);const hub=new THREE.Group();hub.position.set(0,6.2,1.4);w.add(hub);

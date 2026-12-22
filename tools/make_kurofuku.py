@@ -10,7 +10,7 @@ COMMON={
  'Iris':((120,72,52),0.5),'Brow':((58,44,42),0.8),'Mouth':((150,84,74),0.7),'Teeth':((250,244,232),0.5),
  'Black cloth':((50,50,62),0.72),'Black panel':((74,75,92),0.68),'Black deep':((30,30,38),0.75),'Pants':((58,58,70),0.8),
  'Leather':((36,33,38),0.42),'Sole':((92,92,102),0.8),'Glove':((40,38,46),0.5),'Crimson':((172,32,50),0.65),'Crimson dark':((112,22,38),0.7),
- 'Silver':((186,190,202),0.35),'Steel':((112,116,130),0.4),'Gold':((214,164,76),0.38),'Gold dark':((150,106,44),0.45),'Lens dark':((26,24,34),0.12),'Lens glint':((120,128,158),0.2)}
+ 'Silver':((186,190,202),0.35),'Steel':((112,116,130),0.4),'Gold':((214,164,76),0.38),'Gold dark':((150,106,44),0.45),'Sweat':((150,200,236),0.2),'Lens dark':((26,24,34),0.12),'Lens glint':((120,128,158),0.2)}
 def mats(**k):M=dict(COMMON);M.update({a.replace('_',' '):v for a,v in k.items()});return M
 R=math.radians
 # ---------- 紋章：三つの刃（三神）を 一本の たて棒（たてぶえ）が つらぬく ----------
@@ -28,37 +28,59 @@ def emb_on(m,sf,joint,x,y,s,front=True,**k):
   e=0.03;p=sf.p(x,y,0,front);px=sf.p(x+e,y,0,front)-sf.p(x-e,y,0,front);py=sf.p(x,y+e,0,front)-sf.p(x,y-e,0,front)
   X=nrm(px) if front else -nrm(px);Y=nrm(py-X*np.dot(py,X));Z=np.cross(X,Y);emblem(m,joint,p+Z*0.006,X,Y,s,**k)
 # ---------- 顔 ----------
-def face(m,skin='Skin',ear='Ear',iris='Iris',brow='Brow',jaw=1.0,chin=0.0,eye=(1,1),brow_rot=0,brow_dy=0,brow_th=1.0,mouth='flat',ears=True,lash=True,eye_drop=0,lid=0.0):
-  H=hero_parts();fw=lambda P:shape(P)
+# 表情：Face_normal / angry / sad / smile / surprise / shut（まゆ・口）を 別の関節に 作り、ゲーム側（gfx.js の setFace）で 切りかえる。
+# 目は Eyes 関節にまとめ、たてに 縮めて 細める・まばたき・閉じる を 出す
+EXPR={'angry':dict(brow_rot=-23,brow_dy=-0.012,mouth='grit'),'sad':dict(brow_rot=21,brow_dy=0.010,mouth='worry'),'smile':dict(brow_rot=5,brow_dy=0.010,mouth='smile'),
+ 'surprise':dict(brow_rot=9,brow_dy=0.028,mouth='oh'),'shut':dict(brow_rot=6,brow_dy=0.0,mouth='flat')}
+def face(m,skin='Skin',ear='Ear',iris='Iris',brow='Brow',jaw=1.0,chin=0.0,eye=(1,1),brow_rot=0,brow_dy=0,brow_th=1.0,mouth='flat',ears=True,lash=True,eye_drop=0,lid=0.0,root='Head',expr=None,neck=True,stubble=None,extra=None,lipstick=None):
+  H=hero_parts()
   def shape(P):
     P=np.array(P,float);t=np.clip((2.10-P[...,1])/0.22,0,1);P[...,0]*=1+(jaw-1)*t;P[...,1]-=chin*np.clip((2.0-P[...,1])/0.14,0,1);return P
-  for n in('Continuous face','Soft nose'):T,N,_=H[n];m.add('Head',skin,shape(T),N)
+  for n in('Continuous face','Soft nose'):
+    T,N,_=H[n]
+    if stubble and n=='Continuous face': # 無精ひげ：あご・口まわりの 面だけ 色を 変える
+      c=T.mean(1);q=(c[:,1]<1.950+0.30*np.clip(np.abs(c[:,0])-0.045,0,0.25))&(c[:,2]>-0.06)&~((np.abs(c[:,0])<0.062)&(c[:,1]>1.935)&(c[:,1]<1.985)&(c[:,2]>0.1));m.add(root,stubble,shape(T[q]),N[q]);T,N=T[~q],N[~q]
+    m.add(root,skin,shape(T),N)
   if ears:
-    for n in('Ear','Ear.001'):T,N,_=H[n];m.add('Head',skin,T,N)
-    for n in('Ear inset','Ear inset.001'):T,N,_=H[n];m.add('Head',ear,T,N)
-  mp={'Amber iris':'Iris' if iris=='Iris' else iris,'Catchlight':'Catchlight','Eye white':'Eye white','Pupil':'Pupil'}
+    for n in('Ear','Ear.001'):T,N,_=H[n];m.add(root,skin,T,N)
+    for n in('Ear inset','Ear inset.001'):T,N,_=H[n];m.add(root,ear,T,N)
+  m.node('Eyes',root,V(0,2.092-eye_drop,0.19))
+  mp={'Amber iris':iris,'Catchlight':'Catchlight','Eye white':'Eye white','Pupil':'Pupil'}
   for sfx,x in(('',-1),('.001',1)):
     c=V(x*0.097,2.092,0)
     for n,mt in mp.items():
-      T,N,_=H[n+sfx];Q=(T-c)*V(eye[0],eye[1],1)+c-V(0,eye_drop,0);m.add('Head',mt,Q,N)
-    if lash:T,N,_=H['Upper lash'+sfx];m.add('Head','Pupil',(T-c)*V(eye[0],eye[1],1)+c-V(0,eye_drop,0),N)
-    if lid>0: # 重たいまぶた
-      m.add('Head',skin,ball(c+V(0,0.034*eye[1]-eye_drop,0.186),(0.062*eye[0],0.030*lid+0.012,0.026),10,5))
-    T,N,_=H['Confident brow'+sfx];b=V(x*0.097,2.155,0);Q=(T-b)*V(1,brow_th,1.0);a=-x*R(brow_rot);m.add('Head',brow,Q@rot((0,0,1),a).T+b+V(0,brow_dy,0.004))
-  sf=Surf(np.concatenate([shape(H['Continuous face'][0])]))
-  def line(P,w,mt='Mouth',off=0.004):m.add('Head',mt,ribbon(sf,P,w,off,sub=2,th=0.012))
-  cy=1.957-chin*0.2
-  if mouth=='flat':line([(-0.045,cy),(0,cy+0.003),(0.045,cy)],[0.004,0.010,0.004])
-  elif mouth=='smirk':line([(-0.045,cy-0.004),(0,cy-0.004),(0.05,cy+0.014)],[0.004,0.010,0.004])
-  elif mouth=='frown':line([(-0.052,cy-0.014),(-0.02,cy+0.002),(0.02,cy+0.002),(0.052,cy-0.014)],[0.005,0.011,0.011,0.005])
-  elif mouth=='worry':line([(-0.05,cy-0.010),(-0.025,cy+0.004),(0,cy-0.006),(0.025,cy+0.004),(0.05,cy-0.010)],[0.005,0.010,0.010,0.010,0.005])
-  elif mouth=='open': # しゃべっている口
-    m.add('Head','Mouth',patch(sf,[(-0.044,cy+0.014),(0,cy+0.018),(0.044,cy+0.014),(0.032,cy-0.018),(0,cy-0.030),(-0.032,cy-0.018)],0.004,th=0.015));m.add('Head','Teeth',patch(sf,[(-0.034,cy+0.013),(0,cy+0.016),(0.034,cy+0.013),(0.030,cy+0.003),(-0.030,cy+0.003)],0.008,th=0.01))
-  elif mouth=='grit': # 歯をくいしばる
-    m.add('Head','Mouth',patch(sf,[(-0.056,cy-0.012),(-0.04,cy+0.016),(0.04,cy+0.016),(0.056,cy-0.012),(0.04,cy-0.020),(-0.04,cy-0.020)],0.004,th=0.015))
-    for i in range(5):
-      x=-0.034+i*0.017;m.add('Head','Teeth',patch(sf,[(x-0.0072,cy+0.011),(x+0.0072,cy+0.011),(x+0.0072,cy-0.014),(x-0.0072,cy-0.014)],0.008,sub=1,th=0.01))
-  m.face=sf;m.add('Body',skin,body([(1.70,0.125,0.115,-0.005),(1.80,0.112,0.105,-0.005),(1.90,0.112,0.105,-0.01),(1.95,0.10,0.09,-0.01)],10,2.1));return sf
+      T,N,_=H[n+sfx];m.add('Eyes',mt,(T-c)*V(eye[0],eye[1],1)+c-V(0,eye_drop,0),N)
+    if lash:T,N,_=H['Upper lash'+sfx];m.add('Eyes','Pupil',(T-c)*V(eye[0],eye[1],1)+c-V(0,eye_drop,0),N)
+  sf=Surf(shape(H['Continuous face'][0]));cy=1.957-chin*0.2
+  def one(jn,rot_,dy,mo):
+    for sfx,x in(('',-1),('.001',1)):
+      T,N,_=H['Confident brow'+sfx];b=V(x*0.097,2.155,0);m.add(jn,brow,(T-b)*V(1,brow_th,1.0)@rot((0,0,1),-x*R(rot_)).T+b+V(0,dy,0.004))
+    line=lambda P,w,mt=(lipstick or 'Mouth'),off=0.004:m.add(jn,mt,ribbon(sf,P,w,off,sub=2,th=0.012))
+    if mo=='flat':line([(-0.045,cy),(0,cy+0.003),(0.045,cy)],[0.004,0.010,0.004])
+    elif mo=='smirk':line([(-0.045,cy-0.004),(0,cy-0.004),(0.05,cy+0.014)],[0.004,0.010,0.004])
+    elif mo=='soft':line([(-0.046,cy+0.006),(-0.02,cy-0.004),(0.02,cy-0.004),(0.046,cy+0.006)],[0.004,0.011,0.011,0.004])
+    elif mo=='frown':line([(-0.052,cy-0.014),(-0.02,cy+0.002),(0.02,cy+0.002),(0.052,cy-0.014)],[0.005,0.011,0.011,0.005])
+    elif mo=='worry':line([(-0.05,cy-0.010),(-0.025,cy+0.004),(0,cy-0.006),(0.025,cy+0.004),(0.05,cy-0.010)],[0.005,0.010,0.010,0.010,0.005])
+    elif mo in('open','smile'): # 開いた口（smile は 口角が 上がる）
+      u=0.010 if mo=='smile' else 0
+      m.add(jn,'Mouth',patch(sf,[(-0.050,cy+0.014+u),(0,cy+0.010),(0.050,cy+0.014+u),(0.034,cy-0.018),(0,cy-0.030),(-0.034,cy-0.018)],0.004,th=0.015));m.add(jn,'Teeth',patch(sf,[(-0.036,cy+0.010),(0,cy+0.008),(0.036,cy+0.010),(0.030,cy-0.001),(-0.030,cy-0.001)],0.008,th=0.01))
+    elif mo=='oh':m.add(jn,'Mouth',patch(sf,[(0.026*math.sin(k*math.pi/4),cy-0.004+0.030*math.cos(k*math.pi/4)) for k in range(8)],0.004,th=0.015))
+    elif mo=='grit': # 歯を くいしばる
+      m.add(jn,'Mouth',patch(sf,[(-0.056,cy-0.012),(-0.04,cy+0.016),(0.04,cy+0.016),(0.056,cy-0.012),(0.04,cy-0.020),(-0.04,cy-0.020)],0.004,th=0.015))
+      for i in range(5):x=-0.034+i*0.017;m.add(jn,'Teeth',patch(sf,[(x-0.0072,cy+0.011),(x+0.0072,cy+0.011),(x+0.0072,cy-0.014),(x-0.0072,cy-0.014)],0.008,sub=1,th=0.01))
+  E={'normal':dict(brow_rot=brow_rot,brow_dy=brow_dy,mouth=mouth)}
+  for k,v in EXPR.items():E[k]={**v,**(expr or {}).get(k,{})}
+  for k,v in E.items():
+    j='Face_'+k;m.node(j,root,V(0,2.0,0.19));one(j,v['brow_rot'],v['brow_dy'],v['mouth'])
+    if k=='shut': # 閉じた目
+      for x in(-1,1):m.add(j,'Pupil',tube([V(x*0.050,2.088-eye_drop,0.208),V(x*0.075,2.078-eye_drop,0.213),V(x*0.105,2.076-eye_drop,0.210),V(x*0.140,2.086-eye_drop,0.196)],[0.004,0.0065,0.0065,0.003],5))
+    if k=='surprise':m.add(j,'Sweat',ball(V(0.196,2.190,0.110),(0.012,0.021,0.010),6,4)) # 汗
+    if k=='sad' and v.get('tear'):[m.add(j,'Sweat',ball(V(x*0.112,2.022,0.196),(0.010,0.018,0.008),6,4)) for x in(-1,1)] # 涙
+    if k=='angry' and v.get('mark'): # いかりマーク
+      c=V(0.165,2.225,0.170);[m.add(j,'Crimson',tube([c+V(math.cos(a)*0.014,math.sin(a)*0.014,0),c+V(math.cos(a+0.5)*0.026,math.sin(a+0.5)*0.026,-0.002),c+V(math.cos(a)*0.044,math.sin(a)*0.044,-0.006)],[0.0045,0.006,0.004],4)) for a in(0.6,2.17,3.74,5.31)]
+  m.face=sf
+  if neck:m.add('Body',skin,body([(1.70,0.125,0.115,-0.005),(1.80,0.112,0.105,-0.005),(1.90,0.112,0.105,-0.01),(1.95,0.10,0.09,-0.01)],10,2.1))
+  return sf
 def shades(m,dy=0,dz=0,tilt=0,w=1.0):
   """サングラス。dy：ずり落ち"""
   L=[]
@@ -215,7 +237,7 @@ def kodama():
     y=r[-1][0];o,i=shell([(y+0.012,0.300,0.210),(y-0.052,0.292,0.204)],a-1,b+1,9,0.032,2.35);m.add('Body','Black panel',np.concatenate([o,i]))
     o,i=shell([(1.725,0.160,0.132),(1.765,0.190,0.158,-0.006),(1.790,0.236,0.190,-0.016),(1.748,0.262,0.206,-0.018)],max(a,34),min(b,326),7,0.018,2.1);m.add('Body','Black panel',o);m.add('Body','Black panel',i)
   sb=Surf(np.concatenate([a for a,_ in m.parts[('Body','Black cloth')]]))
-  face(m,jaw=0.94,eye=(1.05,1.12),brow='Hair',brow_rot=18,brow_dy=0.016,mouth='open')
+  face(m,jaw=0.94,eye=(1.05,1.12),brow='Hair',brow_rot=18,brow_dy=0.016,mouth='open',expr={'angry':dict(mark=1,mouth='open'),'sad':dict(tear=1)})
   m.add('Head','Hair',hair_shell(hairline(34,24,-16,-8,-38),0.024,20,5,0.006,4))
   g=np.random.default_rng(7) # 帽子から はみ出す ぼさぼさ頭
   for i in range(17):
@@ -228,7 +250,7 @@ def kodama():
   m.both('Arm','Crimson',tube([V(m.sh+0.074,1.560,0.002),V(m.sh+0.090,1.532,0.004)],[0.093,0.092],10));m.scale(0.97);return m
 def osugi():
   m=Model(mats(Hair=((54,46,44),0.85),Hair_light=((78,68,64),0.85),Iris=((92,60,40),0.5),Tank=((120,122,130),0.85)),sh=0.292)
-  sf=blouson(m,1.04,1.04);face(m,jaw=1.07,brow='Hair',brow_rot=-24,brow_dy=-0.014,brow_th=1.7,eye=(1,0.84),mouth='grit')
+  sf=blouson(m,1.04,1.04);face(m,jaw=1.07,brow='Hair',brow_rot=-24,brow_dy=-0.014,brow_th=1.7,eye=(1,0.84),mouth='frown',expr={'angry':dict(mark=1,brow_rot=-30)})
   def flat(p):q=p.copy();k=np.clip((q[1]-2.17)/0.13,0,1);q[1]=min(q[1]+0.13*k,2.425+0.11*q[2]);q[0]*=1+0.03*k;q[2]=q[2]*(1+0.10*k);return q
   m.add('Head','Hair',hair_shell(hairline(38,34,-2,6,-26),0.030,20,6,0.0,1,flat))
   # あごの ぶしょうひげ・ほおの ばんそうこう
@@ -246,7 +268,7 @@ def osugi():
 def morita():
   m=Model(mats(Pale_skin=((228,204,196),0.6),Pale_ear=((212,170,164),0.6),Hair=((150,140,134),0.9),Brow=((120,106,100),0.8),Iris=((104,120,136),0.5),Shawl=((66,60,84),0.85),Shawl_dark=((46,42,60),0.85),Shirt=((196,190,196),0.8)),sh=0.360,hip=0.168)
   gx,gz=1.27,1.40;rows=[(1.03,0.292,0.205),(1.12,0.300,0.212),(1.24,0.300,0.214),(1.36,0.302,0.212),(1.48,0.316,0.206),(1.58,0.322,0.192),(1.665,0.304,0.170),(1.735,0.236,0.142),(1.79,0.150,0.110)]
-  sf=coat(m,gx,gz,hem=0.40,rows=rows,buttons=True,vest='Shirt',flare=0.96,open_=7);face(m,'Pale skin','Pale ear',jaw=1.17,chin=0.012,brow_rot=20,brow_dy=0.012,brow_th=1.2,eye=(0.88,0.94),mouth='worry')
+  sf=coat(m,gx,gz,hem=0.40,rows=rows,buttons=True,vest='Shirt',flare=0.96,open_=7);face(m,'Pale skin','Pale ear',jaw=1.17,chin=0.012,brow_rot=20,brow_dy=0.012,brow_th=1.2,eye=(0.88,0.94),mouth='worry',expr={'angry':dict(brow_rot=-30,brow_dy=-0.016),'sad':dict(tear=1)})
   m.add('Head','Hair',hair_shell(hairline(42,38,4,10,-20),0.010,20,4))
   m.add('Head','Lens glint',ball(V(0.205,2.165,0.105),(0.011,0.018,0.009),6,4)) # ひや汗
   m.add('Body','Pale skin',body([(1.74,0.150,0.135),(1.84,0.142,0.130),(1.90,0.130,0.118)],10,2.1))
@@ -263,8 +285,8 @@ def morita():
   up=lambda P:np.where((P[:,1:2]>1.2),about(P,V(0,1.2,0),(1,0,0),0.0)+np.c_[np.zeros(len(P)),-0.10*np.clip((P[:,1]-1.45)/0.4,0,1)**2*0.6,0.16*np.clip((P[:,1]-1.2)/0.6,0,1.2)**1.6],P)
   for j in('Body',):
     for (jj,mt),L in m.parts.items():
-      if jj in('Body','Head','Arm.L','Arm.R','Elbow.L','Elbow.R'):m.parts[(jj,mt)]=[(up(T.reshape(-1,3)).reshape(-1,3,3),N) for T,N in L]
-  for j in('Head','Arm.L','Arm.R','Elbow.L','Elbow.R'):m.J[j]=(m.J[j][0],up(m.J[j][1][None])[0])
+      if not jj.startswith(('Leg','Knee','Ankle')):m.parts[(jj,mt)]=[(up(T.reshape(-1,3)).reshape(-1,3,3),N) for T,N in L]
+  for j in [k for k in m.J if k!='Body' and not k.startswith(('Leg','Knee','Ankle'))]:m.J[j]=(m.J[j][0],up(m.J[j][1][None])[0])
   m.scale(1.11);return m
 def ueno():
   m=Model(mats(Dark_skin=((150,98,68),0.6),Dark_ear=((120,72,52),0.6),Hair=((40,34,38),0.8),Hair_light=((66,54,58),0.8),Brow=((34,28,30),0.8),Iris=((168,120,52),0.5),Purple=((124,66,158),0.75),Purple_dark=((84,42,112),0.8),Gas=((150,196,70),0.35),Rubber=((52,54,58),0.55),Tank_steel=((128,136,132),0.35)),sh=0.372,hip=0.172)
@@ -349,7 +371,7 @@ def kiyoshi():
   m=Model(mats(Hair=((34,32,42),0.45),Hair_light=((60,58,76),0.4),Hair_grey=((168,168,180),0.5),Brow=((34,30,36),0.8),Iris=((148,30,40),0.45),Skin=((247,223,204),0.6),Shirt=((90,16,30),0.6),Wood=((40,30,34),0.35)),sh=0.292)
   sf=coat(m,1.02,1.02,hem=0.26,lin='Crimson',trim='Gold',vest='Shirt',flare=1.10,open_=12)
   m.add('Body','Gold',ribbon(sf,[(0,1.742),(0,1.44)],0.014,0.016,sub=5))
-  fc=face(m,jaw=1.0,chin=0.010,brow_rot=-20,brow_dy=-0.012,brow_th=1.25,eye=(1.0,0.76),mouth='frown')
+  fc=face(m,jaw=1.0,chin=0.010,brow_rot=-20,brow_dy=-0.012,brow_th=1.25,eye=(1.0,0.76),mouth='frown',expr={'smile':dict(brow_rot=-14,mouth='open')})
   # オールバック：前から後ろへ 流す束。こめかみに 白髪
   hl0=hairline(43,40,-10,2,-34);hl=lambda a:hl0(a)-5*max(0,1-abs((a+180)%360-180)/16);m.add('Head','Hair',hair_shell(hl,0.018,24,5))
   for i,a in enumerate(range(-48,49,12)): # 前から 頭の上を通って 後ろへ
@@ -372,8 +394,39 @@ def kiyoshi():
   emb_on(m,Surf(np.concatenate([a for a,_ in m.parts[('Body','Black deep')]]+[np.zeros((1,3,3))])),'Body',0,1.30,0.170,False,rim='Gold')
   # ステッキ
   h=V(m.sh+0.150,1.105,0.112);t=V(m.sh+0.205,0.02,0.225);m.add('Elbow.R','Wood',tube([h+(h-t)*0.03,t],[0.015,0.012],7));m.add('Elbow.R','Gold',tube([t+(h-t)*0.06,t],[0.016,0.014],7));m.add('Elbow.R','Gold',tube([h+(h-t)*0.03,h+(h-t)*0.055],[0.022,0.026],8));m.add('Elbow.R','Crimson',ball(h+(h-t)*0.088,(0.036,0.040,0.036),8,5));m.scale(1.07);return m
+# ---------- 父 コニシ ----------
+# 主人公・テルイと 同じ 髪型と 琥珀色の 目。白髪まじり・しわ・無精ひげで 年を とらせる
+KONISHI=dict(Hair=((82,58,46),0.7),Hair_mid=((104,80,66),0.7),Hair_grey=((158,148,142),0.65),Brow=((74,54,46),0.8),Iris=((150,96,48),0.5),Skin=((247,223,204),0.6),Stubble_skin=((196,160,138),0.75),Wrinkle=((206,160,138),0.8))
+def konishi_head(m,root='Bare',calm=False):
+  if root=='Bare':m.node('Bare','Head',V(0,1.86,0))
+  fc=face(m,jaw=1.02,chin=0.016,brow_th=1.25,brow_rot=5 if calm else -12,brow_dy=0 if calm else -0.008,eye=(0.96,0.84),mouth='soft' if calm else 'flat',root=root,neck=True,stubble='Stubble skin',expr={'sad':dict(tear=1,brow_rot=24),'angry':dict(brow_rot=-24),'smile':dict(mouth='soft',brow_rot=10)})
+  H=hero_parts();i=0
+  for n,(T,N,mt) in H.items():
+    if 'lock' not in n and 'hair base' not in n:continue
+    c=V(0,2.20,-0.02);Q=T.copy()
+    if 'Swept' in n:Q=(Q-c)*V(1.0,0.80,1.06)+c+V(0,0.004,-0.012);i+=1 # 主人公より ねた 髪・生えぎわは 少し 後ろ
+    if 'nape' in n:Q=(Q-V(0,2.2,-0.15))*V(1.06,1.42,1.05)+V(0,2.2,-0.15)
+    m.add(root,{'Chestnut':'Hair','Warm hair':'Hair mid','Chestnut highlights':'Hair grey' if i%2==0 else 'Hair mid'}[mt],Q)
+  for s in(-1,1): # こめかみの 白髪と もみあげ
+    m.add(root,'Hair grey',slock([(s*62,24,0.018),(s*70,6,0.026),(s*74,-14,0.022),(s*72,-30,0.014)],[0.028,0.034,0.026,0.004],[0.014,0.016,0.012,0.002]));m.add(root,'Hair',slock([(s*84,20,0.02),(s*96,0,0.030),(s*104,-26,0.030),(s*108,-52,0.034)],[0.034,0.040,0.034,0.004],[0.016,0.018,0.016,0.002]))
+    L=lambda P,w:m.add(root,'Wrinkle',ribbon(fc,P,w,0.002,sub=2,th=0.01))
+    L([(s*0.046,2.012),(s*0.066,1.990),(s*0.072,1.962)],[0.003,0.007,0.003]);L([(s*0.156,2.086),(s*0.180,2.096)],[0.005,0.002]);L([(s*0.156,2.078),(s*0.182,2.074)],[0.005,0.002]);L([(s*0.062,2.044),(s*0.096,2.034),(s*0.128,2.042)],[0.002,0.006,0.002]) # ほうれい線・目じり・目の下
+  m.add(root,'Wrinkle',ribbon(fc,[(-0.070,2.226),(0,2.232),(0.070,2.226)],[0.002,0.006,0.002],0.002,sub=2,th=0.01));m.add(root,'Wrinkle',ribbon(fc,[(-0.055,2.202),(0,2.207),(0.055,2.202)],[0.002,0.006,0.002],0.002,sub=2,th=0.01))
+  m.both(root,'Hair mid',patch(fc,[(0.004,1.992),(0.030,1.990),(0.062,1.972),(0.056,1.962),(0.026,1.974),(0.004,1.977)],0.006,th=0.012)) # 口ひげ
+  m.add(root,'Hair mid',patch(fc,[(-0.034,1.925),(0.034,1.925),(0.040,1.890),(0,1.862),(-0.040,1.890)],0.008,th=0.02)) # あごひげ
+  return fc
+def konishi():
+  """ふだん着の 父（回想・エンディング用）"""
+  m=Model(mats(**KONISHI,Linen=((226,208,176),0.85),Linen_dark=((190,168,134),0.85),Vest=((74,88,116),0.8),Vest_dark=((54,64,88),0.8),Trousers=((104,84,66),0.85),Boot=((92,62,42),0.6)),sh=0.285)
+  T=body([(1.00,0.272,0.176),(1.10,0.270,0.176),(1.24,0.266,0.174),(1.40,0.288,0.190),(1.54,0.306,0.190),(1.665,0.290,0.168),(1.725,0.216,0.138),(1.775,0.140,0.116)],14,2.35);m.add('Body','Linen',T);sf=Surf(T)
+  for a,b in((20,180),(180,340)):
+    o,i=shell([(1.700,0.232,0.150),(1.62,0.306,0.190),(1.48,0.312,0.204),(1.30,0.284,0.190),(1.10,0.292,0.194),(1.06,0.294,0.196)],a,b,9,0.020,2.35);m.add('Body','Vest',o);m.add('Body','Vest dark',i)
+  m.both('Body','Vest dark',ribbon(sf,[(0.105,1.66),(0.098,1.45),(0.092,1.10)],0.024,0.030));[m.add('Body','Gold dark',ball(V(0.105,y,0.206),(0.013,0.013,0.009),7,4)) for y in(1.22,1.32,1.42)]
+  for a,b in((26,180),(180,334)):o,i=shell([(1.735,0.150,0.126),(1.785,0.166,0.142)],a,b,7,0.018,2.1);m.add('Body','Linen',o);m.add('Body','Linen dark',i)
+  konishi_head(m,'Head',True);arms(m,'Linen',None,1.0,None);A,B=arm_pts(m.sh);m.both('Elbow','Skin',tube([B[0],B[1],B[2],B[3]],[0.074,0.076,0.062,0.052],10));m.both('Arm','Linen dark',tube([A[3]+V(0.010,-0.018,0.002),A[3]+V(0.018,-0.030,0.004),A[4]+V(0.010,-0.022,0.004),A[4]+V(0.014,-0.034,0.006)],[0.090,0.102,0.100,0.086],10));hands(m,'Skin',1.0)
+  pants(m,'Trousers');boots(m,mat='Boot',shaft=0.38);belt(m,1.045,0.286,0.190,'Boot','Gold dark');m.scale(1.03);return m
 def anokata():
-  m=Model(mats(Robe=((44,40,58),0.8),Robe_panel=((62,54,84),0.78),Robe_deep=((24,22,32),0.85),Void=((9,8,14),1.0),Violet=((96,60,140),0.7),Bamboo=((176,128,72),0.5),Bamboo_dark=((108,70,40),0.6)),sh=0.300)
+  m=Model(mats(**KONISHI,Robe=((44,40,58),0.8),Robe_panel=((62,54,84),0.78),Robe_deep=((24,22,32),0.85),Void=((9,8,14),1.0),Violet=((96,60,140),0.7),Bamboo=((176,128,72),0.5),Bamboo_dark=((108,70,40),0.6)),sh=0.300)
   # ローブ：足元まで 閉じた形（足は 中に かくれる）
   rows=[(0.0,0.520,0.470),(0.08,0.500,0.450),(0.30,0.445,0.395),(0.62,0.385,0.325),(0.92,0.328,0.262),(1.10,0.296,0.218),(1.24,0.288,0.206),(1.40,0.306,0.206),(1.54,0.326,0.200),(1.66,0.308,0.176),(1.74,0.226,0.142),(1.80,0.150,0.120)]
   n=18;rg=[]
@@ -388,6 +441,7 @@ def anokata():
   # そで：大きく 広がる
   A,B=arm_pts(m.sh);m.both('Arm','Robe',tube(A,[0.095,0.120,0.116,0.116,0.118],10));D=nrm(B[3]-B[0]);m.both('Elbow','Robe',tube([B[0],B[1],B[2],B[3]-D*0.015],[(0.116,0.118),(0.120,0.140),(0.126,0.172),(0.132,0.205)],12));m.both('Elbow','Gold',tube([B[3]-D*0.050,B[3]-D*0.010],[(0.134,0.200),(0.137,0.212)],12));m.both('Elbow','Void',tube([B[3]-D*0.012,B[3]-D*0.004],[(0.116,0.186),(0.112,0.180)],12))
   hands(m,'Glove',1.0,True)
+  konishi_head(m)
   # フード：とがった頭巾。中は まっくら
   hc=V(0,2.10,-0.02);O=[];I=[];na=11
   prof=[(-0.335,1.02,0.150),(-0.250,0.88,0.165),(-0.150,0.98,0.205),(0.0,1.08,0.225),(0.120,1.05,0.205),(0.215,0.90,0.165),(0.290,0.62,0.095),(0.345,0.20,-0.02)]
@@ -411,7 +465,11 @@ def anokata():
   for k in(0,na-1):m.add('Hood','Gold',tube([O[j][k]+V(0,0,0.004) for j in range(len(O))]+[hc+V(0,0.345,-0.05)],[0.013]*(len(O)+1),5))
   m.add('Hood','Robe',tube([tp+V(0,-0.085,0.02),tp+V(0,-0.075,-0.07),tp+V(0,-0.14,-0.17),tp+V(0,-0.27,-0.20)],[0.082,0.070,0.044,0.004],8))
   m.add('Hood','Void',ball(V(0,2.06,-0.05),(0.255,0.330,0.165),14,8))
-  m.add('Body','Void',body([(1.74,0.160,0.130),(1.86,0.190,0.150,-0.02),(1.98,0.190,0.140,-0.03)],12))
+  m.add('Hood','Void',body([(1.74,0.160,0.130),(1.86,0.190,0.150,-0.02),(1.98,0.190,0.140,-0.03)],12))
+  # ぬいだ フード（肩の うしろに たまる。素顔のときだけ 出す）
+  m.node('HoodDown','Body',V(0,1.80,-0.10))
+  for rr,yy,zz,t in((0.200,1.800,-0.075,0.055),(0.175,1.850,-0.105,0.050),(0.130,1.780,-0.190,0.060)):
+    N=11;P=[V(rr*1.15*math.sin(R(-118+236*i/(N-1))),yy+0.012*math.sin(i*1.7),zz-rr*0.55*math.cos(R(-118+236*i/(N-1)))) for i in range(N)];m.add('HoodDown','Robe' if t<0.06 else 'Robe deep',tube(P,[t*0.4]+[t]*(N-2)+[t*0.4],6,ref=(0,1,0)))
   # 肩の ケープと 留め具
   W=[(1.835,0.200,0.170,-0.02),(1.775,0.276,0.205,-0.014),(1.690,0.384,0.246,-0.008),(1.560,0.440,0.284),(1.400,0.462,0.306)]
   for a,b in((15,180),(180,345)):o,i=shell(W,a,b,11,0.026,2.2,0.016,4);m.add('Body','Robe panel',o);m.add('Body','Robe deep',i);o,i=shell([(1.428,0.466,0.310),(1.386,0.468,0.312)],a-1,b+1,11,0.036,2.2,0.016,4,1);m.add('Body','Gold',np.concatenate([o,i]));o,i=shell([(y,x*1.01,z*1.012)+((c[0],) if c else ()) for y,x,z,*c in W],*((a-1,a+3) if a<90 else (b-3,b+1)),1,0.034,2.2,0.016,4);m.add('Body','Gold',np.concatenate([o,i]))
@@ -423,7 +481,7 @@ def anokata():
   for t in(-0.41,-0.38,-0.35,-0.25,-0.22,-0.19,-0.16):m.add('Flute','Bamboo dark',ball(q(t)+u*0.024,0.0085,6,4))
   m.add('Flute','Crimson',tube([q(-0.46),q(-0.47)+V(0.01,-0.07,0.02),q(-0.47)+V(0.0,-0.17,0.01)],[0.006,0.008,0.020],5))
   m.scale(1.06);return m
-ALL=['kuro_m','kuro_f','kodama','osugi','morita','ueno','kamen','kiyoshi','anokata']
+ALL=['kuro_m','kuro_f','kodama','osugi','morita','ueno','kamen','kiyoshi','anokata','konishi']
 if __name__=='__main__':
   a=sys.argv[1:];out=a.pop(0) if a and (os.sep in a[0] or os.path.isdir(a[0])) else os.path.join(R_,'assets','models','npc')
   for n in a or ALL:

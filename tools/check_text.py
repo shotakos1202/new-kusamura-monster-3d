@@ -33,6 +33,12 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
  for(let i=1;i<L.length;i++)if(BAD_HEAD.includes(L[i][0])){out.push(scene+'｜'+nm+'｜行の頭が「'+L[i][0]+'」：'+txt);break;}
  if(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflowX!=='auto')out.push(scene+'｜'+nm+'｜横にはみ出し：'+txt);
 });return out;}"""
+sys.path.insert(0,os.path.join(R,'tools'))
+import story_index
+_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f']=='areas/kurofuku.js']
+import re as _re
+_T=open(os.path.join(R,'game','js','trainers.js'),encoding='utf-8').read();_T=_T[_T.index('  kf_kiyoshi1:'):]
+STORY=[l for b in _B for l in b['l'] if '〈' not in l]+[q for m in _re.finditer(r"(?:pre|after):\[(.*?)\]",_T) for q in _re.findall(r"'([^']+)'",m.group(1))]
 async def run(p,W,H):
   b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'))
   ctx=await b.new_context(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);pg=await ctx.new_page();errs=[];res=[]
@@ -65,6 +71,9 @@ async def run(p,W,H):
   await chk('1ばんどうろ：タクミの 助言',1800)
   await E("dlg.typing=false;dlgNext();void say(['足元に 低い岩の すきまがある。','しゃがんで 進めば、奥まで 行けそうだ。'])")
   await chk('1ばんどうろ：岩の すきま',1200)
+  # 黒服の集団の 場面（js/areas/kurofuku.js と トレーナーの セリフ）を 1行ずつ 出して 調べる
+  await E("dlg.typing=false;clearInterval(dlg.tm)")
+  res.extend(await E("([src,L])=>{const f=eval('('+src+')'),o=[];L.forEach(t=>{document.getElementById('dlgT').textContent=t;f('セリフ').forEach(q=>{if(q.includes('#dlgT'))o.push(q);});});return o;}",[CHECK,STORY]))
   # バトル：コマンド・状態異常の表示・技選択
   await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await E("SET.bspd=3;void __dbg.startBattle(__dbg.newMon('koroishi',5))")

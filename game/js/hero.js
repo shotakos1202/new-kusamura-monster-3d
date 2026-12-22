@@ -24,7 +24,7 @@ function heroBuild(scene,capeIn){const H={},S=HERO.S;const root=new THREE.Group(
   const upper=new THREE.Group();upper.name='HeroUpper';upper.position.set(0,HERO.HIP,0);body.add(upper);upper.updateMatrixWorld(true);
   body.children.slice().forEach(ch=>{if(ch!==upper&&ch!==N['Leg.L']&&ch!==N['Leg.R'])upper.attach(ch);});
   const R={body,upper,head:N['Head'],legL:N['Leg.L'],legR:N['Leg.R'],kneeL:N['Knee.L'],kneeR:N['Knee.R'],ankleL:N['Ankle.L'],ankleR:N['Ankle.R'],armL:N['Arm.L'],armR:N['Arm.R'],elbowL:N['Elbow.L'],elbowR:N['Elbow.R']};
-  H.rig=R;H.st={ph:0,airW:0,cw:0,land:0,landK:0,wasAir:false,vyPrev:0,gw:0,lean:0,idleT:0};
+  H.rig=R;H.face=typeof faceFind==='function'?faceFind(scene):null;H.st={ph:0,airW:0,cw:0,land:0,landK:0,wasAir:false,vyPrev:0,gw:0,lean:0,idleT:0};
   // マント：GLBのマントの頂点を、物理の格子（16段×23列）に対応させる
   const cg=N['Cape cloth'];const capeMeshes=[];cg.traverse(o=>{if(o.isMesh)capeMeshes.push(o);});
   const V=capeIn.vertices,cols=capeIn.columns,HIP=HERO.HIP;
@@ -43,7 +43,7 @@ function heroBuild(scene,capeIn){const H={},S=HERO.S;const root=new THREE.Group(
     tmp:new THREE.Vector3(),m4:new THREE.Matrix4()};
   heroCapeApply(H);if(!window.HERO_NOMERGE)heroMerge(R,new Set(capeMeshes));return H;}
 // 描画の回数を減らす：同じ骨（頭・上半身・腕・脚…）に付いた部品を、マテリアルごとに1つにまとめる（形は変わらない）
-function heroMerge(R,skip){const bones=[R.head,R.upper,R.armL,R.armR,R.elbowL,R.elbowR,R.legL,R.legR,R.kneeL,R.kneeR,R.ankleL,R.ankleR,R.body],bs=new Set(bones);R.body.updateMatrixWorld(true);
+function heroMerge(R,skip){const fx=[];R.head.traverse(o=>{if(o.name==='Eyes'||/^Face_[a-z]+$/.test(o.name))fx.push(o);});/* 表情の 部品は まとめない */const bones=[...fx,R.head,R.upper,R.armL,R.armR,R.elbowL,R.elbowR,R.legL,R.legR,R.kneeL,R.kneeR,R.ankleL,R.ankleR,R.body],bs=new Set(bones);R.body.updateMatrixWorld(true);
   const groups=new Map();R.body.traverse(o=>{if(!o.isMesh||skip.has(o))return;let b=o.parent;while(b&&!bs.has(b))b=b.parent;if(!b)return;const k=b.uuid+'|'+o.material.uuid;if(!groups.has(k))groups.set(k,{b,mat:o.material,ms:[]});groups.get(k).ms.push(o);});
   const inv=new THREE.Matrix4(),m=new THREE.Matrix4(),nm=new THREE.Matrix3(),v=new THREE.Vector3();
   groups.forEach(({b,mat,ms})=>{if(ms.length<2)return;inv.copy(b.matrixWorld).invert();let nv=0,ni=0;ms.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;});

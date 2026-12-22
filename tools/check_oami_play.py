@@ -3,7 +3,7 @@ three.js は本物（/tmp/th に r128 を置く。check_hero.py と同じ）。�
 import asyncio,sys,subprocess,time
 from playwright.async_api import async_playwright
 TH=open('/tmp/th/build/three.min.js').read()
-JS=r"""(async()=>{await DATA_READY;localStorage.clear();G.team=[newMon('hinokon',12)];G.party=G.team[0];G.flags.starter='hinokon';G.flags.badges={hanasaki:1};G.flags.uppy=1;G.flags.items={};G.flags.trainers={fo_yuuta:1,fo_aya:1,fo_gonzou:1,fo_hayato:1,fo_misaki:1,fo_tatsuya:1};DEV.noEnc=true;
+JS=r"""(async()=>{await DATA_READY;localStorage.clear();G.team=[newMon('hinokon',12)];G.party=G.team[0];G.flags.starter='hinokon';G.flags.badges={hanasaki:1};G.flags.uppy=1;Object.assign(G.flags,{villageAttack:1,r7done:1,minezouSeen:1});G.flags.items={};G.flags.trainers={fo_yuuta:1,fo_aya:1,fo_gonzou:1,fo_hayato:1,fo_misaki:1,fo_tatsuya:1};DEV.noEnc=true;
 document.getElementById('title').style.display='none';await goMap('forest','south',true);showField(true);G.mode='field';
 window.say=()=>Promise.resolve();window.tween=(d,fn)=>{fn(1);return Promise.resolve();};const FU=fieldUpdate;window.SIM=1;window.fieldUpdate=(dt,t)=>{if(!window.SIM)FU(dt,t);};let T=0;
 const P=player.grp.position,S=player.st,out=[];

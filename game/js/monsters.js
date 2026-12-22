@@ -4,7 +4,9 @@ function eyes(g,y,z,sp,sz,ang){[-1,1].forEach(s=>{mk(BX(sz*0.6,sz,0.03),M(0x1a14
 /* ---- external .glb monster models (fallback: procedural) ---- */
 const GLB={},GLB_P={};
 // モデルは必要になったときに読み込む（models/<model>.gltf.json）
-function loadModel(id){if(GLB[id])return Promise.resolve(GLB[id]);if(GLB_P[id])return GLB_P[id];const m=MON[id];if(!m||!m.model||typeof THREE.GLTFLoader!=='function')return Promise.resolve(null);
+// 図鑑に のらない 姿（イベント用）
+const FORM_MODEL={minezouJ:{model:'094-minezou-jashin'}};
+function loadModel(id){if(GLB[id])return Promise.resolve(GLB[id]);if(GLB_P[id])return GLB_P[id];const m=MON[id]||FORM_MODEL[id];if(!m||!m.model||typeof THREE.GLTFLoader!=='function')return Promise.resolve(null);
 GLB_P[id]=new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);};setTimeout(()=>fin(null),12000);
 try{new THREE.GLTFLoader().load('models/'+m.model+'.gltf.json'+DATA_V,gl=>{const sc=gl.scene;sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});sc.userData.anims=gl.animations||[];
 const bb=new THREE.Box3().setFromObject(sc),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(sz.y,sz.x*0.8,sz.z*0.8);sc.userData.fit=h>2.6?2.6/h:1;GLB[id]=sc;fin(sc);},undefined,()=>{GLB_P[id]=null;fin(null);});}catch(e){fin(null);}});return GLB_P[id];}

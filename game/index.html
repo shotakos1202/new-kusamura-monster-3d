@@ -27,6 +27,8 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #stage canvas{display:block}
 .ov{position:absolute;z-index:5}
 #fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity .45s;z-index:40}
+#dlgT{display:block;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:balance}/* 会話は 文節の 空白で 改行し、最後の行だけ 短く ならないように そろえる */
+#kfDark{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(30,8,46,.72),rgba(10,2,20,.95));opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:7}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:41}
 #title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 .logo{font-weight:800;font-size:clamp(40px,11vw,76px);line-height:1.05;color:#7be04a;text-shadow:0 4px 0 #1d5a12,3px 3px 0 #1d5a12,-3px 3px 0 #1d5a12,0 0 18px rgba(0,0,0,.4)}
@@ -196,6 +198,7 @@ body{text-wrap:pretty}
 </div>
 <div id="dmg"></div>
 <div id="toast" class="box"></div>
+<div id="kfDark"></div>
 <div id="wipe" style="display:none"></div>
 <div id="flash"></div>
 <div id="fade"></div>
@@ -229,6 +232,7 @@ body{text-wrap:pretty}
 <script src="js/areas/oami.js"></script>
 <script src="js/areas/bousou.js"></script>
 <script src="js/areas/kamogawa.js"></script>
+<script src="js/areas/kurofuku.js"></script>
 <script src="js/cape_physics.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/field.js"></script>

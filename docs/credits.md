@@ -39,6 +39,8 @@
 - `assets/video/opening-v9.mp4`（公開時に `video/kusamon3d-opening-v9.mp4`） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。BGMは tools/opening/bgm.py でコードから合成したオリジナル（外部の音源は使っていない）。作り方は docs/opening.md。
 
 | 黒服の集団 9体の3Dモデル（kuro_m・kuro_f・kodama・osugi・kamen・morita・ueno・kiyoshi・anokata） | Claude が作成（tools/make_kurofuku.py で組み立て。顔の土台と 仮面の男の髪は 主人公のモデルから） | assets/models/npc/ |
+| ジムリーダー8人（iwai・shizuku・satori・hibana・fuuka・shirasato・matsunaga・wakashio）、父コニシ（konishi）の3Dモデル | Claude が作成（tools/make_leaders.py・tools/make_kurofuku.py） | assets/models/npc/ |
+| 主人公・タツヤ・長老の 表情（怒り・悲しみ・笑い・驚き・目を閉じる） | Claude が追加（tools/add_faces.py。元のモデルの形は変えていない） | assets/models/hero/, npc/ |
 | 長老・町の人（スタッフ・少年・少女）の3Dモデル | Muse（本人の依頼で作成）。tools/npc_style.py でカクカク・色を調整 | assets/models/npc/elder.glb, mob_*.glb |
 
 ## BGM（2026-12-22）

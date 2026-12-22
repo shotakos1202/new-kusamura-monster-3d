@@ -40,7 +40,7 @@ function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea=
   addGrass(mp,[-37,37,-95,-1],6500);
   entranceGate(mp,0,-1.2,0,'5番道路','','ミライポート','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('mirai','north')});
-  mp.spawns={south:[0,-2.4,Math.PI],pier:[-30.6,-86,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],pier:[-30.6,-86,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeHero';kfMessenger(mp,[-39,38,-95,-77]);return mp;}
 
 /* ---------- 5ばんどうろ（うみ）：島と 桟橋を わたって ユノハマへ ---------- */
 // 陸の島は 水の 四角を 島のまわりだけ 抜いて 作る（2マス刻みのグリッド）
@@ -102,7 +102,7 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   yhSign(mp,8,-49,0,'足湯','ご自由に',['看板に書いてある。','「足湯」 どなたでも ご自由に どうぞ']);
   // 北の 出口：6ばんどうろ（ヒバナに 勝つまでは 落石で 通れない）
   entranceGate(mp,0,-78.4,0,'6ばんどうろ','山道','ユノハマシティ','');
-  if(!(F.badges&&F.badges.yunohama)){const rk=M(0x8a7e6a);[[-1.4,-79.4,1.1],[1,-79.6,1.3],[0,-80.6,1.0]].forEach(([x,z,r])=>{const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.7,z,g);s.rotation.set(rnd(0,3),rnd(0,3),0);});mp.blocks.push([-3,3,-81.4,-78.8]);
+  if(!kfNorthOpen()){const rk=M(0x8a7e6a);[[-1.4,-79.4,1.1],[1,-79.6,1.3],[0,-80.6,1.0]].forEach(([x,z,r])=>{const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.7,z,g);s.rotation.set(rnd(0,3),rnd(0,3),0);});mp.blocks.push([-3,3,-81.4,-78.8]);
     addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x7a5a3a},3.6,-76.4,Math.PI,['北の 山道は、落石で ふさがって しまったんじゃ。','ジムリーダーの ヒバナなら、なんとか できるかも しれんのう。']);}
   else{mp.triggers.push({r:[-1.8,1.8,-82,-81.6],go:()=>goMap('route6','south')});addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x7a5a3a},3.6,-76.4,Math.PI,['ヒバナが 岩を どかして くれたんじゃ。','山道の 先には、ひびきの どうくつが あるぞ。']);}
   // 町の人
@@ -121,7 +121,7 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   mp.triggers.push({r:[39.6,40,-14.2,-11.8],go:()=>goMap('sea5','west')});
   mp.spawns={sea:[37.6,-13,-Math.PI/2],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,onsen:ON.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.4,0]};
   mp.update=(dt,t)=>{mp.steam.forEach(s=>{const k=(t*0.35+s.ph)%1;s.m.position.set(s.x+Math.sin(t+s.ph*6)*0.3*k,0.5+k*4.5,s.z);s.m.scale.setScalar(0.6+k*1.6);s.m.material.opacity=0.4*(1-k);});};
-  mp.camOff=[0,11,12];mp.song='yunohama';return mp;}
+  mp.camOff=[0,11,12];mp.song='yunohama';kfYunohama(mp);return mp;}
 
 function buildYunoCenter(){return buildCenterFor({key:'yunoC',area:'ユノハマシティ',back:'yunohama',sp:'center',lines:['ユノハマジムは ほのおタイプ。みずや いわの 技を 用意しよう。','温泉に 入っても、モンスターは 元気に なるよ。']});}
 function buildYunoShop(){return buildShopFor({area:'ユノハマシティ',back:'yunohama',sp:'shop',wall:0xfff4ea,lines2:['やけどには 気を つけてね。ヒバナさんの ほのおは 熱いわよ。']});}

@@ -2,7 +2,9 @@
 /* ---------- dialogue ---------- */
 const dlg={open:false,lines:[],i:0,res:null,typing:false,full:'',tm:null};
 function say(lines,name){return new Promise(res=>{dlg.open=true;dlg.lines=lines;dlg.i=0;dlg.res=res;$('dlgN').textContent=name||'';$('dlgN').style.display=name?'block':'none';$('dlg').style.display='block';showLine();});}
-function showLine(){const txt=dlg.lines[dlg.i];dlg.full=txt;let n=0,tk=0;const sp=TEXT_SPD[SET.tspd]||2;dlg.typing=true;clearInterval(dlg.tm);$('dlgT').textContent='';dlg.tm=setInterval(()=>{n+=sp;tk++;$('dlgT').textContent=txt.slice(0,n);if(tk%3===0)sfx('talk');if(n>=txt.length){clearInterval(dlg.tm);dlg.typing=false;}},28);}
+/* 文字送り：残りの 文字も 見えない 形で 置いておき、途中で 改行の 位置が 動かないように する */
+function dlgShow(t,n){const e=$('dlgT');if(n===0){e.style.wordBreak='';if(t.split(/[ 　、。！？…]/).some(w=>w.length>17)){e.style.wordBreak='normal';e.style.wordBreak='auto-phrase';}}/* 空白の ない 長い文は 文節で 折り返す */e.textContent=t.slice(0,n);if(n<t.length){const h=document.createElement('span');h.style.visibility='hidden';h.textContent=t.slice(n);e.appendChild(h);}}
+function showLine(){const txt=dlg.lines[dlg.i];dlg.full=txt;let n=0,tk=0;const sp=TEXT_SPD[SET.tspd]||2;dlg.typing=true;clearInterval(dlg.tm);dlgShow(txt,0);dlg.tm=setInterval(()=>{n+=sp;tk++;dlgShow(txt,n);if(tk%3===0)sfx('talk');if(n>=txt.length){clearInterval(dlg.tm);dlg.typing=false;}},28);}
 function dlgNext(){if(dlg.typing){clearInterval(dlg.tm);dlg.typing=false;$('dlgT').textContent=dlg.full;return;}sfx('sel');dlg.i++;if(dlg.i>=dlg.lines.length){dlg.open=false;$('dlg').style.display='none';const r=dlg.res;dlg.res=null;if(r)setTimeout(r,60);}else showLine();}
 $('dlg').addEventListener('pointerdown',e=>{e.preventDefault();dlgNext();});
 let menu=null;

@@ -21,26 +21,24 @@ function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-
   addTall(mp,null,18);makeFlowers(g,200,[-27,27,-94,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[-28,28,-95,-1],5500);
   entranceGate(mp,0,-1.2,0,'7番道路','','タカネシティ','');entranceGate(mp,0,-94.6,0,'オオアミシティ','この先','7番道路','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('takane','north')},{r:[-1.8,1.8,-96,-95.6],go:()=>goMap('oami','south')});
-  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';kfRoute7(mp);return mp;}
 
 /* ---------- オオアミシティ ---------- */
 function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds=[-40,40,-100,0.6];mp.natureCap=30;groundPlane(mp,84,104,0,-50);const g=mp.g,F=G.flags;
   paveRect(mp,[-2.4,2.4,-70,0.6]);paveRect(mp,[-38,40,-42,-38]);paveRect(mp,[-30,30,-66,-62]);
   const CT=townHouse(mp,{x:-16,z:-24,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('oamiC','door')});
   const SH=townHouse(mp,{x:16,z:-24,w:6,d:5,h:3.2,roof:0x3a8ad8,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('oamiS','door')});
-  const GY=townHouse(mp,{x:-18,z:-54,w:11,d:9,h:5,roof:0xf0c830,wall:0xf8f4e8,face:'s',label:'オオアミジム',label2:'リーダー シラサト',go:()=>goMap('oamiG','door')});
+  const GY=townHouse(mp,{x:-18,z:-54,w:11,d:9,h:5,roof:0xf0c830,wall:0xf8f4e8,face:'s',label:'オオアミジム',label2:'リーダー シラサト',go:()=>kfGym6()});
   const H1=townHouse(mp,{x:18,z:-54,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('oamiH1','door')});
   const H2=townHouse(mp,{x:-30,z:-30,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'e',go:()=>goMap('oamiH2','door')});
   paveRect(mp,[-17,-15,-21,-16],'#c8c4bc');paveRect(mp,[15,17,-21.5,-16],'#c8c4bc');paveRect(mp,[-19,-17,-49.5,-42]);paveRect(mp,[17,19,-51.5,-42]);paveRect(mp,[-26.8,-21,-31,-29],'#c8c4bc');paveRect(mp,[-17,-15,-38,-16]);paveRect(mp,[15,17,-38,-16]);paveRect(mp,[-22,-20,-38,-29]);
   // 大きな ビル
   [[-31,-86,0xd8d0c4],[31,-86,0xc8d0d8],[32,-12,0xe0d8c8],[-33,-58,0xd0c8c0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall,apron:1.2}));
+  mp.paths.push([-4.6,4.6,-77.8,-69.9]);/* 参道（飾りは kfOami）：草や 花を 生やさない */
   // ブラックタワー（入口は 黒服が 見はっている）
   {const tw=new THREE.Group(),bm=M(0x18181e,{metalness:0.4,roughness:0.4}),gl=M(0x7a2a3a,{emissive:0x8a1a2a,emissiveIntensity:0.6});tw.position.set(0,0,-84);g.add(tw);
     mk(BX(16,4,12),bm,0,2,0,tw);mk(BX(11,46,9),bm,0,23,-1,tw);for(let y=6;y<46;y+=4){mk(BX(11.1,0.3,0.1),gl,0,y,3.55,tw,false);}mk(BX(3,3,0.2),M(0x0a0a10),0,1.5,6.05,tw,false);
     mk(new THREE.ConeGeometry(2,6,4),bm,0,49,-1,tw);mp.blocks.push([-8.2,8.2,-90.2,-77.8]);}
-  yhSign(mp,5,-74,0,'ブラックタワー','',['看板が ある。','「ブラックタワー 関係者 以外 立ち入り 禁止」']);
-  const gd=addNPC(mp,{model:'kuro_m',style:'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},0,-76.2,0,null,(c,dt)=>turnTo(c,0,dt,3));
-  gd.onTalk=async()=>{await say(['ここは ブラックタワー。','子どもの 来る ところじゃ ねえ！ 帰った 帰った！'],'黒服の 男');};
   // 屋台の 通り
   const stall=(x,z,col,label,lines)=>{const s=new THREE.Group();mk(BX(3,1,1.4),M(0x9a6e44),0,0.5,0,s);[[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]].forEach(([a,b])=>mk(CY(0.06,0.06,2.4,6),M(0x6b4422),a,1.2,b,s));const rf=mk(BX(3.4,0.12,1.8),M(col),0,2.4,0,s);rf.rotation.x=0.12;s.position.set(x,0,z);g.add(s);mp.blocks.push([x-1.6,x+1.6,z-0.8,z+0.8]);mp.inter.push({x,z:z+1.4,fz:z,r:1.3,act:()=>say(lines)});};
   stall(-8,-46,0xd84848,'',['たこ焼きの 屋台だ。','屋台の おじさん「ハイよ、焼きたて！ ……って、お金は いらないよ、見るだけ ならね！」']);
@@ -65,8 +63,8 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   addGrass(mp,[-37,37,-98,-2],2500);
   entranceGate(mp,0,-1.2,0,'オオアミシティ','道の 集まる 町','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route7','north')});
-  mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,east:[36,-40,-Math.PI/2]};
-  mp.camOff=[0,11,12];mp.song='oami';return mp;}
+  mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};
+  mp.camOff=[0,11,12];mp.song='oami';kfOami(mp);return mp;}
 
 function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。','あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。']});}
 function buildOamiShop(){return buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:['大きな 町だから、品ぞろえも 自慢なの！']});}

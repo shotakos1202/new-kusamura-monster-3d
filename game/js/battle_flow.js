@@ -65,12 +65,12 @@ async function sendOut(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
 function wildEncounter(deep){if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=areaAt(G.map,player.grp.position.x,player.grp.position.z)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
 const e=pickWildEntry(tb);if(!e)return;const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep);}
-function showBattleTrainer(tr){
+function showBattleTrainer(tr,face){
   if(B.em)B.em.visible=false;
   if(B.pm)B.pm.visible=false;
   $('ebox').style.visibility='hidden';
   $('pbox').style.visibility='hidden';
-  const trainer=makePerson(tr.look);
+  const trainer=makePerson(tr.look);if(face)setFace(trainer,face);
   trainer.grp.traverse(mesh=>{if(mesh.isMesh)mesh.receiveShadow=false;});
   const pos=EPOS.clone();
   const camera=pos.clone().add(V(-0.62,1.42,2.65));
@@ -91,7 +91,7 @@ function removeBattleTrainer(actor){
   });
   for(const material of materials)material.dispose();
 }
-async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm(opt.god?'legend':!tr?'battle':tr.cls==='ジムリーダー'?'leader':tr.cls==='ライバル'?'rival':'trainer');sfx('enc');
+async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm(opt.god?'legend':!tr?'battle':tr.bgm?tr.bgm:tr.cls==='ジムリーダー'?'leader':tr.cls==='ライバル'?'rival':'trainer');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>{m.lastMv=0;m.tsh=null;});enemy.tsh=null;B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
@@ -147,7 +147,7 @@ if(B.tr){
     G.flags.trainers=G.flags.trainers||{};
     G.flags.trainers[tr.id]=1;
   }
-  closingTrainer=showBattleTrainer(tr);
+  closingTrainer=showBattleTrainer(tr,result==='win'?'sad':'smile');
   await closingTrainer.ready;
   await bmsg(result==='win'?tr.win:(tr.loss||'また 勝負しよう。'),2200,tr.who);
 }

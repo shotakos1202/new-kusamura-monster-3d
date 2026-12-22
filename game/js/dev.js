@@ -134,17 +134,18 @@ function devEvo(id,lv){let k=0;while(MON[id]&&MON[id].evo&&MON[id].evo.lv&&lv>=M
 function devScn(el){const st=DEV.scnStarter||G.flags.starter||'hinokon';
 el.innerHTML='<div class="card"><div class="row"><b>シナリオワープ</b></div><div class="row">相棒：'+['hinokon','mizutama','happaru'].map(id=>'<button data-s="'+id+'" class="'+(st===id?'on':'')+'">'+devEsc(MON[id].n)+'</button>').join('')+'</div>'+
 '<div class="sub">選んだ場面から始め直します。手持ち・バッジ・フラグもその場面に合わせます。<br>ワープ中はレポート・自動セーブ・中断セーブをしません（今のデータはそのまま）。元に戻すときはタイトルから始め直してください。</div></div>'+
-'<div class="card"><div class="row"><b>人物モデルを見る</b></div><div class="row"><button data-line="1"'+(B.on?' disabled':'')+'>黒服の集団を ならべる</button></div><div class="sub">今いる場所の、主人公の前に9人がならびます。話しかけると名前が出て、そのあと歩く動きを見せます（もう一度話すと止まります）。マップを移ると消えます。</div></div>'+
+'<div class="card"><div class="row"><b>人物モデルを見る</b></div><div class="row"><button data-line="1"'+(B.on?' disabled':'')+'>黒服の集団を ならべる</button><button data-line="2"'+(B.on?' disabled':'')+'>リーダー・家族を ならべる</button></div><div class="sub">主人公の前に ならびます。話しかけるたびに 表情が 変わり、6回目のあとは 歩く動きを 見せます（もう一度話すと 止まります）。マップを移ると消えます。</div></div>'+
 DEV_SCN.map((s,i)=>(s.ch?'<div class="row" style="margin-top:8px"><b>'+s.ch+'</b></div>':'')+'<div class="row"><button data-scn="'+i+'" style="flex:1;text-align:left"'+(B.on?' disabled':'')+'>'+(i+1)+'. '+devEsc(s.n)+(s.lv?'　<span class="sub">Lv'+s.lv+'</span>':'')+'</button></div>').join('');
 el.onchange=null;el.onclick=async e=>{const sb=e.target.closest('button[data-s]');if(sb){DEV.scnStarter=sb.dataset.s;devRender('scn');return;}
-if(e.target.closest('button[data-line]')&&!B.on){devClose();devLineup();return;}
+{const lb=e.target.closest('button[data-line]');if(lb&&!B.on){devClose();devLineup(lb.dataset.line==='2'?DEV_LINE2:DEV_LINE);return;}}
 const b=e.target.closest('button[data-scn]');if(!b||B.on)return;devClose();await devWarp(+b.dataset.scn,st);};}
 // 人物モデルの 見本市：主人公の前に 黒服の集団を ならべる（5人＋4人の 2列）
 const DEV_LINE=[['kuro_m','下っ端（男）'],['kuro_f','下っ端（女）'],['kodama','下っ端 コダマ'],['osugi','下っ端 オオスギ'],['kamen','幹部 仮面の男'],['morita','幹部 モリタ'],['ueno','幹部 ウエノ'],['kiyoshi','ボス キヨシ'],['anokata','あの方']];
-function devLineup(){const mp=G.map,p=player.grp.position;if(!mp)return;if(mp.devLine)mp.devLine.forEach(c=>{mp.g.remove(c.grp);mp.npcs=mp.npcs.filter(n=>n!==c);});
-mp.devLine=DEV_LINE.map(([m,n],i)=>{const back=i>4,x=p.x+(back?(i-6.5)*1.5:(i-2)*1.4),z=p.z-(back?4.4:2.6);let walk=false;
+const DEV_LINE2=[['iwai','イワイ'],['shizuku','シズク'],['satori','サトリ'],['hibana','ヒバナ'],['fuuka','フウカ'],['shirasato','シラサト'],['matsunaga','マツナガ'],['wakashio','わかしお'],['tatsuya','タツヤ'],['elder','長老'],['konishi','コニシ（ふだん着）']];const DEV_FACES=['normal','angry','sad','smile','surprise','shut'];
+function devLineup(LN){LN=LN||DEV_LINE;const mp=G.map,p=player.grp.position;if(!mp)return;if(mp.devLine)mp.devLine.forEach(c=>{mp.g.remove(c.grp);mp.npcs=mp.npcs.filter(n=>n!==c);});
+mp.devLine=LN.map(([m,n],i)=>{const f=LN.length>9?6:5,back=i>=f,x=p.x+(back?(i-f-(LN.length-f-1)/2)*1.5:(i-(f-1)/2)*1.4),z=p.z-(back?4.4:2.6);let walk=false;
   const c=addNPC(mp,{model:m,style:'short',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},x,z,0,null,(c,dt,t)=>{if(walk){const a=t*1.6;c.grp.position.set(x+Math.sin(a)*0.45,0,z+Math.cos(a)*0.45);c.grp.rotation.y=a+Math.PI/2;}else turnTo(c,0,dt,4);});
-  c.onTalk=async()=>{if(walk){walk=false;c.grp.position.set(x,0,z);return;}await say([n+'（'+m+'）'],'');walk=true;};return c;});}
+  c.onTalk=async()=>{if(walk){walk=false;c.grp.position.set(x,0,z);return;}const k=DEV_FACES[c.fi=((c.fi==null?-1:c.fi)+1)%6];setFace(c,k);if(m==='anokata')setPart(c,'Hood',c.fi%2===0);await say([n+'（'+m+'）　表情：'+{normal:'ふつう',angry:'怒り',sad:'悲しみ',smile:'笑い',surprise:'驚き',shut:'目を 閉じる'}[k]],'');if(c.fi===5)walk=true;};return c;});}
 // シナリオワープ本体（開発モードの「シナリオ」タブと、URL の ?scn=番号&s=相棒 から）
 async function devWarp(i,st){const s=DEV_SCN[i];if(!s)return;await fade(1);
 const F=s.f,f={starter:null,firstWin:!!s.lv,items:{},trainers:{}};if(F.elderMet)f.elderMet=true;if(F.starter)f.starter=st;if(F.rival)f.rivalTook={hinokon:'mizutama',mizutama:'happaru',happaru:'hinokon'}[st];

@@ -25,6 +25,9 @@ M=json.load(open(os.path.join(R,'data','monsters.json')))['monsters'];n=0;miss=[
 for m in M:
   k=m.get('model')
   if not k:continue
+  for fm in m.get('forms') or []:
+    fs=os.path.join(R,'assets','models','monsters',k+'-'+fm+'.glb')
+    if os.path.exists(fs):glb_to_gltf(fs,os.path.join(OUT,'models',k+'-'+fm+'.gltf.json'))
   src=os.path.join(R,'assets','models','monsters',k+'.glb')
   if not os.path.exists(src):miss.append(k);continue
   cache=os.path.join(R,'dist','hqcache');os.makedirs(cache,exist_ok=True);hq=os.path.join(cache,k+'.glb')

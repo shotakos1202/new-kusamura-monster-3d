@@ -35,11 +35,19 @@ function mobTint(s,o,name){if(name==='mob_nurse'){/* センターのお姉さん
   if(o.dress){if(W(o.topD))map.M_Bottoms=o.topD;}else if(W(o.pants))map.M_Bottoms=o.pants;
   s.traverse(m=>{if(!m.isMesh||!m.material)return;const v=map[m.material.name];if(v==null)return;const k=m.material.uuid+'|'+v;
     if(!MOB_MAT[k]){const mm=rimFx(m.material.clone());mm.name=m.material.name;mm.color.copy(mobCol(v));MOB_MAT[k]=mm;}m.material=MOB_MAT[k];});}
+/* 表情：モデルの Face_normal / angry / sad / smile / surprise / shut を 切りかえ、Eyes を たてに 縮める。まばたきも ここ */
+const FACE_EYE={normal:1,angry:0.78,sad:0.86,smile:0.9,surprise:1.16,shut:0.02};
+function faceFind(s){const f={n:{},eyes:null,cur:'normal',bt:2+Math.random()*3,b:0};s.traverse(o=>{const m=/^Face_([a-z]+)$/.exec(o.name||'');if(m){f.n[m[1]]=o;o.visible=m[1]==='normal';}else if(o.name==='Eyes')f.eyes=o;});return f.eyes&&f.n.normal?f:null;}
+function setFace(c,k){const f=c&&(c.face||(c.hero&&c.hero.face));if(c)c.faceWant=k||'normal';if(!f)return;k=f.n[k]?k:'normal';if(f.cur===k)return;f.cur=k;Object.keys(f.n).forEach(q=>f.n[q].visible=q===k);f.eyes.visible=k!=='shut';f.eyes.scale.y=FACE_EYE[k]||1;}
+function faceTick(c,dt){const f=c.face||(c.hero&&c.hero.face);if(!f)return;if(c.faceWant&&c.faceWant!==f.cur&&f.n[c.faceWant])setFace(c,c.faceWant);if(f.cur==='shut')return;f.bt-=dt;if(f.bt<0){f.bt=2.2+Math.random()*3.6;f.b=0.14;}
+  if(f.b>0){f.b-=dt;const k=Math.abs(f.b-0.07)/0.07;f.eyes.scale.y=(FACE_EYE[f.cur]||1)*Math.max(0.06,Math.min(1,k));}else f.eyes.scale.y=FACE_EYE[f.cur]||1;}
+/* 外せる部品：kamen の Mask、anokata の Hood（外すと Bare と HoodDown が 出る） */
+function setPart(c,name,on){c.parts=c.parts||{};c.parts[name]=on;if(!c.glbModel)return;c.grp.traverse(o=>{if(o.name===name)o.visible=on;if(name==='Hood'&&(o.name==='Bare'||o.name==='HoodDown'))o.visible=!on;});}
 function npcSwap(c,name,look){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={};s.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;});if(look&&/^mob_/.test(name))mobTint(s,look,name);
   const N=k=>N0[k]||N0[THREE.PropertyBinding.sanitizeNodeName(k)];const root=new THREE.Group();root.scale.setScalar(NPC_SC[name]||NPC_S);root.add(s);
   while(c.inner.children.length)c.inner.remove(c.inner.children[0]);c.inner.add(root);
   // 歩き・腕振り・顔向けは今までと同じ動き（animRig）で動かす。体の上下・前傾は root で
-  c.rig={legL:N('Leg.L'),legR:N('Leg.R'),armL:N('Arm.L'),armR:N('Arm.R'),body:root,head:N('Head')};c.glbModel=name;};
+  c.rig={legL:N('Leg.L'),legR:N('Leg.R'),armL:N('Arm.L'),armR:N('Arm.R'),body:root,head:N('Head')};c.glbModel=name;s.traverse(o=>{if(o.name==='Bare'||o.name==='HoodDown')o.visible=false;});c.face=faceFind(s);if(c.faceWant)setFace(c,c.faceWant);Object.entries(c.parts||{}).forEach(([k,v])=>setPart(c,k,v));};
   if(NPC_M[name])go(NPC_M[name]);else npcLoad(name).then(go);}
 // よく出る人物は先に読み込んでおく（バトルやイベントで仮の姿が見えないように）
 addEventListener('load',()=>setTimeout(()=>['tatsuya','elder','mob_boy','mob_girl','mob_staff','mob_nurse'].forEach(npcLoad),1500));

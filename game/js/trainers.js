@@ -1,5 +1,8 @@
 // trainers: トレーナー（目が合ったら勝負）
 // team は [モンスターid, レベル]。rate は賞金の倍率（賞金＝いちばん高いレベル × rate）
+const kfLook=(m,o)=>Object.assign({model:m,style:'short',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},o||{});
+const kfTatsuya=()=>({model:'tatsuya',style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8});
+function kfEvo(id,lv){for(let k=0;k<3&&MON[id]&&MON[id].evo&&MON[id].evo.lv&&lv>=MON[id].evo.lv&&MON[MON[id].evo.to];k++)id=MON[id].evo.to;return id;}
 const TRAINERS={
   r1_kenta:{cls:'むしとり',name:'ケンタ',rate:20,team:[['denmushi',3],['piyotto',3]],look:{style:'short',hair:0x3a2a1a,top:0x8ad04a,topD:0x6ab03a,pants:0x6a5a3a,cap:0xf0c040},
     pre:['あ！ きみ、トレーナーだね！','つかまえたばかりの むしモンスターで 勝負だ！'],win:'うわー！ まけちゃった！',after:['むしモンスターは 進化すると すごいんだぞ。','もっと 草むらで さがしてみよう！']},
@@ -11,7 +14,7 @@ const TRAINERS={
     pre:['テスト用の トレーナーだよ。','手持ちと レベルは、開発モードの「トレーナー」で 変えられるよ！'],win:'テスト おわり！',after:['開発モードの「トレーナー」で「倒した記録を消す」と、また 戦えるよ。']},
   hs_gorou:{cls:'ジムトレーナー',name:'ゴロウ',rate:40,team:[['koroishi',7],['kirakoro',8]],look:{style:'short',hair:0x3a2a1a,top:0x8a7a5a,topD:0x6a5a3a,pants:0x4a3a2a,band:true},
     pre:['イワイさんに 挑む 前に、おれの 岩を 砕いてみろ！'],win:'くっ……！ 砕かれたか！',after:['イワイさんの いわは、おれより ずっと かたいぞ。','みずや くさの 技を 用意しておけ！']},
-  hs_iwai:{cls:'ジムリーダー',name:'イワイ',rate:100,team:[['kirakoro',9],['koroishi',10],['iwamogu',12]],look:{style:'short',hair:0x5a4a3a,top:0xa0805a,topD:0x806040,pants:0x4a3a2a,boot:0x3a2a1a,beard:true},
+  hs_iwai:{cls:'ジムリーダー',name:'イワイ',rate:100,team:[['kirakoro',9],['koroishi',10],['iwamogu',12]],look:{model:'iwai',style:'short',hair:0x5a4a3a,top:0xa0805a,topD:0x806040,pants:0x4a3a2a,boot:0x3a2a1a,beard:true},
     pre:['よく来たな。わしが ハナサキジムの リーダー、イワイだ。','岩は かたく、動じない。','おまえの モンスターとの きずな、この岩で ためさせてもらおう！'],win:'……見事！ わしの 岩が 砕かれるとはな。',
     after:['ガンセキバッジは、おまえが 一人前の トレーナーに なった 証だ。','北の まよいの もりは、道が 入り組んでおる。','モンスターと 力を 合わせて 進むのだぞ。'],
     onWin:async()=>{const N='ジムリーダーの イワイ';G.flags.badges=G.flags.badges||{};G.flags.badges.hanasaki=1;await say(['見事な 戦いだった。','この ガンセキバッジを 受け取るがよい。'],N);sfx('badge');await say(['ガンセキバッジを 手に入れた！']);
@@ -45,7 +48,7 @@ const TRAINERS={
     pre:['みずの ジムへ ようこそ！ まずは わたしが 相手よ！'],win:'つめたい 水を あびた 気分……。',after:['ハンドルを 回すと、水の 高さが 変わるのよ。','ここからは 水を 低くして、石の 道を 進むの。']},
   sg_kai:{cls:'ジムトレーナー',name:'カイ',rate:40,team:[['hasagani',15],['rakkoro',15]],look:{style:'spiky',hair:0x2a3a5a,top:0x2a6ab0,topD:0x1a4a90,pants:0x2a2a3a},
     pre:['波に のまれる 覚悟は いいか！'],win:'くっ、流された……！',after:['シズクさんは 奥に いるぞ。','もう一度 水を 高くすれば、いかだで 行ける。']},
-  sg_shizuku:{cls:'ジムリーダー',name:'シズク',rate:100,team:[['rakkoro',16],['hasagani',17],['namitama',19]],look:{style:'bun',hair:0x3a86e0,hair2:0x5aa0f0,top:0x1c3c90,topD:0x142c70,dress:true,pants:0xffd2a8,boot:0x1c1820},
+  sg_shizuku:{cls:'ジムリーダー',name:'シズク',rate:100,team:[['rakkoro',16],['hasagani',17],['namitama',19]],look:{model:'shizuku',style:'bun',hair:0x3a86e0,hair2:0x5aa0f0,top:0x1c3c90,topD:0x142c70,dress:true,pants:0xffd2a8,boot:0x1c1820},
     pre:['ようこそ セセラギジムへ。わたしが リーダーの シズク。','水のように しなやかな わたしの 戦い、受けてみて！'],win:'……見事な 流れ だったわ。',
     after:['強い 水は 形を 変えて、どこまでも 流れていくのよ。','あなたの 旅も、きっと そう。'],
     onWin:async()=>{const N='ジムリーダーの シズク';G.flags.badges=G.flags.badges||{};G.flags.badges.seseragi=1;await say(['あなたの 戦い、流れるようで きれいだった。','この アクアバッジを 受け取って。'],N);sfx('badge');await say(['アクアバッジを 手に入れた！']);
@@ -68,7 +71,7 @@ const TRAINERS={
     pre:['サトリさまの もとへは 行かせない！'],win:'ここは 行き止まりだよ……ぼくも ね……。',after:['この 部屋は 行き止まり。パネルで 入口へ もどれるよ。']},
   mg_ren:{cls:'ジムトレーナー',name:'レン',rate:40,team:[['yumemi',22],['puraguru',22]],look:{style:'spiky',hair:0x4a2a6a,top:0x6a4ab0,topD:0x4a2a90,pants:0x2a2a3a},
     pre:['ぼくの ねんりきを 受けてみろ！'],win:'ねんりきが……とどかない……。',after:['下の パネルが、サトリさまの 部屋への 道だよ。']},
-  mg_satori:{cls:'ジムリーダー',name:'サトリ',rate:110,team:[['yumemi',24],['powan',25],['lunapowan',27]],look:{style:'bun',hair:0x8a6ae0,hair2:0xa88af0,top:0x3a2a6a,topD:0x2a1a4a,dress:true,pants:0xffd2a8,boot:0x1c1820},
+  mg_satori:{cls:'ジムリーダー',name:'サトリ',rate:110,team:[['yumemi',24],['powan',25],['lunapowan',27]],look:{model:'satori',style:'bun',hair:0x8a6ae0,hair2:0xa88af0,top:0x3a2a6a,topD:0x2a1a4a,dress:true,pants:0xffd2a8,boot:0x1c1820},
     pre:['……きみが 来ることは、ずっと 前から 見えていたわ。','わたしは ミライジムの リーダー サトリ。心の 力、見せて！'],win:'……この 未来は、見えなかった。',
     after:['未来は 決まっているようで、決まっていないの。','あなたの 選ぶ 道が、未来を 作るのよ。'],
     onWin:async()=>{const N='ジムリーダーの サトリ';G.flags.badges=G.flags.badges||{};G.flags.badges.mirai=1;await say(['見事だったわ。この ミライバッジを 受け取って。'],N);sfx('badge');await say(['ミライバッジを 手に入れた！']);
@@ -95,11 +98,11 @@ const TRAINERS={
     pre:['もえあがれ！'],win:'まっくろこげ……。',after:['ヒバナさんの グレンコンは、ほんとうに 強いの。']},
   yg_tsubasa:{cls:'ジムトレーナー',name:'ツバサ',rate:42,team:[['koromagu',30],['magumajiro',31]],look:{style:'spiky',hair:0x7a1a0a,top:0xf8c030,topD:0xd8a010,pants:0x3a2a1a},
     pre:['ヒバナさんの 前に、おれを こえてみろ！'],win:'熱く なりすぎた……。',after:['きみなら ヒバナさんに 勝てるかもな。']},
-  yg_hibana:{cls:'ジムリーダー',name:'ヒバナ',rate:120,team:[['kagaribi',31],['magumajiro',31],['hyouen',32],['glencon',33]],look:{style:'bun',hair:0xe84828,hair2:0xf86838,top:0xf8c030,topD:0xd8a010,dress:true,pants:0x7a1a0a,boot:0x3a1a0a},
+  yg_hibana:{cls:'ジムリーダー',name:'ヒバナ',rate:120,team:[['kagaribi',31],['magumajiro',31],['hyouen',32],['glencon',33]],look:{model:'hibana',style:'bun',hair:0xe84828,hair2:0xf86838,top:0xf8c030,topD:0xd8a010,dress:true,pants:0x7a1a0a,boot:0x3a1a0a},
     pre:['ようこそ ユノハマジムへ！ あたしが リーダーの ヒバナ！','この 町の 温泉より 熱い 勝負に しようね！'],win:'あちち……！ 負けちゃった！',
     after:['もえる 心が あれば、どこまでも 行けるよ！'],
     onWin:async()=>{const N='ジムリーダーの ヒバナ';G.flags.badges=G.flags.badges||{};G.flags.badges.yunohama=1;await say(['かった あかしに、この ホムラバッジを あげる！'],N);sfx('badge');await say(['ホムラバッジを 手に入れた！']);
-      G.bag.hyperpotion=(G.bag.hyperpotion||0)+2;sfx('get');await say(['すげーくすりを 2個 もらった！']);await say(['そうそう、北の 山道を ふさいでた 岩、あたしの 子たちで どかしておくね！','6ばんどうろの 先には、ひびきの どうくつが あるよ。'],N);}},
+      G.bag.hyperpotion=(G.bag.hyperpotion||0)+2;sfx('get');await say(['すげーくすりを 2個 もらった！']);await say(['そうだ、北の 山道の 岩！ 出発の 前に、あたしが なんとか するね。','先に 外で 待ってて。すぐ 行くから！'],N);}},
   r6_gou:{cls:'やまおとこ',name:'ゴウ',rate:34,team:[['goroiwa',31],['ishigaeru',33]],look:{style:'short',hair:0x3a2a1a,top:0x8a5a2a,topD:0x6a3a1a,beard:true,cap:0x5a7a3a,pants:0x4a4a3a},
     pre:['山道で 鍛えた 足腰を 見せてやる！'],win:'まいった！',after:['この 先の どうくつは、声が よく ひびくんじゃ。']},
   r6_miyu:{cls:'ピクニック',name:'ミユ',rate:32,team:[['miminaga',32],['kokedama',32],['mofutanu',33]],look:{style:'bun',hair:0x7a4a2a,top:0x9ad84a,topD:0x7ab82a,dress:true,pants:0xffd2a8},
@@ -126,7 +129,7 @@ const TRAINERS={
     pre:['空の 上の 勝負よ！'],win:'落ちちゃった……。',after:['フウカさんは、いつも 空を 見ているの。']},
   tg_haruto:{cls:'ジムトレーナー',name:'ハルト',rate:44,team:[['kazekirio',37],['tsuraragi',37]],look:{style:'short',hair:0x2a2a2a,top:0x78c8f0,topD:0x58a8d0,pants:0xf4f4f4},
     pre:['フウカさんの 前に、ぼくを こえていけ！'],win:'見事な 風さばきだ……。',after:['フウカさんの 鳥たちは、空の 王者だよ。']},
-  tg_fuuka:{cls:'ジムリーダー',name:'フウカ',rate:130,team:[['umidory',37],['kazandori',38],['umidory',39],['kazekirio',40]],look:{style:'bun',hair:0x78c8f0,hair2:0x98e0ff,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x3a5a8a,boot:0x3a5a8a},
+  tg_fuuka:{cls:'ジムリーダー',name:'フウカ',rate:130,team:[['umidory',37],['kazandori',38],['umidory',39],['kazekirio',40]],look:{model:'fuuka',style:'bun',hair:0x78c8f0,hair2:0x98e0ff,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x3a5a8a,boot:0x3a5a8a},
     pre:['ようこそ、風の ジムへ。わたしは フウカ。','空を 飛ぶ ものたちの 力、見せてあげる！'],win:'……いい 風が ふいたわ。',
     after:['風は 目に 見えないけれど、たしかに そこに ある。','あなたの 強さも、きっと そういう ものね。'],
     onWin:async()=>{const N='ジムリーダーの フウカ';G.flags.badges=G.flags.badges||{};G.flags.badges.takane=1;await say(['あなたに この ツバサバッジを。'],N);sfx('badge');await say(['ツバサバッジを 手に入れた！']);
@@ -145,7 +148,7 @@ const TRAINERS={
     pre:['シラサトさんの ところへは、行かせない！'],win:'ゲートが 開いちゃった……。',after:['スイッチを ふむと、開いてた ゲートが しまるから 気を つけてね。']},
   og_gouki:{cls:'ジムトレーナー',name:'ゴウキ',rate:46,team:[['tanuoyabun',44],['raidenga',44]],look:{style:'short',hair:0x2a2a2a,top:0xf0c830,topD:0xd0a810,pants:0x2a2a3a},
     pre:['ノーマルの 底力、見せてやる！'],win:'ふつうに 負けた……。',after:['シラサトさんは、だれにでも やさしいんだ。']},
-  og_shirasato:{cls:'ジムリーダー',name:'シラサト',rate:140,team:[['hibikimimi',45],['puraguru',45],['tanuoyabun',46],['raidenga',47],['inabikari',48]],look:{style:'short',hair:0xf0c830,hair2:0xf8e060,top:0xf0c830,topD:0xd0a810,pants:0x2a2a3a},
+  og_shirasato:{cls:'ジムリーダー',name:'シラサト',rate:140,team:[['hibikimimi',45],['puraguru',45],['tanuoyabun',46],['raidenga',47],['inabikari',48]],look:{model:'shirasato',style:'short',hair:0xf0c830,hair2:0xf8e060,top:0xf0c830,topD:0xd0a810,pants:0x2a2a3a},
     pre:['ようこそ オオアミジムへ。ぼくは シラサト。','ふつうの 力と、ひらめきの でんき。両方 見せて あげるよ！'],win:'……まいった。きみの 力は ほんもの だね。',
     after:['この 町は、むかしから 道が 集まる 町なんだ。','いろんな 人と 出会って、きみは 強く なったんだね。'],
     onWin:async()=>{const N='ジムリーダーの シラサト';G.flags.badges=G.flags.badges||{};G.flags.badges.oami=1;await say(['この イナズマバッジを 受け取って。'],N);sfx('badge');await say(['イナズマバッジを 手に入れた！']);
@@ -166,7 +169,7 @@ const TRAINERS={
     pre:['りゅうの 像の 前で、勝負よ！'],win:'りゅうに しかられちゃう……。',after:['像の 目が 光る 順番、見ていた？']},
   bg_raizou:{cls:'ジムトレーナー',name:'ライゾウ',rate:48,team:[['inabikari',50],['makyou',50]],look:{style:'short',hair:0x2a2a2a,top:0x5a2a6a,topD:0x3a1a4a,pants:0x2a2a3a},
     pre:['ここを 通りたければ、ぼくを たおせ！'],win:'見事……。',after:['マツナガさんは、きみの おじいさんの 古い 友だち なんだって。']},
-  bg_matsunaga:{cls:'ジムリーダー',name:'マツナガ',rate:150,team:[['zantetsuryu',51],['mizuchi',51],['soutenryuu',52],['ootsunoryuu',53]],look:{style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x2a2a3a,boot:0x1c1820},
+  bg_matsunaga:{cls:'ジムリーダー',name:'マツナガ',rate:150,team:[['zantetsuryu',51],['mizuchi',51],['soutenryuu',52],['ootsunoryuu',53]],look:{model:'matsunaga',style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x2a2a3a,boot:0x1c1820},
     pre:['ほう……おまえが あいつの まごか。','わしは マツナガ。この 村で りゅうと ともに 生きてきた。','りゅうの 力を、受けとめて みせい！'],win:'……見事じゃ。りゅうも おまえを みとめたようじゃ。',
     after:['じいさんを たのんだぞ。'],
     onWin:async()=>{const N='ジムリーダーの マツナガ';G.flags.badges=G.flags.badges||{};G.flags.badges.bousou=1;G.flags.matsunagaTold=1;await say(['この リュウバッジを 持っていけ。'],N);sfx('badge');await say(['リュウバッジを 手に入れた！']);
@@ -177,7 +180,7 @@ const TRAINERS={
     pre:['海の 底の 勝負、受けてたて！'],win:'しずんだ……。',after:['わかしおさんは、海の 神さまに 仕える 家の 人なんだ。']},
   kg_minato:{cls:'ジムトレーナー',name:'ミナト',rate:50,team:[['namigame',54],['mizuchi',54]],look:{style:'short',hair:0x2a4a8a,top:0x2a8ab0,topD:0x1a6a90,pants:0xf4f4f4},
     pre:['ここまで 来るとは……でも ここで 終わりだ！'],win:'波が ひいた……。',after:['わかしおさんは、すぐ そこだよ。']},
-  kg_wakashio:{cls:'ジムリーダー',name:'わかしお',rate:160,team:[['daiogani',55],['tobiuon',55],['mizuchi',56],['ootsunoryuu',57],['soutenryuu',58]],look:{style:'bun',hair:0x2a6ab0,hair2:0x4a8ad0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x2a6ab0,boot:0x1c1820},
+  kg_wakashio:{cls:'ジムリーダー',name:'わかしお',rate:160,team:[['daiogani',55],['tobiuon',55],['mizuchi',56],['ootsunoryuu',57],['soutenryuu',58]],look:{model:'wakashio',style:'bun',hair:0x2a6ab0,hair2:0x4a8ad0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x2a6ab0,boot:0x1c1820},
     pre:['ようこそ、海の 底の ジムへ。わたしは わかしお。','海の 神さまに 仕える 者として……あなたの 心、見せて もらいます！'],win:'……あなたの 心は、すきとおった 海のよう。',
     after:['海の 神さまは、心を 見る。うそは 通じないの。','あなたなら……きっと。'],
     onWin:async()=>{const N='ジムリーダーの わかしお';G.flags.badges=G.flags.badges||{};G.flags.badges.kamogawa=1;await say(['この シオサイバッジを。'],N);sfx('badge');await say(['シオサイバッジを 手に入れた！']);
@@ -188,6 +191,31 @@ const TRAINERS={
     pre:['火の 山の 力、思い知りなさい！'],win:'熱く なりすぎたわ……。',after:['溶岩の 川は、石の 橋を わたってね。']},
   fo_tatsuya:{cls:'ライバル',name:'タツヤ',rate:50,get team(){return [['tsubametto',11],['koroishi',11],[rivalStarter(),12]];},look:{model:'tatsuya',style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8},
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
+  // 黒服の集団・タツヤ2回目（場面は js/areas/kurofuku.js）
+  kf_kiyoshi1:{cls:'なぞの',name:'男',rate:70,bgm:'leader',team:[['yamibasa',28],['goroiwa',28],['bakumu',29],['lunapowan',30]],look:kfLook('kiyoshi'),pre:['神の モンスターを 知っているな。','力ずくで 聞きだして やろう！'],win:'……ほう。やるな。',loss:'……つまらん。',after:['……']},
+  yh_kodama:{cls:'下っ端の',name:'コダマ',rate:40,team:[['yamibasa',29],['koromagu',29],['goroiwa',30]],look:kfLook('kodama'),pre:['見られたからには しょうがねえ！','おれさまの 強さに ビビるなよ！'],win:'まって？ おれ悪い？',loss:'へっ、見たか！',after:['……']},
+  yh_tatsuya:{cls:'ライバル',name:'タツヤ',rate:60,get team(){return [['kazekirio',32],['gansekidon',32],['raidenga',33],[kfEvo(rivalStarter(),34),34]];},look:kfTatsuya(),pre:['いくぜ、さいきょー バトル！'],win:'うおっ……まじかよ！',loss:'よっしゃー！ さいきょー！',after:['……']},
+  c_osugi:{cls:'下っ端の',name:'オオスギ',rate:46,team:[['ishigaeru',34],['koromagu',32],['gansekidon',35]],look:kfLook('osugi'),pre:['おう、ちっこいの！ ここは 通行止めだ！','オレは 元 幹部だぞ！ 元！'],win:'ぐぬぬ……！ カチカチカチ……',after:['（オオスギは イライラして 爪を かんでいる……）','チッ！ 幹部の 座さえ とられなきゃ、今ごろ オレは……！','あの 仮面の 野郎……。こそこそ 何か 調べてやがるしよ。'],
+    onWin:async c=>{setFace(c,'angry');await say(['まだだ！ オレは まだ 本気を 出してねえ！','おう モリタ！ 相棒！ そっちに 行ったぞー！'],'下っ端の オオスギ');await say(['……誰が 相棒だ。'],'おくから 聞こえる 声');}},
+  c_kuro:{cls:'黒服の',name:'女',rate:44,team:[['gansekidon',35],['yamibasa',35]],look:kfLook('kuro_f'),pre:['あら、子どもが 迷いこんだの？'],win:'うそでしょ……！',after:['モリタさまは、岩より かたい おかた。','でも、キヨシさまの 前だと、いつも ふるえて いるのよね……']},
+  c_morita:{cls:'幹部の',name:'モリタ',rate:80,bgm:'leader',team:[['tsuraragi',36],['gamaiwa',37],['kiraseki',38],['ganmogura',38]],look:kfLook('morita'),pre:['じゃまを する ものは、','石の ように くだいて やるッ！！'],win:'……ばかな。この わたしが……',loss:'……しょせんは 子どもか。',after:['……']},
+  r7_kamen:{cls:'幹部の',name:'仮面の男',rate:90,bgm:'rival',team:[['maobasa',40],['makyou',41],['ganmogura',41],['tsurugidora',42]],look:kfLook('kamen'),pre:['どうしても 行くと いうなら……','力ずくで 止めるまでだ！！'],win:'……強く なったな。',loss:'……これで いい。ひきかえせ。',after:['……']},
+  oa_guard:{cls:'黒服の',name:'男',rate:46,team:[['maobasa',40],['magumajiro',40]],look:kfLook('kuro_m'),pre:['じいさんを 返せ だと？','つまみ出して やる！'],win:'な、なんだ こいつ……',after:['……']},
+  t1_kuro:{cls:'黒服の',name:'男',rate:46,team:[['yamihabu',40],['maobasa',41]],look:kfLook('kuro_m'),pre:['侵入者だ！ つかまえろ！'],win:'ぐっ……！',after:['上には 幹部たちが いるんだぞ……！']},
+  t50_kuro:{cls:'黒服の',name:'女',rate:46,team:[['tsuraragi',41],['hyouen',41]],look:kfLook('kuro_f'),pre:['エレベーターから 出てきたのは だれ？'],win:'うそでしょ……',after:['この先は 階段よ。','キヨシさまは いちばん 上。']},
+  t51_kodama:{cls:'下っ端の',name:'コダマ',rate:52,team:[['maobasa',41],['tsuraragi',41],['magumajiro',42]],look:kfLook('kodama'),pre:['あーっ！ また おまえか！','ここは おれさまが まかされた フロアだ！','今日こそ ぜったいに 通さねえからな！'],win:'まって？ おれ悪い？',after:['……'],onWin:c=>towerKodama(c)},
+  t51_kuro:{cls:'黒服の',name:'女',rate:46,team:[['bakumu',41],['maobasa',41]],look:kfLook('kuro_f'),pre:['コダマなんかに まかせて られないわ！'],win:'……やるじゃない。',after:['コダマは へっぽこだけど、なぜか にくめないのよね。']},
+  t52_a:{cls:'黒服の',name:'男',rate:46,team:[['gamaiwa',41],['kazandori',41]],look:kfLook('kuro_m'),pre:['階段は この先だ。通れる ものなら な！'],win:'ぐっ……',after:['53階には ウエノさまが いる。','近づくと、すごい ニオイが するぞ……']},
+  t52_b:{cls:'黒服の',name:'女',rate:46,team:[['lunapowan',41],['ganmogura',41]],look:kfLook('kuro_f'),pre:['待ちなさい！'],win:'きゃあっ！',after:['……「あの方」の ことは、わたしたちも 知らないの。']},
+  t52_osugi:{cls:'下っ端の',name:'オオスギ',rate:52,team:[['gamaiwa',42],['gansekidon',42],['magumajiro',42]],look:kfLook('osugi'),pre:['おう、待ってたぜ ちっこいの！','モリタの ところへは 行かせねえ！ 相棒だからな！'],win:'だああっ！ カチカチカチ……！',after:['……上の 階の モリタに 伝えとけ。','「相棒の オレは よく やった」ってな！']},
+  t53_kuro:{cls:'黒服の',name:'女',rate:46,team:[['makyou',42],['parasodake',42]],look:kfLook('kuro_f'),pre:['ウエノさまの じゃまは させないわ！'],win:'ウエノさまに しかられる……',after:['この階に 長く いると、鼻が まがりそう……','あなたも 早く 出た ほうが いいわよ。']},
+  t53_ueno:{cls:'幹部の',name:'ウエノ',rate:100,bgm:'leader',team:[['kerodokuou',41],['sumiregasa',42],['parasodake',42],['yamihabu',43]],look:kfLook('ueno'),pre:['ガハハハ！ いい ニオイだろう？','オレさま 特製の 毒ガスよ！','モリタの やつが てこずった こぞう……','オレさまが たおせば、オレさまの 勝ちだ！'],win:'ぐおお……！ この オレさまが……！',loss:'ガハハ！ ねんねしな！',after:['……'],onWin:c=>towerUeno(c)},
+  t54_a:{cls:'黒服の',name:'男',rate:46,team:[['ganmogura',42],['maobasa',42]],look:kfLook('kuro_m'),pre:['モリタさまの ところへは 行かせねえ！'],win:'くそっ……',after:['モリタさま、さっきから ずっと ふるえて いるんだ……']},
+  t54_b:{cls:'黒服の',name:'女',rate:46,team:[['lunapowan',42],['tsuraragi',42]],look:kfLook('kuro_f'),pre:['ここまで 来るなんて……！'],win:'なんて 子……',after:['キヨシさまは 屋上に、黒い 鳥を 待たせて いるわ。']},
+  t54_morita:{cls:'幹部の',name:'モリタ',rate:110,bgm:'leader',team:[['tsuraragi',42],['kiraseki',43],['gamaiwa',43],['ganmogura',44]],look:kfLook('morita'),pre:['キ、キヨシさまが すぐ 上に いらっしゃるのだ……','ま、負ける わけには いかんのだ……！'],win:'……ま、また しても……',loss:'……た、たすかった……',after:['……'],onWin:c=>towerMorita(c)},
+  t55_a:{cls:'黒服の',name:'男',rate:46,team:[['maobasa',43],['ganmogura',42]],look:kfLook('kuro_m'),pre:['キヨシさまの 前で、ぶざまな まねは できねえ！'],win:'も、申しわけ ありません、キヨシさま……',after:['仮面の 幹部？ キヨシさまに こっぴどく しかられてたぜ。','今は どこに いるのやら……']},
+  t55_b:{cls:'黒服の',name:'女',rate:46,team:[['makyou',43],['hyouen',42]],look:kfLook('kuro_f'),pre:['ここは 最上階。あなたの 旅も ここまでよ！'],win:'……っ！',after:['……この 子、いったい 何者なの？']},
+  t55_kiyoshi:{cls:'黒服の ボス',name:'キヨシ',rate:150,bgm:'leader',team:[['maobasa',43],['gansekidon',43],['makyou',44],['bakumu',44],['lunapowan',46]],look:kfLook('kiyoshi'),pre:['とよっちょむらでは 遊んで やったが……','今日は ちがう。本気で 行くぞ！'],win:'……ばかな……！',loss:'……身の ほどを 知れ。',after:['……']},
 };
 // ライバル（タツヤ）の最初の1匹：主人公の1匹が有利になるタイプ
 // タツヤの相棒：主人公の相棒に有利なタイプを選ぶ（ほのお→みず、みず→くさ、くさ→ほのお）。長老の家で持っていったものがあればそれ
@@ -196,7 +224,8 @@ function trainerDone(id){return !!(G.flags.trainers&&G.flags.trainers[id]);}
 // マップにトレーナーを置く。ry はトレーナーが向いている方向（この方向に視線が伸びる）
 function addTrainer(mp,id,x,z,ry,sight){const T=TRAINERS[id];const c=addNPC(mp,T.look,x,z,ry,null,(c,dt)=>{if(!c.trWalking)turnTo(c,c.trRy,dt,4);});
   c.trainer=Object.assign({id,sight:sight||5.5},T);c.trRy=ry;c.onTalk=async()=>trainerTalk(c);return c;}
-async function trainerTalk(c){const T=c.trainer;if(trainerDone(T.id)){await say(T.after,T.cls+'の '+T.name);return;}await trainerBattle(c);}
+function trWho(T){return T.cls+(/の$/.test(T.cls)?' ':'の ')+T.name;}
+async function trainerTalk(c){const T=c.trainer;if(trainerDone(T.id)){await say(T.after,trWho(T));return;}await trainerBattle(c);}
 // 「！」の吹き出し
 function exclaim(c){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle='#fff';g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.arc(32,30,24,0,6.3);g.fill();g.stroke();g.fillStyle='#e23';g.font='bold 40px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('！',32,31);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set(0.6,0.6,1);s.position.set(0,2.2,0);s.renderOrder=10;c.grp.add(s);return s;}
@@ -208,5 +237,5 @@ async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;co
   const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);if(d>1.3){c.trWalking=true;const k=(d-1.1)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
   lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;}
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';
-  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=T.cls+'の '+T.name;const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,pre:T.pre,team,i:0,win:T.win,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
-  if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}}
+  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
+  if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}return res;}

@@ -41,7 +41,7 @@ let [r5,st5]=chk('route5','south',3000);ok(near(st5,34,-44,1.2,1.6),'高台に �
 let [s5,sts]=chk('sea5','east',1500);ok(inside(sts,s5.triggers[0].r),'島を わたって ユノハマへ');ok(near(sts,28,0,null,1.3),'びんの 手紙');
 const bu=G.bag.ballultra||0;LOG.length=0;await s5.inter.find(o=>o.x===28&&o.z===0).act();ok(G.flags.s5bottle&&G.bag.ballultra===bu+1,'びんの 手紙で ボールウルトラ');
 let [yh,sty]=chk('yunohama','sea',3000);ok(!yh.triggers.some(t=>/route6/.test(String(t.go))),'バッジ前は 北へ 行けない');
-G.flags.badges.yunohama=1;let [yh2,sty2]=chk('yunohama','sea',3000);ok(yh2.triggers.some(t=>/route6/.test(String(t.go))),'バッジ後は 北へ');G.flags.badges.yunohama=0;
+G.flags.badges.yunohama=1;ok(!BUILD.yunohama().triggers.some(t=>/route6/.test(String(t.go))),'昔話の 場面までは 岩が ある');G.flags.minezouSeen=1;let [yh2,sty2]=chk('yunohama','sea',3000);ok(yh2.triggers.some(t=>/route6/.test(String(t.go))),'バッジ後は 北へ');G.flags.badges.yunohama=0;
 G.flags.yhFoot=0;const sp0=G.bag.superpotion||0;await yh.inter.find(o=>o.x===0&&o.z===-43.2).act();ok(G.bag.superpotion===sp0+2,'足湯で 温泉たまご（いいくすり）');
 for(const k of ['yunoC','yunoS','yunoOnsen','yunoH1','yunoH2'])chk(k,'door',20);
 G.team=[newMon('mizutama',30)];let h1=BUILD.yunoH1();await h1.npcs.find(n=>n.onTalk).onTalk();ok(!G.flags.yhFire,'ほのおが いないと もらえない');G.team.push(newMon('hidane',30));const mr=G.bag.maxrevive||0;await h1.npcs.find(n=>n.onTalk).onTalk();ok(G.flags.yhFire&&G.bag.maxrevive===mr+1,'ほのおを 見せると げんきのけっしょう');

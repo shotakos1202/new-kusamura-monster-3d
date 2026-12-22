@@ -4,7 +4,7 @@ build_game.py から呼ばれ、dist/game/js/story_index.js を書き出す。�
 import os,re,json
 AREA={'areas/village.js':'とよっちょむら・1ばんどうろ','areas/route1.js':'1ばんどうろ','areas/hanasaki.js':'ハナサキタウン','areas/homes.js':'民家',
   'areas/route2.js':'2ばんどうろ','areas/forest.js':'まよいのもり','areas/seseragi.js':'3ばんどうろ・セセラギシティ','areas/beach.js':'セセラギビーチ',
-  'story.js':'物語のイベント（家・長老・門番など）','title.js':'オープニング・タイトル','trainers.js':'トレーナー','field.js':'フィールド','items.js':'どうぐ','menu.js':'メニュー',
+  'areas/kurofuku.js':'黒服の集団のイベント・ブラックタワー','story.js':'物語のイベント（家・長老・門番など）','title.js':'オープニング・タイトル','trainers.js':'トレーナー','field.js':'フィールド','items.js':'どうぐ','menu.js':'メニュー',
   'battle_flow.js':'バトル','follower.js':'連れ歩き','world.js':'共通（町の部品）'}
 ORDER=['title.js','story.js','areas/village.js','areas/route1.js','areas/hanasaki.js','areas/route2.js','areas/forest.js','areas/seseragi.js','areas/beach.js','areas/homes.js','trainers.js','field.js','follower.js','items.js','menu.js','battle_flow.js','world.js']
 SKIP={'dev.js','maptool.js','storytool.js','story_plan.js','story_index.js','scenes.js'}
@@ -95,13 +95,13 @@ def collect(game):
   blocks=[];flags={}
   for rel in files:
     s=open(os.path.join(js,rel),encoding='utf-8').read()
-    for m in re.finditer(r'\b(say|choose)\(\s*\[',s):
-      kind=m.group(1);po=m.end()-1;close=match_close(s,po)
+    for m in re.finditer(r"\b(?:(say|choose)|kfSay)\((?:\s*[\w.]+\s*,\s*'\w*'\s*,)?\s*\[",s):
+      kind=m.group(1) or 'say';po=m.end()-1;close=match_close(s,po)
       if close<0:continue
       elems=[render(e) for e in split_top(s[po+1:close])]
       elems=[e for e in elems if e and e!='〈…〉']
       if not elems:continue
-      call_close=match_close(s,m.end()-2)
+      call_close=match_close(s,s.index('(',m.start()))
       rest=split_top(s[close+1:call_close]) if call_close>close else []
       line=s.count('\n',0,m.start())+1
       blocks.append({'f':rel,'a':AREA.get(rel,rel),'c':context(s,m.start()),'k':kind,'w':speaker(s,rest[0] if (rest and kind=='say') else '',m.start()),'l':elems,'n':line})

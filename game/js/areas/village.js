@@ -27,7 +27,7 @@ mp.onEnter=async()=>{if(G.flags.elderMet)return;G.mode='trans';await wait(500);e
 await say(['おお、来たか。','そろそろ、おまえも旅に出る年頃じゃな。','父さんと兄ちゃんを探したいんじゃろう？','……わかっておる。止めはせんよ。','こっちへ来なさい。'],'長老');el.talking=false;
 await Promise.all([walkTo(el,3.3,-1.5,1.5),wait(400).then(()=>walkPlayer(0,-0.35))]);el.st.faceT=-Math.PI/2;player.st.faceT=Math.PI;await wait(350);el.talking=true;
 await say(['この机の上に、3匹のモンスターがおる。','好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');el.talking=false;G.flags.elderMet=true;G.mode='field';};
-mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';return mp;}
+mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';kfElderHouse(mp);return mp;}
 function buildVillage(){const mp=newMap();mp.bounds=[-25,25,-15.2,26];groundPlane(mp,84,226,0,-67);
 mp.paths=[[-10.25,-7.75,11.45,17.2],[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,19],[-19,19,15.5,17.2],[-19,-17.3,3.6,15.5],[17.3,19,3.6,15.5],[-19,-9,1.6,3.6],[9,19,1.6,3.6],[13.8,16.2,-5.1,1.6]];addPaths(mp);
 const h1=makeHouse(6,5,3,0xd04a38);h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
@@ -63,4 +63,4 @@ cart.position.set(12.2,0,5);cart.rotation.y=-Math.PI/2;g.add(cart);mp.blocks.pus
 const ped=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x6a8a3a,topD:0x4a6a2a,pants:0x5a4a3a,boot:0x3a2a1a,beard:true},11.1,5,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));
 ped.onTalk=async()=>{await say(['いらっしゃい！ たびの 行商人だよ。','町に お店が できるまで、ここで 道具を 売っているんだ。'],'行商人');openShop('peddler');};
 const sg2=makeSign('どうぐ','行商人の みせ');sg2.position.set(10.6,0,6.6);sg2.rotation.y=-0.4;g.add(sg2);mp.blocks.push([10.2,11,6.3,6.9]);}
-return mp;}
+kfVillage(mp);return mp;}
