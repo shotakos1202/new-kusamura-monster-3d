@@ -1,11 +1,22 @@
 // オープニングの 3Dの 場面（n＝24fpsでの コマ数。40コマ＝1小節、20コマ＝2拍）。撮るときは film.py
 const go=(jx,jz)=>{inp.jx=jx;inp.jz=jz;inp.dash=true;};
 const roll=(k,f)=>Math.sin(k*3)*f;
+/* 町の人：手を ふったり、とびはねたり。w＝手を ふる 腕（L・R・B） */
+const TOWN=(look,x,z,ry,face,w)=>{const c=addNPC(G.map,look,x,z,ry,null,()=>{});setFace(c,face||'joy');c.grp.rotation.y=ry;c.wv=w;c.sd=Math.random()*6;return c;};
+const cheer=(L,f)=>L.forEach(c=>{const t=f/24*7+c.sd,r=c.rig;if(c.wv==='R'||c.wv==='B'){r.armR.rotation.x=-2.75;r.armR.rotation.z=0.25+Math.sin(t)*0.30;}if(c.wv==='L'||c.wv==='B'){r.armL.rotation.x=-2.75;r.armL.rotation.z=-0.25-Math.sin(t+0.6)*0.30;}if(c.wv==='B')c.grp.position.y=Math.abs(Math.sin(t*0.75))*0.13;const p=c.grp.position,d=Math.atan2(P.x-p.x,P.z-p.z)-c.grp.rotation.y;r.head.rotation.y=Math.max(-0.9,Math.min(0.9,Math.atan2(Math.sin(d),Math.cos(d))));});
 /* 旅：3びきの 相棒と 走る */
-FILM.a1={n:40,warm:12,set:async()=>{await setMap('route','south',0,-20,Math.PI,[['hinokon',12]]);hideNpc();SH.cam=k=>({p:[P.x+1.9-k*0.5,0.7+k*0.25,P.z-4.6+k*0.5],l:[P.x-0.25,1.05,P.z],f:42,r:0.05-k*0.05});go(0,-1);}};
-FILM.a2={n:20,warm:12,set:async()=>{await setMap('beach','shore',-6,-50,-Math.PI/2,[['mizutama',12]]);hideNpc();SH.cam=k=>({p:[P.x-0.6+k*1.0,0.95,P.z+4.6],l:[P.x+0.5,0.95,P.z],f:36});go(-1,0);}};
-FILM.a3={n:20,warm:12,set:async()=>{await setMap('route7','south',0,-30,Math.PI,[['happaru',12]]);hideNpc();SH.cam=k=>({p:[P.x-2.6,0.8,P.z-3.6],l:[P.x+0.2,1.0,P.z+0.3],f:42,r:-0.06});go(0,-1);}};
-FILM.a4={n:40,warm:12,set:async()=>{await setMap('mirai','south',0,-62,Math.PI,[['hinokon',12]]);hideNpc();SH.cam=k=>({p:[P.x+0.8,1.0+io(k)*2.4,P.z+3.4+io(k)*2.0],l:[P.x,1.6+k*0.6,P.z-5],f:50});go(0,-1);}};
+FILM.a1={n:20,warm:12,set:async()=>{await setMap('route','south',0,-20,Math.PI,[['hinokon',12]]);hideNpc();SH.cam=k=>({p:[P.x+1.7-k*0.5,0.65+k*0.2,P.z-4.2+k*0.5],l:[P.x-0.25,1.05,P.z],f:42,r:0.05-k*0.05});go(0,-1);}};
+FILM.a2={n:20,warm:12,set:async()=>{await setMap('beach','shore',-6,-50,-Math.PI/2,[['mizutama',12]]);hideNpc();SH.cam=k=>({p:[P.x-1.6+k*0.9,0.75,P.z+4.4],l:[P.x-0.1,1.0+(player.st.y||0)*0.55,P.z],f:40,r:0.03});go(-1,0);},at:i=>{if(i===3)inp.jumpQ=0.2;}};
+/* 花の 町：町の人に 見おくられる */
+FILM.a5={n:40,warm:14,set:async()=>{await setMap('hanasaki','center',0,-24.6,Math.PI,[['hinokon',12]]);hideNpc();const D=0xffd2a8;SH.T=[
+  TOWN({style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:D},-2.2,-27.2,2.3,'joy','R'),TOWN({style:'short',hair:0xdddddd,top:0x6a8a5a,topD:0x4a6a3a,beard:true,pants:0x4a4a3a},2.3,-27.8,-2.3,'smile','R'),
+  TOWN({style:'spiky',hair:0x2a1a12,top:0xffd84a,topD:0xe0b830,pants:0x3a7ad0,scale:0.8},-1.9,-29.4,2.2,'joy','B'),TOWN({style:'bun',hair:0xe0b060,top:0x5ab0ff,topD:0x3a90df,dress:true,pants:D,scale:0.8},2.0,-29.9,-2.2,'joy','B'),
+  TOWN({style:'short',hair:0x5a3a1e,top:0xe07a3a,topD:0xc05a20,pants:0x5a4a3a,cap:0xd8c090},-2.3,-31.3,2.2,'joy','L'),TOWN({style:'bun',hair:0x3a2a1a,top:0x3ab0a0,topD:0x2a9080,dress:true,pants:D},2.3,-31.6,-2.2,'joy','R'),
+  TOWN({style:'short',hair:0x2a2a2a,top:0x7a5ac0,topD:0x5a3aa0,pants:0x3b3b5c},-2.3,-34.9,2.2,'joy','R'),TOWN({style:'spiky',hair:0x9a5a30,top:0xe05a4a,topD:0xc04030,pants:0x3a5a3a,scale:0.8},2.0,-35.3,-2.2,'joy','B'),
+  TOWN({style:'bun',hair:0x3a2a1a,top:0xf0a0c0,topD:0xd880a0,dress:true,pants:D},-2.1,-37.4,2.2,'joy','L'),TOWN({style:'short',hair:0x4a3a2a,top:0x4a8ad0,topD:0x3a6ab0,pants:0x3b3b5c},2.1,-38.0,-2.2,'joy','R')];
+  SH.pose=(k,f)=>cheer(SH.T,f);SH.cam=k=>({p:[P.x+0.7-k*1.0,0.95+io(k)*1.0,P.z-4.4-k*0.6],l:[P.x-0.05,1.15,P.z+0.4],f:46,r:0.03-k*0.05});go(0,-1);}};
+FILM.a3={n:20,warm:12,set:async()=>{await setMap('route7','south',0,-30,Math.PI,[['happaru',12]]);hideNpc();SH.cam=k=>({p:[P.x-2.4,0.8,P.z-3.4],l:[P.x+0.2,1.0,P.z+0.3],f:42,r:-0.06});go(0,-1);}};
+FILM.a4={n:20,warm:12,set:async()=>{await setMap('mirai','south',0,-62,Math.PI,[['hinokon',12]]);SH.T=[TOWN({style:'short',hair:0x2a2a2a,top:0x3a6ad0,topD:0x2a4ab0,pants:0x3b3b5c},-2.3,-70.5,0.7,'smile','R'),TOWN({style:'bun',hair:0x9a5a30,top:0xe05a6a,topD:0xc04050,dress:true,pants:0xffd2a8},2.3,-69.6,-0.7,'joy','L')];SH.pose=(k,f)=>cheer(SH.T,f);SH.cam=k=>({p:[P.x+0.8,1.0+io(k)*1.8,P.z+3.4+io(k)*1.4],l:[P.x,1.6+k*0.5,P.z-5],f:50});go(0,-1);}};
 /* ライバル */
 FILM.b1={n:40,set:async()=>{await setMap('route8','west',20,0,0,[]);player.grp.visible=false;hideNpc();const c=await person('tatsuya',20,0,0.1,'normal');SH.c=c;
   SH.pose=k=>{if(k>0.42)setFace(c,'smile');const q=eo(Math.min(1,Math.max(0,k*2.4-0.7)));c.rig.armR.rotation.x=-1.45*q;c.rig.armR.rotation.z=-0.15*q;};SH.cam=cam2({p:[21.7,0.9,4.2],l:[20.5,1.3,0],f:36,r:0.08},{p:[20.8,1.5,2.7],l:[20.3,1.55,0],f:34,r:0.02},eo);nameTag('ライバル','タツヤ','#e0641c',1);}};
@@ -30,11 +41,11 @@ FILM.k4={n:60,warm:6,set:async()=>{const mp=await setMap('towerRoof','down',0,5,
 const BT=(name,n,pre,venue,me,foe,mv,cam,ml,fl)=>{FILM[name]={n,pre,warm:4,set:async()=>{await battleSet(venue,me,foe,ml);if(fl)B.em.scale.setScalar(fl);SH.cam=cam;},go:()=>doMove(mv)};};
 const bc=(a,b,e)=>cam2(Object.assign({f:44},a),Object.assign({f:44},b),e||io);
 BT('m1',20,6,'field','glencon','iwamogu','kazandan',bc({p:[0.9,0.55,0.4],l:[-1.6,1.15,1.6],f:48,r:0.08},{p:[1.6,0.7,-0.2],l:[-1.3,1.5,1.4],f:54,r:0.02}),1.15);
-BT('m2',20,37,'cave','uzushion','kagaribi','tsunami',bc({p:[3.0,1.1,2.4],l:[0.7,0.8,-0.7]},{p:[3.4,1.2,1.0],l:[1.5,0.7,-1.5]}),1.1);
+BT('m2',20,37,'sea','uzushion','kagaribi','tsunami',bc({p:[3.0,1.1,2.4],l:[0.7,0.8,-0.7]},{p:[3.4,1.2,1.0],l:[1.5,0.7,-1.5]}),1.1);
 BT('m3',20,20,'forest','hanamiru','namitama','sakurafubuki',bc({p:[2.4,0.7,3.0],l:[-0.9,0.95,0.9],r:-0.05},{p:[3.0,1.0,2.0],l:[0.5,0.8,-0.5]}),1.1);
-BT('m4',20,46,'gym','raidenga','kazandori','raimei',bc({p:[-0.6,0.6,1.6],l:[1.8,1.0,-1.8],f:50,r:0.06},{p:[0.1,0.7,0.6],l:[1.9,0.95,-1.9],f:50}));
+BT('m4',20,46,'gym_elec','raidenga','kazandori','raimei',bc({p:[-0.6,0.6,1.6],l:[1.8,1.0,-1.8],f:50,r:0.06},{p:[0.1,0.7,0.6],l:[1.9,0.95,-1.9],f:50}));
 FILM.m4.at=()=>B.parts.forEach(p=>{if(p.mesh)p.o.visible=false;});/* 石の かけらが 相手に かぶるので かくす */
 BT('m5',40,15,'cave','glencon','minezouJ','inferno',bc({p:[3.0,0.6,3.6],l:[-0.4,1.1,0.4],f:50,r:-0.06},{p:[3.6,1.0,2.4],l:[1.0,1.5,-1.0],f:54,r:0.03}),1.2,2.0);
 {const q=FILM.m5.set;FILM.m5.set=async()=>{await q();SH.sh=shadowMon(B.em);};FILM.m5.at=()=>{SH.sh();bLights.sun.intensity=0.36;bLights.hemi.intensity=0.36;};}/* 邪神ミネゾーウは 影だけ */
 /* 決意 */
-FILM.z1={n:40,warm:30,set:async()=>{await setMap('fuji1','south',0,-14,0.0,[]);hideNpc();setFace(player,'normal');SH.cam=cam2({p:[1.5,0.9,-10.6],l:[0.25,1.0,-14],f:36,r:-0.07},{p:[0.5,1.28,-12.35],l:[0.12,1.27,-14],f:30,r:0},io);SH.pose=k=>{};}};
+FILM.z1={n:40,warm:30,set:async()=>{await setMap('fuji1','south',0,-14,0.0,[]);hideNpc();setFace(player,'normal');SH.cam=cam2({p:[1.5,0.9,-10.6],l:[0.25,1.0,-14],f:36,r:-0.07},{p:[0.5,1.28,-12.35],l:[0.12,1.27,-14],f:30,r:0},io);SH.pose=()=>{player.hero.st.idleT=0;};}};

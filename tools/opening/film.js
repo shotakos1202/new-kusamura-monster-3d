@@ -21,7 +21,7 @@ async function setMap(m,sp,x,z,yaw,team,fl){if(B.on){B.on=false;[B.em,B.pm].forE
   await goMap(m,sp,true);BUILD[m]=b0;G.mode='field';player.grp.visible=true;inp.jx=inp.jz=0;inp.dash=false;player.st.auto=null;if(x!=null){player.grp.position.set(x,0,z);player.grp.rotation.y=yaw||0;player.st.y=null;player.st.v=[0,0];}camT.copy(player.grp.position);G.camAt=null;setFace(player,'normal');
   for(const t of G.team)await loadModel(t.id);heroTone();await nap(500);if(team&&team.length&&FOL.g)folPlace();return G.map;}
 async function person(model,x,z,yaw,face,o){const c=addNPC(G.map,Object.assign({model,style:'short',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111},o||{}),x,z,yaw,null,c=>{});for(let i=0;i<80&&!c.glbModel;i++)await nap(100);if(face)setFace(c,face);c.grp.rotation.y=yaw;c.bl=99;return c;}
-const hideNpc=(...keep)=>G.map.npcs.forEach(n=>{if(!keep.includes(n))n.grp.visible=false;});
+const hideNpc=(...keep)=>{G.map.npcs.forEach(n=>{if(!keep.includes(n))n.grp.visible=false;});G.map.g.children.filter(o=>o.isSprite&&o.renderOrder===9).forEach(o=>G.map.g.remove(o));};
 // 主人公の 色を アニメの 絵に 近づける（ゲームの 光では 明るく 出るので、撮影のときだけ 暗くする）
 function heroTone(){if(heroTone.d)return;heroTone.d=1;const T={'Warm hair':.30,'Chestnut highlights':.34,'Chestnut':.4,'Indigo jacket':.34,'Crimson wool':.62,'Trousers':.42,'Boot leather':.5,'Dark leather':.6,'Skin':.86,'Ear':.86,'Linen':.92},sn=new Set();player.grp.traverse(o=>{const m=o.material;if(m&&T[m.name]&&!sn.has(m)){sn.add(m);m.color.multiplyScalar(T[m.name]);}});}
 const P=player.grp.position;

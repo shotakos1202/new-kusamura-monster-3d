@@ -12,12 +12,12 @@ def glb_to_gltf(src,dst):
   json.dump(j,open(dst,'w'),separators=(',',':'))
 if os.path.exists(OUT):shutil.rmtree(OUT)
 shutil.copytree(os.path.join(R,'game'),OUT)
-# オープニング動画（v11。作り方は docs/opening.md）。中身が違えば公開を止める。
+# オープニング動画（v12。作り方は docs/opening.md）。中身が違えば公開を止める。
 os.makedirs(os.path.join(OUT,'video'),exist_ok=True)
-with open(os.path.join(R,'assets','video','opening-v11.mp4'),'rb') as f:buf=f.read()
-if hashlib.sha256(buf).hexdigest()!='461ebf75895568869b945714b7c861275ab882ad0638a6511721dedb18e44ea2':
+with open(os.path.join(R,'assets','video','opening-v12.mp4'),'rb') as f:buf=f.read()
+if hashlib.sha256(buf).hexdigest()!='37a0af90c9fa9909597e9fbe0cd4922be4e477f00bab8a5ac58a07a392cd3856':
   raise ValueError('オープニング動画の内容が想定と一致しません')
-open(os.path.join(OUT,'video','kusamon3d-opening-v11.mp4'),'wb').write(buf)
+open(os.path.join(OUT,'video','kusamon3d-opening-v12.mp4'),'wb').write(buf)
 shutil.copytree(os.path.join(R,'assets','bgm'),os.path.join(OUT,'audio'))  # BGM（tools/bgm/ で 作る）
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
 for f in ['monsters.json','moves.json','types.json']:shutil.copy(os.path.join(R,'data',f),os.path.join(OUT,'data',f))

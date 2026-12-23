@@ -1,5 +1,5 @@
 #!/bin/sh
-# オープニング v11：アニメの 場面（v9）＋ ゲームの 3Dの 名場面（film.py）＋ タイトル（v8）。詳しくは docs/opening.md
+# オープニング v12：アニメの 場面（v9）＋ ゲームの 3Dの 名場面（film.py）＋ タイトル（v8）。詳しくは docs/opening.md
 # 前もって：film.py で 場面を $C に 撮る（a1〜z1）、bgm10.py で $O/bgm10.wav を 作る
 set -e
 R=$(cd "$(dirname "$0")/../.." && pwd);O=${O:-/tmp/op};C=${C:-$O/c};V="$R/assets/video";S="$R/tools/opening"
@@ -8,7 +8,7 @@ python3 "$S/sub10.py" $O/sub1.png '父さんと兄さんが歩いた道を、今
 python3 "$S/sub10.py" $O/sub2.png '神さまの力をねらう、黒い影。'
 # タイトル：v8 の 最後の 場面を 48fps・0.85倍速に
 [ -f $O/ttl.mp4 ] || { cat "$V"/opening-v8.part0* > $O/v8.mp4; ffmpeg -v error -y -i $O/v8.mp4 -vf "trim=start_frame=972:end_frame=1101,setpts=(PTS-STARTPTS)*1.176471,format=yuv420p,minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" -an -c:v libx264 -crf 10 -preset veryfast $O/ttl.mp4; }
-: > $O/list; for n in a1 a2 a3 a4 b1 l1 l2 l3 l4 l5 l6 l7 l8 k1 k2 k3 k4 m1 m2 m3 m4 m5 z1; do echo "file '$C/$n.mp4'" >> $O/list; done
+: > $O/list; for n in a1 a2 a5 a3 a4 b1 l1 l2 l3 l4 l5 l6 l7 l8 k1 k2 k3 k4 m1 m2 m3 m4 m5 z1; do echo "file '$C/$n.mp4'" >> $O/list; done
 # 1) アニメの 前半は v9 を そのまま 写す（画質を 落とさない）。2) 残りを 1回だけ 書き出す
 K=36.729167
 ffmpeg -v error -y -i "$V/opening-v9.mp4" -map 0:v -c copy -frames:v 1763 $O/p1.mp4
@@ -24,4 +24,4 @@ F="$F [3:v]format=rgba,fade=t=in:st=0.35:d=0.3:alpha=1,fade=t=out:st=4.0:d=0.35:
 echo "$F" > $O/fc10.txt
 ffmpeg -v error -y -i "$V/opening-v9.mp4" -f concat -safe 0 -i $O/list -i $O/ttl.mp4 -loop 1 -framerate 48 -t 5 -i $O/sub1.png -loop 1 -framerate 48 -t 17 -i $O/sub2.png -filter_complex_script $O/fc10.txt -map "[v]" -an $ENC -crf ${CRF:-25} $O/p2.mp4
 printf "file '$O/p1.mp4'\nfile '$O/p2.mp4'\n" > $O/l2
-ffmpeg -v error -y -f concat -safe 0 -i $O/l2 -i $O/bgm10.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest "$V/opening-v11.mp4"
+ffmpeg -v error -y -f concat -safe 0 -i $O/l2 -i $O/bgm10.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest "$V/opening-v12.mp4"

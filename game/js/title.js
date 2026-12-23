@@ -5,7 +5,7 @@ function pickPlayerName(){
   return new Promise(resolve=>{
     const dialog=document.createElement('dialog');
     dialog.style.cssText='width:min(88vw,26rem);box-sizing:border-box;border:2px solid #8aaf72;border-radius:16px;background:#f7f4e5;color:#253622;padding:1.25rem;font:inherit';
-    dialog.innerHTML='<form method="dialog"><label for="newPlayerName">あなたの名前は？</label><input id="newPlayerName" name="playerName" required maxlength="24" autocomplete="off" style="display:block;box-sizing:border-box;width:100%;margin:1rem 0;padding:.65rem;font-size:16px"><button type="button">もどる</button> <button type="submit">決定</button></form>';
+    dialog.innerHTML='<form method="dialog"><label for="newPlayerName">あなたの名前は？</label><input id="newPlayerName" name="playerName" required maxlength="24" autocomplete="off" style="display:block;box-sizing:border-box;width:100%;margin:1rem 0;padding:.65rem;font-size:18px;background:#fff;color:#243b24;border:2px solid #7fae6a;border-radius:12px"><div style="display:flex;gap:12px"><button type="button" style="min-height:46px;flex:1;border:0;border-radius:12px;font:inherit;font-weight:bold;background:#d9dfcf;color:#2f4a2f">もどる</button><button type="submit" style="min-height:46px;flex:1;border:0;border-radius:12px;font:inherit;font-weight:bold;background:#d9453a;color:#fff">決定</button></div></form>';
     const form=dialog.querySelector('form'), input=form.elements.playerName;
     let name=null;
     dialog.querySelector('button').addEventListener('click',()=>dialog.close());
@@ -92,7 +92,7 @@ function playOpening(){
     dialog.append(video,skip);
     document.body.append(dialog);
     dialog.showModal();
-    video.src='video/kusamon3d-opening-v11.mp4';
+    video.src='video/kusamon3d-opening-v12.mp4';
     startPlayback();
   });
 }
