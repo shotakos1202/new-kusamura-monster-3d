@@ -70,7 +70,7 @@ function showBattleTrainer(tr,face){
   if(B.pm)B.pm.visible=false;
   $('ebox').style.visibility='hidden';
   $('pbox').style.visibility='hidden';
-  const trainer=makePerson(tr.look);if(tr.look.bare)setPart(trainer,'Hood',false);if(face)setFace(trainer,face);
+  const trainer=makePerson(tr.look);if(tr.look.bare)setPart(trainer,'Hood',false);setFace(trainer,face||(trainer.mob?(['smile','angry','normal'])[(tr.name||'').charCodeAt(0)%3]:'normal'));B.actor=trainer;B.sayT=0;
   trainer.grp.traverse(mesh=>{if(mesh.isMesh)mesh.receiveShadow=false;});
   const pos=EPOS.clone();
   const camera=pos.clone().add(V(-0.62,1.42,2.65));
@@ -82,7 +82,8 @@ function showBattleTrainer(tr,face){
   return {grp:trainer.grp,ready:camGo(camera,pos.clone().add(V(0,0.97,0)),0.38,false)};
 }
 function removeBattleTrainer(actor){
-  battleScene.remove(actor.grp);
+  battleScene.remove(actor.grp);const mob=B.actor&&B.actor.grp===actor.grp&&B.actor.mob;if(B.actor&&B.actor.grp===actor.grp)B.actor=null;
+  if(mob)return;/* 街の人の 形と 質感は みんなで 使い回すので、捨てない */
   const materials=new Set();
   actor.grp.traverse(mesh=>{
     if(!mesh.isMesh)return;

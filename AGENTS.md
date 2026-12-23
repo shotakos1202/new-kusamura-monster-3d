@@ -41,3 +41,5 @@
 - 新しい肩書きを足したら MOB_CLS と switch に服を足す。新しいマップ名は MOB_AREA に足す（なければ村の服）。
 - 頭の大きさは MOB_HEAD（0.90。本人が決めた大きさ）。大人の背は約1.45、子どもは look の scale。
 - 顔もふくめてカクカク。1人 約5,000三角形・6メッシュ。形は MOB_GEO に40人ぶんまでおぼえる。
+- 表情：setFace(c,'normal|angry|sad|smile|joy|surprise|shut')。joy は街の人だけ。setFace で決めていない街の人は、話すことばから faceMood（gfx.js）が自動で選ぶ。まばたきと口の動きは faceTick。話し手は kfSay なら dlg.who、ふつうの say なら talking の人。名前を '' にすると地の文になり、口は動かない。
+- 街の人とトレーナーの形・PROPM は使い回し。dispose しない（removeBattleTrainer 参照）。

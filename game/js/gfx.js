@@ -24,9 +24,22 @@ function npcLoad(name){if(NPC_M[name])return Promise.resolve(NPC_M[name]);if(NPC
 /* 表情：モデルの Face_normal / angry / sad / smile / surprise / shut を 切りかえ、Eyes を たてに 縮める。まばたきも ここ */
 const FACE_EYE={normal:1,angry:0.78,sad:0.86,smile:0.9,surprise:1.16,shut:0.02};
 function faceFind(s){const f={n:{},eyes:null,cur:'normal',bt:2+Math.random()*3,b:0};s.traverse(o=>{const m=/^Face_([a-z]+)$/.exec(o.name||'');if(m){f.n[m[1]]=o;o.visible=m[1]==='normal';}else if(o.name==='Eyes')f.eyes=o;});return f.eyes&&f.n.normal?f:null;}
-function setFace(c,k){const f=c&&(c.face||(c.hero&&c.hero.face));if(c)c.faceWant=k||'normal';if(!f)return;k=f.n[k]?k:'normal';if(f.cur===k)return;f.cur=k;Object.keys(f.n).forEach(q=>f.n[q].visible=q===k);f.eyes.visible=k!=='shut';f.eyes.scale.y=FACE_EYE[k]||1;}
-function faceTick(c,dt){const f=c.face||(c.hero&&c.hero.face);if(!f)return;if(c.faceWant&&c.faceWant!==f.cur&&f.n[c.faceWant])setFace(c,c.faceWant);if(f.cur==='shut')return;f.bt-=dt;if(f.bt<0){f.bt=2.2+Math.random()*3.6;f.b=0.14;}
-  if(f.b>0){f.b-=dt;const k=Math.abs(f.b-0.07)/0.07;f.eyes.scale.y=(FACE_EYE[f.cur]||1)*Math.max(0.06,Math.min(1,k));}else f.eyes.scale.y=FACE_EYE[f.cur]||1;}
+function setFace(c,k){const f=c&&(c.face||(c.hero&&c.hero.face));if(c)c.faceWant=k||'normal';if(!f)return;faceSet(f,k);}
+function faceSet(f,k){if(f.mob){k=MOB_EX[k]?k:'normal';if(f.cur!==k){f.cur=k;mobExpr(f);}return;}/* 街の人（mobs.js） */k=f.n[k]?k:'normal';if(f.cur===k)return;faceLip(f,0);f.cur=k;Object.keys(f.n).forEach(q=>f.n[q].visible=q===k);f.eyes.visible=k!=='shut';f.eyes.scale.y=FACE_EYE[k]||1;}
+/* いま 話している人か：文字が 出ている あいだだけ。（ ）は 心の声、名前なしの「手に入れた」などは 地の文 */
+function faceTalks(c){if(B.actor===c)return B.sayT>0;if(!dlg.open||!dlg.typing)return false;if(dlg.who?dlg.who!==c:!c.talking||dlg.nm==='')return false;return !/^（|手に入れた|もらった！|^ゴゴ|^ドド/.test(dlg.full);}
+/* 話す ことばから 表情を えらぶ（街の人だけ。イベントで 表情を 決めている ときは そちら） */
+function faceMood(t){if(/ありがと|やった|うれし|たのし|だいすき|大好き|おめでと|わーい|あはは|えへへ/.test(t))return 'joy';if(/！？|？！|えっ|ええっ|うわ|わあっ|ひえ|ひいっ|びっくり|おどろ/.test(t))return 'surprise';if(/こまっ|困|しんぱい|心配|かなし|悲し|さみし|さびし|ざんねん|残念|ごめん|こわい|怖い|こわく|つらい|とほほ|まけた|負けた/.test(t))return 'sad';if(/コラ|こらっ|ゆるさ|許さ|ふざけ|どろぼう|くそ|おこる|怒/.test(t))return 'angry';if(/すごい|いいね|よろしく|がんば|ようこそ|おいしい|きれい|すき|好き|♪|はは|ふふ|元気|いらっしゃい/.test(t))return 'smile';return 'normal';}
+const LIP=[1,2,1,0,2,1,2,0,1,0];
+/* 主要人物の 口：口の 部品を その場で たてに のばす（m 0〜2） */
+function faceLip(f,m){if(f.lip===m||(!f.lip&&!m))return;f.lip=m;const n=f.n[f.cur];if(!n)return;n.traverse(o=>{if(!o.isMesh||!/mouth|lipstick|grin/i.test(o.name))return;let u=o.userData.lip;if(!u){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox,h=(b.max.y-b.min.y)*o.scale.y;u=o.userData.lip={y:o.position.y,s:o.scale.y,c:(b.max.y+b.min.y)/2,k:Math.min(1.6,0.030/Math.max(0.006,h))};}const q=u.s*(1+u.k*m*0.5);o.scale.y=q;o.position.y=u.y+u.c*(u.s-q)-0.003*m;});}
+function faceTick(c,dt){const f=c.face||(c.hero&&c.hero.face);if(!f)return;if(c.faceWant&&!f.mob&&c.faceWant!==f.cur&&f.n[c.faceWant])setFace(c,c.faceWant);
+  const tk=faceTalks(c);let m=0;if(tk){f.tt=(f.tt||0)+dt;m=LIP[Math.floor(f.tt*10)%LIP.length];}else f.tt=0;
+  if(f.mob){/* 遠くの 顔は 描かない */const far=G.mode!=='battle'&&cam.position.distanceToSquared(c.grp.position)>900;f.mesh.visible=!far;if(far){f.eyes.visible=false;return;}
+    let k=c.faceWant||'normal';if(k==='normal'&&dlg.open&&(dlg.who?dlg.who===c:c.talking&&dlg.nm!==''))k=faceMood(dlg.full||'');if(k!==f.cur||m!==f.m){f.cur=MOB_EX[k]?k:'normal';f.m=m;mobExpr(f);}f.eyes.visible=f.cur!=='joy'&&f.cur!=='shut';if(!f.eyes.visible)return;}
+  else faceLip(f,m);
+  if(f.cur==='shut')return;f.bt-=dt;if(f.bt<0){f.bt=Math.random()<0.18?0.22:2.2+Math.random()*3.6;/* ときどき 2回 つづけて */f.b=0.14;}
+  if(f.b>0){f.b-=dt;const k=Math.abs(f.b-0.07)/0.07;f.eyes.scale.y=(FACE_EYE[f.cur]||1)*Math.max(f.mob?0.17:0.06,Math.min(1,k));}else f.eyes.scale.y=FACE_EYE[f.cur]||1;}
 /* 外せる部品：kamen の Mask、anokata の Hood（外すと Bare と HoodDown が 出る） */
 function setPart(c,name,on){c.parts=c.parts||{};c.parts[name]=on;if(!c.glbModel)return;c.grp.traverse(o=>{if(o.name===name)o.visible=on;if(name==='Hood'&&(o.name==='Bare'||o.name==='HoodDown'))o.visible=!on;});}
 function npcSwap(c,name,look){const go=sc=>{if(!sc)return;const s=sc.clone(true),N0={};s.traverse(o=>{if(o.name)N0[o.name]=N0[o.name]||o;});

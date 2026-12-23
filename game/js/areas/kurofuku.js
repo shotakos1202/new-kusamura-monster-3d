@@ -14,7 +14,7 @@ function kfGone(mp,c){c.grp.visible=false;mp.npcs=mp.npcs.filter(n=>n!==c);}
 async function kfRun(mp,c,pts,spd){c.talking=false;for(const [x,z] of pts)await walkTo(c,x,z,spd||5.5);kfGone(mp,c);}
 function kfFaceTo(a,b){a.kfRy=faceAngle(a,b.grp?b.grp.position:b);a.st.faceT=a.kfRy;}
 // 表情つきの セリフ
-async function kfSay(c,face,lines,name){if(c)setFace(c,face);await say(lines,name);}
+async function kfSay(c,face,lines,name){if(c)setFace(c,face);dlg.who=c||null;await say(lines,name);dlg.who=null;}
 async function kfAlert(c){const ex=exclaim(c);sfx('enc');await wait(650);c.grp.remove(ex);}
 // トレーナー戦。もう 勝って いれば（途中で 中断した とき）そのまま 続きへ
 async function kfBattle(c,id){if(trainerDone(id))return true;const T=TRAINERS[id],o=Object.assign({},c.trainer);c.trainer=Object.assign({id},T);delete c.trainer.onWin;const r=await trainerBattle(c);c.trainer=o.id?o:null;if(r!=='win')return false;kfHold();return true;}

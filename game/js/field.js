@@ -155,7 +155,8 @@ else if(n.talking&&n.style!=='glance')turnTo(n,faceAngle(n,pp),dt,8);
 else if(!n.talking&&n.behave)n.behave(n,dt,t);
 else if(!n.talking&&n.st.faceT!=null)turnTo(n,n.st.faceT,dt,6);
 const ms=Math.hypot(n.grp.position.x-op.x,n.grp.position.z-op.z)/Math.max(dt,0.001);animRig(n,dt,t,ms,false,false,false);
-let hy=0;if(n.talking&&!g){let d=faceAngle(n,pp)-n.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hy=Math.max(-1.1,Math.min(1.1,d));}n.rig.head.rotation.y+=(hy-n.rig.head.rotation.y)*Math.min(1,dt*6);
+let hy=0;if(n.talking&&!g){let d=faceAngle(n,pp)-n.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hy=Math.max(-1.1,Math.min(1.1,d));}/* 近くに 来た 主人公を 見る */if(!n.talking&&!g&&n.mob&&!n.cook&&ms<0.1){const dx=pp.x-n.grp.position.x,dz=pp.z-n.grp.position.z;if(dx*dx+dz*dz<9){let d=Math.atan2(dx,dz)-n.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<1.5)hy=Math.max(-0.8,Math.min(0.8,d));}}
+n.rig.head.rotation.y+=(hy-n.rig.head.rotation.y)*Math.min(1,dt*6);
 if(n.cook&&!g&&!(n.talking&&n.style!=='glance')&&ms<0.2){const r=n.rig;r.armR.rotation.x=-1.25+Math.sin(t*7)*0.18;r.armR.rotation.z=0.3+Math.cos(t*7)*0.18;r.armL.rotation.x=-0.9;r.armL.rotation.z=-0.25;if(!n.talking)r.head.rotation.x=0.2;}
 n.grp.position.y=groundAt(n.grp.position.x,n.grp.position.z);}
 function pressA(){if(dlg.open){dlgNext();return;}if(G.mode!=='field')return;const p=player.grp.position,ry=player.grp.rotation.y,fx=p.x+Math.sin(ry)*0.95,fz=p.z+Math.cos(ry)*0.95;

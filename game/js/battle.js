@@ -5,7 +5,7 @@ const bLights={sun:new THREE.DirectionalLight(0xfff4e0,1.3),hemi:new THREE.Hemis
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const B={on:false,e:null,p:null,em:null,pm:null,es:{},ps:{},parts:[],ems:[],shake:0,freeze:0,camBase:V(-3.6,2.4,6.2),look:V(0.3,0.7,-0.6),cam:{w:0,pos:V(0,0,0),look:V(0,0,0),tp:V(0,0,0),tl:V(0,0,0)},lastPos:V(0,0,0),lastLook:V(0,0,0),fl:new THREE.PointLight(0xffffff,0,9,2),flD:5};battleScene.add(B.fl);
 const EPOS=new THREE.Vector3(1.9,0.12,-1.9),PPOS=new THREE.Vector3(-1.7,0.12,1.7);
-function bmsg(t,ms,speaker){$('bSpeaker').textContent=speaker||'';$('bmT').textContent=t;return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;$('bmsg').onpointerdown=null;B.adv=null;res();};B.adv=fin;$('bmsg').onpointerdown=e=>{e.preventDefault();fin();};setTimeout(fin,(ms||1100)/bspd());});}
+function bmsg(t,ms,speaker){B.sayT=speaker?Math.min(t.length*0.075,(ms||1100)/bspd()/1000*0.85):0;$('bSpeaker').textContent=speaker||'';$('bmT').textContent=t;return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;$('bmsg').onpointerdown=null;B.adv=null;res();};B.adv=fin;$('bmsg').onpointerdown=e=>{e.preventDefault();fin();};setTimeout(fin,(ms||1100)/bspd());});}
 function tpTag(t){if(!t||!TYPES[t])return '';return '<span class="tp" style="background:'+TYPES[t][1]+'">'+TYPES[t][0]+'</span>';}
 function confTag(S){return S&&S.conf>0?'<span class="tp" style="background:#c070d0;border:1px solid #fff">こんらん</span>':'';}
 function stTag(m){return m.st&&STATUS_NM[m.st]?'<span class="tp" style="background:'+STATUS_NM[m.st][1]+';border:1px solid #fff">'+STATUS_NM[m.st][0]+'</span>':'';}
