@@ -24,8 +24,8 @@ FILM.k1={n:40,warm:14,set:async()=>{await setMap('tower1','door',0,6,0,[]);playe
 FILM.k2={n:20,set:async()=>{await setMap('route7','south',2,-66,0,[]);player.grp.visible=false;hideNpc();const c=await person('kamen',2,-66,-0.35,'normal');SH.cam=cam2({p:[0.2,1.2,-62.6],l:[1.6,1.5,-66],f:34,r:0.08},{p:[0.9,1.6,-63.7],l:[1.7,1.65,-66],f:32,r:0.03},eo);
   fieldScene.fog=new THREE.Fog(0x3a2f55,8,38);hemi.intensity=0.35;sun.intensity=0.75;}};
 FILM.k3={n:40,warm:10,set:async()=>{await setMap('towerRoof','down',0,5,0,[],{towerK:1});player.grp.visible=false;hideNpc();const c=await person('anokata',0,-1.2,Math.PI,'normal');SH.cam=cam2({p:[1.1,0.45,3.6],l:[0.2,1.7,-1.2],f:44,r:0.05},{p:[0.2,0.75,2.2],l:[0,1.85,-1.2],f:42,r:0});}};
-FILM.k4={n:60,warm:6,set:async()=>{const mp=await setMap('towerRoof','down',0,5,0,[],{towerK:1});player.grp.visible=false;hideNpc();const m=await kfMinezou(mp,3.4);m.position.set(1,-4,-22);SH.m=m;SH.cam=k=>({p:[0.8,1.0,4.2],l:L3([0.4,2.2,-20],[0,2.3,-6],eo(k)),f:50,r:Math.sin(k*9)*0.02});},
-  at:(i,k)=>{const q=io(Math.min(1,k*1.05));SH.m.position.set(1.2-1.6*q,-4+6.6*Math.sin(Math.min(1,k*1.5)*Math.PI/2)-2.6*q,-22+18.6*q*q);SH.m.rotation.z=Math.sin(k*8)*0.08;if(i===34)G.shakeT=0;}};
+FILM.k4={n:60,warm:6,set:async()=>{const mp=await setMap('towerRoof','down',0,5,0,[],{towerK:1});player.grp.visible=false;hideNpc();const m=await kfMinezou(mp,3.4);m.position.set(1,-4,-22);SH.m=m;SH.sh=shadowMon(m);hemi.intensity=0.16;sun.intensity=0.2;fieldScene.fog=new THREE.Fog(0x281b3a,40,130);SH.cam=k=>({p:[0.8,1.0,4.2],l:L3([0.4,2.2,-20],[0,2.3,-6],eo(k)),f:50,r:Math.sin(k*9)*0.02});},
+  at:(i,k)=>{const q=io(Math.min(1,k*1.05));SH.m.position.set(1.2-1.6*q,-4+6.6*Math.sin(Math.min(1,k*1.5)*Math.PI/2)-2.6*q,-22+18.6*q*q);SH.m.rotation.z=Math.sin(k*8)*0.08;SH.sh();}};
 /* バトル */
 const BT=(name,n,pre,venue,me,foe,mv,cam,ml,fl)=>{FILM[name]={n,pre,warm:4,set:async()=>{await battleSet(venue,me,foe,ml);if(fl)B.em.scale.setScalar(fl);SH.cam=cam;},go:()=>doMove(mv)};};
 const bc=(a,b,e)=>cam2(Object.assign({f:44},a),Object.assign({f:44},b),e||io);
@@ -34,6 +34,7 @@ BT('m2',20,37,'cave','uzushion','kagaribi','tsunami',bc({p:[3.0,1.1,2.4],l:[0.7,
 BT('m3',20,20,'forest','hanamiru','namitama','sakurafubuki',bc({p:[2.4,0.7,3.0],l:[-0.9,0.95,0.9],r:-0.05},{p:[3.0,1.0,2.0],l:[0.5,0.8,-0.5]}),1.1);
 BT('m4',20,46,'gym','raidenga','kazandori','raimei',bc({p:[-0.6,0.6,1.6],l:[1.8,1.0,-1.8],f:50,r:0.06},{p:[0.1,0.7,0.6],l:[1.9,0.95,-1.9],f:50}));
 FILM.m4.at=()=>B.parts.forEach(p=>{if(p.mesh)p.o.visible=false;});/* 石の かけらが 相手に かぶるので かくす */
-BT('m5',40,24,'cave','glencon','minezouJ','inferno',bc({p:[3.0,0.6,3.6],l:[-0.4,1.1,0.4],f:50,r:-0.06},{p:[3.6,1.0,2.4],l:[1.0,1.5,-1.0],f:54,r:0.03}),1.2,2.0);
+BT('m5',40,15,'cave','glencon','minezouJ','inferno',bc({p:[3.0,0.6,3.6],l:[-0.4,1.1,0.4],f:50,r:-0.06},{p:[3.6,1.0,2.4],l:[1.0,1.5,-1.0],f:54,r:0.03}),1.2,2.0);
+{const q=FILM.m5.set;FILM.m5.set=async()=>{await q();SH.sh=shadowMon(B.em);};FILM.m5.at=()=>{SH.sh();bLights.sun.intensity=0.36;bLights.hemi.intensity=0.36;};}/* 邪神ミネゾーウは 影だけ */
 /* 決意 */
 FILM.z1={n:40,warm:30,set:async()=>{await setMap('fuji1','south',0,-14,0.0,[]);hideNpc();setFace(player,'normal');SH.cam=cam2({p:[1.5,0.9,-10.6],l:[0.25,1.0,-14],f:36,r:-0.07},{p:[0.5,1.28,-12.35],l:[0.12,1.27,-14],f:30,r:0},io);SH.pose=k=>{};}};

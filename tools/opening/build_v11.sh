@@ -1,5 +1,5 @@
 #!/bin/sh
-# オープニング v10：アニメの 場面（v9）＋ ゲームの 3Dの 名場面（film.py）＋ タイトル（v8）。詳しくは docs/opening.md
+# オープニング v11：アニメの 場面（v9）＋ ゲームの 3Dの 名場面（film.py）＋ タイトル（v8）。詳しくは docs/opening.md
 # 前もって：film.py で 場面を $C に 撮る（a1〜z1）、bgm10.py で $O/bgm10.wav を 作る
 set -e
 R=$(cd "$(dirname "$0")/../.." && pwd);O=${O:-/tmp/op};C=${C:-$O/c};V="$R/assets/video";S="$R/tools/opening"
@@ -24,4 +24,4 @@ F="$F [3:v]format=rgba,fade=t=in:st=0.35:d=0.3:alpha=1,fade=t=out:st=4.0:d=0.35:
 echo "$F" > $O/fc10.txt
 ffmpeg -v error -y -i "$V/opening-v9.mp4" -f concat -safe 0 -i $O/list -i $O/ttl.mp4 -loop 1 -framerate 48 -t 5 -i $O/sub1.png -loop 1 -framerate 48 -t 17 -i $O/sub2.png -filter_complex_script $O/fc10.txt -map "[v]" -an $ENC -crf ${CRF:-25} $O/p2.mp4
 printf "file '$O/p1.mp4'\nfile '$O/p2.mp4'\n" > $O/l2
-ffmpeg -v error -y -f concat -safe 0 -i $O/l2 -i $O/bgm10.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest "$V/opening-v10.mp4"
+ffmpeg -v error -y -f concat -safe 0 -i $O/l2 -i $O/bgm10.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest "$V/opening-v11.mp4"

@@ -92,7 +92,7 @@ function playOpening(){
     dialog.append(video,skip);
     document.body.append(dialog);
     dialog.showModal();
-    video.src='video/kusamon3d-opening-v10.mp4';
+    video.src='video/kusamon3d-opening-v11.mp4';
     startPlayback();
   });
 }

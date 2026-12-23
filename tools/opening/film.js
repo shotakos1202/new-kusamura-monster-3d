@@ -37,4 +37,7 @@ function hudTick(){(SH.hud||[]).forEach(m=>{const h=2*Math.tan(cam.fov*Math.PI/3
 function hudClear(){(SH.hud||[]).forEach(m=>fieldScene.remove(m));SH.hud=[];}
 // 名札：肩書き と 名前（高さ 1＝画面の たて）
 function nameTag(role,name,col,side){return hud(flat(0.78,0.26,1170,390,(g,w,h)=>{g.save();g.translate(side>0?0:60,0);g.fillStyle='rgba(12,10,20,.86)';g.beginPath();g.moveTo(70,120);g.lineTo(w-60,120);g.lineTo(w-130,h-40);g.lineTo(0,h-40);g.fill();g.fillStyle=col;g.beginPath();g.moveTo(112,60);g.lineTo(560,60);g.lineTo(530,138);g.lineTo(82,138);g.fill();g.fillStyle='#fff';g.font='900 50px '+FT;g.textBaseline='middle';g.fillText(role,132,101);g.font='900 150px '+FT;g.fillText(name,110,246);g.restore();}),side*0.46,-0.33);}
+// 正体を 見せない：からだを ほとんど まっ黒に して、目だけ 光らせる（色は 毎コマ かけなおす＝わざの 白い 光りでも 見えないように）
+function shadowMon(m){const L=[];m.traverse(o=>{if(!o.isMesh)return;const one=q=>{let h=o;while(h&&!/head/i.test(h.name))h=h.parent;const c=q.emissive,e=!!(h&&c&&c.b>.3&&c.g>.2&&c.r<.2),n=new THREE.MeshLambertMaterial({name:q.name,color:e?0xffffff:0x06050a,fog:false,side:q.side});if(e){n.emissive=new THREE.Color(0x9fe8ff);}n.userData.e=e;L.push(n);return n;};o.material=Array.isArray(o.material)?o.material.map(one):one(o.material);});
+  return ()=>L.forEach(n=>{n.color.setHex(n.userData.e?0xc8f4ff:0x06050a);n.emissive.setHex(n.userData.e?0x8fe4ff:0x000000);n.emissiveIntensity=1;});}
 const FILM={};
