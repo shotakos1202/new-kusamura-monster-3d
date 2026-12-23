@@ -38,7 +38,7 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   /* A. ひまわり畑と はちみつの 巣箱 */
   mp.tall.push(E(13,-18,8,6.5),E(-19,-8,6,4.5),E(-20,-34,5,4));
   {const sf=[];for(let i=0;i<220;i++){const x=rnd(5,21),z=rnd(-24,-11.5);if(inA(E(13,-18,8,6.5),x,z,-0.6)&&!onTrail(mp,x,z,0.8))sf.push([x,z]);}addSunflowers(mp,sf);}
-  {const hv=M(0xe8c070),hd=M(0xc89a40);[[24,-8],[26,-10.5],[23.5,-12.5]].forEach(([x,z])=>{mk(BX(1,0.9,0.8),hv,x,0.45,z,g);mk(BX(1.15,0.12,0.95),hd,x,0.96,z,g);mp.blocks.push([x-0.6,x+0.6,z-0.5,z+0.5]);});}
+  {[[24,-8],[26,-10.5],[23.5,-12.5]].forEach(([x,z],i)=>{pkPut(g,'hay2',K=>{PROP.hay.f(K);K.push(0.05,0.47,0,0.25);PROP.hay.f(K);K.pop();},x,0,z,i*0.4);mp.blocks.push([x-0.6,x+0.6,z-0.5,z+0.5]);});}
   mp.keep.push([4,22,-26,-10],[21,28,-15,-5]);
   /* B. 風車の丘：3段の段々畑。西の階段→2段目の階段→3段目は はしご */
   const T1=[8,30,-56,-30],T2=[14,30,-54,-34],T3=[20,30,-50,-38];
@@ -48,9 +48,8 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   mp.ladders.push({r:[23.4,24.6,-37.6,-36.8],dir:[0,-1],top:3.6});[23.45,24.55].forEach(x=>mk(BX(0.08,1.5,0.08),woodD,x,3.15,-37.9,g));for(let y=2.6;y<3.7;y+=0.3)mk(BX(1.1,0.06,0.06),woodM,24,y,-37.9,g);
   fenceRect(mp,T3,3.6,{s:[23.2,24.8]},fenceM);mp.keep.push([5,31,-58,-28]);
   // 風車（羽根は回る）
-  const wm=new THREE.Group();mk(CY(1.1,1.6,5.5,10),M(0xf2ead8),0,2.75,0,wm);mk(new THREE.ConeGeometry(1.5,1.6,10),M(0xb84a3a),0,6.3,0,wm);mk(BX(0.5,0.9,0.12),woodD,0,0.45,1.5,wm);
-  const hub=new THREE.Group();hub.position.set(0,5.2,1.35);wm.add(hub);mk(CY(0.22,0.22,0.4,8),woodD,0,0,0,hub).rotation.x=Math.PI/2;for(let i=0;i<4;i++){const arm=new THREE.Group();arm.rotation.z=i*Math.PI/2;hub.add(arm);mk(BX(0.18,3.4,0.06),woodD,0,1.8,0.1,arm);mk(BX(0.9,2.8,0.04),M(0xfff8e8),0.5,2.0,0.12,arm);}
-  wm.position.set(26.5,3.6,-44);wm.rotation.y=-0.35;g.add(wm);mp.circles.push([26.5,-44,1.6]);
+  const wm=spWindmill(mp,26.5,-44,-0.35,6),hub=wm.userData.hub;
+  wm.position.set(26.5,3.6,-44);wm.rotation.y=-0.35;mp.circles.push([26.5,-44,1.6]);
   mp.deep.push({a:E(17,-51.5,2.8,2.2),y:2.4});
   /* C. はすの葉の池：葉っぱをジャンプでわたって小島へ */
   mp.water.push({e:[-17,-76,10,7.5]});{const p=mk(CY(1,1,0.04,40),water,-17,0.03,-76,g,false);p.scale.set(10,1,7.5);}
@@ -62,16 +61,15 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   mp.water.push({e:[-10,-85,2.6,4.6]},{r:[-9,32,-92,-88.4]});
   {const p=mk(CY(1,1,0.04,24),water,-10,0.03,-85,g,false);p.scale.set(2.6,1,4.6);mk(BX(41,0.04,3.6),water,11.5,0.03,-90.2,g,false);mk(BX(41,0.03,0.4),M(0x6a5a3a,{flatShading:false}),11.5,0.02,-88.3,g,false);mk(BX(41,0.03,0.4),M(0x6a5a3a,{flatShading:false}),11.5,0.02,-92.1,g,false);}
   mp.solids.push({r:[3.4,7.2,-92.6,-87.8],top:0.45},{r:[3.4,7.2,-87.8,-87.1],top:0.3},{r:[3.4,7.2,-87.1,-86.4],top:0.15},{r:[3.4,7.2,-93.3,-92.6],top:0.3},{r:[3.4,7.2,-94,-93.3],top:0.15});
-  mk(BX(3.8,0.2,4.8),woodM,5.3,0.35,-90.2,g);[[-87.45,0.3],[-86.75,0.15],[-92.95,0.3],[-93.65,0.15]].forEach(([z,t])=>mk(BX(3.8,t,0.7),woodM,5.3,t/2,z,g));
-  for(let z=-92.4;z<=-88;z+=1.1)[3.3,7.3].forEach(x=>mk(BX(0.14,0.9,0.14),woodD,x,0.85,z,g));[3.3,7.3].forEach(x=>mk(BX(0.1,0.1,4.8),woodD,x,1.25,-90.2,g));mp.blocks.push([3,3.5,-92.8,-87.6],[7.1,7.6,-92.8,-87.6]);
+  spPlanks(g,[3.4,7.2,-92.6,-87.8],0.45,{lx:false,rail:0.82,ph:0.1});[[-87.45,0.3],[-86.75,0.15],[-92.95,0.3],[-93.65,0.15]].forEach(([z,t])=>spPlanks(g,[3.4,7.2,z-0.35,z+0.35],t,{lx:false,piles:false}));mp.blocks.push([3,3.5,-92.8,-87.6],[7.1,7.6,-92.8,-87.6]);
   mp.keep.push([-28,32,-95,-66]);
   /* D. キャンプ場（東）：テントと たき火。キャンプの お兄さんが 休ませてくれる */
-  const tent=(x,z,ry,col)=>{const t=new THREE.Group();const c=mk(new THREE.ConeGeometry(2,2.2,4),M(col),0,1.1,0,t);c.rotation.y=Math.PI/4;mk(BX(0.7,1,0.05),M(0x3a2a1a),0,0.5,1.42,t,false);t.position.set(x,0,z);t.rotation.y=ry;g.add(t);mp.circles.push([x,z,1.6]);};
+  const tent=(x,z,ry,col)=>{const t=new THREE.Group();pkPut(t,'tent'+col,K=>{const c=pkTone(col,0.7,0.95),d=pkTone(col,0.7,0.7),H=1.9,W=1.45,Lz=1.5;for(const s of[-1,1])for(let i=0;i<5;i++){const z0=-Lz+i*0.6,z1=z0+0.6,sg=0.05*Math.sin(i*1.5);const cc=K.col({c:i===2?0xf0e6d0:c,j:0.04}),kw=K.kw({k:'cloth'});for(const u of[1,-1])K.face([[0,H-(i%2?0:0.03),z0],[0,H-(i%2?0.03:0),z1],[s*W*0.52,H*0.44-sg,z1],[s*W*0.52,H*0.44-sg,z0]],K.M,[0,u>0?-9:20,0],cc,kw,null,u>0?1:0.55),K.face([[s*W*0.52,H*0.44-sg,z0],[s*W*0.52,H*0.44-sg,z1],[s*W,0.02,z1],[s*W,0.02,z0]],K.M,[0,u>0?-9:20,0],cc,kw,null,u>0?0.96:0.5);}K.face([[-W,0,-Lz],[W,0,-Lz],[0,H,-Lz]],K.M,[0,0.5,5],pkCol(d),7.3);[-1,1].forEach(s=>{K.face([[s*W,0,Lz-0.02],[0,H,Lz-0.02],[s*0.62,0,Lz+0.28]],K.M,[0,0.6,-9],pkCol(d),7.4);K.face([[s*W,0,Lz-0.02],[0,H,Lz-0.02],[s*0.62,0,Lz+0.28]],K.M,[0,0.6,9],pkCol(d).map(v=>v*0.5),7.4);});K.bar([0,0,Lz],[0,H+0.12,Lz],0.03,5,{c:RW.c});K.bar([0,0,-Lz],[0,H+0.12,-Lz],0.03,5,{c:RW.c});K.box(1.0,0.10,1.9,0,0.06,-0.2,{k:'cloth',c:0x6a7a9a,b:0.04});K.ball(0.22,0,0.18,-0.95,{k:'cloth',c:0xf0e8d8,s:[1.3,0.5,0.8]});[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{K.bar([a*W*0.7,H*0.35,b*Lz],[a*(W+0.55),0.02,b*(Lz+0.35)],0.010,3,{k:'cloth',c:0xd8c8a0});K.bar([a*(W+0.55),-0.02,b*(Lz+0.35)],[a*(W+0.62),0.14,b*(Lz+0.37)],0.022,4,{c:RW.d});});},0,0,0);t.position.set(x,0,z);t.rotation.y=ry;g.add(t);mp.circles.push([x,z,1.6]);};
   tent(22,-104,-0.4,0xe07a3a);tent(26,-110,-0.9,0x3a8ad0);
   const fireL=new THREE.PointLight(0xffa040,1.2,9,1.6);fireL.position.set(18,0.8,-110);g.add(fireL);
   [0,1,2,3,4,5].forEach(i=>{const a=i/6*6.28;const l=mk(CY(0.12,0.12,0.9,6),woodD,18+Math.cos(a)*0.35,0.15,-110+Math.sin(a)*0.35,g);l.rotation.set(Math.PI/2-0.5,0,a);});
   for(let i=0;i<10;i++){const a=i/10*6.28;mk(new THREE.DodecahedronGeometry(0.22,0),stoneM,18+Math.cos(a)*0.75,0.12,-110+Math.sin(a)*0.75,g);}
-  const flames=[0,1,2].map(i=>mk(new THREE.ConeGeometry(0.22-i*0.04,0.6-i*0.1,6),M(i?0xffd040:0xff6a20,{emissive:i?0xffc020:0xff4a10,emissiveIntensity:1}),18,0.45,-110,g,false));mp.circles.push([18,-110,0.95]);
+  const flames=[spFlame(g,18,0.52,-110,0.95)];mp.circles.push([18,-110,0.95]);
   [[16,-107.5,0.4],[20.4,-111.6,-1.3]].forEach(([x,z,ry])=>{const lg=mk(CY(0.28,0.3,1.8,8),woodM,x,0.28,z,g);lg.rotation.set(0,ry,Math.PI/2);mp.blocks.push([x-0.9,x+0.9,z-0.35,z+0.35]);});
   const camper=addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x3a8a4a,topD:0x2a6a3a,pants:0x6a5a3a,cap:0xe07a3a},16.2,-111.6,0.6,null,null);
   camper.onTalk=async()=>{const N='キャンプの お兄さん';await say(['やあ、旅の トレーナーかい？','この先は まよいの もり。','たき火で 休んでいくと いいよ。'],N);const i=await choose(['休んでいく','だいじょうぶ']);
@@ -79,10 +77,10 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   mp.keep.push([12,30,-116,-98]);
   /* E. 古い遺跡（西）：こわれた石の門と 石碑。森の神さまの 言い伝え */
   const ruin=M(0xb8b0a0),ruinD=M(0x8a8478);
-  [[-24,-100],[-24,-112],[-16,-100],[-16,-112]].forEach(([x,z],i)=>{const h=[3.4,1.6,2.6,3.4][i];mk(BX(1,h,1),ruin,x,h/2,z,g);mp.blocks.push([x-0.6,x+0.6,z-0.6,z+0.6]);});
-  mk(BX(9.4,0.7,1.1),ruin,-20,3.75,-100,g);
+  [[-24,-100],[-24,-112],[-16,-100],[-16,-112]].forEach(([x,z],i)=>{const h=[3.0,1.6,2.6,3.0][i];pkPut(g,'rpil'+i,K=>spPillar(K,0,0,h,{base:1.16,r:0.44,broken:i===1||i===2}),x,0,z);mp.blocks.push([x-0.6,x+0.6,z-0.6,z+0.6]);});
+  pkPut(g,'rlin',K=>{K.box(9.6,0.42,1.0,0,3.62,0,{k:'stone',c:0xa8a090,b:0.07});K.box(9.9,0.18,1.2,0,3.92,0,{k:'stone',c:0xb0a898,b:0.05});for(let i=0;i<14;i++)K.box(0.34,0.16,0.06,-4.5+i*0.69,3.62,0.52,{k:'stone',c:0x8a8272,b:0.01});for(let i=0;i<26;i++)K.leaf(K.r(-4.8,4.8),3.9-K.r(0,0.5),0.62,K.r(-0.6,0.6),K.r(-1.3,-0.4),0.24,0.13,{c:0x4a8a3a});},-20,0,-100);
   [[-20,-106,0.6],[-23,-106.6,-0.3],[-18,-114,1.2]].forEach(([x,z,ry])=>{const b=mk(BX(1.8,0.6,0.9),ruinD,x,0.3,z,g);b.rotation.y=ry;mp.circles.push([x,z,0.8]);});
-  {const st=new THREE.Group();mk(BX(1.4,1.8,0.3),ruin,0,0.9,0,st);mk(BX(1.6,0.2,0.5),ruinD,0,0.1,0,st);const leaf=mk(new THREE.CircleGeometry(0.32,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.4,flatShading:false}),0,1.25,0.16,st,false);st.position.set(-20,0,-109);g.add(st);mp.blocks.push([-20.8,-19.2,-109.3,-108.7]);
+  {const st=new THREE.Group();st.add(spStele({w:1.4,h:1.8,d:0.3,lines:3}));const leaf=mk(new THREE.CircleGeometry(0.22,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.4,flatShading:false}),0,1.42,0.19,st,false);st.position.set(-20,0,-109);g.add(st);mp.blocks.push([-20.8,-19.2,-109.3,-108.7]);
     mp.inter.push({x:-20,z:-108.2,fz:-109,r:1.3,act:()=>say(['古い 石碑だ。葉っぱの 形が ほられている。','「森に すまう 神は、人の 心の おくを 見る」','「力を 求める 者には 姿を 見せず」','「やさしき 者の 前にのみ、舞いおりる」','……文字は ここで かすれている。'])});}
   mp.tall.push(E(-21,-120,5,3.2),E(-4,-116,3.4,2.6),E(16,-122,6,3.4),E(-22,-55,5,4),E(-12,-140,4,3),E(13,-139,4,3));
   mp.keep.push([-28,-12,-118,-96]);
@@ -129,7 +127,7 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   addGrass(mp,[-30,30,-149,0],13000);finishFences(mp,fenceM);
   mp.spawns={r2south:[0,-2.5,Math.PI],forest:[0,-146,0],camp:[15.4,-108.6,Math.PI*0.75]};
   /* 動くもの：風車の羽根・たき火 */
-  mp.update=(dt,t)=>{hub.rotation.z-=dt*0.9;flames.forEach((f,i)=>{const k=1+Math.sin(t*(9+i*3)+i)*0.18;f.scale.set(k,1+Math.sin(t*7+i*2)*0.25,k);});fireL.intensity=1.1+Math.sin(t*13)*0.15+Math.sin(t*7.3)*0.1;};
+  mp.update=(dt,t)=>{hub.rotation.z-=dt*0.9;flames.forEach((f,i)=>{const k=1+Math.sin(t*(9+i*3)+i)*0.18;f.scale.set(k,1.5+Math.sin(t*7+i*2)*0.25,k);});fireL.intensity=1.1+Math.sin(t*13)*0.15+Math.sin(t*7.3)*0.1;};
   if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,3],go:()=>goMap('hanasaki','north')});
   mp.camOff=[0,11,12];mp.song='route';return mp;}
 // ハナサキタウンに2番道路をつなげる（町の北の門の先）

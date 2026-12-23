@@ -30,8 +30,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   const H1=townHouse(mp,{x:-16,z:-50,w:6,d:5,h:3.2,roof:0x6a4a2a,wall:0xf4ecd8,face:'e',go:()=>goMap('bousouH','door')});
   paveRect(mp,[-17,-15,-13,-8],'#c8c4bc');paveRect(mp,[13,15,-13.5,-8],'#c8c4bc');paveRect(mp,[1.4,8.5,-51,-49],'#c8c4bc');paveRect(mp,[-12.5,-1.4,-51,-49],'#c8c4bc');paveRect(mp,[-17,15,-9,-7],'#c8c4bc');
   // りゅうの 像
-  {const st=new THREE.Group(),sm=M(0x8a8a9a);mk(BX(3,1,3),M(0x7a7a6a),0,0.5,0,st);mk(CY(0.7,1,2.6,8),sm,0,2.3,0,st);const hd=mk(BX(1,1,2),sm,0,3.8,0.6,st);mk(new THREE.ConeGeometry(0.2,0.8,4),sm,-0.35,4.5,0.2,st);mk(new THREE.ConeGeometry(0.2,0.8,4),sm,0.35,4.5,0.2,st);
-    [-1,1].forEach(s=>{const w=mk(BX(2.4,0.1,1.2),sm,s*1.4,3,-0.2,st);w.rotation.z=s*0.4;});st.position.set(-8,0,-30);g.add(st);mp.blocks.push([-9.6,-6.4,-31.6,-28.4]);
+  {const st=new THREE.Group();spDragon(st);st.position.set(-8,0,-30);g.add(st);mp.blocks.push([-9.6,-6.4,-31.6,-28.4]);
     mp.inter.push({x:-8,z:-27.6,fz:-28.4,r:1.4,act:()=>say(['りゅうの 像だ。','「この 地を まもる りゅうへ」と ほられている。'])});}
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x4a4a3a},-4,-26,Math.PI/2,['ぼうそうむらは りゅうの さとと 呼ばれて おるんじゃ。','北の とがった いわの 山には、りゅうが たくさん すんでおる。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x5a2a6a,topD:0x3a1a4a,pants:0x3b3b5c,scale:0.8},6,-36,0,['マツナガさんは 村いちばんの ドラゴン使い なんだ！','長老さまとは むかしからの 友だち なんだって。']);

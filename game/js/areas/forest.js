@@ -86,9 +86,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   /* ---------- ウッピーの ほこら ---------- */
   const SP0=[-3.2,3.2,-151,-145];box(SP0,0.6,M(0xb8b0a0),M(0x9aa88a,{flatShading:false}));mp.solids.push({r:[-1.6,1.6,-145,-144.3],top:0.3});mk(BX(3.2,0.3,0.7),M(0xb8b0a0),0,0.15,-144.65,g);
   const shrine=new THREE.Group();shrine.position.set(0,0.6,-148.6);g.add(shrine);const stoneS=M(0xa8a090),moss2=M(0x5a8a40,{flatShading:false});
-  mk(BX(2.6,0.3,2),stoneS,0,0.15,0,shrine);[[-1,-0.7],[1,-0.7],[-1,0.7],[1,0.7]].forEach(([x,z])=>mk(BX(0.24,1.6,0.24),stoneS,x,1.1,z,shrine));
-  const roof=mk(new THREE.ConeGeometry(2.1,1.1,4),moss2,0,2.45,0,shrine);roof.rotation.y=Math.PI/4;
-  const orb=mk(SP(0.32,14,10),M(0x6af0a0,{emissive:0x30d070,emissiveIntensity:0.9,flatShading:false}),0,0.75,0,shrine,false);mk(CY(0.3,0.4,0.3,8),stoneS,0,0.4,0,shrine);
+  pkPut(shrine,'fshrine',K=>{const c=0xa8a496;for(let i=0;i<4;i++)for(let j=0;j<3;j++)K.box(0.67,0.30,0.69,-1.0+i*0.68,0.15,-0.70+j*0.70,{k:'stone',c,j:0.13,b:0.035});[[-1,-0.7],[1,-0.7],[-1,0.7],[1,0.7]].forEach(([x,z])=>{K.box(0.40,0.12,0.40,x,0.36,z,{k:'stone',c,b:0.03});K.lathe([[0.13,0.4],[0.12,1.75]],8,x,0,z,{k:'stone',c,b:0});K.box(0.38,0.14,0.38,x,1.80,z,{k:'stone',c,b:0.03});});[-0.7,0.7].forEach(z=>K.box(2.5,0.18,0.24,0,1.94,z,{k:'stone',c,b:0.03}));K.box(0.24,0.18,1.7,-1.0,1.94,0,{k:'stone',c});K.box(0.24,0.18,1.7,1.0,1.94,0,{k:'stone',c});K.push(0,0,0,Math.PI/2);hkRoof(K,2.1,1.55,0.95,2.02,0x5a8a58);hkGable(K,2.1,1.55,0.95,2.02,0x6a5a40);K.pop();for(let i=0;i<40;i++){const s=i%2?1:-1;K.leaf(s*K.r(0.9,1.5),2.0+K.r(-0.25,0.25),K.r(-0.9,0.9),s*1.57+K.r(-0.6,0.6),K.r(-1.2,-0.2),K.r(0.16,0.3),0.14,{c:[0x4a8a3a,0x5a9a44][i%2]});}K.lathe([[0.36,0.30],[0.30,0.36],[0.24,0.44],[0.34,0.52],[0.36,0.56]],10,0,0,0,{k:'stone',c});for(let i=0;i<10;i++)K.rock(K.r(0.12,0.26),K.r(0.10,0.18),K.r(0.12,0.24),Math.cos(i)*K.r(1.5,1.9),0.04,Math.sin(i)*K.r(1.2,1.6),{c});},0,0,0);
+  const orb=mk(SP(0.32,14,10),M(0x6af0a0,{emissive:0x30d070,emissiveIntensity:0.9,flatShading:false}),0,0.75,0,shrine,false);
   const orbL=new THREE.PointLight(0x80ffb0,0.8,7,1.8);orbL.position.set(0,1.6,-148.6);g.add(orbL);mp.blocks.push([-1.5,1.5,-149.8,-147.4]);
   // ほこらの裏の根（しずくをささげると ひらく）
   const roots=new THREE.Group();roots.position.set(0,0,-153.2);g.add(roots);
@@ -129,7 +128,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     const rec={d,y0:y+0.8,i,x,z,glow};d.visible=!!(F.uppy&&!F['fdrop'+i]);mp.droplets.push(rec);
     mp.inter.push({x,z,y,r:1.25,act:async()=>{if(!F.uppy||F['fdrop'+i])return;F['fdrop'+i]=1;d.visible=false;sfx('get');const n=[0,1,2].filter(k=>F['fdrop'+k]).length;await say(['森の しずくを 手に入れた！（'+n+'／3）','すきとおった 緑色に、やさしく 光っている……']);}});});
   /* ---------- ほこらの石碑・ウッピー・根の扉 ---------- */
-  {const st=new THREE.Group();mk(BX(1.2,1.6,0.3),M(0xa8a090),0,0.8,0,st);mk(new THREE.CircleGeometry(0.3,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.5,flatShading:false}),0,1.15,0.16,st,false);st.position.set(4.6,0,-144.2);st.rotation.y=-0.3;g.add(st);mp.blocks.push([4,5.2,-144.5,-143.9]);
+  {const st=new THREE.Group();st.add(spStele({w:1.2,h:1.7,d:0.3,c:0xa09a88,lines:3}));mk(new THREE.CircleGeometry(0.2,5),M(0x4a9a3a,{emissive:0x2a6a2a,emissiveIntensity:0.5,flatShading:false}),0,1.34,0.19,st,false);st.position.set(4.6,0,-144.2);st.rotation.y=-0.3;g.add(st);mp.blocks.push([4,5.2,-144.5,-143.9]);
     mp.inter.push({x:4.4,z:-143.4,fz:-144.2,r:1.3,act:()=>forestTablet(mp)});}
   mp.inter.push({x:0,z:-145.6,fz:-148.6,r:1.4,y:0.6,act:async()=>{if(!F.uppy){await say(['小さな ほこらだ。','中で 緑色の 玉が、かすかに 光っている。']);return;}await forestTablet(mp,true);}});
   // 森の神ウッピー：ほこらの前に浮かんでいる。話しかけるとイベント

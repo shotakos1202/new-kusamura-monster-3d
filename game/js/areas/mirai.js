@@ -1,9 +1,7 @@
 // areas/mirai：4ばんどうろ（海の見える坂道）と ミライポート（ビル街の港町・ジム3 サトリ）、ミライの おか（寄り道）
 // 道と町は1枚のマップ。南端 z=0 がセセラギシティの北の門。z=-62 が町の門。東は海（港）。
 function miraiTower(mp,x,z,w,h,col){const g=mp.g,t=new THREE.Group();t.position.set(x,0,z);g.add(t);const wall=M(col,{roughness:0.7});
-  mk(BX(w,h,w),wall,0,h/2,0,t);mk(BX(w*1.04,0.3,w*1.04),cityBldMat.base,0,0.15,0,t);
-  for(let f=1;f*2.6<h-1;f++)[[0,w/2+0.02,0],[0,-w/2-0.02,0],[w/2+0.02,0,1],[-w/2-0.02,0,1]].forEach(([px,pz,r])=>{const m=mk(BX(w*0.82,1.1,0.05),cityBldMat.glass,px,f*2.6,pz,t,false);if(r)m.rotation.y=Math.PI/2;});
-  mk(BX(w*0.5,0.8,w*0.5),cityBldMat.equip,0,h+0.4,0,t);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);return t;}
+  pkPut(t,'mtw'+w+'_'+h+'_'+col,K=>spHighrise(K,w,h,col),0,0,0);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);return t;}
 
 function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[-34,34,-150,0.6];mp.natureCap=36;groundPlane(mp,76,160,0,-75);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
@@ -13,12 +11,12 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   /* ---------- 海（東）：4ばんどうろの崖下と、町の港 ---------- */
   mp.water.push({r:[16,34,-26,0.6]},{r:[16,34,-62,-42]},{r:[30,34,-42,-26]},{r:[22,34,-142,-94]});
   [[25,-12.7,18,26.6],[25,-52,18,20],[32,-34,4,16],[28,-118,12,48]].forEach(([x,z,w,d])=>mk(BX(w,0.04,d),water,x,0.03,z,g,false));
-  {const sea=mk(new THREE.PlaneGeometry(120,200),water,72,0.02,-75,g,false);sea.rotation.x=-Math.PI/2;}
+  {const sea=mk(new THREE.PlaneGeometry(120,200),water,94,0.02,-75,g,false);sea.rotation.x=-Math.PI/2;}
   for(let z=-1;z>-62;z-=1.6){if(z<-26&&z>-42)continue;const r=mk(new THREE.DodecahedronGeometry(rnd(0.6,1.0),0),rockM,15.6+rnd(-0.3,0.3),0.3,z,g);r.scale.y=0.7;}
   /* ---------- 4ばんどうろ ---------- */
   mp.trails.push(C(0,0.6,0,-10,1.35),C(0,-10,-6,-22,1.35),C(-6,-22,2,-36,1.35),C(2,-36,-2,-50,1.35),C(-2,-50,0,-62,1.35),C(2,-34,20,-34,0.9));addTrails(mp);
   // 岬の灯台（入れない目じるし）
-  {const lh=new THREE.Group();mk(CY(1.2,1.6,8,14),M(0xffffff),0,4,0,lh);[2,5].forEach(y=>mk(CY(1.45,1.45,0.9,14),M(0xd84848),0,y,0,lh));mk(CY(1.0,1.0,1.2,10),M(0xfff4c0,{emissive:0xffe080,emissiveIntensity:0.8}),0,8.6,0,lh);mk(new THREE.ConeGeometry(1.3,1.2,12),M(0xd84848),0,9.8,0,lh);lh.position.set(25,0,-34);g.add(lh);mp.circles.push([25,-34,1.8]);}
+  spLight(mp,25,-34);
   fenceLine(mp,16.2,-26.4,16.2,-26.4,0);
   mp.tall.push(E(-18,-14,6,4),E(-20,-40,6,5),E(8,-16,3.6,3),E(9,-52,3.4,4),E(-12,-56,4,3));mp.deep.push({a:E(-25,-54,3,2.4),y:0});
   addTrainer(mp,'r4_emi',-5.6,-27,Math.PI/2,5);addTrainer(mp,'r4_shou',5.2,-44,-Math.PI/2,5);
@@ -39,7 +37,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   const pv='#c8c4bc';paveRect(mp,[-2,2,-146,-62.6]);paveRect(mp,[-32,22,-88,-84]);paveRect(mp,[-32,22,-120,-116]);paveRect(mp,[9.2,21.8,-131,-120]);/* フェリー乗り場の 前の 広場 */paveRect(mp,[-30,-6,-114,-90],'#c8c0b0');
   // 建物
   const CT=townHouse(mp,{x:-12,z:-74,w:8,d:6,h:3.6,roof:0x3a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('miraiC','door')});
-  {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0x3a8ad8),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-12,3.1,-70.9);g.add(cr);}
+  spCross(mp,-12,3.1,-70.9,0x3a8ad8);
   const SH=townHouse(mp,{x:11,z:-73.5,w:6,d:5,h:3.2,roof:0x8a5ad0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('miraiS','door')});
   const GY=townHouse(mp,{x:12,z:-104,w:11,d:9,h:5,roof:0x6a3ab0,wall:0xe8e0f4,face:'s',label:'ミライジム',label2:'リーダー サトリ',go:()=>goMap('miraiG','door')});
   const H1=townHouse(mp,{x:-11,z:-131,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf4f0e6,face:'s',go:()=>goMap('miraiH1','door')});
@@ -50,16 +48,16 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   miraiTower(mp,-8,-144.4,6,26,0xd8dce4);miraiTower(mp,12,-145,5,20,0xe4ddd0);miraiTower(mp,26,-82,5,22,0xd0d8e8);
   // ミライタワー（町のシンボル。入れない）
   {const tw=new THREE.Group();tw.position.set(-22,0,-139);g.add(tw);const tm=M(0xe8eef4),rm=M(0x5a8ad0,{emissive:0x2a4a90,emissiveIntensity:0.4});
-    mk(CY(1.6,3.2,30,8),tm,0,15,0,tw);mk(CY(4.4,4.4,2.2,16),rm,0,22,0,tw);mk(CY(4.6,4.6,0.3,16),tm,0,23.2,0,tw);mk(CY(0.12,0.3,8,6),tm,0,34,0,tw);mk(SP(0.4,8,6),M(0xff4040,{emissive:0xff2020,emissiveIntensity:1}),0,38,0,tw,false);mk(CY(4.2,4.6,0.6,16),stoneM,0,0.3,0,tw);mp.circles.push([-22,-139,4.4]);}
+    spMiraiTower(tw);mp.circles.push([-22,-139,4.4]);}
   sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。展望台は ただいま 改装中。']);
   // 港：フェリー乗り場（まだ動いていない）・船・桟橋
   {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:F.matsunagaTold?'カモガワシティ行き':'ただいま 運休中',go:async()=>{if(!G.flags.matsunagaTold){await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);return;}
       if(!await fsTatsuya3(G.map))return;await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0){kfEnd();return;}sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
-    mp.solids.push({r:[22,30,-131,-127],top:0.35});mk(BX(8,0.25,4),woodM,26,0.25,-129,g);for(let x=22.6;x<30;x+=2.4)[-130.8,-127.2].forEach(z=>mk(CY(0.14,0.14,1,6),woodD,x,-0.1,z,g));
-    const ship=(x,z,s,col)=>{const sp=new THREE.Group();mk(BX(3*s,1.2*s,8*s),M(col),0,0.4*s,0,sp);mk(BX(2.4*s,1.2*s,3*s),M(0xffffff),0,1.6*s,-0.6*s,sp);mk(CY(0.3*s,0.3*s,1.2*s,8),M(0xd84848),0,2.8*s,-0.6*s,sp);sp.position.set(x,0,z);g.add(sp);return sp;};
+    mp.solids.push({r:[22,30,-131,-127],top:0.35});spPlanks(g,[22,30,-131,-127],0.36);
+    const ship=(x,z,s,col)=>spShip(mp,x,z,s,col);
     ship(29.6,-112,1.1,0x2a4a8a);ship(30.6,-137,0.8,0xe8e8e8);}
   // 公園と噴水（ハトがいる）
-  {const f=new THREE.Group(),wt=M(0x5aa8e8,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.2});mk(CY(2.3,2.4,0.55,24),stoneM,0,0.27,0,f);mk(CY(2.05,2.05,0.05,24),wt,0,0.5,0,f,false);mk(CY(0.35,0.5,1.6,10),stoneM,0,1.1,0,f);f.position.set(-18,0,-102);g.add(f);mp.circles.push([-18,-102,2.45]);}
+  spFountain(mp,-18,-102);
   mp.pigeons=[];for(let i=0;i<7;i++){const pg=new THREE.Group();mk(SP(0.16,8,6),M(0x9a9aa8),0,0.14,0,pg,false);mk(SP(0.09,6,5),M(0x7a7a8a),0,0.3,0.12,pg,false);const a=rnd(0,6.28),r=rnd(3.2,5);pg.position.set(-18+Math.cos(a)*r,0,-102+Math.sin(a)*r);pg.rotation.y=rnd(0,6);g.add(pg);mp.pigeons.push({g:pg,x0:pg.position.x,z0:pg.position.z,fly:0});}
   bench(mp,-24.4,-96,Math.PI/2);bench(mp,-24.4,-108,Math.PI/2);bench(mp,-11.6,-96,-Math.PI/2);bench(mp,-11.6,-108,-Math.PI/2);
   flowerBed(mp,[-29,-26,-114,-113],[0xd84a8a,0xffffff,0xb06ad8]);flowerBed(mp,[-10,-7,-114,-113],[0xffffff,0xd84a8a]);
@@ -133,7 +131,7 @@ function buildMiraiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym'
     mp.triggers.push({r:[q.x-0.55,q.x+0.55,q.z-0.55,q.z+0.55],panel:q,go:async()=>{G.mode='trans';sfx('reveal');await fade(1);player.grp.position.set(q.to[0],0,q.to[1]);player.st.y=null;player.st.v=[0,0];if(typeof camT!=='undefined')camT.set(q.to[0],0,q.to[1]);G.lastTrig=mp.triggers.map(t=>inR(t.r,q.to[0],q.to[1]));await fade(0);G.mode='field';}});});
   // 奥の台
   mp.solids.push({r:[1.6,6.6,-13,-9.6],top:0.5});mk(BX(5,0.5,3.4),M(0x5a4a8a),4.1,0.25,-11.3,g);
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0x6a5aa0),0,0.3,0,s);mk(new THREE.OctahedronGeometry(0.45,0),M(0xc0a0ff,{emissive:0x8a60ff,emissiveIntensity:0.6}),0,1.0,0,s);s.position.set(x,0,9.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,9.6,0x6a5aa0,'gem',0xc0a0ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.mirai?['ミライジム','リーダー サトリ','勝った トレーナー： きみの 名前が 刻まれている！']:['ミライジム','リーダー サトリ','未来を 見通す 心の トレーナー'])});
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ミライジムへ！','ここは エスパータイプの ジム。でんきや ひこうの 技が よく効くよ！','光る パネルに 乗ると、ワープ するんだ。']);
   addTrainer(mp,'mg_nana',-5.4,-1.6,Math.PI/2,4);addTrainer(mp,'mg_rui',5.2,1.4,-Math.PI/2,4);addTrainer(mp,'mg_ren',-5,-10.6,Math.PI/2,4.5);
@@ -155,7 +153,7 @@ function buildMiraiHill(){const mp=newMap();mp.area='ミライの おか';mp.dee
   for(let i=0;i<4;i++){const t=1.2+(i+1)*0.3;mp.solids.push({r:[4+0.5*(3-i)-0.02,4.5+0.5*(3-i)+0.02,-58,-55],top:t});mk(BX(0.5,t,3),stoneM,4.25+0.5*(3-i),t/2,-56.5,g);}
   mp.ladders.push({r:[-8.6,-7.4,-49.6,-48.8],dir:[0,-1],top:3.6});[-8.55,-7.45].forEach(x=>mk(BX(0.08,1.5,0.08),M(0x6b4422),x,3.15,-49.9,g));for(let y=2.6;y<3.7;y+=0.3)mk(BX(1.1,0.06,0.06),M(0x9a6e44),-8,y,-49.9,g);
   // 天文台（入れない）
-  {const ob=new THREE.Group();mk(CY(2.6,2.8,2.4,16),M(0xf0f0f0),0,1.2,0,ob);const dm=mk(new THREE.SphereGeometry(2.7,16,10,0,Math.PI*2,0,Math.PI/2),M(0xc8ccd8,{metalness:0.3,roughness:0.4}),0,2.4,0,ob);mk(BX(0.6,2.8,0.5),M(0x3a3a4a),0,3.2,1.9,ob).rotation.x=-0.5;ob.position.set(-19,1.2,-56);g.add(ob);mp.circles.push([-19,-56,2.9]);}
+  {const ob=new THREE.Group();spObserv(ob);ob.position.set(-19,1.2,-56);g.add(ob);mp.circles.push([-19,-56,2.9]);}
   // 星の石：てっぺんの5つの石に ふれると光る。ぜんぶ光ると……
   mp.stones=[];const cx=-8,cz=-56,R=3.6;
   for(let i=0;i<5;i++){const a=-Math.PI/2+i/5*Math.PI*2,x=cx+Math.cos(a)*R,z=cz+Math.sin(a)*R;const sm=M(0x9aa0b8,{emissive:0x5a60c0,emissiveIntensity:0});const s=mk(BX(0.7,1.6,0.5),sm,x,3.6+0.8,z,g);s.rotation.y=-a;mp.circles.push([x,z,0.45]);const rec={x,z,m:sm,i};mp.stones.push(rec);

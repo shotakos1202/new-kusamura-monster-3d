@@ -39,11 +39,10 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
     mk(BX(3.2,0.3,6.2),stoneM,x,0.25,-95.5,g);[[-92.1,0.2],[-98.9,0.2]].forEach(([z,t])=>mk(BX(3.2,t,0.6),stoneM,x,t/2,z,g));[x-1.6,x+1.6].forEach(px=>{mk(BX(0.25,0.6,6.2),stoneD,px,0.7,-95.5,g);});mp.blocks.push([x-1.9,x-1.45,-98.4,-92.6],[x+1.45,x+1.9,-98.4,-92.6]);};
   bridge(0);bridge(-18);
   // 噴水の広場
-  {const f=new THREE.Group(),wt=M(0x5aa8e8,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.2});mk(CY(2.3,2.4,0.55,24),stoneM,0,0.27,0,f);mk(CY(2.05,2.05,0.05,24),wt,0,0.5,0,f,false);
-    mk(CY(0.35,0.5,1.6,10),stoneM,0,1.1,0,f);const top=mk(SP(0.4,10,8),wt,0,2.1,0,f,false);f.position.set(0,0,-82);g.add(f);mp.circles.push([0,-82,2.45]);flowT.push(top);}
+  spFountain(mp,0,-82);
   // 建物（入口はすべて南向き）
   const CT=townHouse(mp,{x:-12.5,z:-72,w:8,d:6,h:3.6,roof:0x3a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('sesC','door')});
-  {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0x3a8ad8),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-12.5,3.1,-68.9);g.add(cr);}
+  spCross(mp,-12.5,3.1,-68.9,0x3a8ad8);
   const SH=townHouse(mp,{x:8.5,z:-72,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('sesS','door')});
   const GY=townHouse(mp,{x:0,z:-119,w:11,d:9,h:4.6,roof:0x2a6ab0,wall:0xe0ecf4,face:'s',model:'gym_water',label:'セセラギジム',label2:'リーダー シズク',go:()=>goMap('sesG','door')});
   const H1=townHouse(mp,{x:-23,z:-86.5,w:5,d:4,h:2.8,roof:0x5a8ad0,wall:0xf4f0e6,face:'s',go:()=>goMap('sesCanal','door')});
@@ -162,7 +161,7 @@ function buildSesGym(){const mp=newMap();mp.interior=true;mp.noJump='プール�
     mp.inter.push({x,z,y:0.3,r:1.2,act:async()=>{if(F.badges&&F.badges.seseragi){await say(['ハンドルだ。いまは 水の 高さが ちょうど いい。']);return;}G.mode='trans';sfx('sel');await tween(0.6,k=>{wh.rotation.y=k*Math.PI*2;});sfx('spray');await setWater(!high,true);await say([high?'ザザザ……！ 水が 高く なって、いかだが 浮かび上がった！':'ゴボゴボ……水が 引いて、石の 道が 現れた！']);G.mode='field';}});};
   valve(-6.3,9.6);valve(-5.2,2.0);valve(5.9,-1.9);valve(-6.0,-4.9);
   // 入口の像・案内人
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0xb8c4cc),0,0.3,0,s);mk(SP(0.45,10,8),M(0x5ab0ff,{transparent:true,opacity:0.85,flatShading:false}),0,1.0,0,s);s.position.set(x,0,9.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,9.6,0xb8c4cc,'water',0x5ab0ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.seseragi?['セセラギジム','リーダー シズク','勝った トレーナー： きみの 名前が 刻まれている！']:['セセラギジム','リーダー シズク','水の ように しなやかな 心の トレーナー'])});
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.2,8.6,-Math.PI/2,['よう、挑戦者！ ここは セセラギジムだ。','島の 赤い ハンドルを 回すと、水の 高さが 変わる。','水が 低いと 石の 道、高いと いかだが 道に なるぞ！','それと、プールサイドでは ジャンプ禁止だ！ 決まりは 守れよ！','リーダーの シズクさんは みずタイプ。くさや でんきの 技が よく効く！']);
   addTrainer(mp,'sg_yuki',5.6,0,-Math.PI/2,4.5);addTrainer(mp,'sg_kai',-5.6,-6.4,0.435,5);

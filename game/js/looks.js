@@ -92,7 +92,7 @@ function lkDress(mp){if(mp.interior||!mp.grassR||mp.lkDressed)return;mp.lkDresse
 const LK_FL=(()=>{const P=[],n=5;for(let i=0;i<n;i++){const a=i/n*6.283,b=a+6.283/n*0.5,c=a-6.283/n*0.5;P.push(0,0,0,Math.cos(c)*0.07,0.02,Math.sin(c)*0.07,Math.cos(a)*0.145,0.045,Math.sin(a)*0.145,0,0,0,Math.cos(a)*0.145,0.045,Math.sin(a)*0.145,Math.cos(b)*0.07,0.02,Math.sin(b)*0.07);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g;})(),LK_FLM=M(0xffffff,{side:THREE.DoubleSide,roughness:0.7,emissive:0x2a2a2a});
 const LK_ST=CY(0.012,0.016,1,4).translate(0,0.5,0),LK_STM=M(0x4f9a38),LK_PB=new THREE.DodecahedronGeometry(1,0),LK_PBM=M(0xffffff,{roughness:0.95});
 /* マップに 入ったとき（goMap から） */
-function lookMap(mp){try{lkMask(mp);}catch(e){console.warn('マスク',e);}lkOuter(mp);try{lkDress(mp);}catch(e){console.warn('かざり',e);}
+function lookMap(mp){if(typeof dressMap==='function')dressMap(mp);try{lkMask(mp);}catch(e){console.warn('マスク',e);}lkOuter(mp);try{lkDress(mp);}catch(e){console.warn('かざり',e);}
   const bg=fieldScene.fog?fieldScene.fog.color.getHex():fieldScene.background.getHex();fieldSky.visible=!mp.interior;skySet(fieldSky,bg);
   const dark=!!mp.noBirds;motes.visible=!mp.interior;motes.material.uniforms.col.value.set(dark?0x9ae0ff:0xfff0b8);motes.material.uniforms.pw.value=dark?0.8:0.5;LK_RIM.value.setRGB(dark?0.30:0.42,dark?0.46:0.50,dark?0.75:0.56);}
 

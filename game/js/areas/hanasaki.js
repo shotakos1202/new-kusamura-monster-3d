@@ -5,13 +5,15 @@
 // 石畳（道として登録するので、草むら・エンカウントは出ない）
 /* 石畳の 模様（色ごとに 1枚 作って 使い回す）。砂浜の 色なら 砂の 模様 */
 const paveTex={};function paveT(col){if(paveTex[col])return paveTex[col];const c0=new THREE.Color(col),sand=col==='#e8d8a8';const css=(k)=>'#'+c0.clone().multiplyScalar(k).getHexString();const nz=(g,w,h,n,a)=>{for(let i=0;i<n;i++){g.globalAlpha=a;g.fillStyle=i%2?'#ffffff':'#4a4030';g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(0.6,2),0,7);g.fill();}g.globalAlpha=1;};
-  return paveTex[col]=tex(256,256,(g,w,h)=>{if(sand){g.fillStyle=col;g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){g.globalAlpha=0.10;g.strokeStyle=y%32?'#ffffff':'#a8895a';g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+Math.sin(x/w*Math.PI*4+y)*5);g.stroke();}g.globalAlpha=1;nz(g,w,h,900,0.14);return;}
-    g.fillStyle=css(0.62);g.fillRect(0,0,w,h);const rh=64,bw=128,R=(x,y,a,b,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+a,y,x+a,y+b,r);g.arcTo(x+a,y+b,x,y+b,r);g.arcTo(x,y+b,x,y,r);g.arcTo(x,y,x+a,y,r);g.closePath();};
-    for(let j=0;j<4;j++)for(let i=-1;i<2;i++){const X=i*bw+(j%2)*bw/2,Y=j*rh,k=0.90+(((i+2)%2)*3+j*5)%7*0.032;const gr=g.createLinearGradient(X,Y,X,Y+rh);gr.addColorStop(0,css(k*1.10));gr.addColorStop(0.2,css(k));gr.addColorStop(1,css(k*0.90));g.fillStyle=gr;R(X+2.5,Y+2.5,bw-5,rh-5,7);g.fill();}nz(g,w,h,700,0.07);});}
-function paveRect(mp,r,col){mp.paths.push(r);col=col||'#bdb3a2';const t=paveT(col).clone();t.needsUpdate=true;t.repeat.set((r[1]-r[0])/2.4,(r[3]-r[2])/2.4);
+  return paveTex[col]=tex(col==='#e8d8a8'?256:512,col==='#e8d8a8'?256:512,(g,w,h)=>{if(sand){g.fillStyle=col;g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){g.globalAlpha=0.10;g.strokeStyle=y%32?'#ffffff':'#a8895a';g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+Math.sin(x/w*Math.PI*4+y)*5);g.stroke();}g.globalAlpha=1;nz(g,w,h,900,0.14);return;}
+    g.fillStyle=css(0.50);g.fillRect(0,0,w,h);/* 目地の 土と コケ */for(let i=0;i<900;i++){g.globalAlpha=0.35;g.fillStyle=i%3?'#4a4a34':'#5a7a38';g.fillRect(rnd(0,w),rnd(0,h),rnd(1,4),rnd(1,4));}g.globalAlpha=1;
+    /* 大きさの ちがう 石を 1枚ずつ。角は 少し 欠け、面に むら・ひび・上の ふちの 光 */const rows=5,rh=h/rows;for(let j=0;j<rows;j++){const n=[4,3,4,5,3][j],ws=[];let sum=0;for(let i=0;i<n;i++){const q=0.75+Math.random()*0.6;ws.push(q);sum+=q;}let x0=(j*37)%60;for(let i=0;i<n;i++){const bw=ws[i]/sum*w;for(const ox of[0,-w]){const X=x0+ox+2.5,Y=j*rh+2.5,W1=bw-5,H1=rh-5;if(X>w||X+W1<0)continue;const sd=(i*7+j*13)%11/11,k=0.84+sd*0.26,cr=[0,1,2,3].map(q=>4+((i*5+j*3+q*7)%9));const path=()=>{g.beginPath();g.moveTo(X+cr[0],Y);g.lineTo(X+W1*0.5,Y+1.5*((i+j)%2));g.lineTo(X+W1-cr[1],Y);g.lineTo(X+W1,Y+cr[1]*0.8);g.lineTo(X+W1-1,Y+H1*0.5);g.lineTo(X+W1,Y+H1-cr[2]);g.lineTo(X+W1-cr[2]*0.9,Y+H1);g.lineTo(X+W1*0.45,Y+H1-1);g.lineTo(X+cr[3],Y+H1);g.lineTo(X,Y+H1-cr[3]*0.8);g.lineTo(X+1,Y+H1*0.45);g.lineTo(X,Y+cr[0]*0.9);g.closePath();};
+      const tint=[css(k),c0.clone().multiplyScalar(k).lerp(new THREE.Color('#a8987c'),0.18).getHexString(),c0.clone().multiplyScalar(k).lerp(new THREE.Color('#8a94a0'),0.18).getHexString()];const tc=(i+j*2)%3;g.fillStyle=tc?'#'+tint[tc]:tint[0];path();g.fill();g.save();path();g.clip();let s1=(i+1)*977+(j+1)*131;const rr=()=>{s1=(s1*16807)%2147483647;return s1/2147483647;};for(let q=0;q<26;q++){g.globalAlpha=0.10;g.fillStyle=q%2?css(k*1.25):css(k*0.66);g.beginPath();g.ellipse(X+rr()*W1,Y+rr()*H1,4+rr()*18,3+rr()*9,rr()*3,0,7);g.fill();}for(let q=0;q<90;q++){g.globalAlpha=0.22;g.fillStyle=q%2?css(k*1.3):css(k*0.5);g.fillRect(X+rr()*W1,Y+rr()*H1,1+rr()*1.6,1+rr()*1.6);}
+      if((i*3+j)%4===0){g.globalAlpha=0.5;g.strokeStyle=css(k*0.45);g.lineWidth=1.3;g.beginPath();let px=X+rr()*W1,py=Y;g.moveTo(px,py);for(let q=0;q<5;q++){px+=(rr()-0.5)*20;py+=H1/5;g.lineTo(px,py);}g.stroke();}g.globalAlpha=0.55;g.strokeStyle=css(Math.min(1.5,k*1.35));g.lineWidth=3;g.beginPath();g.moveTo(X,Y+H1);g.lineTo(X,Y);g.lineTo(X+W1,Y);g.stroke();g.globalAlpha=0.5;g.strokeStyle=css(k*0.55);g.beginPath();g.moveTo(X+W1,Y);g.lineTo(X+W1,Y+H1);g.lineTo(X,Y+H1);g.stroke();g.restore();}x0+=bw;}}});}
+function paveRect(mp,r,col){mp.paths.push(r);col=col||'#bdb3a2';(mp.paveC=mp.paveC||{})[mp.paths.length-1]=col;const t=paveT(col).clone();t.needsUpdate=true;t.repeat.set((r[1]-r[0])/3.4,(r[3]-r[2])/3.4);
   const m=lkFx(M(0xffffff,{map:t,flatShading:false,roughness:0.95}),'land');/* 重なる石畳がちらつかないよう、あとから敷いたものを少し上・手前に描く */const k=mp.paveN=(mp.paveN||0)+1;m.polygonOffset=true;m.polygonOffsetFactor=-4-k;m.polygonOffsetUnits=-4-k*4;const p=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),m,(r[0]+r[1])/2,0.012+k*0.004,(r[2]+r[3])/2,mp.g,false);p.renderOrder=k;p.rotation.x=-Math.PI/2;}
 // 建物。face は入口の向き（s 南・n 北・e 東・w 西）。入口の前に出入りの判定を置く
-function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const g=makeHouse(w,d,h,roof,wall);const ry={s:0,n:Math.PI,e:Math.PI/2,w:-Math.PI/2}[face||'s'];g.position.set(x,0,z);g.rotation.y=ry;mp.g.add(g);
+function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const kind=o.model?'gym':/かいふく/.test(o.label||'')?'center':/どうぐや/.test(o.label||'')?'shop':/ジム/.test(o.label||'')?'gym':'';const g=makeHouse(w,d,h,roof,wall,{kind});if(g.userData.house)g.userData.house.kind=kind;const ry={s:0,n:Math.PI,e:Math.PI/2,w:-Math.PI/2}[face||'s'];g.position.set(x,0,z);g.rotation.y=ry;mp.g.add(g);
   const ns=face==='e'||face==='w';const hw=(ns?d:w)/2;let hd=(ns?w:d)/2;const hb=hd;
   /* o.model：ジムの 外観モデル（南向きだけ）。幅を w に合わせ、後ろを そろえる。正面が 出っぱるぶん 入口を 前へ */
   if(o.model&&(face||'s')==='s'&&typeof GYM_MODELS!=='undefined'&&GYM_MODELS[o.model]){const Mo=GYM_MODELS[o.model],k=w/Mo.w,dz=-hd-Mo.z0*k;gymSwap(g,o.model,k,dz);if(gymModelOn())hd=dz+Mo.z1*k;}
@@ -22,25 +24,17 @@ function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const g=makeHouse(w,
   if(o.go)mp.triggers.push({r:trig,go:o.go});else mp.inter.push({x:door[0]+out[0]*0.9,z:door[1]+out[1]*0.9,r:1.1,act:()=>say(o.locked||['鍵が かかっている。'])});
   if(o.label){const sg=makeSign(o.label,o.label2||'');sg.scale.setScalar(0.8);const sx=door[0]+out[0]*0.25+(out[1]?1.9:0),sz=door[1]+out[1]*0.25+(out[0]?1.9:0);sg.position.set(sx,0,sz);sg.rotation.y=ry;mp.g.add(sg);mp.blocks.push([sx-0.45,sx+0.45,sz-0.45,sz+0.45]);}
   return {g,door,spawn,blk};}
-function lampPost(mp,x,z){const g=new THREE.Group();mk(CY(0.07,0.1,2.6,8),M(0x2f3540,{metalness:0.5}),0,1.3,0,g);mk(BX(0.34,0.06,0.34),M(0x2f3540),0,2.62,0,g);mk(BX(0.26,0.34,0.26),M(0xfff2c0,{emissive:0xffd070,emissiveIntensity:0.9}),0,2.45,0,g,false);g.position.set(x,0,z);mp.g.add(g);mp.circles.push([x,z,0.2]);}
-function bench(mp,x,z,ry){const g=new THREE.Group(),wd=M(0x9a6e44),ir=M(0x3a3e46,{metalness:0.4});mk(BX(1.6,0.08,0.45),wd,0,0.45,0,g);mk(BX(1.6,0.4,0.06),wd,0,0.72,-0.22,g);[-0.7,0.7].forEach(s=>mk(BX(0.06,0.45,0.42),ir,s,0.22,0,g));g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);
-  const ns=Math.abs(Math.sin(ry||0))>0.5;mp.blocks.push(ns?[x-0.3,x+0.3,z-0.85,z+0.85]:[x-0.85,x+0.85,z-0.3,z+0.3]);}
-function flowerBed(mp,r,cols){const g=mp.g;mk(BX(r[1]-r[0],0.28,r[3]-r[2]),M(0x9a8a72),(r[0]+r[1])/2,0.14,(r[2]+r[3])/2,g);mk(BX(r[1]-r[0]-0.2,0.04,r[3]-r[2]-0.2),M(0x5a3e26,{flatShading:false}),(r[0]+r[1])/2,0.29,(r[2]+r[3])/2,g,false);
-  const pts=[];const n=Math.floor((r[1]-r[0])*(r[3]-r[2])*5);for(let i=0;i<n;i++)pts.push([rnd(r[0]+0.2,r[1]-0.2),rnd(r[2]+0.2,r[3]-0.2)]);
-  const st=M(0x3f8a34),pet=cols.map(c=>M(c,{flatShading:false}));const fl=[];pts.forEach(([x,z],i)=>{mk(CY(0.02,0.02,0.3,4),st,x,0.44,z,g,false);fl.push(mk(SP(0.09,6,4),pet[i%pet.length],x,0.6,z,g,false));});mp.blocks.push(r);
-  // wilt：しおれた見た目（花屋の水やりイベント中）。revive で元に戻す
-  const bed={r,wilt(){pet.forEach(m=>m.color.setHex(0x8a7a5a));st.color.setHex(0x6a6a3a);fl.forEach(f=>{f.position.y=0.5;f.scale.setScalar(0.8);});},revive(){pet.forEach((m,i)=>m.color.setHex(cols[i]));st.color.setHex(0x3f8a34);fl.forEach(f=>{f.position.y=0.6;f.scale.setScalar(1);});}};return bed;}
+/* 街灯 lampPost・ベンチ bench・花だん flowerBed は objects.js */
 
 /* ---------- 町 ---------- */
 function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bounds=[-24,24,-48.5,1];groundPlane(mp,84,252,0,-98);const g=mp.g;
   // 道：南北の大通り、南と北の通り、中央の広場
   paveRect(mp,[-1.4,1.4,-48.5,1]);paveRect(mp,[-21.6,21.6,-9.6,-7.4]);paveRect(mp,[-19,19,-31.6,-29.4]);paveRect(mp,[-6.5,6.5,-25.5,-13.5],'#c8bca6');
   // 広場の噴水
-  {const f=new THREE.Group(),st=M(0xd8d0c0),wt=M(0x5aa8e8,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.2});mk(CY(2.3,2.4,0.55,24),st,0,0.27,0,f);mk(CY(2.05,2.05,0.05,24),wt,0,0.5,0,f,false);mk(CY(0.35,0.5,1.4,10),st,0,1.0,0,f);mk(CY(0.9,0.6,0.25,14),st,0,1.65,0,f);mk(CY(0.75,0.75,0.04,14),wt,0,1.76,0,f,false);mk(SP(0.22,10,8),wt,0,2.0,0,f,false);f.position.set(0,0,-19.5);g.add(f);mp.circles.push([0,-19.5,2.45]);
-    mp.fountain=f;}
+  spFountain(mp,0,-19.5);
   // 建物
   const C=townHouse(mp,{x:-11,z:-12.6,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('hanasakiC','door')});
-  {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0xd84848),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-11,3.1,-9.5);g.add(cr);}
+  spCross(mp,-11,3.1,-9.5,0xd84848);
   const S=townHouse(mp,{x:10,z:-12.1,w:6,d:5,h:3.2,roof:0x3a6ad0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('hanasakiS','door')});
   const GY=townHouse(mp,{x:10,z:-35.6,w:10,d:8,h:4.4,roof:0x7a6450,wall:0xd8cfc0,face:'s',model:'gym_grass',label:'ハナサキジム',label2:'リーダー イワイ',go:()=>goMap('hanasakiG','door')});
   {const rk=M(0x8d8578);[[3.8,-33,0.8],[16.2,-33,0.8],[3.7,-36.6,0.6],[16.3,-36.6,0.6]].forEach(([x,z,s])=>{const r=mk(new THREE.DodecahedronGeometry(s,0),rk,x,s*0.6,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);mp.circles.push([x,z,s*0.9]);});}
@@ -109,26 +103,26 @@ function hanasakiLostPiyo(mp){const F=G.flags;const done=F.piyoDone,found=F.piyo
 /* ---------- かいふくセンター ---------- */
 function buildHanasakiCenter(){const mp=newMap();interiorRoom(mp,0xfff4f4);const g=mp.g;mp.area='ハナサキタウン';
   // カウンター
-  mk(BX(5.2,1.0,0.8),M(0xf0e8e0),0,0.5,-2.0,g);mk(BX(5.4,0.08,1.0),M(0xd84848),0,1.04,-2.0,g);mp.blocks.push([-2.8,2.8,-4.3,-1.5]);
+  rmCounter(mp,0,-2.0,5.2,0xd84848);mp.blocks.push([-2.8,2.8,-4.3,-1.5]);
   // 回復の機械
-  {const mc=new THREE.Group();mk(BX(1.4,0.9,0.6),M(0xe8e8f0),0,0.45,0,mc);for(let i=0;i<6;i++)mk(SP(0.12,8,6),M(i%2?0xd84848:0xffffff),-0.45+(i%3)*0.45,0.98,-0.12+Math.floor(i/3)*0.24,mc);mk(BX(1.0,0.5,0.05),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.7}),0,1.35,-0.28,mc);mc.position.set(-1.6,0,-3.6);g.add(mc);}
+  rmHealer(mp,-1.6,-3.6,0xd84848);
   const nurse=addNPC(mp,{model:'mob_nurse',style:'bun',hair:0xe08aa0,top:0xffffff,topD:0xf0e0e8,dress:true,apron:0xffd0dc,pants:0xffd2a8,boot:0xffffff},0,-2.9,0,null,(c,dt)=>turnTo(c,0,dt,3));
   nurse.onTalk=async()=>{const N='センターの お姉さん';await say(['こんにちは！ かいふくセンターへ ようこそ。','モンスターを 元気に しますか？'],N);const i=await choose(['回復する','やめておく']);
     if(i!==0){await say(['またの ご来店を お待ちしています。'],N);return;}await say(['では、モンスターを お預かりしますね。'],N);await healAll({map:'hanasakiC',spawn:'nurse'});await say(['お待たせしました！','モンスターは みんな 元気に なりましたよ。','またの ご来店を お待ちしています。'],N);};
   mp.inter.push({x:0,z:-1.1,fz:-1.5,r:1.2,act:()=>nurse.onTalk()});
   // パソコン（ボックス）
-  {const pc=new THREE.Group();mk(BX(0.9,0.78,0.6),M(0xd8d8e0),0,0.39,0,pc);mk(BX(0.62,0.42,0.06),M(0x2a2e36),0,1.12,-0.18,pc);mk(BX(0.54,0.34,0.02),M(0x5ac8fa,{emissive:0x2a8ad8,emissiveIntensity:0.8}),0,1.12,-0.145,pc);pc.position.set(4.1,0,-1.6);pc.rotation.y=-Math.PI/2;g.add(pc);mp.blocks.push([3.6,4.6,-2.2,-1]);
+  {rmPC(mp,4.1,-1.6,-Math.PI/2);mp.blocks.push([3.6,4.6,-2.2,-1]);
     mp.inter.push({x:3.4,z:-1.6,r:1.3,act:async()=>{sfx('sel');await say(['パソコンを つけた。','モンスターの ボックスに つなぎます……']);openBox();}});}
   // ソファと観葉植物
-  {const so=new THREE.Group();mk(BX(2.4,0.45,0.9),M(0xd85a6a),0,0.22,0,so);mk(BX(2.4,0.6,0.25),M(0xc04a5a),0,0.6,-0.35,so);so.position.set(-3.4,0,1.2);so.rotation.y=Math.PI/2;g.add(so);mp.blocks.push([-4.6,-2.9,-0.1,2.5]);}
-  [[-4.2,-3.6],[4.2,3.0]].forEach(([x,z])=>{const pl=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(0xc87a4a),0,0.25,0,pl);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,pl);pl.position.set(x,0,z);g.add(pl);mp.circles.push([x,z,0.45]);});
+  {rmPut(mp,'sofaH',K=>RK.sofa(K,2.4,0xd85a6a),-3.4,1.2,Math.PI/2);hmRug(mp,0,1.2,1.5,0xd86a6a);mp.blocks.push([-4.6,-2.9,-0.1,2.5]);}
+  [[-4.2,-3.6],[4.2,3.0]].forEach(([x,z])=>hmPlant(mp,x,z));
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,pants:0x3b3b5c},2.6,1.6,Math.PI/2,['手持ちに 入りきらない モンスターは、あの パソコンの ボックスに 送られるんだ。','ボックスから 手持ちに 戻すことも できるよ。']);
   mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('hanasaki','center')});mp.spawns={door:[0,2.9,Math.PI],nurse:[0,-0.8,Math.PI]};mp.camOff=[0,8,8];mp.song='center';return mp;}
 
 /* ---------- どうぐや ---------- */
 function buildHanasakiShop(){const mp=newMap();interiorRoom(mp,0xeef2ff);const g=mp.g;mp.area='ハナサキタウン';
-  mk(BX(3.4,1.0,0.8),M(0x8a5a32),-2.2,0.5,-2.2,g);mk(BX(3.6,0.08,1.0),M(0x3a6ad0),-2.2,1.04,-2.2,g);mp.blocks.push([-4.4,-0.3,-4.3,-1.7]);
-  [[1.2,-3.7],[3.4,-3.7]].forEach(([x,z])=>{const sh=new THREE.Group();mk(BX(1.9,2.2,0.6),M(0x8a5a32),0,1.1,0,sh);[0.5,1.2,1.9].forEach(y=>mk(BX(1.8,0.06,0.55),M(0x6b4422),0,y,0.02,sh));for(let i=0;i<6;i++)mk(i%2?SP(0.13,8,6):BX(0.22,0.3,0.22),M([0xd23a3a,0x2f6fd1,0x6cc04a,0xe6b84a,0xffffff,0xd84848][i]),-0.6+(i%3)*0.6,0.68+Math.floor(i/3)*0.7,0.05,sh);sh.position.set(x,0,z);g.add(sh);mp.blocks.push([x-1,x+1,-4.3,-3.2]);});
+  rmCounter(mp,-2.2,-2.2,3.4,0x3a6ad0,1);mp.blocks.push([-4.4,-0.3,-4.3,-1.7]);
+  rmGoods(mp,1.2,-3.7,0);rmGoods(mp,3.4,-3.7,1);hmPlant(mp,4.1,3.0,0x4a6a9a);hmRug(mp,1.2,0.9,1.5,0x3a6ad0);pkPut(g,'p_crates',PROP.crates.f,-3.7,0,1.6,0.2);mp.blocks.push([-4.4,-3.0,1.1,2.1]);pkPut(g,'p_veg',PROP.veg.f,-3.7,0,2.8,0.1);mp.blocks.push([-4.4,-3.1,2.4,3.2]);
   const clerk=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x3a6ad0,topD:0x2a4ab0,apron:0xffffff,pants:0x3b3b5c},-2.2,-3.1,0,null,(c,dt)=>turnTo(c,0,dt,3));
   clerk.onTalk=async()=>{await say(['いらっしゃいませ！ なにを お探しですか？'],'どうぐやの 店員');openShop('town');};
   mp.inter.push({x:-2.2,z:-1.2,fz:-1.7,r:1.2,act:()=>clerk.onTalk()});
@@ -137,9 +131,9 @@ function buildHanasakiShop(){const mp=newMap();interiorRoom(mp,0xeef2ff);const g
 
 /* ---------- 民家（げんきのつぶを くれる おじいさん） ---------- */
 function buildHanasakiHouse(){const mp=newMap();interiorRoom(mp,0xf6ead0);const g=mp.g;mp.area='ハナサキタウン';
-  const tb=new THREE.Group();mk(BX(1.8,0.08,1.1),M(0xa8743f),0,0.8,0,tb);[[-0.8,-0.45],[0.8,-0.45],[-0.8,0.45],[0.8,0.45]].forEach(([x,z])=>mk(BX(0.08,0.8,0.08),M(0x7a5232),x,0.4,z,tb));mk(CY(0.12,0.1,0.2,8),M(0xffffff),0.3,0.94,0,tb);tb.position.set(-1.6,0,-1);g.add(tb);mp.blocks.push([-2.7,-0.5,-1.7,-0.3]);
-  {const sh=new THREE.Group();mk(BX(1.8,2.2,0.6),M(0x8a5a32),0,1.1,0,sh);[0.5,1.2,1.9].forEach(y=>mk(BX(1.7,0.06,0.55),M(0x6b4422),0,y,0.02,sh));sh.position.set(3.4,0,-3.7);g.add(sh);mp.blocks.push([2.4,4.4,-4.3,-3.2]);}
-  {const pl=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(0xc87a4a),0,0.25,0,pl);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,pl);pl.position.set(-4.2,0,3);g.add(pl);mp.circles.push([-4.2,3,0.45]);}
+  rmPut(mp,'tableOj',K=>{RK.rect(K,1.8,1.1,0x5a8a6a);RK.cup(K,0.45,0.835,0.1);RK.cup(K,-0.45,0.835,-0.1,0x8a5a3a);RK.vase(K,0,0.84,-0.1);},-1.6,-1);mp.blocks.push([-2.7,-0.5,-1.7,-0.3]);
+  hmShelf(mp,3.4,-3.7,true);hmKitchen(mp,0.9,-3.75);hmRug(mp,1.4,0.9,1.4,0x7a9a5a);
+  hmPlant(mp,-4.2,3);
   const oj=addNPC(mp,{style:'short',hair:0xdddddd,top:0x6a8a5a,topD:0x4a6a3a,beard:true,pants:0x4a4a3a},-1.6,-2.3,0,null,(c,dt)=>turnTo(c,0,dt,2));
   oj.onTalk=async()=>{const N='おじいさん';if(G.flags.hsGift){await say(['げんきのつぶは、倒れた モンスターを 起こす 薬じゃ。','いざという時に 使うんじゃぞ。'],N);return;}
     await say(['おお、旅の トレーナーか。','わしも 若いころは、モンスターと 旅を したもんじゃ。','これを 持っていきなさい。'],N);G.flags.hsGift=1;G.bag.revive=(G.bag.revive||0)+1;sfx('get');await say(['げんきのつぶを 1個 もらった！']);await say(['倒れた モンスターを、半分の HP で 起こせる 薬じゃ。'],N);};
@@ -160,7 +154,7 @@ function buildHanasakiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='g
   // 奥の台（リーダーの場所）と階段
   mp.solids.push({r:[-3.4,3.4,-11.8,-8.6],top:0.6},{r:[-1.2,1.2,-8.6,-7.9],top:0.3});mk(BX(6.8,0.6,3.2),M(0x9a8e7a),0,0.3,-10.2,g);mk(BX(2.4,0.3,0.7),M(0x9a8e7a),0,0.15,-8.25,g);
   // 入口の像
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0x9a958a),0,0.3,0,s);mk(new THREE.DodecahedronGeometry(0.5,0),M(0xb0a890),0,1.0,0,s);s.position.set(x,0,8.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,8.05,9.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,8.6,0x9a958a,'rock',0x9a8a70);};statue(-2.2);statue(2.2);
   mp.inter.push({x:-2.2,z:9.5,fz:8.6,r:1,act:()=>say(G.flags.badges&&G.flags.badges.hanasaki?['ハナサキジム','リーダー イワイ','勝った トレーナー： きみの 名前が 刻まれている！']:['ハナサキジム','リーダー イワイ','いわの ように かたい 心の トレーナー'])});
   // ジムの案内人
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},3.6,8.4,-Math.PI/2,['よう、挑戦者！ ここは ハナサキジムだ。','リーダーの イワイさんは いわタイプの 使い手。','みず・くさ・かくとう・エスパーの 技が よく効くぞ！','回復は 町の かいふくセンターで できる。がんばれよ！']);

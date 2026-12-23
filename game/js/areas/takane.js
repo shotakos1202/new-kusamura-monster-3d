@@ -81,9 +81,7 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   kfCave(mp);return mp;}
 
 /* ---------- タカネシティ：山の上の 風の 町 ---------- */
-function tkWindmill(mp,x,z,ry){const w=new THREE.Group();mk(CY(1.2,1.8,7,8),M(0xf4ecd8),0,3.5,0,w);mk(new THREE.ConeGeometry(1.6,1.6,8),M(0xb84a3a),0,7.8,0,w);const hub=new THREE.Group();hub.position.set(0,6.2,1.4);w.add(hub);
-  for(let i=0;i<4;i++){const b=new THREE.Group();b.rotation.z=i*Math.PI/2;mk(BX(0.5,3.6,0.08),M(0xffffff),0,2,0,b);mk(BX(0.1,3.6,0.12),M(0x8a5a32),0,2,0.02,b);hub.add(b);}mk(CY(0.3,0.3,0.4,8),M(0x6a4a2a),0,0,0,hub).rotation.x=Math.PI/2;
-  w.position.set(x,0,z);w.rotation.y=ry||0;mp.g.add(w);mp.circles.push([x,z,1.9]);(mp.mills=mp.mills||[]).push(hub);return w;}
+function tkWindmill(mp,x,z,ry){const w=spWindmill(mp,x,z,ry,7),hub=w.userData.hub;mp.circles.push([x,z,1.9]);(mp.mills=mp.mills||[]).push(hub);return w;}
 function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;mp.pine=0.4;groundPlane(mp,72,86,0,-40);mp.sky=0xa8d8ff;const g=mp.g,F=G.flags;
   paveRect(mp,[-2,2,-76,0.6]);paveRect(mp,[-30,30,-38,-34]);paveRect(mp,[-30,30,-64,-60]);
   const CT=townHouse(mp,{x:-12,z:-24,w:8,d:6,h:3.6,roof:0x4a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('takaneC','door')});
@@ -148,7 +146,7 @@ function buildTakaneGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym
   const pw=M(0xffffff,{transparent:true,opacity:0.8});const wall=(r)=>{mp.blocks.push(r);mk(BX(r[1]-r[0],1.0,r[3]-r[2]),pw,(r[0]+r[1])/2,0.5,(r[2]+r[3])/2,g);};
   wall([-8,4.4,2,2.6]);wall([7,8,2,2.6]);wall([-8,-7,-5,-4.4]);wall([-4.4,8,-5,-4.4]);wall([-8,4.4,-12,-11.4]);wall([7,8,-12,-11.4]);
   mp.solids.push({r:[-3,3,-15,-13],top:0.5});mk(BX(6,0.5,2),M(0x5a8ab0),0,0.25,-14,g);
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0x5a8ab0),0,0.3,0,s);mk(new THREE.ConeGeometry(0.4,0.9,3),M(0xffffff),0,1.05,0,s).rotation.x=Math.PI/2;s.position.set(x,0,9.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,9.6,0x5a8ab0,'wind',0xf0f8ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.takane?['タカネジム','リーダー フウカ','勝った トレーナー： きみの 名前が 刻まれている！']:['タカネジム','リーダー フウカ','風と ともに 生きる トレーナー'])});
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},5.4,8.6,-Math.PI/2,['ようこそ タカネジムへ！','ここは ひこうタイプの ジム。いわや でんきの 技が よく効くよ！','風の 床に 乗ると、矢印の 向きへ 流される。うまく すき間を ねらおう！']);
   addTrainer(mp,'tg_kaito',-6,0.8,0,4);addTrainer(mp,'tg_aoi',6,-6,Math.PI,4);addTrainer(mp,'tg_haruto',-6,-13.4,-Math.PI/2,3);

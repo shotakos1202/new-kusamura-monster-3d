@@ -5,19 +5,16 @@ function yhItems(mp,list){const F=G.flags;list.forEach(([id,x,z,y,kind,n])=>{if(
   mp.inter.push({x,z,y,r:1.2,act:async()=>{if(F.items[id])return;F.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});}
 const yhWaterM=()=>M(0x3a8ad8,{transparent:true,opacity:0.88,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
 // 桟橋（水の上を歩ける板）
-function yhDeck(mp,r,top){top=top||0.3;mp.solids.push({r,top});const wd=M(0x9a6e44),dk=M(0x6b4422);mk(BX(r[1]-r[0],0.2,r[3]-r[2]),wd,(r[0]+r[1])/2,top-0.1,(r[2]+r[3])/2,mp.g);
-  const lx=r[1]-r[0]>r[3]-r[2];if(lx){for(let x=r[0]+0.4;x<r[1];x+=2.4)[r[2]+0.1,r[3]-0.1].forEach(z=>mk(CY(0.12,0.12,1,6),dk,x,-0.2,z,mp.g));}else{for(let z=r[2]+0.4;z<r[3];z+=2.4)[r[0]+0.1,r[1]-0.1].forEach(x=>mk(CY(0.12,0.12,1,6),dk,x,-0.2,z,mp.g));}}
-// 船頭さん（船で 別の マップへ）
+/* さん橋 yhDeck・小舟 yhBoat は setpieces.js */
 function yhBoatman(mp,x,z,ry,lines,go){const b=addNPC(mp,{style:'short',hair:0xdddddd,top:0xf4f4f4,topD:0xd4d4d4,cap:0x2a4a80,beard:true,pants:0x2a4a80},x,z,ry,null,(c,dt)=>turnTo(c,ry,dt,3));
   b.onTalk=async()=>{const N='船頭さん';await say(lines,N);const i=await choose(['船に 乗る','やめておく']);if(i!==0){await say(['いつでも 声を かけな！'],N);return;}await say(['よし、しっかり つかまってな！'],N);sfx('sel');go();};return b;}
-function yhBoat(mp,x,z,ry){const sp=new THREE.Group();mk(BX(1.8,0.6,4),M(0xf4f4f4),0,0.1,0,sp);mk(BX(1.9,0.15,4.1),M(0x2a6ab0),0,0.45,0,sp);mk(BX(1.2,0.9,1.2),M(0xd84848),0,0.8,0.6,sp);sp.position.set(x,0,z);sp.rotation.y=ry||0;mp.g.add(sp);return sp;}
 
 /* ---------- 5ばんどうろ（陸）：ミライポートの北の門から、くねくね道を 北西の 船着き場へ ---------- */
 function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea='5ばんどうろ';mp.bounds=[-40,40,-100,0.6];mp.natureCap=34;groundPlane(mp,84,106,0,-50);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   // 北西の 海と 船着き場
   mp.water.push({r:[-40,-30,-100,-70]},{r:[-40,40,-100,-96]});mk(BX(10,0.04,30),yhWaterM(),-35,0.03,-85,g,false);mk(BX(70,0.04,4),yhWaterM(),5,0.03,-98,g,false);
-  {const sea=mk(new THREE.PlaneGeometry(80,60),yhWaterM(),-60,0.02,-110,g,false);sea.rotation.x=-Math.PI/2;}
+  {const sea=mk(new THREE.PlaneGeometry(80,60),yhWaterM(),-70,0.02,-110,g,false);sea.rotation.x=-Math.PI/2;}
   yhDeck(mp,[-39,-29.6,-87.2,-84.8]);yhBoat(mp,-37.6,-82.6,0);
   mp.trails.push(C(0,0.6,0,-12,1.35),C(0,-12,-14,-24,1.35),C(-14,-24,-14,-40,1.35),C(-14,-40,10,-52,1.35),C(10,-52,10,-66,1.35),C(10,-66,-6,-78,1.35),C(-6,-78,-22,-86,1.35),C(-22,-86,-29.6,-86,1.35));addTrails(mp);
   // 段差の 尾根（東の 高台）：階段で 上がれる
@@ -64,7 +61,7 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
     await say(['砂浜に びんが 流れついている。中に 手紙が 入っている……','「この 手紙を 見つけた 人へ。','ユノハマの 温泉は、むかし 空の 神さまが 落とした 炎から わいたそうです。','ひろって くれた お礼に、これを どうぞ」']);await hmGive('ballultra',1);}});
   {const bt=mk(CY(0.12,0.16,0.5,8),M(0x8ae0c0,{transparent:true,opacity:0.8}),28,0.25,0,g,false);bt.rotation.z=Math.PI/2;}
   // まん中の 島の 休けい所
-  {const hut=new THREE.Group();[[-1.6,-1.2],[1.6,-1.2],[-1.6,1.2],[1.6,1.2]].forEach(([x,z])=>mk(CY(0.12,0.12,2.4,6),M(0x8a5a32),x,1.2,z,hut));mk(new THREE.ConeGeometry(2.8,1.2,4),M(0xd8a848),0,2.9,0,hut).rotation.y=Math.PI/4;mk(BX(2.4,0.5,0.8),M(0x9a6e44),0,0.25,0,hut);hut.position.set(-1,0,-12);g.add(hut);mp.blocks.push([-2.2,0.2,-12.4,-11.6]);}
+  {const hut=new THREE.Group();pkPut(hut,'yhut',K=>{[[-1.6,-1.2],[1.6,-1.2],[-1.6,1.2],[1.6,1.2]].forEach(([x,z])=>K.lathe([[0.13,0],[0.10,2.4]],7,x,0,z,{c:0x7a5430}));[-1.2,1.2].forEach(z=>K.bar([-1.8,2.36,z],[1.8,2.36,z],0.06,5,{c:0x7a5430}));for(let r=0;r<5;r++)for(let i=0;i<26;i++){const a=i/26*6.283+r*0.1,R0=2.7*(1-r/5.4),R1=2.7*(1-(r+1.35)/5.4),y0=2.25+r*0.25,y1=2.25+(r+1.35)*0.25,c=Math.cos(a),s=Math.sin(a),w=R0*0.13;K.face([[c*R0-s*w,y0,s*R0*0.85+c*w],[c*R0+s*w,y0+K.r(-0.05,0.02),s*R0*0.85-c*w],[c*Math.max(0,R1),y1,s*Math.max(0,R1)*0.85]],K.M,[0,y0-3,0],K.col({c:0xb89448,j:0.18}),K.kw({k:'earth'}));}K.face([[-2.4,2.28,-2],[2.4,2.28,-2],[2.4,2.28,2],[-2.4,2.28,2]],K.M,[0,9,0],pkCol(0x5a4426),1.4);for(let i=0;i<4;i++)K.box(2.4,0.05,0.18,0,0.48,-0.3+i*0.2,{c:0x94683c});[-0.95,0.95].forEach(x=>K.box(0.10,0.46,0.66,x,0.23,0,{c:0x7a5430}));},0,0,0);hut.position.set(-1,0,-12);g.add(hut);mp.blocks.push([-2.2,0.2,-12.4,-11.6]);}
   addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8},1.6,-10.6,Math.PI,['この 休けい所で、潮風に 当たるのが 好きなの。','島の 草むらには、海の モンスターが 上がってくるわよ。']);
   addNPC(mp,{style:'short',hair:0x2a1a12,top:0x40c0e0,topD:0x20a0c0,pants:0x3b3b5c,scale:0.8},-24,-20,0,['この 島には、ときどき 光る ものが うちあげられるんだ。']);
   yhItems(mp,[['s5a',38,-26,0,'hyperpotion',1],['s5b',-32,-32,0,'revive',1],['s5c',60,-22,0,'ball',5]]);
@@ -158,7 +155,7 @@ function buildYunoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   const lavaM=lkFx(M(0xff6a20,{emissive:0xff4a00,flatShading:false}),'lava');
   const rows=[{z:6,ph:0},{z:1,ph:1.6},{z:-4,ph:3.2},{z:-9,ph:0.8}];mp.jets=[];
   const fireM=M(0xff8a2a,{emissive:0xff5a00,emissiveIntensity:1,transparent:true,opacity:0.85,flatShading:false});
-  rows.forEach((r,ri)=>{mk(BX(14.2,0.03,1.4),lavaM,0,0.02,r.z,g,false);for(let x=-6;x<=6;x+=2){const ph=r.ph+(ri%2?-x:x)*0.35;const m=mk(new THREE.ConeGeometry(0.55,2.4,8),fireM,x,1.2,r.z,g,false);mp.jets.push({x,z:r.z,ph,m,row:ri});}});
+  rows.forEach((r,ri)=>{mk(BX(14.2,0.03,1.4),lavaM,0,0.02,r.z,g,false);for(let x=-6;x<=6;x+=2){const ph=r.ph+(ri%2?-x:x)*0.35;const m=mk(spJetGeo(),fireM,x,1.2,r.z,g,false);mp.jets.push({x,z:r.z,ph,m,row:ri});}});
   mp.cp=[0,9.4];const back=async(j)=>{G.mode='trans';sfx('bump');toast('あちち！ 火の柱に 当たってしまった！');await fade(1);const c=mp.cp;player.grp.position.set(c[0],0,c[1]);player.st.y=null;player.st.v=[0,0];if(typeof camT!=='undefined')camT.set(c[0],0,c[1]);await fade(0);G.mode='field';};
   mp.jetOn=(j,t)=>Math.sin(t*1.8+j.ph)>0.1;
   mp.update=(dt,t)=>{const p=player.grp.position;mp.jets.forEach(j=>{const on=mp.jetOn(j,t);j.m.scale.set(1,on?1:0.05,1);j.m.position.y=on?1.2:0.05;
@@ -166,7 +163,7 @@ function buildYunoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
     [9.4,3.5,-1.5,-6.5].forEach((z,i)=>{if(p.z<z+0.6&&p.z>z-1.2)mp.cp=[p.x,z];});L.intensity=1+Math.sin(t*5)*0.08;};
   // 奥の台
   mp.solids.push({r:[-3,3,-14,-11],top:0.5});mk(BX(6,0.5,3),M(0x8a3a1a),0,0.25,-12.5,g);
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0x8a3a1a),0,0.3,0,s);mk(new THREE.ConeGeometry(0.4,0.9,6),M(0xff8a2a,{emissive:0xff5a00,emissiveIntensity:0.6}),0,1.05,0,s);s.position.set(x,0,9.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,9.6,0x8a3a1a,'fire',0xff8a2a);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.yunohama?['ユノハマジム','リーダー ヒバナ','勝った トレーナー： きみの 名前が 刻まれている！']:['ユノハマジム','リーダー ヒバナ','燃える 心の トレーナー'])});
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ユノハマジムへ！','ここは ほのおタイプの ジム。みずや いわの 技が よく効くよ！','火の柱は 出たり 消えたり する。消えた すきに 通りぬけよう！']);
   addTrainer(mp,'yg_yui',-5.6,3.5,Math.PI/2,4);addTrainer(mp,'yg_tsubasa',5.6,-6.5,-Math.PI/2,4);

@@ -22,7 +22,7 @@ function inR(r,x,z,m){m=m||0;return x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m;}
 function inA(a,x,z,m){m=m||0;if(Array.isArray(a))return inR(a,x,z,m);if(a.e)return((x-a.e[0])/Math.max(0.1,a.e[2]+m))**2+((z-a.e[1])/Math.max(0.1,a.e[3]+m))**2<1;if(a.r)return inR(a.r,x,z,m);if(a.a){const dx=a.b[0]-a.a[0],dz=a.b[1]-a.a[1],L=dx*dx+dz*dz||1;let t=((x-a.a[0])*dx+(z-a.a[1])*dz)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(x-a.a[0]-dx*t,z-a.a[1]-dz*t)<a.w+m;}return false;}
 function shA(a,OZ){if(Array.isArray(a))return[a[0],a[1],a[2]+OZ,a[3]+OZ];if(a.e)return{e:[a.e[0],a.e[1]+OZ,a.e[2],a.e[3]]};if(a.r)return{r:shA(a.r,OZ)};return{a:[a.a[0],a.a[1]+OZ],b:[a.b[0],a.b[1]+OZ],w:a.w};}
 function groundPlane(mp,w,d,cx,cz){mp.grassR=[cx-w/2,cx+w/2,cz-d/2,cz+d/2];const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,d/4);const p=mk(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:t,flatShading:false,roughness:1}),cx,0,cz,mp.g,false);p.rotation.x=-Math.PI/2;}
-function inst(par,geo,mat,pts,shadow){const ch={};pts.forEach(q=>{const k=Math.floor(q[0]/16)+','+Math.floor(q[2]/16);(ch[k]=ch[k]||[]).push(q);});
+function inst(par,geo,mat,pts,shadow){if(geo.type==='DodecahedronGeometry'&&typeof pkRockInst==='function')geo=pkRockInst(geo,mat);const ch={};pts.forEach(q=>{const k=Math.floor(q[0]/16)+','+Math.floor(q[2]/16);(ch[k]=ch[k]||[]).push(q);});
 Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(q=>{cx+=q[0];cz+=q[2];});cx/=list.length;cz/=list.length;const g=geo.clone();g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1,0),15);const I=new THREE.InstancedMesh(g,mat,list.length);I.position.set(cx,0,cz);I.receiveShadow=true;I.castShadow=!!shadow;
 list.forEach((q,i)=>{d3.position.set(q[0]-cx,q[1],q[2]-cz);d3.rotation.set(rnd(-0.2,0.2),rnd(0,6.28),rnd(-0.2,0.2));d3.scale.set(q[4]||1,q[3],q[4]||1);d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,q[5]);});par.add(I);});}
 function addPaths(mp,rects){const dirt=lkFx(M(0x8f7a5c,{flatShading:false,roughness:1}),'land');dirt.polygonOffset=true;dirt.polygonOffsetFactor=-0.5;dirt.polygonOffsetUnits=-2;/* 草むらの地面より手前に描く */const cob=[];(rects||mp.paths).forEach(r=>{const p=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),dirt,(r[0]+r[1])/2,0.01,(r[2]+r[3])/2,mp.g,false);p.rotation.x=-Math.PI/2;const s=0.46;for(let x=r[0]+s/2;x<r[1];x+=s)for(let z=r[2]+s/2;z<r[3];z+=s){const zz=z+(Math.round((x-r[0])/s)%2)*s*0.5;if(zz<r[3]-0.1)cob.push([x+rnd(-0.03,0.03),zz+rnd(-0.03,0.03)]);}});
@@ -46,7 +46,7 @@ function addTrails(mp){const P=[],Nn=[],T=[],U=[],Ix=[];mp.trails.forEach((t,n)=
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('lkA',new THREE.Float32BufferAttribute(T,4));g.setIndex(Ix);const v=(a)=>P.slice(a*3,a*3+3);
   /* 三角形が 上を 向くように 並べ直す */const c=(v(1)[0]-v(0)[0])*(v(2)[2]-v(0)[2])-(v(1)[2]-v(0)[2])*(v(2)[0]-v(0)[0]);if(c>0){for(let q=0;q<Ix.length;q+=3){const x=Ix[q+1];Ix[q+1]=Ix[q+2];Ix[q+2]=x;}g.setIndex(Ix);}
   const m=mk(g,trailM,0,0,0,mp.g,false);m.renderOrder=-5;}
-function chunkInst(par,geo,mat,items,shadow,rad){const ch={};items.forEach(it=>{const e=it.m.elements;const k=Math.floor(e[12]/16)+','+Math.floor(e[14]/16);(ch[k]=ch[k]||[]).push(it);});
+function chunkInst(par,geo,mat,items,shadow,rad){if(geo.type==='DodecahedronGeometry'&&mat!==LK_PBM&&typeof pkRockInst==='function')geo=pkRockInst(geo,mat);const ch={};items.forEach(it=>{const e=it.m.elements;const k=Math.floor(e[12]/16)+','+Math.floor(e[14]/16);(ch[k]=ch[k]||[]).push(it);});
 Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(it=>{cx+=it.m.elements[12];cz+=it.m.elements[14];});cx/=list.length;cz/=list.length;const g=geo.clone();g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,2.5,0),rad||18);const I=new THREE.InstancedMesh(g,mat,list.length);I.position.set(cx,0,cz);I.castShadow=!!shadow;I.receiveShadow=true;if(mat.userData&&mat.userData.leafy)leafSetup(I,shadow);const off=new THREE.Matrix4().makeTranslation(-cx,0,-cz);
 list.forEach((it,i)=>{I.setMatrixAt(i,it.m.clone().premultiply(off));if(it.c)I.setColorAt(i,it.c);});par.add(I);});}
 const TG={box:BX(1,1,1).translate(0,0.5,0)};
@@ -134,7 +134,7 @@ const GYM_MODELS={gym_water:{w:11.6,z0:-4.8,z1:4.85},gym_grass:{w:11.6,z0:-4.8,z
 function gymModelOn(){return new URLSearchParams(location.search).get('gym')!=='0';}
 function gymModel(kind){if(!gymModelP.has(kind))gymModelP.set(kind,new Promise(res=>{if(typeof THREE.GLTFLoader!=='function'){res(null);return;}
   try{new THREE.GLTFLoader().load('props/'+kind+'.glb'+DATA_V,gl=>{try{const sc=gl.scene;sc.traverse(o=>{if(!o.isMesh)return;const om=o.material,n=om.name||'',c=om.color?om.color.clone():0xffffff;
-      o.material=/neon/i.test(n)?M(c,{emissive:c,emissiveIntensity:0.8}):/glass/i.test(n)?M(c,{roughness:0.15,metalness:0.3,emissive:c,emissiveIntensity:0.15}):M(c,{roughness:0.7});o.castShadow=o.receiveShadow=true;});res(sc);}catch(e){res(null);}},undefined,()=>res(null));}catch(e){res(null);}}));return gymModelP.get(kind);}
+      o.material=/neon/i.test(n)?M(c,{emissive:c,emissiveIntensity:0.8}):/glass/i.test(n)?M(c,{roughness:0.15,metalness:0.3,emissive:c,emissiveIntensity:0.15}):M(c,{roughness:0.7});o.castShadow=o.receiveShadow=true;});/* かべの 質感（しっくい・石） */try{pkUpgrade(sc);}catch(e){console.warn('ジムの 質感',e);}res(sc);}catch(e){res(null);}},undefined,()=>res(null));}catch(e){res(null);}}));return gymModelP.get(kind);}
 // townHouse の 仮の家を、モデルが 読めたら 差しかえる（読めないときは 仮の家のまま）
 function gymSwap(g,kind,k,dz){if(!gymModelOn())return;gymModel(kind).then(sc=>{if(!sc)return;const m=sc.clone(true);m.scale.setScalar(k);m.position.z=dz;g.children.forEach(c=>c.visible=false);g.add(m);});}
 const cityBldMat={glass:M(0x3c6f9e,{roughness:0.18,metalness:0.35,emissive:0x0c2238,emissiveIntensity:0.5}),base:M(0x9a968c),equip:M(0xb8bab6,{roughness:0.6})};
@@ -145,7 +145,7 @@ function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wal
   for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
   g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);if(o.ground!==false)cityBldGround(mp,x,z,w,o.ry,o.apron);
   cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
-    try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));g.add(real);tmp.visible=false;}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
+    try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));pkUpgrade(real);g.add(real);tmp.visible=false;}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
   return g;}
 // ビルのまわりの床：歩道（タイル）と縁石、正面（入口側）の石畳、入口わきの植え込み、角の街灯、裏の角の植木
 // ry は 0・±π/2・π（入口は ry=0 で南＝+z 向き）。ap：歩道の幅（既定1.8。せまい場所は小さく）
@@ -177,29 +177,11 @@ function addForest(mp,trees,collide){
   groups.forEach((group,i)=>{if(!group.points.length)return;const fallback=new THREE.Group();draw(fallback,group.b);mp.g.add(fallback);queueNatureTrees(mp,fallback,group.points,natureTreeKinds[i]);});
 }
 function addBushes(mp,list,collide){list=list.filter(t=>!inClear(mp,t[0],t[1]));const lc=leafMs.map(m=>m.color.clone());chunkInst(mp.g,BUSH_GEO,leafM,list.map(([x,z,sc])=>{if(collide)mp.circles.push([x,z,0.8*sc]);return{m:mtx(x,0,z,0,rnd(0,6.28),0,sc*rnd(1,1.3),sc*rnd(0.7,0.95),sc*rnd(1,1.3)),c:lc[Math.floor(Math.random()*4)].clone().multiplyScalar(rnd(0.85,1.05))};}),true,6);}
-function fenceLine(mp,x0,z0,x1,z1,y){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.4)),ry=Math.atan2(x1-x0,z1-z0);mp.fp=mp.fp||[];mp.fr=mp.fr||[];for(let i=0;i<=n;i++){const k=i/n;mp.fp.push({m:mtx(x0+(x1-x0)*k,y,z0+(z1-z0)*k,0,ry,0,0.13,0.85,0.13)});}[0.36,0.68].forEach(h=>mp.fr.push({m:mtx((x0+x1)/2,y+h,(z0+z1)/2,0,ry,0,0.07,0.08,L)}));}
-function finishFences(mp,m){if(mp.fp){chunkInst(mp.g,TG.box,m,mp.fp,true,12);chunkInst(mp.g,TG.box,m,mp.fr,true,14);}}
+/* 柵 fenceLine・finishFences と 門 entranceGate は objects.js */
 function fenceRect(mp,r,y,gaps,m){/* gaps: {w:[z0,z1],e:[..],n:[x0,x1],s:[..]} n=min z edge, s=max z edge */const t=0.25;
 const side=(fixed,a0,a1,g,vert,inner)=>{const segs=g?[[a0,g[0]],[g[1],a1]]:[[a0,a1]];segs.forEach(([u0,u1])=>{if(u1-u0<0.2)return;if(vert){fenceLine(mp,fixed,u0,fixed,u1,y);mp.blocks.push(inner>0?[fixed,fixed+t,u0,u1]:[fixed-t,fixed,u0,u1]);}else{fenceLine(mp,u0,fixed,u1,fixed,y);mp.blocks.push(inner>0?[u0,u1,fixed,fixed+t]:[u0,u1,fixed-t,fixed]);}});};
 side(r[0]+0.12,r[2],r[3],gaps.w,true,1);side(r[1]-0.12,r[2],r[3],gaps.e,true,-1);side(r[2]+0.12,r[0],r[1],gaps.n,false,1);side(r[3]-0.12,r[0],r[1],gaps.s,false,-1);}
 function inClear(mp,x,z){return !!(mp.clear&&mp.clear.some(r=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]));}
 function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const sc=s||rnd(0.8,1.15),t=makeTree(sc,treeKindAt(x,z,mp.pine));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);if(naturePick(mp,x,z))queueNatureTrees(mp,t,[[x,z,sc,t.rotation.y]],natureTreeKinds[natureKindAt(mp,x,z)]);return t;}
 function addNPC(mp,opts,x,z,ry,lines,behave){const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
-function interiorRoom(mp,wallC){mp.interior=true;mp.bounds=[-4.5,4.5,-3.5,3.6];const fl=tex(64,64,(g,w,h)=>{g.fillStyle='#b98a55';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.fillStyle='#a87a48';g.fillRect(0,y,w,1);for(let x=(y/8%2)*16;x<w;x+=32){g.fillRect(x,y,1,8);}}noise(g,w,h,'rgba(0,0,0,0)',['#c49660','#a97b49'],0.08);},3,2.5);
-const f=mk(new THREE.PlaneGeometry(10,8.4),M(0xffffff,{map:fl,flatShading:false}),0,0,0,mp.g,false);f.rotation.x=-Math.PI/2;const wm=M(wallC,{flatShading:false}),tr=M(0x7a5232);
-mk(BX(10.4,3.2,0.3),wm,0,1.6,-4.2,mp.g);mk(BX(0.3,3.2,8.4),wm,-5.1,1.6,0,mp.g);mk(BX(0.3,3.2,8.4),wm,5.1,1.6,0,mp.g);mk(BX(10.4,0.25,0.32),tr,0,0.12,-4.2,mp.g);
-[[-3.1],[3.1]].forEach(([x])=>mk(BX(4,0.5,0.25),wm,x,0.25,4.2,mp.g));mk(BX(1.6,0.05,0.9),M(0xc8412f),0,0.03,3.7,mp.g,false);
-mk(BX(1.8,1.2,0.1),M(0xbfe8ff,{emissive:0x88c8ff,emissiveIntensity:0.6}),-1.2,1.9,-4.04,mp.g,false);mk(BX(2,1.4,0.12),tr,-1.2,1.9,-4.06,mp.g);
-const L=new THREE.PointLight(0xfff0d0,0.8,16,1.6);L.position.set(0,3.2,0.5);mp.g.add(L);}
-
-// 道路・町の出入口の門。表（+z側＝南から来る人に見える）と裏に名前の板。柱の上にランタン
-function entranceGate(mp,x,z,ry,a1,b1,a2,b2){const g=new THREE.Group(),wd=M(0x8a5a32),dk=M(0x5e3a1e);
-  [-2.3,2.3].forEach(s=>{mk(BX(0.34,3.3,0.34),wd,s,1.65,0,g);mk(BX(0.5,0.25,0.5),dk,s,0.12,0,g);mk(BX(0.3,0.36,0.3),M(0xfff0c0,{emissive:0xffc860,emissiveIntensity:0.9}),s,3.55,0,g,false);mk(BX(0.42,0.08,0.42),dk,s,3.78,0,g);});
-  mk(BX(5.4,0.28,0.4),dk,0,3.25,0,g);mk(BX(5.9,0.14,0.62),wd,0,3.45,0,g);
-  const board=(t1,t2,face)=>{if(!t1)return;const tx=tex(512,160,(c,w,h)=>{c.fillStyle='#f6ead0';c.fillRect(0,0,w,h);c.strokeStyle='#6b4422';c.lineWidth=12;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#3a2410';c.textAlign='center';c.textBaseline='middle';c.font='bold '+(t2?64:76)+'px sans-serif';c.fillText(t1,w/2,t2?62:h/2);if(t2){c.font='bold 36px sans-serif';c.fillText(t2,w/2,122);}},1,1);
-    const p=mk(new THREE.PlaneGeometry(3.2,1),M(0xffffff,{map:tx,flatShading:false,roughness:0.9}),0,2.62,face*0.13,g,false);if(face<0)p.rotation.y=Math.PI;};
-  mk(BX(3.4,1.12,0.2),dk,0,2.62,0,g);board(a1,b1,1);board(a2,b2,-1);
-  g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));
-  // 門の名前の板に木がかぶらないよう、門のまわり（横に4.6・前後に3）には木を植えない（2026-12-07）。門より後に植える木に効く
-  {const hx=4.6*Math.abs(c)+3*Math.abs(s),hz=4.6*Math.abs(s)+3*Math.abs(c);(mp.clear=mp.clear||[]).push([x-hx,x+hx,z-hz,z+hz]);}
-  return g;}
+/* interiorRoom（部屋）は rooms.js */

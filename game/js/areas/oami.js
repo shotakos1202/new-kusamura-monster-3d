@@ -40,7 +40,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
     mk(BX(16,4,12),bm,0,2,0,tw);mk(BX(11,46,9),bm,0,23,-1,tw);for(let y=6;y<46;y+=4){mk(BX(11.1,0.3,0.1),gl,0,y,3.55,tw,false);}mk(BX(3,3,0.2),M(0x0a0a10),0,1.5,6.05,tw,false);
     mk(new THREE.ConeGeometry(2,6,4),bm,0,49,-1,tw);mp.blocks.push([-8.2,8.2,-90.2,-77.8]);}
   // 屋台の 通り
-  const stall=(x,z,col,label,lines)=>{const s=new THREE.Group();mk(BX(3,1,1.4),M(0x9a6e44),0,0.5,0,s);[[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]].forEach(([a,b])=>mk(CY(0.06,0.06,2.4,6),M(0x6b4422),a,1.2,b,s));const rf=mk(BX(3.4,0.12,1.8),M(col),0,2.4,0,s);rf.rotation.x=0.12;s.position.set(x,0,z);g.add(s);mp.blocks.push([x-1.6,x+1.6,z-0.8,z+0.8]);mp.inter.push({x,z:z+1.4,fz:z,r:1.3,act:()=>say(lines)});};
+  let stN=0;const stall=(x,z,col,label,lines)=>{spStall(mp,x,z,col,stN++);mp.inter.push({x,z:z+1.4,fz:z,r:1.3,act:()=>say(lines)});};
   stall(-8,-46,0xd84848,'',['たこ焼きの 屋台だ。','屋台の おじさん「ハイよ、焼きたて！ ……って、お金は いらないよ、見るだけ ならね！」']);
   stall(8,-46,0x3a8ad8,'',['お面の 屋台だ。','いろんな モンスターの お面が ならんでいる。','……黒い 仮面だけは、ひとつも 置いていない。']);
   stall(-8,-34,0x5ac04a,'',['やさいの 屋台だ。','6ばんどうろの 山で とれた やさいが ならんでいる。']);
@@ -97,7 +97,7 @@ function buildOamiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   mp.switches=[[-5,7],[-4,0]];const swM=M(0xff6040,{emissive:0xff3010,emissiveIntensity:0.7});
   mp.switches.forEach(([x,z])=>{mk(CY(0.6,0.7,0.12,16),swM,x,0.06,z,g,false);mp.triggers.push({r:[x-0.5,x+0.5,z-0.5,z+0.5],go:async()=>{sfx('sel');mp.toggle();toast(mp.gate.A?'黄色の ゲートが 開いた！ 青の ゲートが しまった。':'青の ゲートが 開いた！ 黄色の ゲートが しまった。');}});});
   mp.solids.push({r:[-3,3,-13,-10],top:0.5});mk(BX(6,0.5,3),M(0x5a5a6a),0,0.25,-11.5,g);
-  const statue=(x)=>{const s=new THREE.Group();mk(BX(0.9,0.6,0.9),M(0x5a5a6a),0,0.3,0,s);mk(new THREE.OctahedronGeometry(0.45,0),M(0xffe040,{emissive:0xffc000,emissiveIntensity:0.6}),0,1.0,0,s);s.position.set(x,0,9.6);g.add(s);mp.blocks.push([x-0.55,x+0.55,9.05,10.15]);base.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
+  const statue=(x)=>{spGymStatue(mp,x,9.6,0x5a5a6a,'gem',0xffe040);base.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.oami?['オオアミジム','リーダー シラサト','勝った トレーナー： きみの 名前が 刻まれている！']:['オオアミジム','リーダー シラサト','ふつうの 力と ひらめきの トレーナー'])});
   const guide=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ オオアミジムへ！','ここは でんきと ノーマルの ジム。いわの 技が よく効くよ！','赤い スイッチを ふむと、黄色と 青の ゲートが 入れかわるんだ。']);
   addTrainer(mp,'og_raita',3.6,-1.4,-Math.PI/2,3.5);addTrainer(mp,'og_miku',-2.2,1.6,Math.PI,3);addTrainer(mp,'og_gouki',5,-7.6,-Math.PI/2,4);

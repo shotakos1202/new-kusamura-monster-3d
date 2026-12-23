@@ -3,17 +3,7 @@
 // 部屋は interiorRoom（9×7m、入口は南）。出口は o.back のマップの o.sp に戻る。
 
 /* ---------- 家具 ---------- */
-function hmBed(mp,x,z,col,ry){const b=new THREE.Group();mk(BX(1.4,0.45,2.2),M(0x8a5a32),0,0.22,0,b);mk(BX(1.3,0.2,2.0),M(0xffffff),0,0.55,0,b);mk(BX(1.32,0.14,1.3),M(col||0x4a7ad8),0,0.66,0.3,b);mk(BX(0.8,0.16,0.4),M(0xfff4e0),0,0.7,-0.75,b);mk(BX(1.4,0.9,0.15),M(0x8a5a32),0,0.45,-1.05,b);
-  b.position.set(x,0,z);b.rotation.y=ry||0;mp.g.add(b);const ns=Math.abs(Math.sin(ry||0))>0.5;mp.blocks.push(ns?[x-1.2,x+1.2,z-0.8,z+0.8]:[x-0.8,x+0.8,z-1.2,z+1.2]);return b;}
-function hmTable(mp,x,z,round){const t=new THREE.Group();if(round){mk(CY(0.8,0.8,0.08,12),M(0xa8743f),0,0.8,0,t);mk(CY(0.1,0.16,0.8,6),M(0x7a5232),0,0.4,0,t);}else{mk(BX(1.6,0.08,1.0),M(0xa8743f),0,0.8,0,t);[[-0.7,-0.4],[0.7,-0.4],[-0.7,0.4],[0.7,0.4]].forEach(([a,b])=>mk(BX(0.08,0.8,0.08),M(0x7a5232),a,0.4,b,t));}
-  mk(CY(0.1,0.08,0.16,8),M(0xffffff),0.25,0.92,0.1,t);t.position.set(x,0,z);mp.g.add(t);mp.blocks.push([x-0.9,x+0.9,z-0.6,z+0.6]);return t;}
-function hmShelf(mp,x,z,books){const s=new THREE.Group(),wd=M(0x8a5a32);mk(BX(1.8,2.2,0.08),wd,0,1.1,-0.26,s);[-0.86,0.86].forEach(sx=>mk(BX(0.08,2.2,0.6),wd,sx,1.1,0,s));mk(BX(1.8,0.08,0.6),wd,0,2.16,0,s);[0.08,0.5,1.2,1.9].forEach(y=>{mk(BX(1.64,0.06,0.5),M(0x6b4422),0,y,0.02,s);if(books&&y<1.5)for(let i=0;i<6;i++)mk(BX(0.2,0.42,0.4),M([0x8a2a2a,0x2a4a8a,0x3a6a2a,0x8a6a2a,0x6a3a8a,0x2a7a7a][i]),-0.6+i*0.24,y+0.24,0.05,s,false);});
-  s.position.set(x,0,z);mp.g.add(s);mp.blocks.push([x-1,x+1,z-0.5,z+0.5]);return s;}
-function hmPlant(mp,x,z,pot){const p=new THREE.Group();mk(CY(0.3,0.22,0.5,8),M(pot||0xc87a4a),0,0.25,0,p);mk(new THREE.IcosahedronGeometry(0.5,0),M(0x3f9e44),0,0.9,0,p);p.position.set(x,0,z);mp.g.add(p);mp.circles.push([x,z,0.45]);return p;}
-function hmKitchen(mp,x,z){const k=new THREE.Group();mk(BX(2.4,0.95,0.7),M(0xe8e0d0),0,0.47,0,k);mk(BX(2.5,0.08,0.8),M(0x9a958a),0,0.98,0,k);mk(CY(0.18,0.15,0.22,10),M(0x555a60,{metalness:0.6}),-0.5,1.12,0,k);k.position.set(x,0,z);mp.g.add(k);mp.blocks.push([x-1.3,x+1.3,z-0.5,z+0.5]);return k;}
-function hmRug(mp,x,z,r,col){mk(CY(r,r,0.03,20),M(col,{flatShading:false}),x,0.02,z,mp.g,false);}
-function hmSofa(mp,x,z,ry,col){const s=new THREE.Group();mk(BX(2.2,0.45,0.9),M(col),0,0.22,0,s);mk(BX(2.2,0.6,0.25),M(col,{emissive:0x000000}),0,0.6,-0.35,s);s.position.set(x,0,z);s.rotation.y=ry||0;mp.g.add(s);const ns=Math.abs(Math.sin(ry||0))>0.5;mp.blocks.push(ns?[x-0.55,x+0.55,z-1.2,z+1.2]:[x-1.2,x+1.2,z-0.55,z+0.55]);return s;}
-function hmPots(mp,x,z,cols){const g=new THREE.Group();for(let i=0;i<5;i++){const px=-0.8+i*0.4;mk(CY(0.15,0.11,0.26,8),M(0xc87a4a),px,0.93,0,g);mk(SP(0.14,8,6),M(cols[i%cols.length],{flatShading:false}),px,1.16,0,g,false);}mk(BX(2,0.8,0.5),M(0x9a7a52),0,0.4,0,g);g.position.set(x,0,z);mp.g.add(g);mp.blocks.push([x-1.05,x+1.05,z-0.35,z+0.35]);return g;}
+/* 家具 hmBed〜hmPots は rooms.js */
 function hmZzz(mp,x,y,z){const zs=[0,1,2].map(i=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 48px sans-serif';g.fillText('Z',12,50);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.setScalar(0.3);mp.g.add(s);return s;});
   const prev=mp.update;mp.update=(dt,t)=>{if(prev)prev(dt,t);zs.forEach((s,i)=>{const k=(t*0.35+i/3)%1;s.position.set(x+k*0.5,y+k*0.9,z);s.material.opacity=Math.sin(k*Math.PI);s.scale.setScalar(0.18+k*0.22);});};}
 function hmRoom(o){const mp=newMap();interiorRoom(mp,o.wall||0xf6ead0);mp.area=o.area||'ハナサキタウン';
