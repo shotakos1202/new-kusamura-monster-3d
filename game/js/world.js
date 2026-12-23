@@ -183,5 +183,5 @@ const side=(fixed,a0,a1,g,vert,inner)=>{const segs=g?[[a0,g[0]],[g[1],a1]]:[[a0,
 side(r[0]+0.12,r[2],r[3],gaps.w,true,1);side(r[1]-0.12,r[2],r[3],gaps.e,true,-1);side(r[2]+0.12,r[0],r[1],gaps.n,false,1);side(r[3]-0.12,r[0],r[1],gaps.s,false,-1);}
 function inClear(mp,x,z){return !!(mp.clear&&mp.clear.some(r=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]));}
 function addTree(mp,x,z,s){if(inClear(mp,x,z))return null;const sc=s||rnd(0.8,1.15),t=makeTree(sc,treeKindAt(x,z,mp.pine));t.position.set(x,0,z);mp.g.add(t);mp.circles.push([x,z,0.7*(s||1)]);if(naturePick(mp,x,z))queueNatureTrees(mp,t,[[x,z,sc,t.rotation.y]],natureTreeKinds[natureKindAt(mp,x,z)]);return t;}
-function addNPC(mp,opts,x,z,ry,lines,behave){const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
+function addNPC(mp,opts,x,z,ry,lines,behave){if(!opts.model||/^mob_/.test(opts.model))opts.mobAt={x0:x,z0:z,inn:mp.interior};const c=makePerson(opts);c.x0=x;c.z0=z;c.grp.position.set(x,0,z);c.grp.rotation.y=ry||0;c.lines=lines;c.behave=behave;c.st.seed=Math.random()*6;mp.g.add(c.grp);mp.npcs.push(c);return c;}
 /* interiorRoom（部屋）は rooms.js */

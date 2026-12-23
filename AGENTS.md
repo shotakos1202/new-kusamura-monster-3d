@@ -34,4 +34,10 @@
 - 足：かかとから着き、つま先で蹴る（heroRoll が支点を地面に止める）。歩幅と歩数は heroAnim の beta・Dmax・cad、上下のはずみは bob。
 - ジャンプの形は HERO_JS（その場）と HERO_JR（走りながら）の表。上がる速さ 1→-1 の順。
 - 直したら `THREE_DIR=... python3 tools/check_hero.py` で足滑り・めりこみ・マントを確認する。
-- tools/samples/mobs_sample.js は作りこんだモブの見本（ゲームには未使用。採用が決まったら game/js へ移す）。
+
+## 街の人・トレーナー（mobs.js）
+- model を指定しない人（と、昔の mob_boy / mob_girl / mob_nurse / mob_staff）は、mobs.js がコードで組む。主要人物だけ .glb。
+- 見た目は mobSpec が決める：トレーナーは肩書き（MOB_CLS）、町の人は場所（MOB_AREA）と look の色・dress・beard・scale から、服・髪型・帽子・持ち物を選ぶ。同じ人はいつも同じ姿。
+- 新しい肩書きを足したら MOB_CLS と switch に服を足す。新しいマップ名は MOB_AREA に足す（なければ村の服）。
+- 頭の大きさは MOB_HEAD（0.90。本人が決めた大きさ）。大人の背は約1.45、子どもは look の scale。
+- 顔もふくめてカクカク。1人 約5,000三角形・6メッシュ。形は MOB_GEO に40人ぶんまでおぼえる。

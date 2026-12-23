@@ -253,3 +253,5 @@ async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;co
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';
   const team=T.team.map(([id,lv,mdl])=>newMon(id,lv,mdl));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
   if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}return res;}
+/* 肩書きで 服が 決まる（mobs.js） */
+Object.keys(TRAINERS).forEach(id=>{const T=TRAINERS[id];if(T.look&&!T.look.model){T.look.mobCls=T.cls;T.look.mobId=id;}});
