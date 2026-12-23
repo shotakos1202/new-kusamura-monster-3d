@@ -1,0 +1,34 @@
+"""バトルの背景（venues.js）の確認：全部作れるか・切りかえ・終わったあと・マップごとの組み合わせ。
+使い方: python3 tools/build_game.py && python3 tools/check_venue.py"""
+import asyncio,sys,os,subprocess,time,json
+from playwright.async_api import async_playwright
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));GD=os.path.join(R,'dist','game')
+MOCK=open(os.path.join(R,'tools','mock_three.js')).read()
+JS=r"""(async()=>{await DATA_READY;const out=[],ok=(c,m)=>out.push((c?'OK  ':'NG  ')+m);const errs0=[];window.errLog=(e,w)=>errs0.push(w+' '+e.message);
+// すべての 背景が エラーなしで 作れる・切りかえると 1つだけ 見える・4つより 多く ためない
+for(const k of Object.keys(BV)){const n=errs0.length;setBattleVenue(k);for(let i=0;i<3;i++)bvTick(0.016,i);const vis=Object.keys(battleVenues).filter(q=>battleVenues[q].visible);ok(errs0.length===n&&vis.length===1&&vis[0]===k&&Object.keys(battleVenues).length<=5,'背景 '+k+(errs0[n]?' '+errs0[n]:''));}
+// 終わったら マップの 設定に もどる
+endBattleVenue();LK.on.value=1;LK.cloud.value=1;setBattleVenue('cave');ok(LK.on.value===0&&LK.cloud.value===0,'バトル中は マップの 水と 雲の かげを 切る');endBattleVenue();ok(LK.on.value===1&&LK.cloud.value===1,'終わると もとに もどる');
+setBattleVenue('nashi');ok(battleVenues.field&&battleVenues.field.visible,'知らない 名前は 草原');endBattleVenue();
+// 場所と 背景の 組み合わせ
+const at=(m,x,z,deep)=>{G.mapName=m;G.map=BUILD[m]();player.grp.position.set(x,0,z);return battleVenueFor(G.map,deep);};
+const T=[['hanasakiG',0,0,'gym_rock'],['sesG',0,0,'gym_water'],['miraiG',0,0,'gym_psychic'],['yunoG',0,0,'gym_fire'],['takaneG',0,0,'gym_wind'],['oamiG',0,0,'gym_elec'],['bousouG',0,0,'gym_dragon'],['kamoG',0,0,'gym_tide'],['cave',0,-20,'cave'],['forest',0,-20,'forest'],['beach',0,-20,'beach'],['route6',0,-10,'mountain'],['route8',0,-10,'mountain'],['crag',0,-5,'mountain'],['kamoRuins',0,-10,'ruins'],['fuji1',0,-10,'volcano'],['fuji2',0,-10,'summit'],['towerRoof',0,0,'roof'],['sea5',0,-5,'sea'],['route7',0,-4,'field'],['oami',0,-30,'city'],['kamogawa',0,-4,'city'],['takane',0,-40,'town'],['village',0,4,'town']];
+for(const [m,x,z,k] of T){let r;try{r=at(m,x,z);}catch(e){r='エラー '+e.message;}ok(r===k,m+' → '+r+(r===k?'':'（'+k+' の はず）'));}
+for(const m of Object.keys(BUILD)){let r;try{r=at(m,0,0,true);}catch(e){r=null;}if(!BV[r])ok(false,m+' の 背景が ない '+r);}ok(true,'すべての マップに 背景が ある');
+return JSON.stringify(out);})()"""
+async def main():
+  srv=subprocess.Popen([sys.executable,'-m','http.server','8829'],cwd=GD,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);errs=[]
+  try:
+    async with async_playwright() as p:
+      b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page()
+      pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
+      await pg.route('**/three.min.js',lambda r:r.fulfill(body=MOCK,content_type='application/javascript'))
+      await pg.route('**/cdn.jsdelivr.net/**',lambda r:r.abort());await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
+      await pg.goto('http://localhost:8829/index.html');await pg.wait_for_timeout(2000)
+      res=json.loads(await pg.evaluate(JS));await b.close()
+  finally:srv.terminate()
+  ng=[r for r in res if r.startswith('NG')]
+  for r in res:print(r)
+  for e in errs:print('ERR',e)
+  print('%d/%d OK'%(len(res)-len(ng),len(res)));sys.exit(1 if ng or errs else 0)
+asyncio.run(main())

@@ -20,7 +20,7 @@ B.fl.intensity*=Math.exp(-B.flD*dt);B.shake=Math.max(0,B.shake-dt*1.4);const sk=
 const base=B.camBase.clone().add(V(Math.sin(t*0.3)*0.25,Math.sin(t*0.5)*0.08,0));const intro=B.intro||0;base.lerp(EPOS.clone().add(V(0.9,0.9,2.6)),intro*intro);const lk=B.look.clone().lerp(EPOS.clone().add(V(0,0.55,0)),intro*intro);
 const c=B.cam,cr=1-Math.exp(-9*dt);c.pos.lerp(c.tp,cr);c.look.lerp(c.tl,cr);base.lerp(c.pos,c.w);lk.lerp(c.look,c.w);B.lastPos.copy(base);B.lastLook.copy(lk);
 bcam.position.copy(base).add(V(rnd(-sk,sk)*0.35,rnd(-sk,sk)*0.35,0));bcam.lookAt(lk);
-POST.render(battleScene,bcam);}
+bvTick(dt,t);POST.render(battleScene,bcam);}
 else if(MENU.open){}else{if(G.map){if(G.mode==='title'||G.mode==='narr'){titleShot(dt,t);G.map.npcs.forEach(n=>{if(n.behave)n.behave(n,dt,t);});}else{if(TS.g)titleOff();fieldUpdate(dt,t);folUpdate(dt,t);grassPushTick(t);areaTick(dt);trainerSight();}}motes.material.uniforms.c.value.set(cam.position.x,0,cam.position.z-9);motes.material.uniforms.px.value=PF.pr*H/420;POST.render(fieldScene,cam);}
 requestAnimationFrame(loop);}
 window.__dbg={fxPlay,throwBall,makeBall2,itemAnim,ballAnim,evoAnim,stat,SET,BUILD,TRAINERS,choose,goMap,inA,onRoad,say,menuOpenAt,dexSyncTeam,showField,fxOf,TRAINERS,trainerSight,openBox,openShop,ITEMS,applyItem,MENU,menuOpen,menuClose,menuGo,saveGame,loadGame,readSave,exportCode,importCode,areaName,FOL,DEV,devOpen,devPreview,devRender,useMove,MV,MON,get DEX(){return DEX;},loadModel,evolveMon,endTurn,MV_NEW,walkable,groundAt,isWater,G,goMap,startBattle,newMon,pickStarter,player,B};
