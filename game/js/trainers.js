@@ -216,6 +216,13 @@ const TRAINERS={
   t55_a:{cls:'黒服の',name:'男',rate:46,team:[['maobasa',43],['ganmogura',42]],look:kfLook('kuro_m'),pre:['キヨシさまの 前で、ぶざまな まねは できねえ！'],win:'も、申しわけ ありません、キヨシさま……',after:['仮面の 幹部？ キヨシさまに こっぴどく しかられてたぜ。','今は どこに いるのやら……']},
   t55_b:{cls:'黒服の',name:'女',rate:46,team:[['makyou',43],['hyouen',42]],look:kfLook('kuro_f'),pre:['ここは 最上階。あなたの 旅も ここまでよ！'],win:'……っ！',after:['……この 子、いったい 何者なの？']},
   t55_kiyoshi:{cls:'黒服の ボス',name:'キヨシ',rate:150,bgm:'leader',team:[['maobasa',43],['gansekidon',43],['makyou',44],['bakumu',44],['lunapowan',46]],look:kfLook('kiyoshi'),pre:['とよっちょむらでは 遊んで やったが……','今日は ちがう。本気で 行くぞ！'],win:'……ばかな……！',loss:'……身の ほどを 知れ。',after:['……']},
+  // お願いごと（js/areas/side.js）
+  sq_cargo1:{cls:'黒服の',name:'男',rate:50,team:[['yamibasa',25],['koishikuro',21]],look:kfLook('kuro_m'),pre:['見られたからには、ただじゃ おかねえ！'],win:'なっ……！',after:['……']},
+  sq_cargo2:{cls:'黒服の',name:'女',rate:50,team:[['dokushima',17],['goroiwa',26]],look:kfLook('kuro_f'),pre:['じゃまを しないで！ 急ぎの 荷物なのよ！'],win:'うそでしょ……！',after:['……']},
+  sq_ken1:{cls:'剣士',name:'ムサシロウ',rate:70,team:[['kamasamurai',40],['tsujikama',40]],look:{style:'short',hair:0x1a1a22,top:0x2a3a6a,topD:0x1a2a4a,band:true,pants:0x3a3a4a},pre:['一本目！ いざ、尋常に 勝負！'],win:'見事……！',after:['……']},
+  sq_ken2:{cls:'剣士',name:'ムサシロウ',rate:90,bgm:'leader',team:[['mushakabuto',41],['tsurugidora',42]],look:{style:'short',hair:0x1a1a22,top:0x2a3a6a,topD:0x1a2a4a,band:true,pants:0x3a3a4a},pre:['二本目！ これが 拙者の 切り札！'],win:'……完敗で ござる。',after:['……']},
+  sq_quit1:{cls:'黒服の',name:'男',rate:50,team:[['maobasa',43],['yoroiken',43]],look:kfLook('kuro_m'),pre:['裏切り者の 味方を する 気か！'],win:'ぐっ……！',after:['……']},
+  sq_quit2:{cls:'黒服の',name:'男',rate:50,team:[['yamihabu',43],['tsuraragi',44]],look:kfLook('kuro_m'),pre:['おれだって、好きで やってる わけじゃ……！ いや、行くぞ！'],win:'……まけた……',after:['……']},
 };
 // ライバル（タツヤ）の最初の1匹：主人公の1匹が有利になるタイプ
 // タツヤの相棒：主人公の相棒に有利なタイプを選ぶ（ほのお→みず、みず→くさ、くさ→ほのお）。長老の家で持っていったものがあればそれ

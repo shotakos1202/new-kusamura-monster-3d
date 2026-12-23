@@ -35,10 +35,12 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
 });return out;}"""
 sys.path.insert(0,os.path.join(R,'tools'))
 import story_index
-_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f']=='areas/kurofuku.js']
+_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js')]
 import re as _re
 _T=open(os.path.join(R,'game','js','trainers.js'),encoding='utf-8').read();_T=_T[_T.index('  kf_kiyoshi1:'):]
-STORY=[l for b in _B for l in b['l'] if '〈' not in l]+[q for m in _re.finditer(r"(?:pre|after):\[(.*?)\]",_T) for q in _re.findall(r"'([^']+)'",m.group(1))]
+_S=open(os.path.join(R,'game','js','areas','side.js'),encoding='utf-8').read()
+SIDE=[t.replace('\u3000',' ') for t in _re.findall(r"'([^'\n]*[ぁ-ん][^'\n]*[。！？…」）])'",_S)]
+STORY=SIDE+[l for b in _B for l in b['l'] if '〈' not in l]+[q for m in _re.finditer(r"(?:pre|after):\[(.*?)\]",_T) for q in _re.findall(r"'([^']+)'",m.group(1))]
 async def run(p,W,H):
   b=await p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('google-chrome'))
   ctx=await b.new_context(service_workers='block',viewport={'width':W,'height':H},has_touch=True,is_mobile=True);pg=await ctx.new_page();errs=[];res=[]
@@ -58,7 +60,7 @@ async def run(p,W,H):
   await E("document.getElementById('cont').click()");await chk('つづきから直後',2500)
   await E("document.getElementById('toast').style.display='none'")
   for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),
-               ('マップ',"__dbg.menuOpenAt('map')"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
+               ('マップ',"__dbg.menuOpenAt('map')"),('お願い帳',"(Object.keys(QUESTS).forEach((k,i)=>{G.flags.q=G.flags.q||{};G.flags.q[k]={s:i%3===0?99:i%3===1?1:2,b:255,n:1};}),__dbg.menuOpenAt('quest'))"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
                ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')")]:
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
     if n=='バッグ':
