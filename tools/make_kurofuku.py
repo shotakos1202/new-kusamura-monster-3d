@@ -326,13 +326,8 @@ def ueno():
   m.add('Body','Leather',box(V(0,1.33,-0.300),(0.36,0.34,0.05),None,1,0.02));[m.add('Body','Leather',box(V(0,y,-0.365),(0.43,0.030,0.215),None,1,0.03)) for y in(1.17,1.485)]
   m.add('Body','Rubber',tube([V(0.112,1.66,-0.385),V(0.22,1.80,-0.35),V(0.345,1.845,-0.17),V(0.345,1.83,0.05),V(0.235,1.80,0.235),V(0.09,1.850,0.305),V(0.0,1.905,0.300)],[0.026]*7,7));m.add('Body','Gas',box(V(-0.0,1.695,-0.385),(0.10,0.020,0.022)))
   emb_on(m,Surf(np.concatenate([a for a,_ in m.parts[('Body','Black cloth')]])),'Body',0.270,1.480,0.064,rim='Gold');m.scale(1.09);return m
-def kamen():
-  m=Model(mats(Hair=((74,54,48),0.6),Hair_light=((104,78,64),0.55),Hair_mid=((90,66,56),0.6),Brow=((62,44,40),0.8),Iris=((112,72,44),0.5),Porcelain=((236,234,240),0.28),Porcelain_shade=((178,178,196),0.35),Teal=((34,108,126),0.7),Teal_dark=((22,72,90),0.75)),sh=0.272,hip=0.142)
-  rows=[(1.03,0.246,0.166),(1.12,0.236,0.160),(1.22,0.234,0.158),(1.34,0.258,0.176),(1.48,0.290,0.190),(1.58,0.300,0.184),(1.665,0.284,0.164),(1.725,0.216,0.138),(1.775,0.144,0.118)]
-  sf=coat(m,0.96,0.96,hem=0.36,rows=rows,lapel=None,trim='Silver',buttons=False,open_=16,flare=1.03,lin='Teal dark')
-  m.both('Body','Black panel',patch(sf,[(0.012,1.70),(0.13,1.70),(0.165,1.55),(0.105,1.27),(0.010,1.24)],0.012,True,3));m.both('Body','Silver',ribbon(sf,[(0.135,1.705),(0.170,1.55),(0.108,1.265),(0.004,1.232)],0.014,0.018));m.add('Body','Silver',ribbon(sf,[(0,1.24),(0,1.72)],0.012,0.018,sub=7))
-  for y in(1.62,1.52,1.42,1.33):m.both('Body','Silver',box(sf.p(0.052,y,0.022),(0.060,0.013,0.012)))
-  face(m,brow='Brow',brow_rot=4,mouth='flat',eye=(1,0.96))
+TERUI=dict(Hair=((74,54,48),0.6),Hair_light=((104,78,64),0.55),Hair_mid=((90,66,56),0.6),Brow=((62,44,40),0.8),Iris=((112,72,44),0.5),Teal=((34,108,126),0.7),Teal_dark=((22,72,90),0.75))
+def terui_hair(m):
   # 髪：主人公と 同じ 束を 左右反転（兄弟だと わかるように）
   H=hero_parts();i=0
   for n,(T,N,mt) in H.items():
@@ -342,6 +337,14 @@ def kamen():
       if 'nape' in n:Q=(Q-V(0,2.2,-0.15))*V(1.05,1.18,1.05)+V(0,2.2,-0.15)
       m.add('Head',{'Chestnut':'Hair','Warm hair':'Hair mid','Chestnut highlights':'Hair light'}[mt],Q)
   for s in(-1,1):m.add('Head','Hair mid',slock([(s*64,26,0.02),(s*70,6,0.030),(s*70,-18,0.028),(s*62,-34,0.030)],[0.028,0.032,0.026,0.003],[0.016,0.018,0.014,0.002]))
+def kamen():
+  m=Model(mats(Hair=((74,54,48),0.6),Hair_light=((104,78,64),0.55),Hair_mid=((90,66,56),0.6),Brow=((62,44,40),0.8),Iris=((112,72,44),0.5),Porcelain=((236,234,240),0.28),Porcelain_shade=((178,178,196),0.35),Teal=((34,108,126),0.7),Teal_dark=((22,72,90),0.75)),sh=0.272,hip=0.142)
+  rows=[(1.03,0.246,0.166),(1.12,0.236,0.160),(1.22,0.234,0.158),(1.34,0.258,0.176),(1.48,0.290,0.190),(1.58,0.300,0.184),(1.665,0.284,0.164),(1.725,0.216,0.138),(1.775,0.144,0.118)]
+  sf=coat(m,0.96,0.96,hem=0.36,rows=rows,lapel=None,trim='Silver',buttons=False,open_=16,flare=1.03,lin='Teal dark')
+  m.both('Body','Black panel',patch(sf,[(0.012,1.70),(0.13,1.70),(0.165,1.55),(0.105,1.27),(0.010,1.24)],0.012,True,3));m.both('Body','Silver',ribbon(sf,[(0.135,1.705),(0.170,1.55),(0.108,1.265),(0.004,1.232)],0.014,0.018));m.add('Body','Silver',ribbon(sf,[(0,1.24),(0,1.72)],0.012,0.018,sub=7))
+  for y in(1.62,1.52,1.42,1.33):m.both('Body','Silver',box(sf.p(0.052,y,0.022),(0.060,0.013,0.012)))
+  face(m,brow='Brow',brow_rot=4,mouth='flat',eye=(1,0.96))
+  terui_hair(m)
   # 仮面：顔ぜんたいを おおう 白い面。左目の下に 赤い 涙のすじ（外せるように 別の関節 Mask）
   m.node('Mask','Head',V(0,2.05,0.19));fc=m.face
   def mz(x,y):z=fc.z(np.clip(x,-0.2,0.2)*0.94,max(y,1.885));return (z if z is not None else 0.05)
@@ -425,6 +428,19 @@ def konishi():
   for a,b in((26,180),(180,334)):o,i=shell([(1.735,0.150,0.126),(1.785,0.166,0.142)],a,b,7,0.018,2.1);m.add('Body','Linen',o);m.add('Body','Linen dark',i)
   konishi_head(m,'Head',True);arms(m,'Linen',None,1.0,None);A,B=arm_pts(m.sh);m.both('Elbow','Skin',tube([B[0],B[1],B[2],B[3]],[0.074,0.076,0.062,0.052],10));m.both('Arm','Linen dark',tube([A[3]+V(0.010,-0.018,0.002),A[3]+V(0.018,-0.030,0.004),A[4]+V(0.010,-0.022,0.004),A[4]+V(0.014,-0.034,0.006)],[0.090,0.102,0.100,0.086],10));hands(m,'Skin',1.0)
   pants(m,'Trousers');boots(m,mat='Boot',shaft=0.38);belt(m,1.045,0.286,0.190,'Boot','Gold dark');m.scale(1.03);return m
+def terui():
+  """ふだん着の 兄テルイ（回想・エンディング用）：仮面の男と 同じ 顔・髪・青緑の マフラー"""
+  m=Model(mats(**TERUI,Linen=((222,212,190),0.85),Linen_dark=((186,174,150),0.85),Jacket=((52,74,92),0.8),Jacket_dark=((36,52,68),0.8),Trousers=((78,70,66),0.85),Boot=((84,58,42),0.6)),sh=0.272,hip=0.142)
+  T=body([(1.00,0.250,0.166),(1.12,0.240,0.162),(1.22,0.238,0.160),(1.34,0.258,0.176),(1.48,0.280,0.180),(1.58,0.282,0.172),(1.665,0.256,0.150),(1.725,0.214,0.136),(1.775,0.140,0.116)],14,2.35);m.add('Body','Linen',T);sf=Surf(T);m.torso=sf
+  for a,b in((24,180),(180,336)):
+    o,i=shell([(1.725,0.224,0.148),(1.66,0.286,0.170),(1.60,0.304,0.190),(1.48,0.308,0.202),(1.30,0.276,0.188),(1.12,0.276,0.190),(0.98,0.292,0.204)],a,b,9,0.022,2.35);m.add('Body','Jacket',o);m.add('Body','Jacket dark',i)
+  m.both('Body','Gold dark',ribbon(sf,[(0.118,1.66),(0.112,1.45),(0.108,1.05)],0.010,0.036))
+  face(m,brow='Brow',brow_rot=2,mouth='soft',eye=(1,0.98));terui_hair(m)
+  for y,rx,rz,t in((1.752,0.192,0.164,0.040),(1.800,0.186,0.162,0.036)):
+    N=14;P=[V(rx*math.sin(i/N*2*math.pi),y+0.010*math.sin(i*2.3)-0.026*math.cos(i/N*2*math.pi),rz*math.cos(i/N*2*math.pi)) for i in range(N+1)];m.add('Body','Teal',tube(P,[t]*(N+1),6,ref=(0,1,0)))
+  for x,l,mt in((0.09,0.46,'Teal'),(-0.02,0.36,'Teal dark')):
+    P=[V(x*0.7,1.775,-0.165),V(x,1.70,-0.240),V(x*1.2,1.56,-0.262),V(x*1.4,1.70-l,-0.275)];m.add('Body',mt,tube(P,[(0.045,0.018),(0.060,0.014),(0.068,0.012),(0.074,0.010)],6,ref=(0,0,1)))
+  arms(m,'Jacket',None,0.98,None);A,B=arm_pts(m.sh);m.both('Elbow','Skin',tube([B[0],B[1],B[2],B[3]],[0.070,0.072,0.058,0.049],10));m.both('Arm','Linen dark',tube([A[4]+V(0.004,0.012,0),A[4]+V(0.010,-0.016,0.004)],[0.092,0.090],10));hands(m,'Skin',0.95);pants(m,'Trousers',k=0.94);boots(m,mat='Boot',k=0.96,shaft=0.42);belt(m,1.045,0.268,0.182,'Boot','Gold dark');return m
 def anokata():
   m=Model(mats(**KONISHI,Robe=((44,40,58),0.8),Robe_panel=((62,54,84),0.78),Robe_deep=((24,22,32),0.85),Void=((9,8,14),1.0),Violet=((96,60,140),0.7),Bamboo=((176,128,72),0.5),Bamboo_dark=((108,70,40),0.6)),sh=0.300)
   # ローブ：足元まで 閉じた形（足は 中に かくれる）
@@ -481,7 +497,7 @@ def anokata():
   for t in(-0.41,-0.38,-0.35,-0.25,-0.22,-0.19,-0.16):m.add('Flute','Bamboo dark',ball(q(t)+u*0.024,0.0085,6,4))
   m.add('Flute','Crimson',tube([q(-0.46),q(-0.47)+V(0.01,-0.07,0.02),q(-0.47)+V(0.0,-0.17,0.01)],[0.006,0.008,0.020],5))
   m.scale(1.06);return m
-ALL=['kuro_m','kuro_f','kodama','osugi','morita','ueno','kamen','kiyoshi','anokata','konishi']
+ALL=['kuro_m','kuro_f','kodama','osugi','morita','ueno','kamen','kiyoshi','anokata','konishi','terui']
 if __name__=='__main__':
   a=sys.argv[1:];out=a.pop(0) if a and (os.sep in a[0] or os.path.isdir(a[0])) else os.path.join(R_,'assets','models','npc')
   for n in a or ALL:

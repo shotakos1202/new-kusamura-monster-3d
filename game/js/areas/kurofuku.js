@@ -4,10 +4,10 @@
 function kfZone(mp,r,cond,go){if(!mp.kz){mp.kz=[];const u=mp.update;mp.update=(dt,t)=>{if(u)u(dt,t);kfTick(mp);};}mp.kz.push({r,cond,go});}
 function kfTick(mp){if(mp!==G.map||G.mode!=='field'||dlg.open||!G.party)return;const p=player.grp.position;for(const z of mp.kz||[])if(inR(z.r,p.x,p.z)&&z.cond()){kfHold();z.go();break;}}
 function kfHold(){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];}
-function kfEnd(){setFace(player,'normal');G.camAt=null;G.camZoom=1;kfDark(G.map&&G.map.dim||0);G.mode='field';}
+function kfEnd(){setFace(player,'normal');G.noFol=false;if(G.map&&G.map.cam0)G.map.camOff=G.map.cam0;G.camAt=null;G.camZoom=1;kfDark(G.map&&G.map.dim||0);G.mode='field';}
 function kfDark(k){const e=$('kfDark');if(e)e.style.opacity=k;}
 function kfFlash(){const e=$('flash');if(!e)return;e.style.transition='none';e.style.opacity=0.8;setTimeout(()=>{e.style.transition='opacity .6s';e.style.opacity=0;setTimeout(()=>{e.style.transition='';},650);},70);}
-function kfCam(x,z,zoom,y){G.camAt=[x,y||0.75,z];G.camZoom=(zoom||0.8)*0.78;}/* 表情が 見えるように 寄る */
+function kfCam(x,z,zoom,y){if(G.map&&G.map.cam0)G.map.camOff=G.map.cam0;G.camAt=[x,y||0.75,z];G.camZoom=(zoom||0.8)*0.78;}/* 表情が 見えるように 寄る */
 // 人を 立たせる。ry の 向きを 保つ（c.kfRy を 変えると 向きが 変わる）
 function kfCast(mp,model,x,z,ry){const c=addNPC(mp,model==='tatsuya'?kfTatsuya():model==='elder'?{model:'elder',style:'bald',beard:true,top:0x6a5a8a,topD:0x4a3a6a,dress:true,pants:0xffd2a8,boot:0x5a3a1e,scale:0.95}:TRAINERS.yg_hibana&&model==='hibana'?TRAINERS.yg_hibana.look:model==='shirasato'?TRAINERS.og_shirasato.look:kfLook(model),x,z,ry,null,(c,dt)=>turnTo(c,c.kfRy,dt,6));c.kfRy=ry||0;return c;}
 function kfGone(mp,c){c.grp.visible=false;mp.npcs=mp.npcs.filter(n=>n!==c);}
@@ -58,7 +58,7 @@ async function kfRaidCall(mp){const F=G.flags,p=player.grp.position,N='村の �
 function kfVillage(mp){const F=G.flags;if(F.raidOn&&!F.villageAttack){kfRaidMap(mp);return;}
   if(F.villageAttack){/* 襲撃の あと：みんなで 片づけ中 */kfBox(mp,-12.6,5.2,1,0.4);kfBox(mp,-13.4,6,0.8,1.1);if(!F.towerDone){addNPC(mp,{style:'short',hair:0x6a4a2a,top:0xd08a4a,topD:0xb06a2a,pants:0x4a4a5a,band:true},-12,6.8,Math.PI/2,['こわされた 柵は、もう 直したぞ！','長老さまが 帰ってきたとき、びっくり させて やるんだ。']);
     addNPC(mp,{style:'bun',hair:0xdddddd,top:0x8a6ab0,topD:0x6a4a90,dress:true,pants:0xffd2a8},4.6,3.9,Math.PI*0.6,['長老さまの 家、しんと しちゃって……','あの 人の 小言が、こんなに 恋しく なるなんてねえ。']);}}}
-function kfElderHouse(mp){const F=G.flags;if(!F.villageAttack||!mp.elder)return;kfGone(mp,mp.elder);
+function kfElderHouse(mp){const F=G.flags;if(!F.villageAttack||!mp.elder||F.ending)return;kfGone(mp,mp.elder);
   addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0x5a8ad0,topD:0x3a6ab0,dress:true,apron:0xffffff,pants:0xffd2a8},2.6,1.2,-Math.PI/2,['長老さまが いつ 帰ってきても いいように、おそうじ してるの。','……どうか、長老さまを 助けて あげてね。']);
   mp.inter.push({x:0,z:-0.4,fz:-1.6,r:1.2,act:()=>say(['机の 上が 荒らされて いる……','引き出しの おくに、細長い 箱が ある。','……中は からっぽだ。笛でも 入って いたような、細長い くぼみだけが 残っている。'])});}
 function kfRaidMap(mp){const F=G.flags;mp.npcs.slice().forEach(c=>kfGone(mp,c));mp.song='shadow';mp.dim=0.24;kfDark(0.24);mp.sky=0xc08a78;mp.fog=[0xc08a78,24,54];mp.light=[0.5,0.95];mp.noBirds=true;

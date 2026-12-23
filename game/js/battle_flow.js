@@ -1,7 +1,7 @@
 // battle_flow
 async function hpTo(mon,to){if(B.god&&B.on)to=Math.max(1,to);/* 神さまとの戦いでは どちらも倒れない */const from=mon.hp;await tween(0.55,k=>{mon.hp=from+(to-from)*k;updB();});mon.hp=to;updB();}
 const STN={atk:'攻撃',def:'防御',acc:'命中率',eva:'回避率',spd:'素早さ'};
-function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?(B.tr?'相手の ':'野生の '):'')+mName(m);}
+function bName(side){const m=side==='p'?B.p:B.e;return (side==='e'?(B.tr?'相手の ':B.boss||B.god?'':'野生の '):'')+mName(m);}
 async function changeStat(side,k,dv){const S=side==='p'?B.ps:B.es,cur=S[k]||0;if((dv>0&&cur>=6)||(dv<0&&cur<=-6)){await bmsg(bName(side)+'の '+STN[k]+'は もう '+(dv>0?'上がらない！':'下がらない！'),900);return;}
 S[k]=Math.max(-6,Math.min(6,cur+dv));await bmsg(bName(side)+'の '+STN[k]+'が '+(Math.abs(dv)>1?'ぐーんと ':'')+(dv>0?'上がった！':'下がった！'),1000);}
 async function inflict(side,st,quiet){const m=side==='p'?B.p:B.e;if(m.hp<=0)return false;if(m.st){if(!quiet)await bmsg(bName(side)+'には 効果がないようだ……',900);return false;}
@@ -61,7 +61,7 @@ if(S.trap){await hpTo(m,Math.max(0,m.hp-Math.max(1,Math.floor(mx/16))));await bm
 if(S.seed&&o&&o.hp>0){const d=Math.max(1,Math.floor(mx/8));await hpTo(m,Math.max(0,m.hp-d));await hpTo(o,Math.min(stat(o).hp,o.hp+d));await bmsg(bName(sd)+'は 根っこに 体力を 吸われた！',900);}}}
 function spdOf(side){const m=side==='p'?B.p:B.e,S=side==='p'?B.ps:B.es;return stat(m).spd*mult(S.spd||0)*(m.st==='par'?0.5:1);}
 async function faint(m){painFace(m,5);sfx('run');flashMon(m,0xffffff,0.35);await wait(220);for(let i=0;i<26;i++)sp({tex:'glow',color:0xffffff,pos:m.position.clone().add(V(rnd(-0.45,0.45),rnd(0.1,0.9),rnd(-0.45,0.45))),vel:V(rnd(-0.6,0.6),rnd(1,2.6),rnd(-0.6,0.6)),life:rnd(0.6,1),s0:0.16,s1:0.02});const y0=m.position.y;await tween(0.6,k=>{m.position.y=y0-k*0.6;m.scale.setScalar(1-k*0.85);});m.visible=false;}
-async function sendOut(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;m.scale.setScalar(0.01);battleScene.add(m);flashL(0xffffff,5,pos.clone().add(V(0,1,0)),3);groundRing(pos,0xffffff,2.2,0.6);for(let i=0;i<22;i++)sp({tex:'glow',color:0xfff4c0,pos:pos.clone().add(V(rnd(-0.5,0.5),0.1,rnd(-0.5,0.5))),vel:V(0,rnd(2,4.2),0),life:0.5,s0:0.22,s1:0.02});sp({tex:'star',color:0xffffff,pos:pos.clone().add(V(0,0.6,0)),life:0.32,s0:0.3,s1:2.4});
+async function sendOut(mon,pos,face){const mk0=mon.mdl||mon.id;await loadModel(mk0);const m=makeMon(GLB[mk0]?mk0:mon.id);m.position.copy(pos);m.rotation.y=face;m.scale.setScalar(0.01);battleScene.add(m);flashL(0xffffff,5,pos.clone().add(V(0,1,0)),3);groundRing(pos,0xffffff,2.2,0.6);for(let i=0;i<22;i++)sp({tex:'glow',color:0xfff4c0,pos:pos.clone().add(V(rnd(-0.5,0.5),0.1,rnd(-0.5,0.5))),vel:V(0,rnd(2,4.2),0),life:0.5,s0:0.22,s1:0.02});sp({tex:'star',color:0xffffff,pos:pos.clone().add(V(0,0.6,0)),life:0.32,s0:0.3,s1:2.4});
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
 function wildEncounter(deep){if(G.noEnc)return;if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=areaAt(G.map,player.grp.position.x,player.grp.position.z)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
 const e=pickWildEntry(tb);if(!e)return;const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep).then(r=>qWild(area,e.id,r));}
@@ -70,7 +70,7 @@ function showBattleTrainer(tr,face){
   if(B.pm)B.pm.visible=false;
   $('ebox').style.visibility='hidden';
   $('pbox').style.visibility='hidden';
-  const trainer=makePerson(tr.look);if(face)setFace(trainer,face);
+  const trainer=makePerson(tr.look);if(tr.look.bare)setPart(trainer,'Hood',false);if(face)setFace(trainer,face);
   trainer.grp.traverse(mesh=>{if(mesh.isMesh)mesh.receiveShadow=false;});
   const pos=EPOS.clone();
   const camera=pos.clone().add(V(-0.62,1.42,2.65));
@@ -91,7 +91,7 @@ function removeBattleTrainer(actor){
   });
   for(const material of materials)material.dispose();
 }
-async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm(opt.god?'legend':!tr?'battle':tr.bgm?tr.bgm:tr.cls==='ジムリーダー'?'leader':tr.cls==='ライバル'?'rival':'trainer');sfx('enc');
+async function startBattle(enemy,deep,tr,opt){opt=opt||{};B.god=!!opt.god;B.boss=!!opt.boss;if(opt.boss){enemy.hpx=opt.boss;enemy.hp=stat(enemy).hp;}/* boss：三神との 勝負（HP倍率。逃げる・ボールは できない） */B.gt=0;beginBattleSuspend();setBattleVenue(battleVenueFor(G.map,deep));G.mode='battle';dexSeen(enemy.id);B.tr=tr||null;const ld=loadModels((tr?tr.team.map(m=>m.id):[enemy.id]).concat(G.team.map(m=>m.id)));inp.jx=inp.jz=0;showField(false);bgm(opt.god||opt.boss?'legend':!tr?'battle':tr.bgm?tr.bgm:tr.cls==='ジムリーダー'?'leader':tr.cls==='ライバル'?'rival':'trainer');sfx('enc');
 const fl=$('flash');for(let i=0;i<3;i++){fl.style.opacity=0.9;await wait(70);fl.style.opacity=0;await wait(70);}
 const wp=$('wipe');wp.style.display='block';await tween(0.5,k=>wp.style.setProperty('--r',(150*(1-k))+'%'));
 await ld;B.on=true;B.lastCmd=0;G.team.forEach(m=>{m.lastMv=0;m.tsh=null;});enemy.tsh=null;B.e=enemy;B.p=G.party;B.es={};B.ps={};(B.parts||[]).forEach(p=>battleScene.remove(p.o));B.parts=[];B.ems=[];B.cam.w=0;B.em=null;$('bui').style.display='block';$('ebox').style.visibility='hidden';$('pbox').style.visibility='hidden';$('bSpeaker').textContent='';$('bmT').textContent='';updB();
@@ -113,7 +113,7 @@ if(introTrainer){
 }else{
   await tween(1.1,k=>{B.intro=1-k;});
   $('ebox').style.visibility='visible';
-  if(B.god)await bmsg(opt.intro||(mName(enemy)+'が あらわれた！'),1800);else await bmsg((deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+mName(enemy)+'が飛び出してきた！',1600);
+  if(B.god||B.boss)await bmsg(opt.intro||(mName(enemy)+'が あらわれた！'),1800);else await bmsg((deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+mName(enemy)+'が飛び出してきた！',1600);
 }
 await bmsg('行けっ！ '+mName(G.party)+'！',700);B.pm=await sendOut(G.party,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);$('pbox').style.visibility='visible';updB();
 let result=null;
@@ -124,7 +124,7 @@ while(!result){let pmv=null;
 if(B.ps.recharge){pmv=B.p.moves[0];}
 else{await camSafe();$('bmT').textContent=mName(B.p)+'は どうする？';const c=await showMenu($('cmd'),[{label:'戦う'},{label:'バッグ'},{label:'交代'},{label:'逃げる'}],2,B.lastCmd||0);B.lastCmd=c;
 if(B.god&&(c===1||c===3)){await bmsg(c===3?'ふしぎな まなざしに 足が すくんで 逃げられない！':'ふしぎな 力で バッグが 開かない……',1200);continue;}
-if(c===3){if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
+if(c===3){if(B.boss){await bmsg('三神の まなざしが、「逃げるな」と 言っている……！',1300);continue;}if(B.tr){await bmsg('トレーナーとの 勝負からは 逃げられない！',1100);continue;}if(B.ps.trap){await bmsg('とらわれていて 逃げられない！',900);continue;}if(Math.random()<0.5+0.5*(spdOf('p')/Math.max(1,spdOf('e')))){sfx('run');await bmsg('うまく逃げ切れた！',1000);result='run';break;}await bmsg('逃げられない！',900);result=await enemyOnly();continue;}
 if(c===1){const r=await bagMenu();if(r==='back')continue;if(r==='caught'){result='catch';break;}result=await enemyOnly();continue;}
 if(c===2){const r=await switchMenu(false);if(r==='back')continue;result=await enemyOnly();continue;}
 const opts=B.p.moves.map(id=>({label:MV[id].n,sub:mvSub(MV[id]),info:mvInfoH(id)})).concat([{label:'戻る',back:true}]);
@@ -134,7 +134,7 @@ for(const [sd,mv] of order){await useMove(sd,mv);const r=await settle();if(r==='
 if(!result&&!sw){await endTurn();const r=await settle();if(r&&r!=='switched')result=r;}
 if(!result&&B.god){B.gt++;if(B.gt>=3||B.p.hp<=Math.max(1,stat(B.p).hp*0.15))result='god';}}
 if(result==='god'){for(const l of opt.end||[])await bmsg(l,1700);if(B.em){const e0=B.em.scale.x;await tween(1.2,k=>{B.em.scale.setScalar(e0*(1-k));B.em.position.y=EPOS.y+k*1.2;});}if(opt.vanish)await bmsg(opt.vanish,1600);}
-if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);bgm('victory');await gainExp();await benchEvolve();}
+if(result==='win'&&B.boss){for(const l of opt.end||[])await bmsg(l,1700);bgm('victory');}else if(result==='win'&&!B.tr){await faint(B.em);await bmsg('野生の '+mName(B.e)+'は倒れた！',1200);bgm('victory');await gainExp();await benchEvolve();}
 let closingTrainer=null;
 if(B.tr){
   const tr=B.tr;
@@ -143,7 +143,7 @@ if(B.tr){
     bgm('victory');
     await bmsg(tr.who+'との 勝負に 勝った！',1400);
     G.money+=tr.prize;
-    await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);
+    if(tr.prize)await bmsg('賞金として '+tr.prize.toLocaleString()+'円 もらった！',1300);
     G.flags.trainers=G.flags.trainers||{};
     G.flags.trainers[tr.id]=1;
   }
@@ -160,7 +160,7 @@ async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeM
 async function bagMenu(){const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&(ITEMS[k].ball||ITEMS[k].heal||ITEMS[k].revive));
 if(!ks.length){await bmsg('使える道具がない。',900);return 'back';}
 const c=await showMenu($('moves'),ks.map(k=>({label:ITEMS[k].n+' ×'+G.bag[k]})).concat([{label:'戻る',back:true}]),2,Math.min(B.lastBag||0,ks.length-1));if(c===ks.length)return 'back';B.lastBag=c;const k=ks[c],it=ITEMS[k];
-if(it.ball){if(B.tr){await bmsg('人の モンスターは 捕まえられない！',1100);return 'back';}return await throwBall(k);}
+if(it.ball){if(B.tr){await bmsg('人の モンスターは 捕まえられない！',1100);return 'back';}if(B.boss){await bmsg('神さまに ボールは 投げられない！',1200);return 'back';}return await throwBall(k);}
 const its=G.team.map(m=>({label:mName(m),sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:!!canUseOn(k,m)})).concat([{label:'戻る',back:true}]);
 if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
 const t=await showMenu($('moves'),its,2,0);if(t===G.team.length)return 'back';const m=G.team[t],before=m.hp;await bmsg(it.n+'を 使った！',600);const msg=applyItem(k,m);if(!(m===B.p&&msg))sfx('heal');const after=m.hp;
@@ -231,7 +231,7 @@ function pick(m){
 }
 // トレーナーの次のモンスター（いなければ false）
 async function trainerNext(){const tr=B.tr;const last=tr.i+1>=tr.team.length;await faint(B.em);await bmsg(tr.who+'の '+mName(B.e)+'は 倒れた！',1100);sfx('win');await gainExp(last);if(last)return false;
-tr.i++;battleScene.remove(B.em);const nx=tr.team[tr.i];B.e=nx;B.es={};dexSeen(nx.id);await loadModel(nx.id);await bmsg(tr.who+'は '+mName(nx)+'を 繰り出した！',1000);B.em=await sendOut(nx,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));updB();return true;}
+tr.i++;battleScene.remove(B.em);const nx=tr.team[tr.i];B.e=nx;B.es={};dexSeen(nx.id);await loadModel(nx.mdl||nx.id);await bmsg(tr.who+'は '+mName(nx)+'を 繰り出した！',1000);B.em=await sendOut(nx,EPOS,Math.atan2(B.camBase.x-EPOS.x,B.camBase.z-EPOS.z));updB();return true;}
 async function learnMove(p,id,learned=false){
   if(!MV[id]||(!learned&&p.moves.includes(id)))return;
   const nm=mName(p),name=MV[id].n,info=$('learnInfo');

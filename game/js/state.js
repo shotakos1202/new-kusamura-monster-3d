@@ -16,7 +16,7 @@ function showLevelUp(m,before,after){
     button.onclick=finish;
   });
 }
-function stat(m){const b=MON[m.id].b,L=m.lv;return{hp:Math.floor(b[0]*2*L/100)+L+10,atk:Math.floor(b[1]*2*L/100)+5,def:Math.floor(b[2]*2*L/100)+5,spd:Math.floor(b[3]*2*L/100)+5};}
+function stat(m){const b=MON[m.id].b,L=m.lv;return{hp:Math.floor((Math.floor(b[0]*2*L/100)+L+10)*(m.hpx||1)),atk:Math.floor(b[1]*2*L/100)+5,def:Math.floor(b[2]*2*L/100)+5,spd:Math.floor(b[3]*2*L/100)+5};}
 // mName：ニックネームがあればその名前。nick＝ニックネーム、ot＝交換でもらった（経験値1.5倍）、fr＝なかよし度（0〜255）
 function mName(m){return (m&&m.nick)||MON[m.id].n;}
-function newMon(id,lv){const m={id,lv,exp:lv*lv*lv,fr:40};m.moves=MON[id].ls.filter(([l])=>l<=lv).map(x=>x[1]).slice(-4);m.hp=stat(m).hp;return m;}
+/* hpx＝三神との 戦いの HP倍率、mdl＝図鑑とは ちがう 姿の モデル（邪神ミネゾーウ） */function newMon(id,lv,mdl){const m={id,lv,exp:lv*lv*lv,fr:40};if(mdl)m.mdl=mdl;m.moves=MON[id].ls.filter(([l])=>l<=lv).map(x=>x[1]).slice(-4);m.hp=stat(m).hp;return m;}

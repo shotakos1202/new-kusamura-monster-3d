@@ -36,7 +36,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   /* ---------- ミライポート ---------- */
   entranceGate(mp,0,-62.4,0,'ミライポート','港の 町','4ばんどうろ','セセラギシティ へ');
   for(let x=-33;x<=33;x+=1.5){if(Math.abs(x)<2.4||x>15.6)continue;fenceLine(mp,x,-62.2,Math.min(15.6,x+1.5),-62.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-35,-2,-62.6,-61.8],[2,16,-62.6,-61.8]);
-  const pv='#c8c4bc';paveRect(mp,[-2,2,-146,-62.6]);paveRect(mp,[-32,22,-88,-84]);paveRect(mp,[-32,22,-120,-116]);paveRect(mp,[-30,-6,-114,-90],'#c8c0b0');
+  const pv='#c8c4bc';paveRect(mp,[-2,2,-146,-62.6]);paveRect(mp,[-32,22,-88,-84]);paveRect(mp,[-32,22,-120,-116]);paveRect(mp,[9.2,21.8,-131,-120]);/* フェリー乗り場の 前の 広場 */paveRect(mp,[-30,-6,-114,-90],'#c8c0b0');
   // 建物
   const CT=townHouse(mp,{x:-12,z:-74,w:8,d:6,h:3.6,roof:0x3a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('miraiC','door')});
   {const cr=new THREE.Group();mk(BX(1.4,0.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(BX(0.4,1.4,0.12),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0.3}),0,0,0,cr);mk(CY(0.9,0.9,0.1,20),M(0x3a8ad8),0,0,-0.08,cr).rotation.x=Math.PI/2;cr.position.set(-12,3.1,-70.9);g.add(cr);}
@@ -54,7 +54,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。展望台は ただいま 改装中。']);
   // 港：フェリー乗り場（まだ動いていない）・船・桟橋
   {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:F.matsunagaTold?'カモガワシティ行き':'ただいま 運休中',go:async()=>{if(!G.flags.matsunagaTold){await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);return;}
-      await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0)return;sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
+      if(!await fsTatsuya3(G.map))return;await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0){kfEnd();return;}sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
     mp.solids.push({r:[22,30,-131,-127],top:0.35});mk(BX(8,0.25,4),woodM,26,0.25,-129,g);for(let x=22.6;x<30;x+=2.4)[-130.8,-127.2].forEach(z=>mk(CY(0.14,0.14,1,6),woodD,x,-0.1,z,g));
     const ship=(x,z,s,col)=>{const sp=new THREE.Group();mk(BX(3*s,1.2*s,8*s),M(col),0,0.4*s,0,sp);mk(BX(2.4*s,1.2*s,3*s),M(0xffffff),0,1.6*s,-0.6*s,sp);mk(CY(0.3*s,0.3*s,1.2*s,8),M(0xd84848),0,2.8*s,-0.6*s,sp);sp.position.set(x,0,z);g.add(sp);return sp;};
     ship(29.6,-112,1.1,0x2a4a8a);ship(30.6,-137,0.8,0xe8e8e8);}

@@ -216,6 +216,13 @@ const TRAINERS={
   t55_a:{cls:'黒服の',name:'男',rate:46,team:[['maobasa',43],['ganmogura',42]],look:kfLook('kuro_m'),pre:['キヨシさまの 前で、ぶざまな まねは できねえ！'],win:'も、申しわけ ありません、キヨシさま……',after:['仮面の 幹部？ キヨシさまに こっぴどく しかられてたぜ。','今は どこに いるのやら……']},
   t55_b:{cls:'黒服の',name:'女',rate:46,team:[['makyou',43],['hyouen',42]],look:kfLook('kuro_f'),pre:['ここは 最上階。あなたの 旅も ここまでよ！'],win:'……っ！',after:['……この 子、いったい 何者なの？']},
   t55_kiyoshi:{cls:'黒服の ボス',name:'キヨシ',rate:150,bgm:'leader',team:[['maobasa',43],['gansekidon',43],['makyou',44],['bakumu',44],['lunapowan',46]],look:kfLook('kiyoshi'),pre:['とよっちょむらでは 遊んで やったが……','今日は ちがう。本気で 行くぞ！'],win:'……ばかな……！',loss:'……身の ほどを 知れ。',after:['……']},
+  // 終章（場面は js/areas/shumaku.js）
+  mp_tatsuya:{cls:'ライバル',name:'タツヤ',rate:110,get team(){return [['kazekirio',52],['gansekidon',52],['raidenga',53],['maobasa',53],[kfEvo(rivalStarter(),55),55]];},look:kfTatsuya(),pre:['いくぜ！ さいきょー バトルだ！！'],win:'くっそー！ また 負けたー！',loss:'よっしゃー！ さいきょー！！',after:['……']},
+  kr_ueno:{cls:'幹部の',name:'ウエノ',rate:120,bgm:'leader',team:[['kerodokuou',57],['sumiregasa',57],['parasodake',58],['yamihabu',59]],look:kfLook('ueno'),pre:['オレさまの 毒は、海の 水より 深いぜえ！'],win:'ぐおお……！ また こいつかよ……！',loss:'ガハハ！ 海の 底で ねんねしな！',after:['……']},
+  fj_terui:{cls:'幹部の',name:'仮面の男',rate:150,bgm:'rival',team:[['raidenga',62],['ganmogura',62],['makyou',63],['zantetsuryu',63],['uppy',64]],look:kfLook('kamen'),pre:['手かげんは しない。……来い！'],win:'……ここまで だな。',loss:'……まだ、行かせる わけには いかない。',after:['……']},
+  fj_kiyoshi:{cls:'黒服の ボス',name:'キヨシ',rate:200,bgm:'leader',team:[['maobasa',62],['gansekidon',62],['kazandori',63],['lunapowan',63],['bakumu',64],['minezou',66,'minezouJ']],look:kfLook('kiyoshi'),pre:['あの方の 世界に、おまえの 居場所は ない！'],win:'……ばかな……！ ミネゾーウまで……！',loss:'……終わりだ、小僧。',after:['……']},
+  fj_father:{cls:'',name:'父さん',rate:0,bgm:'last',team:[['daiogani',65],['suishouou',65],['hyouen',66],['kokenonushi',66],['mizuchi',67],['soutenryuu',69]],look:kfLook('anokata',{bare:1}),pre:['わたしの 願いの 重さ……その 身で 知るがいい！'],win:'……なぜだ……。',loss:'……ねむれ。目が 覚めれば、涙の ない 世界だ。',after:['……']},
+  ed_terui:{cls:'',name:'兄さん',rate:200,bgm:'rival',team:[['raidenga',68],['ganmogura',68],['makyou',69],['suishouou',69],['zantetsuryu',71]],look:kfLook('terui'),pre:['さあ、思いっきり 来い！'],win:'ははっ、まいった まいった！',loss:'まだまだ、兄ちゃんの 勝ちだな！',after:['……']},
   // お願いごと（js/areas/side.js）
   sq_cargo1:{cls:'黒服の',name:'男',rate:50,team:[['yamibasa',25],['koishikuro',21]],look:kfLook('kuro_m'),pre:['見られたからには、ただじゃ おかねえ！'],win:'なっ……！',after:['……']},
   sq_cargo2:{cls:'黒服の',name:'女',rate:50,team:[['dokushima',17],['goroiwa',26]],look:kfLook('kuro_f'),pre:['じゃまを しないで！ 急ぎの 荷物なのよ！'],win:'うそでしょ……！',after:['……']},
@@ -231,7 +238,7 @@ function trainerDone(id){return !!(G.flags.trainers&&G.flags.trainers[id]);}
 // マップにトレーナーを置く。ry はトレーナーが向いている方向（この方向に視線が伸びる）
 function addTrainer(mp,id,x,z,ry,sight){const T=TRAINERS[id];const c=addNPC(mp,T.look,x,z,ry,null,(c,dt)=>{if(!c.trWalking)turnTo(c,c.trRy,dt,4);});
   c.trainer=Object.assign({id,sight:sight||5.5},T);c.trRy=ry;c.onTalk=async()=>trainerTalk(c);return c;}
-function trWho(T){return T.cls+(/の$/.test(T.cls)?' ':'の ')+T.name;}
+function trWho(T){if(!T.cls)return T.name;return T.cls+(/の$/.test(T.cls)?' ':'の ')+T.name;}
 async function trainerTalk(c){const T=c.trainer;if(trainerDone(T.id)){await say(T.after,trWho(T));return;}await trainerBattle(c);}
 // 「！」の吹き出し
 function exclaim(c){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle='#fff';g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.arc(32,30,24,0,6.3);g.fill();g.stroke();g.fillStyle='#e23';g.font='bold 40px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('！',32,31);
@@ -244,5 +251,5 @@ async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;co
   const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);if(d>1.3){c.trWalking=true;const k=(d-1.1)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
   lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;}
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';
-  const team=T.team.map(([id,lv])=>newMon(id,lv));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
+  const team=T.team.map(([id,lv,mdl])=>newMon(id,lv,mdl));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
   if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}return res;}

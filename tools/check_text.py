@@ -35,7 +35,7 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
 });return out;}"""
 sys.path.insert(0,os.path.join(R,'tools'))
 import story_index
-_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js')]
+_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js','areas/shumaku.js')]
 import re as _re
 _T=open(os.path.join(R,'game','js','trainers.js'),encoding='utf-8').read();_T=_T[_T.index('  kf_kiyoshi1:'):]
 _S=open(os.path.join(R,'game','js','areas','side.js'),encoding='utf-8').read()

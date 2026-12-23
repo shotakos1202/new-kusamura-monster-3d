@@ -29,6 +29,15 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity .45s;z-index:40}
 #dlgT{display:block;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:balance}/* 会話は 文節の 空白で 改行し、最後の行だけ 短く ならないように そろえる */
 #qTimer{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:none;padding:8px 18px;border-radius:14px;background:rgba(20,26,54,.86);border:2px solid #ffd447;color:#fff;font-weight:bold;font-size:18px;white-space:nowrap;pointer-events:none}
+#fsSepia{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(214,170,96,.20),rgba(58,34,10,.72));opacity:0;pointer-events:none;transition:opacity .8s;z-index:7}
+#fsRoll{position:fixed;inset:0;z-index:60;display:none;color:#fff;text-align:center;overflow:hidden;font-weight:bold;word-break:keep-all;text-shadow:0 0 4px #000,0 2px 6px rgba(0,0,0,.9);background:linear-gradient(90deg,rgba(0,0,0,0) 48%,rgba(6,8,22,.62) 72%)}
+#fsRollT{position:absolute;right:0;top:0;width:44%;padding:0 3%;box-sizing:border-box;will-change:transform}
+#fsRollT div{margin:0 0 56px;display:flex;flex-direction:column;gap:7px;font-size:clamp(13px,2.5vmin,20px);line-height:1.5}
+#fsRollT b{color:#ffe08a;font-size:clamp(12px,2.2vmin,17px);letter-spacing:.06em}#fsRollT .ttl b{font-size:min(4.2vmin,3.3vw,34px);color:#fff;white-space:nowrap}
+#fsCap{position:absolute;left:4%;width:50%;bottom:calc(8% + env(safe-area-inset-bottom));text-align:left;font-size:clamp(15px,3.2vmin,26px);line-height:1.6;opacity:0;transition:opacity .9s}
+#fsSkip{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));padding:9px 15px;border:1px solid rgba(255,255,255,.7);border-radius:8px;background:rgba(20,22,40,.7);color:#fff;font:inherit;font-size:13px;white-space:nowrap}
+#fsRoll.fin{background:#0a0c1a}#fsFin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:clamp(14px,2.8vmin,22px)}#fsFin b{font-size:clamp(20px,5.4vmin,46px);white-space:nowrap}#fsFin .fi{font-size:clamp(18px,4.4vmin,34px);color:#ffe08a}#fsFin .tp{margin-top:22px;opacity:.7;font-size:13px}
+@media(max-aspect-ratio:3/4){#fsRoll{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(6,8,22,.45) 70%)}#fsRollT{width:62%}#fsRollT .ttl b{font-size:4.6vw}#fsCap{width:92%;bottom:auto;top:calc(76px + env(safe-area-inset-top))}}
 #kfDark{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(30,8,46,.72),rgba(10,2,20,.95));opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:7}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:41}
 #title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
@@ -201,6 +210,8 @@ body{text-wrap:pretty}
 <div id="toast" class="box"></div>
 <div id="kfDark"></div>
 <div id="qTimer"></div>
+<div id="fsSepia"></div>
+<div id="fsRoll"><div id="fsRollT"></div><div id="fsCap"></div><button type="button" id="fsSkip">スキップ</button><div id="fsFin"><b>くさむらモンスター３Ｄ</b><span class="fi">おしまい</span><span>遊んで くれて ありがとう！</span><span class="tp">タップで つづける</span></div></div>
 <div id="wipe" style="display:none"></div>
 <div id="flash"></div>
 <div id="fade"></div>
@@ -235,6 +246,7 @@ body{text-wrap:pretty}
 <script src="js/areas/bousou.js"></script>
 <script src="js/areas/kamogawa.js"></script>
 <script src="js/areas/kurofuku.js"></script>
+<script src="js/areas/shumaku.js"></script>
 <script src="js/quests.js"></script>
 <script src="js/areas/side.js"></script>
 <script src="js/cape_physics.js"></script>
