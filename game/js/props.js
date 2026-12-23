@@ -7,7 +7,7 @@ const PK_NIGHT={value:0};
 const PK_GLSL=`uniform vec4 pkTop,pkDirt;float pkHt=0.,pkRo=.85,pkMe=0.;vec3 pkEm=vec3(0.);
 vec3 pkT(vec2 q){return texture2D(lkNoise,q).rgb;}
 vec3 pkSurf(int k,vec3 l,float s,vec3 c){
- vec3 nn=abs(normalize(cross(dFdx(l),dFdy(l))+vec3(1e-6)));vec2 u=nn.y>nn.x&&nn.y>nn.z?l.xz:nn.x>nn.z?l.zy:l.xy;
+ vec3 nn=abs(normalize(cross(dFdx(l),dFdy(l))+vec3(1e-6)));vec2 u=nn.y*1.03>nn.x&&nn.y*1.03>nn.z?l.xz:nn.x*1.06>nn.z?l.zy:l.xy;
  if(k==1||k==11){vec2 g=vec2(l.x*.13+s*9.1,(l.y+l.z)*.62+s*5.3);vec3 a=pkT(g);vec3 b=pkT(g*vec2(1.6,6.3)+.37);vec3 f=pkT(g*vec2(4.,17.)+.11);float rg=abs(fract((l.y+l.z)*3.1+a.r*2.6+s*7.)-.5)*2.;
   float st=smoothstep(.60,.78,b.b);float v=a.g*.35+b.g*.35+f.r*.30;pkHt=(b.g*.6+a.b*.4)*.5-st*.18;float w=k==11?.45:1.;c*=mix(1.,mix(.68,1.26,v)*mix(.88,1.06,rg)*(1.-.28*st),k==11&&pkDirt.a<.01?.18:(k==11?.34:w));if(k==11){float ch=smoothstep(.80,.88,pkT(u*vec2(.35,1.3)+s*3.).b);c=mix(c,vec3(.33,.22,.13)*mix(.7,1.2,v),ch*.5*step(.01,pkDirt.a));}pkRo=.80+.1*v;}
  else if(k==2){vec3 a=pkT(u*.42+s*7.3),b=pkT(u*1.7+s*3.1),d=pkT(u*5.3);float cr=1.-smoothstep(0.,.045,abs(a.r-.5+(b.g-.5)*.16));float v=a.g*.35+b.r*.35+d.b*.3;c*=mix(.60,1.34,v);c*=1.-.22*cr*smoothstep(.46,.66,b.b);c=mix(c,c*vec3(1.10,1.02,.86),smoothstep(.45,.7,a.b));pkHt=b.r*.8+d.b*.55-cr*.25;pkRo=.93;}

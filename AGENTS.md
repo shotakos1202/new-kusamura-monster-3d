@@ -28,3 +28,10 @@
 - 建物・小物の見た目（2026-12-23 作り直し）：`game/js/props.js`＝部品を積み上げて1つの形にまとめる `PK`（`K.box / cyl / lathe / bar / rock / leaf / flower`。`k:'wood'|'stone'|'metal'|'plaster'|'tile'|'cloth'|'glow'…` で木目・石はだ・さびなどが自動でのる）。`objects.js`＝家・看板・街灯・ベンチ・花だん・柵・門、`setpieces.js`＝噴水・屋台・船・風車・石碑など、`rooms.js`＝部屋と家具、`dress.js`＝家のまわりの生活の道具・道のふち石・芝生のしげみ・がけの岩・ジムの柱を自動で足す（道・出入口・人・調べる物は `dressFree` でさける）。
 - 新しい物を作るときは、箱や丸をそのまま置かず `pkPut(親,'名前',K=>{…},x,y,z,向き)` で作りこむ（同じ名前の形は使い回し・1つの物＝1回の描画）。昔の書き方 `mk(BX(…),M(色))` も、マップに入るときに自動で角が落ちて質感がつく。動く部分だけ別の部品にし、`spTick(mp,f)` で動かす。
 - バトルの背景（2026-12-23 作り直し）：`game/js/venues.js`。`BV.名前={bg,L,top,dirt,cloud,b(v){…}}` で1つの場所。`battleVenueFor` がマップ名と場所の名前から選ぶ（新しい町や道を作ったら、ここに足す）。まん中から8より内がわには背の高い物を置かない。確認は `python3 tools/check_venue.py`。
+
+## 主人公の動き（hero.js）
+- 移動の速さ・ジャンプの高さは field.js のまま。hero.js は見た目の動きだけ。
+- 足：かかとから着き、つま先で蹴る（heroRoll が支点を地面に止める）。歩幅と歩数は heroAnim の beta・Dmax・cad、上下のはずみは bob。
+- ジャンプの形は HERO_JS（その場）と HERO_JR（走りながら）の表。上がる速さ 1→-1 の順。
+- 直したら `THREE_DIR=... python3 tools/check_hero.py` で足滑り・めりこみ・マントを確認する。
+- tools/samples/mobs_sample.js は作りこんだモブの見本（ゲームには未使用。採用が決まったら game/js へ移す）。

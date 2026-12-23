@@ -1,6 +1,6 @@
 // hero：主人公（assets/models/hero/kusamon2-hero-motion.glb）
 // 見た目だけを差し替える。移動速度・入力への反応・ジャンプの軌道は field.js のまま（ここは描画と動きの見た目だけ）。
-// 動き：待機・歩き/走り（足が滑らない歩幅）・ジャンプ（上昇/下降）・着地・しゃがみ・はしご。肘と膝も曲げる。
+// 動き：待機・歩き/走り（足が滑らない歩幅）・ジャンプ（その場／走りながら）・着地・急停止・曲がり・しゃがみ・はしご・立っているときのしぐさ。肘と膝も曲げ、足はかかとから着いてつま先で蹴る。
 // マント：cape_physics.js（添付の物理）。肩の2段を固定し、走り出し・急停止・ジャンプで裾が遅れて揺れる。GLBに焼き込んだマントの変形（モーフ）は使わない。
 const HERO={S:0.70,HIP:1.10,LT:0.441,LS:0.4004,TICK:1/60-1e-6,G_GAME:20,ready:false};
 // 読み込み前は今までの主人公（makePerson）を仮に表示する
@@ -54,78 +54,102 @@ function heroMerge(R,skip){const fx=[];R.head.traverse(o=>{if(o.name==='Eyes'||/
     const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(P,3));ng.setAttribute('normal',new THREE.BufferAttribute(Nn,3));ng.setIndex(new THREE.BufferAttribute(I,1));
     const mesh=new THREE.Mesh(ng,mat);mesh.castShadow=mesh.receiveShadow=true;mesh.name='merged';b.add(mesh);});}
 
-/* ---------- 歩き・走り：足が滑らない歩幅（接地中の足が地面に対して止まるように腿の角度を決める） ---------- */
-const heroFootZ=(a,k)=>HERO.LT*Math.sin(a)+HERO.LS*Math.sin(a-k);
+/* ---------- 歩き・走り：足が滑らない（接地中の足は、体が進んだぶんだけ後ろへ送る＝地面に止まったまま） ---------- */
 const heroFootDrop=(a,k)=>HERO.LT*Math.cos(a)+HERO.LS*Math.cos(a-k);
-function heroSolveA(z,k){let a=Math.asin(Math.max(-0.95,Math.min(0.95,z/(HERO.LT+HERO.LS))))+k*0.45;for(let i=0;i<6;i++){const f=heroFootZ(a,k)-z,d=HERO.LT*Math.cos(a)+HERO.LS*Math.cos(a-k);a-=f/Math.max(0.2,d);}return a;}
+const heroMix=(a,b,w)=>a+(b-a)*w,heroSm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x);},heroCl=(x,a,b)=>x<a?a:x>b?b:x;
 // 2本の骨（腿・すね）の逆運動学：腰から見た足首の位置（前 z・下 h）→ 腿の角度 a（前がプラス）と膝の曲げ k
-function heroIK(z,h){const Lt=HERO.LT,Ls=HERO.LS,d=Math.min(Math.hypot(z,h),0.999*(Lt+Ls)),ck=Math.max(-1,Math.min(1,(Lt*Lt+Ls*Ls-d*d)/(2*Lt*Ls))),k=Math.PI-Math.acos(ck),
-  ca=Math.max(-1,Math.min(1,(Lt*Lt+d*d-Ls*Ls)/(2*Lt*Math.max(1e-4,d))));return{a:Math.atan2(z,h)+Math.acos(ca),k};}
-// u：0〜1（足ごとの周期）。β までが接地、残りが振り出し。腰の高さ H はほぼ一定（上下のブレを小さく）にして、足の位置から膝と腿を決める。
-// 接地中は「実際に進んだ距離」だけ足を後ろへ送る（足が地面に止まったまま）。振り出しは3次曲線で前へ（着く時は接地中と同じ速さで後ろへ動き、地面に対して止まる）
-function heroLeg(g,u,beta,z0,dz,m,H,hc){const zmax=0.9*Math.sqrt(Math.max(0.01,(0.999*(HERO.LT+HERO.LS))**2-H*H));
-  if(u<beta){g.lock=false;if(!g.inSt){g.inSt=true;g.z=z0;}else g.z=Math.max(-zmax,g.z-dz);const q=heroIK(g.z,H);return{a:q.a,k:q.k,st:true,s:u/beta};}
-  // 振り出しの最後で足が地面に着いたら、そこで止める（その後は接地と同じに後ろへ送る）
-  if(g.lock){g.z=Math.max(-zmax,g.z-dz);const q=heroIK(g.z,H);return{a:q.a,k:q.k,st:true,s:0};}
-  if(g.inSt||g.z0==null){g.inSt=false;g.z0=g.z==null?-z0:g.z;}const s=(u-beta)/(1-beta),s2=s*s,s3=s2*s,m1=Math.max(m,-2.5*Math.max(0.05,z0-g.z0));
-  const z=(2*s3-3*s2+1)*g.z0+(-2*s3+3*s2)*z0+(s3-s2)*m1;g.z=z;const lift=hc*Math.pow(Math.sin(Math.PI*s),0.7);
-  if(s>0.75&&lift<0.006){g.lock=true;g.inSt=true;}const q=heroIK(Math.max(-zmax,Math.min(zmax,z)),H-lift);return{a:q.a,k:q.k,st:g.lock,s};}
-const heroMix=(a,b,w)=>a+(b-a)*w;
+function heroIK(z,h){const Lt=HERO.LT,Ls=HERO.LS,d=Math.max(0.12,Math.min(Math.hypot(z,h),0.999*(Lt+Ls))),ck=heroCl((Lt*Lt+Ls*Ls-d*d)/(2*Lt*Ls),-1,1),k=Math.PI-Math.acos(ck),
+  ca=heroCl((Lt*Lt+d*d-Ls*Ls)/(2*Lt*d),-1,1);return{a:Math.atan2(z,h)+Math.acos(ca),k};}
+// 足の裏の転がり：f>0 はかかとが上がる（つま先が支点）、f<0 はつま先が上がる（かかとが支点）。支点が地面に止まるように、足首がどれだけ前(z)・上(y)へ動くか
+const HERO_FT={h:0.277,toe:0.27,heel:0.139};
+function heroRoll(f){const p=Math.abs(f),c=1-Math.cos(p),s=Math.sin(p),F=HERO_FT;return f>=0?{z:F.toe*c+F.h*s,y:F.toe*s-F.h*c}:{z:-F.heel*c-F.h*s,y:F.heel*s-F.h*c};}
+// u：0〜1（足ごとの周期）。beta までが接地（かかとから着き、つま先で蹴る）、残りが振り出し（かかとを引き上げ、膝から前へ）
+function heroLeg(g,u,P){const H=P.H;if(u<P.beta){const s=u/P.beta;if(!g.inSt){g.inSt=true;g.z=P.zf;g.hit=true;}else g.z=Math.max(-0.8,g.z-P.dz);
+    const f=-P.ps*(1-heroSm(s/0.22))+P.po*Math.pow(heroSm((s-0.45)/0.6),1.2),r=heroRoll(f);g.za=g.z+r.z;g.ya=r.y;g.f=f;const q=heroIK(g.za,H-r.y);return{a:q.a,k:q.k,f,st:true};}
+  if(g.inSt||g.z0==null){g.inSt=false;g.z0=g.za||0;g.y0=g.ya||0;g.f0=g.f||0;}
+  const s=(u-P.beta)/(1-P.beta),s2=s*s,s3=s2*s,r1=heroRoll(-P.ps),z1=heroMix(P.zf+r1.z,-0.14,P.br),m1=Math.max(P.m,-2.2*Math.max(0.05,z1-g.z0));
+  const z=(2*s3-3*s2+1)*g.z0+(-2*s3+3*s2)*z1+(s3-s2)*m1,y=heroMix(g.y0,r1.y,heroSm(s))+P.hc*Math.sin(Math.PI*Math.pow(s,0.78));
+  const f=heroMix(g.f0*(1+0.25*Math.sin(Math.PI*Math.min(1,s*2.2))),-P.ps-0.10*Math.sin(Math.PI*heroCl((s-0.6)/0.4,0,1)),heroSm((s-0.12)/0.62));g.z=z;g.za=z;g.ya=y;g.f=f;const q=heroIK(z,H-y);return{a:q.a,k:q.k,f,st:false};}
+
+/* ---------- ジャンプの形：上がる速さ（1＝ふみきり、0＝てっぺん、-1＝着地まぎわ）で、いくつかの形をなめらかにつなぐ ----------
+   [速さ, 前の腿, 前の膝, 前の足, 後ろの腿, 後ろの膝, 後ろの足, 前へ出る腕, もう片方の腕, 腕の開き, 肘, 上半身の前後] */
+const HERO_JS=[[1.0,0.10,0.12,0.95,0.02,0.10,0.95,-2.55,-2.45,0.22,0.25,-0.10],[0.45,0.80,1.30,0.60,0.45,1.25,0.70,-2.10,-1.95,0.50,0.50,0.02],[-0.10,1.20,1.75,0.35,0.85,1.70,0.45,-1.25,-1.10,0.95,0.55,0.18],[-0.62,0.62,0.75,0.05,0.38,0.66,0.12,-1.00,-0.85,1.15,0.40,0.10],[-1.0,0.42,0.52,-0.05,0.26,0.48,0.02,-0.85,-0.70,0.95,0.45,0.06]];// その場でジャンプ：両足でふみきり、てっぺんで膝をかかえる
+const HERO_JR=[[1.0,1.35,1.65,0.25,-0.62,0.12,1.05,-1.75,0.75,0.20,1.05,0.10],[0.45,1.38,1.25,0.15,-0.72,0.55,0.95,-1.65,0.70,0.45,0.85,0.08],[-0.10,1.12,0.72,0.02,-0.45,1.05,0.75,-1.25,0.25,0.85,0.60,0.14],[-0.62,0.80,0.36,-0.22,-0.12,1.05,0.50,-0.95,-0.10,1.00,0.50,0.14],[-1.0,0.52,0.26,-0.22,0.02,0.85,0.30,-0.80,-0.25,0.80,0.55,0.12]];// 走ってジャンプ：片足でふみきり、膝をつき上げて前へとぶ
+function heroKey(K,p){let i=0;while(i<K.length-2&&p<K[i+1][0])i++;const a=K[i],b=K[i+1],w=heroSm((a[0]-p)/(a[0]-b[0]));return a.map((v,j)=>heroMix(v,b[j],w));}
 
 /* ---------- 毎フレームの動き（field.js の animRig のかわり） ---------- */
-function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.S,s=c.st,k=Math.min(1,dt*14);
-  const v=air?0:spd,runF=Math.max(0,Math.min(1,(v-2.2)/4)),cw=(st.cw+=((cr&&!air?1:0)-st.cw)*Math.min(1,dt*10));
-  // 着地：空中→地面になった瞬間、落ちる速さで膝を沈める
-  if(st.wasAir&&!air){st.landK=Math.min(1,Math.max(0,(-st.vyPrev-2)/12));st.land=st.landK>0.02?1:0;}st.wasAir=air;st.vyPrev=s.vy||0;st.land=Math.max(0,st.land-dt/0.32);
-  st.airW+=((air?1:0)-st.airW)*Math.min(1,dt*(air?16:22));st.gw+=((v>0.25?1:0)-st.gw)*Math.min(1,dt*10);
-  // 歩幅と足の回転：接地中に足が動く範囲（±z0）を小さめにおさえ、そのぶん歩数で速さを出す（大股だと腰が上下に大きく揺れる）
-  let beta=v<1.6?0.6:heroMix(0.6,0.36,Math.min(1,(v-1.6)/1.8));if(v>3.4)beta=heroMix(0.36,0.3,Math.min(1,(v-3.4)/2.8));
-  let cad=0.95+0.17*v,z0=0;const z0max=0.32+0.03*v;
-  if(v>0.05){z0=v*beta/cad/S/2;if(z0>z0max){z0=z0max;cad=v*beta/(2*z0*S);}st.ph=(st.ph+cad*dt)%1;}
-  // 腰の高さ：接地の端（足がいちばん前・後ろ）でも足が届く高さ。速さが変わってもなめらかに変える。上下の揺れはごく小さく
-  const L0=0.985*(HERO.LT+HERO.LS),Ht=Math.sqrt(Math.max(0.2,L0*L0-z0*z0))-0.2*cw;st.H=st.H==null?Ht:st.H+(Ht-st.H)*Math.min(1,dt*5);
-  const Hg=st.H-(0.006+0.006*runF)/S*(0.5-0.5*Math.cos(st.ph*Math.PI*4));// 1歩ごとに少しだけ沈む（約1cm）
-  const hc=(0.05+0.04*runF+0.02*cw)/S;
-  if(v>0.25&&!st.moving){st.moving=true;st.ph=beta*0.5;st.gL={inSt:true,z:0};st.gR={inSt:false,z0:0,z:0};}
+function heroAnim(c,dt,t,spd,air,cr,dash){const H=c.hero,R=H.rig,st=H.st,S=HERO.S,s=c.st,k=Math.min(1,dt*14),TAU=Math.PI*2;
+  const v=air?0:spd,vm=v/S,runF=heroSm((v-2.3)/3.4),joF=heroSm((v-1.7)/1.5),cw=(st.cw+=((cr&&!air?1:0)-st.cw)*Math.min(1,dt*10)),wT=H.cape.wS||0;
+  const talk=typeof dlg!=='undefined'&&dlg.open;
+  // ふみきり・着地
+  if(air&&!st.wasAir){st.jump=(s.vy||0)>3;st.jr=heroSm((spd-0.8)/2);const L=st.gL,Q=st.gR;st.lead=L&&Q&&spd>0.8?((Q.za||0)>(L.za||0)?1:0):0;if(st.jump)heroPuff(c,spd>1?3:5,0.8);}
+  if(st.wasAir&&!air){st.landK=heroCl((-st.vyPrev-1.5)/9,0,1);st.land=st.landK>0.03?1:0;st.ph=st.lead?0.5:0;st.gL={inSt:!st.lead,z:0.2,za:0.2,ya:0,f:0,z0:-0.25,y0:0.1,f0:0.3};st.gR={inSt:!!st.lead,z:0.2,za:0.2,ya:0,f:0,z0:-0.25,y0:0.1,f0:0.3};st.moving=true;if(st.landK>0.15)heroPuff(c,4+Math.round(5*st.landK),0.8+0.5*st.landK);}
+  st.wasAir=air;st.vyPrev=s.vy||0;st.land=Math.max(0,st.land-dt/(0.30+0.16*st.landK));
+  const lx=1-st.land,le=st.land>0?(lx<0.22?heroSm(lx/0.22+0.25):1-heroSm((lx-0.22)/0.78))*st.landK:0;// すばやく沈み、ゆっくり戻る
+  st.airW+=((air?1:0)-st.airW)*Math.min(1,dt*(air?20:24));const aw=st.airW;st.gw+=((v>0.25?1:0)-st.gw)*Math.min(1,dt*(v>0.25?12:9));const gw=st.gw;
+  st.br=(st.br||0)+(((H.cape.accF||0)<-7&&!air&&v<5.9?1:0)-(st.br||0))*Math.min(1,dt*22);// 急停止
+  // 歩幅と歩数：接地の長さは脚が届く範囲におさめ、足りないぶんは歩数で出す
+  let beta=v<1.8?0.60:heroMix(0.60,0.38,heroSm((v-1.8)/1.6));if(v>3.4)beta=heroMix(0.38,0.28,heroSm((v-3.4)/2.8));
+  const Dmax=heroMix(0.86,0.98,joF)*(1-0.25*cw),cad=Math.max(0.78+0.36*v,vm*beta/Dmax),D=vm*beta/cad;if(v>0.05)st.ph=(st.ph+cad*dt*(1-0.55*st.br))%1;/* 急停止：足を前についてふんばる */
+  const ff=heroMix(0.45,0.34,joF),ps=(heroMix(0.30,0.12,runF))*Math.min(1,v/1.2)*(1-0.6*cw),po=heroMix(0.62,0.92,joF)*Math.min(1,v/1.2)*(1-0.55*cw),zf=D*ff;
+  // 腰の高さ：足が着く瞬間に脚がほぼのびる高さ。歩きは片足で立つとき少し高く、走りは着地で沈んで、とんでいる間に浮く
+  const r0=heroRoll(-ps),Ht=Math.min(0.822,Math.sqrt(Math.max(0.2,0.822*0.822-(zf+r0.z)**2))+r0.y)-0.17*cw;st.H=st.H==null?Ht:st.H+(Ht-st.H)*Math.min(1,dt*7);
+  const wv=Math.cos(TAU*2*(st.ph-beta/2)),bob=heroMix(0.013,-(0.014+0.012*runF),joF)*(1-0.5*cw)*Math.min(1,v/1.2);const Hg=Math.min(0.836,st.H+bob*wv-0.12*le);
+  if(v>0.25&&!st.moving){st.moving=true;st.ph=beta*0.5;st.gL={inSt:true,z:0,za:0,ya:0,f:0};st.gR={inSt:false,z0:0,y0:0,f0:0,z:0};}
   if(v<0.05){st.stopT=(st.stopT||0)+dt;if(st.stopT>0.25)st.moving=false;}else st.stopT=0;
-  st.gL=st.gL||{};st.gR=st.gR||{};const dz=v*dt/S,mz=-(v/S)*(1-beta)/Math.max(0.1,cad);
-  const L=heroLeg(st.gL,st.ph,beta,z0,dz,mz,Hg,hc),Rr=heroLeg(st.gR,(st.ph+0.5)%1,beta,z0,dz,mz,Hg,hc),gw=st.gw,kb=0.12+0.95*cw;
-  // 待機（止まっている）：重心を少し動かし、呼吸する
-  st.idleT=v>0.25?0:st.idleT+dt;const br=Math.sin(t*2.1),idleA=0.03*Math.sin(t*0.6),ck=0.12+0.95*cw;
-  let aL=heroMix(0.45*cw,L.a,gw),kL=heroMix(ck,L.k,gw),aR=heroMix(0.45*cw,Rr.a,gw),kR=heroMix(ck,Rr.k,gw);// 待機中の脚は動かさない（足が地面からずれない）
-  // 空中：上昇は膝を抱え、下降は脚をのばして着地にそなえる
-  const up=(s.vy||0)>0;const aw=st.airW;aL=heroMix(aL,up?0.85:0.38,aw);kL=heroMix(kL,up?1.3:0.5,aw);aR=heroMix(aR,up?-0.12:-0.05,aw);kR=heroMix(kR,up?0.65:0.22,aw);
-  // 着地の沈み込み
-  const le=st.land>0?Math.sin(Math.min(1,st.land*1.15)*Math.PI*0.5)*st.landK:0;aL+=0.42*le;aR+=0.42*le;kL+=0.95*le;kR+=0.95*le;
-  // 脚へ反映（腿は前がマイナス、膝は後ろへ曲がるのがプラス、足首は足裏を地面と平行に）
-  R.legL.rotation.x=-aL;R.kneeL.rotation.x=kL;R.legR.rotation.x=-aR;R.kneeR.rotation.x=kR;
-  // 振り出しの後半はつま先を少し上げる（つま先を下げると地面をこする）
-  const toeL=(!L.st&&gw>0.5&&aw<0.5)?-0.14*Math.sin(Math.PI*L.s)*L.s:0,toeR=(!Rr.st&&gw>0.5&&aw<0.5)?-0.14*Math.sin(Math.PI*Rr.s)*Rr.s:0;// 着く瞬間には足裏が平らに戻る
-  R.ankleL.rotation.x=(aL-kL)*(1-aw*0.6)+toeL+aw*0.35;R.ankleR.rotation.x=(aR-kR)*(1-aw*0.6)+toeR+aw*0.35;
-  // 体の高さ：接地している足が地面にのるように（腰を下げる）
-  let drop=0.84;if(aw<0.99){const dl=heroFootDrop(aL,kL),dr=heroFootDrop(aR,kR),fk=Math.max(dl,dr);
-    // 歩き・走りは一定に近い腰の高さ（Hg）。止まる・着地は脚の形から（どちらの足も地面より下に行かない高さ）
-    drop=heroMix(fk,Hg,Math.max(0,Math.min(1,gw*1.2-0.2))*(1-le));}
-  const bodyY=heroMix(drop-0.84,0,aw);
-  // 上半身：走ると前傾、しゃがむと前かがみ、加速・急停止で少し前後へ
-  const accF=H.cape.accF||0;st.lean+=((0.04+0.2*runF+0.32*cw+Math.max(-0.12,Math.min(0.12,accF*0.012)))-st.lean)*k;
-  R.body.position.y=bodyY;R.upper.rotation.x=st.lean+(air?(up?-0.06:0.05):0);R.upper.rotation.y=-gw*(0.03+0.06*runF)*Math.cos(st.ph*Math.PI*2);/* 前へ出た腕の側の肩が少し前へ */R.upper.position.y=HERO.HIP+(1-gw)*br*0.006*(1-aw);
-  R.head.rotation.x=-st.lean*0.55;R.head.rotation.y+=(-R.upper.rotation.y-R.head.rotation.y)*k;
-  // 腕：歩く周期に合わせてなめらかに振る（右脚が前に出たとき左腕が前）。前へは大きく、後ろへは小さく（肩口がマントを突き抜けない）。
-  // 走るほど振りを大きく・肘を深く。前へ振るときに肘を少し曲げ、腕を少し内へ。速さが変わっても振り幅はなめらかに変える
-  const armA=(st.armA=(st.armA||0)+(((v>0.25?0.28+0.1*Math.min(v,3.4)+0.12*runF:0)*(1-0.5*cw))-(st.armA||0))*Math.min(1,dt*6));
-  const cyc=Math.cos(Math.PI*2*st.ph),cL=-cyc,cR=cyc,fw=c=>0.75*c+0.25*c*c;// fw：前は1、後ろは半分（つなぎ目もなめらか）
-  const fL=(armA*fw(cL)+0.02*br*(1-gw))*(1-aw),fR=(armA*fw(cR)-0.02*br*(1-gw))*(1-aw);
-  const ex=0.18+0.25*Math.min(1,v/3.4)+0.75*runF+0.3*cw;
-  R.armL.rotation.x=heroMix(-fL,up?-0.55:-0.25,aw)-0.1*le;R.armR.rotation.x=heroMix(-fR,up?0.15:-0.2,aw)-0.1*le;
-  R.armL.rotation.y=0.25*Math.max(0,fL)*(1-aw);R.armR.rotation.y=-0.25*Math.max(0,fR)*(1-aw);
-  R.armL.rotation.z=-(0.06+0.04*runF+aw*(up?0.32:0.55)+0.15*le);R.armR.rotation.z=(0.06+0.04*runF+aw*(up?0.32:0.55)+0.15*le);
-  R.elbowL.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fL)*0.45,up?0.9:0.55,aw));R.elbowR.rotation.x=-Math.max(0.1,heroMix(ex+Math.max(0,fR)*0.45,up?0.9:0.55,aw));
-  heroCape(c,dt,t,v);}
-// はしご：手を交互に上へ、膝を曲げて足をかける
-function heroClimb(c,dt,ph){const R=c.hero.rig,sn=Math.sin(ph);R.armL.rotation.y=R.armR.rotation.y=0;R.legL.rotation.x=-(0.55+sn*0.4);R.legR.rotation.x=-(0.55-sn*0.4);R.kneeL.rotation.x=0.95+sn*0.45;R.kneeR.rotation.x=0.95-sn*0.45;
-  R.ankleL.rotation.x=0.3;R.ankleR.rotation.x=0.3;R.armL.rotation.x=-(2.55+sn*0.3);R.armR.rotation.x=-(2.55-sn*0.3);R.armL.rotation.z=-0.12;R.armR.rotation.z=0.12;R.elbowL.rotation.x=-(0.45-sn*0.3);R.elbowR.rotation.x=-(0.45+sn*0.3);
-  R.upper.rotation.set(0,0,0);R.upper.position.y=HERO.HIP;R.body.position.y=heroFootDrop(0.55,0.95)-0.84;R.head.rotation.x=-0.25;heroCape(c,dt,0,0);}
+  st.gL=st.gL||{};st.gR=st.gR||{};const P={beta,zf,dz:vm*dt,m:-vm*(1-beta)/Math.max(0.1,cad),H:Hg,hc:heroMix(0.075,0.21+0.11*runF,joF)*(1-0.3*cw)*Math.min(1,v/1.0),ps,po,br:st.br};
+  const L=heroLeg(st.gL,st.ph,P),Q=heroLeg(st.gR,(st.ph+0.5)%1,P);
+  if(!air&&runF>0.55&&dt>0)for(const g of[st.gL,st.gR])if(g.hit)heroPuff(c,1,0.55);st.gL.hit=st.gR.hit=false;
+  // 待機：重心をゆっくり左右へ移し、呼吸する。しばらく立っていると、まわりを見る・のびをする・つま先をトントンする
+  st.idleT=v>0.25||air||talk?0:st.idleT+dt;const br=Math.sin(t*2.1),iw=(1-gw)*(1-aw);let gz=-1,ge=0,gt=0;
+  if(st.idleT>5){const x=st.idleT-5,n=Math.floor(x/7);gt=x%7;ge=heroSm(gt/0.5)*(1-heroSm((gt-2.7)/0.6));gz=n%3;}ge*=iw*(1-cw);
+  const sway=Math.sin(t*0.55)*0.022*iw*(1-cw),hI=0.832-0.004*(1+br)-0.24*cw-0.27*le,iL=heroIK(0.035,hI),iR=heroIK(-0.045,hI);
+  if(gz===2){iR.a+=0.22*ge;iR.k+=0.12*ge;}
+  // 止まるとき：うしろの足を少し持ち上げて引きよせる
+  const pull=v<0.25?4*gw*(1-gw)*0.35:0,pL=(st.gL.za||0)<(st.gR.za||0)?pull:0,pR=pull-pL;
+  let aL=heroMix(iL.a,L.a,gw)+pL*0.6,kL=heroMix(iL.k,L.k,gw)+pL*1.5,gf=gw*gw*gw*(1-st.br),fL=L.f*gf,aR=heroMix(iR.a,Q.a,gw)+pR*0.6,kR=heroMix(iR.k,Q.k,gw)+pR*1.5,fR=Q.f*gf+(gz===2?ge*(-0.12-0.22*Math.max(0,Math.sin(gt*13))):0);
+  // 体の高さ：地面にいる足が地面にのるように
+  const fk=Math.max(heroFootDrop(aL,kL),heroFootDrop(aR,kR));let drop=heroMix(fk,Hg,heroSm(gw*1.2-0.1));
+  // 腕（地上）：歩きは大きくのびやかに、走りは肘を曲げて前後に強く。肘は少し遅れてついてくる
+  const cyc=Math.cos(TAU*(st.ph-0.03)),amp=st.armA=(st.armA||0)+((v>0.25?heroMix(0.20+0.16*Math.min(v,1.8),0.62+0.30*runF,joF):0)*(1-0.5*cw)-(st.armA||0))*Math.min(1,dt*7);
+  const fw=q=>q>0?q:q*heroMix(0.62,0.70-0.12*runF,joF),sL=amp*fw(-cyc),sR=amp*fw(cyc),e0=heroMix(0.20,1.05+0.30*runF,joF)*gw+0.16*(1-gw)+0.35*cw,cl=Math.cos(TAU*(st.ph-0.09));
+  let xL=-sL-0.02*br*iw,xR=-sR+0.02*br*iw,yL=0.32*Math.max(0,sL),yR=-0.32*Math.max(0,sR),zA=0.07+0.05*joF,zL=zA+0.55*le,zR=zA+0.55*le,eL=Math.max(0.1,e0-(0.10+0.28*heroMix(1,0.8,joF))*cl*gw),eR=Math.max(0.1,e0+(0.10+0.28*heroMix(1,0.8,joF))*cl*gw);
+  xL+=0.35*le*(1-gw);xR+=0.35*le*(1-gw);eL+=0.5*le;eR+=0.5*le;
+  // 上半身：前傾・加速と急停止のしなり・肩のひねり・体重をのせる側へのかたむき
+  const accF=H.cape.accF||0;st.lean+=((0.02+heroMix(0.05*gw,0.15+0.24*runF,joF)+0.36*cw+heroCl(accF*0.016,-0.24,0.14)*(1-aw))-st.lean)*k;
+  const side=Math.cos(TAU*(st.ph-beta/2)),tw=gw*heroMix(0.11,0.20+0.06*runF,joF)*(1-0.4*cw);let uX=st.lean+0.42*le*(1-0.6*gw)+(joF*0.03*wv)*gw,uY=-tw*Math.cos(TAU*st.ph),uZ=gw*heroMix(0.045,0.03,joF)*side;
+  let hX=-st.lean*0.72-0.22*le,hY=-uY*0.9+heroCl(wT*0.05,-0.35,0.35)*gw,hZ=-uZ*0.8;
+  // しばらく立っているときのしぐさ
+  if(ge>0.001){if(gz===0){const q=Math.sin((gt-0.3)*2.3);hY+=0.75*q*ge;uY+=0.14*q*ge;hX-=0.04*ge;}else if(gz===1){xL=heroMix(xL,-2.75,ge);xR=heroMix(xR,-2.65,ge);zL=heroMix(zL,0.10,ge);zR=heroMix(zR,0.10,ge);eL=heroMix(eL,0.25+0.12*Math.sin(gt*3),ge);eR=heroMix(eR,0.45,ge);uX-=0.13*ge;hX-=0.26*ge;uZ+=0.06*Math.sin(gt*1.6)*ge;}else{hX+=0.24*ge;hY+=0.18*ge;}}
+  // 空中
+  if(aw>0.002){const vy=s.vy||0;let p=vy/7.2;if(!st.jump)p=Math.min(p,-0.35);if(p>1)p=1;const A=heroKey(HERO_JS,p),B=heroKey(HERO_JR,p),J=A.map((q,i)=>heroMix(q,B[i],st.jr||0)),ld=st.lead?1:0;
+    // 高い所から落ちるとき：腕をばたつかせる
+    const fall=heroSm((-vy-8.5)/3),fl=Math.sin(t*19)*0.45*fall;J[7]=heroMix(J[7],-1.9,fall)+fl;J[8]=heroMix(J[8],-1.8,fall)-fl;J[9]=heroMix(J[9],1.0,fall);
+    const l=ld?[4,5,6]:[1,2,3],r=ld?[1,2,3]:[4,5,6];aL=heroMix(aL,J[l[0]],aw);kL=heroMix(kL,J[l[1]],aw);fL=heroMix(fL,J[l[2]],aw);aR=heroMix(aR,J[r[0]],aw);kR=heroMix(kR,J[r[1]],aw);fR=heroMix(fR,J[r[2]],aw);
+    // 前へ出る足と反対の腕が前
+    xL=heroMix(xL,J[ld?7:8],aw);xR=heroMix(xR,J[ld?8:7],aw);yL*=1-aw;yR*=1-aw;zL=heroMix(zL,J[9],aw);zR=heroMix(zR,J[9],aw);eL=heroMix(eL,J[10],aw);eR=heroMix(eR,J[10],aw);
+    uX=heroMix(uX,J[11],aw);uY=heroMix(uY,(ld?1:-1)*0.18*(st.jr||0),aw);uZ=heroMix(uZ,0,aw);hX=heroMix(hX,-J[11]*0.6+(p<-0.2?0.16:-0.10),aw);hY=heroMix(hY,-uY,aw);hZ*=1-aw;}
+  // 脚へ反映（腿は前がマイナス、膝は後ろへ曲がるのがプラス、足首は f＝0 で足裏が地面と平行）。体を左右へよせたぶん、脚を反対へかたむけて足は動かさない
+  const dx=-(gw*(1-aw)*heroMix(0.026,0.016,joF)*side)+sway,lz=-dx/0.84,nr=0.055*joF*gw*(1-aw);
+  R.legL.rotation.x=-aL;R.kneeL.rotation.x=kL;R.legR.rotation.x=-aR;R.kneeR.rotation.x=kR;R.ankleL.rotation.x=heroCl(aL-kL+fL,-1.0,0.95);R.ankleR.rotation.x=heroCl(aR-kR+fR,-1.0,0.95);
+  R.legL.rotation.z=lz+nr;R.legR.rotation.z=lz-nr;R.ankleL.rotation.z=-lz-nr;R.ankleR.rotation.z=-lz+nr;
+  R.body.position.y=heroMix(drop-0.84,0,aw);R.body.position.x=dx;st.bank=(st.bank||0)+(heroCl(-wT*spd*0.0075,-0.17,0.17)*(1-0.5*aw)-(st.bank||0))*Math.min(1,dt*9);R.body.rotation.z=st.bank;
+  R.upper.rotation.set(uX,uY,uZ);R.upper.position.y=HERO.HIP+iw*br*0.005;R.head.rotation.x=hX;R.head.rotation.z=hZ-st.bank*0.5;R.head.rotation.y+=(hY-R.head.rotation.y)*Math.min(1,dt*18);
+  R.armL.rotation.set(xL,yL,-zL);R.armR.rotation.set(xR,yR,zR);R.elbowL.rotation.x=-eL;R.elbowR.rotation.x=-eR;
+  heroPuffTick(dt);heroCape(c,dt,t,v);}
+// はしご：手と足を交互に。上げる側の膝を深く曲げ、体を反対の足へ少しよせる
+function heroClimb(c,dt,ph){const R=c.hero.rig,sn=Math.sin(ph),q=0.5+0.5*sn,L=heroIK(0.30,heroMix(0.74,0.46,q)),Q=heroIK(0.30,heroMix(0.46,0.74,q)),st=c.hero.st;st.airW=0;st.gw=0;st.wasAir=false;st.land=0;st.idleT=0;
+  R.legL.rotation.set(-L.a,0,0);R.kneeL.rotation.x=L.k;R.legR.rotation.set(-Q.a,0,0);R.kneeR.rotation.x=Q.k;R.ankleL.rotation.set(L.a-L.k-0.10,0,0);R.ankleR.rotation.set(Q.a-Q.k-0.10,0,0);
+  R.armL.rotation.set(-(1.95+0.85*(1-q)),0,-0.10);R.armR.rotation.set(-(1.95+0.85*q),0,0.10);R.elbowL.rotation.x=-(0.18+1.15*q);R.elbowR.rotation.x=-(0.18+1.15*(1-q));
+  R.body.rotation.z=0;R.body.position.x=0.025*sn;R.upper.rotation.set(0.06,0.07*sn,-0.05*sn);R.upper.position.y=HERO.HIP;R.body.position.y=-0.10+0.02*Math.cos(ph*2);R.head.rotation.set(-0.30,-0.07*sn,0.04*sn);heroPuffTick(dt);heroCape(c,dt,0,0);}
+
+/* ---------- 足もとの土けむり（ふみきり・着地・ダッシュの一歩ごと） ---------- */
+const HPUFF={n:28,i:0,m:null,p:[],live:0,d:new THREE.Object3D(),c:new THREE.Color()};
+function heroPuff(c,n,s){const m=G.map;if(!m||m.interior||G.mode==='title')return;const F=HPUFF;if(!F.m){F.m=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),M(0xffffff,{roughness:1}),F.n);F.m.frustumCulled=false;F.m.castShadow=false;for(let i=0;i<F.n;i++){F.p.push({t:1,l:1});F.d.scale.setScalar(0);F.d.updateMatrix();F.m.setMatrixAt(i,F.d.matrix);F.m.setColorAt(i,F.c.set(0xffffff));}fieldScene.add(F.m);}
+  const p=c.grp.position,ry=c.grp.rotation.y,road=typeof onRoad==='function'&&onRoad(m,p.x,p.z,0.1),sv=c.st.v||[0,0];
+  for(let j=0;j<n;j++){const a=n>2?j/n*6.283+Math.random()*0.5:ry+Math.PI+(Math.random()-0.5)*1.2,q=F.p[F.i],r=n>2?0.16:0.10,w=(n>2?0.9:0.5)*(0.7+Math.random()*0.6)*s;Object.assign(q,{t:0,l:0.34+Math.random()*0.18,x:p.x+Math.sin(a)*r,y:p.y+0.05,z:p.z+Math.cos(a)*r,vx:Math.sin(a)*w+sv[0]*0.12,vz:Math.cos(a)*w+sv[1]*0.12,vy:0.35+Math.random()*0.4,s:(0.07+Math.random()*0.05)*s,r:Math.random()*6});
+    F.m.setColorAt(F.i,F.c.set(road?0xd9ccb0:0xcfd9ac).convertSRGBToLinear());F.i=(F.i+1)%F.n;}if(F.m.instanceColor)F.m.instanceColor.needsUpdate=true;F.live=1;}
+function heroPuffTick(dt){const F=HPUFF;if(!F.live)return;let on=0;for(let i=0;i<F.n;i++){const q=F.p[i];if(q.t<1){q.t+=dt/q.l;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-3*dt;q.vz*=1-3*dt;q.vy-=1.2*dt;on++;}const e=q.t<1?q.s*(q.t<0.25?0.4+2.4*q.t:1-heroSm((q.t-0.25)/0.75)):0;F.d.position.set(q.x||0,q.y||0,q.z||0);F.d.rotation.set(q.r||0,(q.r||0)+q.t*2,0);F.d.scale.setScalar(e);F.d.updateMatrix();F.m.setMatrixAt(i,F.d.matrix);}F.m.instanceMatrix.needsUpdate=true;F.live=on;}
 
 /* ---------- マント（リアルタイム物理） ---------- */
 function heroCape(c,dt,t,v){const H=c.hero,C=H.cape,R=H.rig;if(!C.on||dt<=0)return;const p=c.grp.position;
@@ -145,6 +169,8 @@ function heroCape(c,dt,t,v){const H=c.hero,C=H.cape,R=H.rig;if(!C.on||dt<=0)retu
   const toUp=(f,u)=>[f*ct-u*stt,f*stt+u*ct];// 前・上 → 上半身の前・上
   const [gF,gU]=toUp(0,-9.81),[aF2,aU2]=toUp(aF*kk,aU*kk);
   const acc=[aR*kk,-aF2,aU2];acc[0]+=0-0;acc[1]+=-(-gF);acc[2]+=-9.81-gU;// acc = [0,0,-9.81] - g(上半身) + a(上半身)
+  // 急に向きを変えるとマントがめくれて頭の上に残ることがある：すそが肩より上に来たら、下へ引いて早くもどす
+  let hz=0;const HP=C.sim.points,n0=HP.length-23;for(let i=n0;i<HP.length;i++)hz+=HP[i][2]/23;if(hz>0.05)acc[2]+=Math.min(26,(hz-0.05)*60);
   const br=0.35;acc[0]-=lim(al)*br*0.15;acc[1]-=C.wS*C.wS*br*0.6;
   const airflow=1.25*Math.max(0,vF)+0.4*Math.abs(vR)+0.6*Math.max(0,-C.velS.y)*0;
   // 腕・膝のあたり：毎フレーム、上半身から見た位置を入れる
