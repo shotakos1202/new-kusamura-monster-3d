@@ -27,7 +27,7 @@ function faceFind(s){const f={n:{},eyes:null,cur:'normal',bt:2+Math.random()*3,b
 function setFace(c,k){const f=c&&(c.face||(c.hero&&c.hero.face));if(c)c.faceWant=k||'normal';if(!f)return;faceSet(f,k);}
 function faceSet(f,k){if(f.mob){k=MOB_EX[k]?k:'normal';if(f.cur!==k){f.cur=k;mobExpr(f);}return;}/* 街の人（mobs.js） */k=f.n[k]?k:'normal';if(f.cur===k)return;faceLip(f,0);f.cur=k;Object.keys(f.n).forEach(q=>f.n[q].visible=q===k);f.eyes.visible=k!=='shut';f.eyes.scale.y=FACE_EYE[k]||1;}
 /* いま 話している人か：文字が 出ている あいだだけ。（ ）は 心の声、名前なしの「手に入れた」などは 地の文 */
-function faceTalks(c){if(B.actor===c)return B.sayT>0;if(!dlg.open||!dlg.typing)return false;if(dlg.who?dlg.who!==c:!c.talking||dlg.nm==='')return false;return !/^（|手に入れた|もらった！|^ゴゴ|^ドド/.test(dlg.full);}
+function faceTalks(c){if(CINE.on)return CINE.who===c&&CINE.tk>0;if(B.actor===c)return B.sayT>0;if(!dlg.open||!dlg.typing)return false;if(dlg.who?dlg.who!==c:!c.talking||dlg.nm==='')return false;return !/^（|手に入れた|もらった！|^ゴゴ|^ドド/.test(dlg.full);}
 /* 話す ことばから 表情を えらぶ（街の人だけ。イベントで 表情を 決めている ときは そちら） */
 function faceMood(t){if(/ありがと|やった|うれし|たのし|だいすき|大好き|おめでと|わーい|あはは|えへへ/.test(t))return 'joy';if(/！？|？！|えっ|ええっ|うわ|わあっ|ひえ|ひいっ|びっくり|おどろ/.test(t))return 'surprise';if(/こまっ|困|しんぱい|心配|かなし|悲し|さみし|さびし|ざんねん|残念|ごめん|こわい|怖い|こわく|つらい|とほほ|まけた|負けた/.test(t))return 'sad';if(/コラ|こらっ|ゆるさ|許さ|ふざけ|どろぼう|くそ|おこる|怒/.test(t))return 'angry';if(/すごい|いいね|よろしく|がんば|ようこそ|おいしい|きれい|すき|好き|♪|はは|ふふ|元気|いらっしゃい/.test(t))return 'smile';return 'normal';}
 const LIP=[1,2,1,0,2,1,2,0,1,0];

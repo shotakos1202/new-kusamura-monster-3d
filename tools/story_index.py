@@ -5,7 +5,7 @@ import os,re,json
 AREA={'areas/village.js':'とよっちょむら・1ばんどうろ','areas/route1.js':'1ばんどうろ','areas/hanasaki.js':'ハナサキタウン','areas/homes.js':'民家',
   'areas/route2.js':'2ばんどうろ','areas/forest.js':'まよいのもり','areas/seseragi.js':'3ばんどうろ・セセラギシティ','areas/beach.js':'セセラギビーチ',
   'areas/side.js':'お願いごと（各地の サブミッション）','quests.js':'お願いごとの しくみ',
-  'areas/shumaku.js':'終章（深海の 遺跡・マウントフジ・エンディング）','areas/kurofuku.js':'黒服の集団のイベント・ブラックタワー','story.js':'物語のイベント（家・長老・門番など）','title.js':'オープニング・タイトル','trainers.js':'トレーナー','field.js':'フィールド','items.js':'どうぐ','menu.js':'メニュー',
+  'areas/shumaku.js':'終章（深海の 遺跡・マウントフジ・エンディング）','areas/fuji_movie.js':'終章 ムービー','areas/kurofuku.js':'黒服の集団のイベント・ブラックタワー','story.js':'物語のイベント（家・長老・門番など）','title.js':'オープニング・タイトル','trainers.js':'トレーナー','field.js':'フィールド','items.js':'どうぐ','menu.js':'メニュー',
   'battle_flow.js':'バトル','follower.js':'連れ歩き','world.js':'共通（町の部品）'}
 ORDER=['title.js','story.js','areas/village.js','areas/route1.js','areas/hanasaki.js','areas/route2.js','areas/forest.js','areas/seseragi.js','areas/beach.js','areas/homes.js','trainers.js','field.js','follower.js','items.js','menu.js','battle_flow.js','world.js']
 SKIP={'dev.js','maptool.js','storytool.js','story_plan.js','story_index.js','scenes.js'}
@@ -63,7 +63,7 @@ def render(expr):
   t=re.sub(r'(〈…〉)+','〈…〉',t)
   return t
 # 関数名などを、ツールで読みやすい名前に（書いていないものはそのまま）
-CTX_NAME={'startGame':'ゲーム開始（朝の家）','momTalk':'ママに話しかけたとき','elderTalk':'長老に話しかけたとき','guardTalk':'門番に話しかけたとき','blockExit':'相棒なしで村を出ようとしたとき',
+CTX_NAME={'fmFather':'ムービー：父さんの最後','fmRescue':'ムービー：笛と三神','fmVoid':'ムービー：闇の中','startGame':'ゲーム開始（朝の家）','momTalk':'ママに話しかけたとき','elderTalk':'長老に話しかけたとき','guardTalk':'門番に話しかけたとき','blockExit':'相棒なしで村を出ようとしたとき',
   'pickStarter':'相棒を選ぶ','rivalBargeIn':'タツヤ乱入','forestTatsuya':'タツヤ戦（まよいのもり）','forestUppy':'森の神ウッピー','forestTablet':'森の石碑','buildHisuiHollow':'ヒスイコの洞',
   'buildSesOld':'セセラギの古い家','buildSesGym':'セセラギジム','beachFish':'釣り','hmGive':'どうぐをもらう','npcTrade':'交換','flowerBedAct':'花壇の水やり','showFieldDrops':'落とし物',
   'startBattle':'バトル開始','hs_iwai':'ジムリーダー イワイ','sg_shizuku':'ジムリーダー シズク','trainerTalk':'トレーナーに話しかけたとき'}
@@ -106,6 +106,10 @@ def collect(game):
       rest=split_top(s[close+1:call_close]) if call_close>close else []
       line=s.count('\n',0,m.start())+1
       blocks.append({'f':rel,'a':AREA.get(rel,rel),'c':context(s,m.start()),'k':kind,'w':speaker(s,rest[0] if (rest and kind=='say') else '',m.start()),'l':elems,'n':line})
+    # ムービーの字幕：cineCap(名前,'せりふ',…)
+    for m in re.finditer(r"\bcineCap\(\s*('[^']*'|\w+)\s*,\s*('(?:[^'\\]|\\.)*')",s):
+      l=render(m.group(2).replace(chr(92)+'n',''))
+      if l:blocks.append({'f':rel,'a':AREA.get(rel,rel),'c':context(s,m.start()),'k':'say','w':speaker(s,m.group(1),m.start()),'l':[l],'n':s.count('\n',0,m.start())+1})
     if rel.startswith('areas/') or rel in('story.js','field.js','items.js','trainers.js','title.js','menu.js','battle_flow.js','follower.js'):
       for fm in re.finditer(r'(?:\bF|G\.flags)\.([a-zA-Z_]\w*)',s):
         k=fm.group(1)

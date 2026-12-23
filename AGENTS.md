@@ -43,3 +43,10 @@
 - 顔もふくめてカクカク。1人 約5,000三角形・6メッシュ。形は MOB_GEO に40人ぶんまでおぼえる。
 - 表情：setFace(c,'normal|angry|sad|smile|joy|surprise|shut')。joy は街の人だけ。setFace で決めていない街の人は、話すことばから faceMood（gfx.js）が自動で選ぶ。まばたきと口の動きは faceTick。話し手は kfSay なら dlg.who、ふつうの say なら talking の人。名前を '' にすると地の文になり、口は動かない。
 - 街の人とトレーナーの形・PROPM は使い回し。dispose しない（removeBattleTrainer 参照）。
+
+## ムービー（movie.js・areas/fuji_movie.js）
+- ゲームの中で自動で進む場面。動画ファイルではないので、モデルや背景を直すとムービーの中も新しくなる（オープニングだけは動画：tools/opening/）。
+- 道具は movie.js：cineStart → cineCam（カメラ）・cineCap（字幕）・cinePose（姿勢）・cT（秒つきの動き）→ cineEnd。待ちは必ず cT・cW を使う（wait や tween はスキップで止まらない）。
+- スキップすると CINE.skip になり、残りの cT はすぐ終わる。読み込みやくり返しは CINE.skip を見て抜け、最後の形は必ず作る。
+- 画面の形：cineCam の w（横に入れたい半分の幅 m）に足りないと、カメラが自動で下がる。縦画面では、下がった先に人がいないか確かめる。
+- 山頂：fmFather（父さんの最後）→［笛を 吹く］→ fmRescue（三神）。シナリオワープの「エンディング」で見られる。

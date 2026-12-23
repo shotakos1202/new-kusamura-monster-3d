@@ -9,7 +9,7 @@ A=src.index('// ---- 3章');J0=src[src.index('JS=r"""')+7:A]
 GD=os.path.join(os.path.dirname(R),'dist','game');MOCK=open(os.path.join(R,'mock_three.js')).read()
 oam=open(os.path.join(R,'check_oami.py')).read();REACH=oam[oam.index('function reach(mp,sp)'):oam.index('window.startBattle=')]
 BODY=r"""
-window.__fsAuto=true;window.fsMon=async(mp,id)=>({position:{set(){}},rotation:{},scale:{setScalar(){}},userData:{m:{}},parent:null});window.requestAnimationFrame=()=>0;window.jingle=()=>true;let MODE='';
+window.__fsAuto=true;window.LOG_CAP=(n,t)=>LOG.push((n||'')+'｜'+t);window.fsMon=async(mp,id)=>({position:{set(){}},rotation:{},scale:{setScalar(){}},userData:{m:{}},parent:null});window.requestAnimationFrame=()=>0;window.jingle=()=>true;let MODE='';
 const sb=window.startBattle;window.startBattle=async(e,d,tr,o)=>{if(tr)return sb(e,d,tr);LOG.push('★'+e.id);ok(o&&o.boss>1,'三神戦の 設定 '+e.id);if(!WIN){G.mode='trans';await goMap(G.lastHeal.map,G.lastHeal.spawn);G.mode='field';return 'lose';}G.mode='field';return 'win';};
 const sb2=window.startBattle;const badges={hanasaki:1,seseragi:1,mirai:1,yunohama:1,takane:1,oami:1,bousou:1},base=o=>Object.assign({villageAttack:1,towerDone:1,r7done:1,matsunagaTold:1,badges:Object.assign({},badges)},o||{});
 const done=()=>G.mode==='field';
