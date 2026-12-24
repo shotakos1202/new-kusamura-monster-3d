@@ -136,7 +136,7 @@ s.sq+=(1-s.sq)*Math.min(1,dt*10);s.cr+=((cr&&onG?0.7:1)-s.cr)*Math.min(1,dt*12);
 const spd=Math.hypot(s.v[0],s.v[1]);if(mag>0.05){s.faceT=null;turnTo(c,Math.atan2(ix,iz),dt,16);}else if(s.faceT!=null)turnTo(c,s.faceT,dt,9);
 if(c.hero)heroAnim(c,dt,t,spd,!onG,cr,inp.dash&&!au);else animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
 if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=!onRoad(G.map,p.x,p.z,0.1)&&(deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z))));
-if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}}}
+if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}else if(moved>0&&G.map.waterEnc){const w=G.map.waterEnc.find(q=>inR(q.r,p.x,p.z));if(w){encDist+=moved;if(encDist>0.55){encDist=0;if(Math.random()<w.rate*(inp.crouch?0.5:1))waterEncounter(w);}}}}}
 p.y=s.y;
 G.map.npcs.forEach(n=>npcUpdate(n,dt,t));tickFieldDrops(G.map,t);if(G.map.update)G.map.update(dt,t);if(G.map.ticks)G.map.ticks.forEach(f=>f(dt,t));
 if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr.r,p.x,p.z);if(now&&!G.lastTrig[i]){G.lastTrig[i]=true;tr.go();}else if(!now)G.lastTrig[i]=false;});}

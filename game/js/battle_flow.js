@@ -63,6 +63,9 @@ function spdOf(side){const m=side==='p'?B.p:B.e,S=side==='p'?B.ps:B.es;return st
 async function faint(m){painFace(m,5);sfx('run');flashMon(m,0xffffff,0.35);await wait(220);for(let i=0;i<26;i++)sp({tex:'glow',color:0xffffff,pos:m.position.clone().add(V(rnd(-0.45,0.45),rnd(0.1,0.9),rnd(-0.45,0.45))),vel:V(rnd(-0.6,0.6),rnd(1,2.6),rnd(-0.6,0.6)),life:rnd(0.6,1),s0:0.16,s1:0.02});const y0=m.position.y;await tween(0.6,k=>{m.position.y=y0-k*0.6;m.scale.setScalar(1-k*0.85);});m.visible=false;}
 async function sendOut(mon,pos,face){const mk0=mon.mdl||mon.id;await loadModel(mk0);const m=makeMon(GLB[mk0]?mk0:mon.id);m.position.copy(pos);m.rotation.y=face;m.scale.setScalar(0.01);battleScene.add(m);flashL(0xffffff,5,pos.clone().add(V(0,1,0)),3);groundRing(pos,0xffffff,2.2,0.6);for(let i=0;i<22;i++)sp({tex:'glow',color:0xfff4c0,pos:pos.clone().add(V(rnd(-0.5,0.5),0.1,rnd(-0.5,0.5))),vel:V(0,rnd(2,4.2),0),life:0.5,s0:0.22,s1:0.02});sp({tex:'star',color:0xffffff,pos:pos.clone().add(V(0,0.6,0)),life:0.32,s0:0.3,s1:2.4});
 await tween(0.35,k=>m.scale.setScalar(Math.sin(k*Math.PI/2)*1.08));m.scale.setScalar(1);return m;}
+// 水辺の出会い：マップの waterEnc（決まった水辺の区画）を歩くと、ごくまれに出る（ウミボウズ：セセラギシティの運河の岸）
+function waterEncounter(w){if(G.noEnc)return;if(typeof DEV!=='undefined'&&DEV.noEnc)return;const lv=w.lo+Math.floor(Math.random()*(w.hi-w.lo+1));const area=areaAt(G.map,player.grp.position.x,player.grp.position.z);
+  startBattle(newMon(w.id,lv),false,null,{wild:w.msg||('水面が もりあがった！ 野生の '+(MON[w.id]?MON[w.id].n:'')+'が あらわれた！')}).then(r=>{if(typeof qWild==='function')qWild(area,w.id,r);});}
 function wildEncounter(deep){if(G.noEnc)return;if(typeof DEV!=='undefined'&&DEV.noEnc)return;const area=areaAt(G.map,player.grp.position.x,player.grp.position.z)||'1ばんどうろ';let tb=wildTable(deep?(G.map&&G.map.deepArea)||'まよいの もり':area);if(!tb.length)tb=wildTable('1ばんどうろ');
 const e=pickWildEntry(tb);if(!e)return;const lv=e.lo+Math.floor(Math.random()*(e.hi-e.lo+1));startBattle(newMon(e.id,lv),deep).then(r=>qWild(area,e.id,r));}
 function showBattleTrainer(tr,face){
@@ -114,7 +117,7 @@ if(introTrainer){
 }else{
   await tween(1.1,k=>{B.intro=1-k;});
   $('ebox').style.visibility='visible';
-  if(B.god||B.boss)await bmsg(opt.intro||(mName(enemy)+'が あらわれた！'),1800);else await bmsg((deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+mName(enemy)+'が飛び出してきた！',1600);
+  if(B.god||B.boss)await bmsg(opt.intro||(mName(enemy)+'が あらわれた！'),1800);else await bmsg(opt&&opt.wild?opt.wild:(deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+mName(enemy)+'が飛び出してきた！',1600);
 }
 await bmsg('行けっ！ '+mName(G.party)+'！',700);B.pm=await sendOut(G.party,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);$('pbox').style.visibility='visible';updB();
 let result=null;
