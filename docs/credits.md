@@ -36,7 +36,8 @@
 ## オープニング動画
 
 - `assets/video/opening-v8.part00〜09` — プロジェクトオーナー提供の v8（v9 の元素材。公開には使わない）。
-- `assets/video/opening-v12.mp4`（公開時に `video/kusamon3d-opening-v12.mp4`） — v9 のアニメの場面に、ゲーム内の3Dモデルで撮った場面と 新しく作曲した BGM（`tools/opening/bgm10.py`、音源は MuseScore_General）を合わせた版。
+- `assets/video/opening-v13.mp4`（公開時に `video/kusamon3d-opening-v13.mp4`） — v12 の最後を 差しかえた版。夕やけの丘・星空の丘の 背景は プロジェクトオーナー提供の 動画から。伝説の4体の影は ゲーム内モデル。BGMは `tools/opening/bgm13.py`（音源は MuseScore_General）。
+- `assets/video/opening-v12.mp4`（v13 の元。公開には使わない） — v9 のアニメの場面に、ゲーム内の3Dモデルで撮った場面と 新しく作曲した BGM（`tools/opening/bgm10.py`、音源は MuseScore_General）を合わせた版。
 - `assets/video/opening-v9.mp4`（v12 の元。公開には使わない） — v8 を編集した版。三柱の神のシルエットはゲーム内モデル（ウッピー・ミネゾーウ・さざなみ）から作成、字幕は Noto Serif CJK JP（SIL Open Font License）。BGMは tools/opening/bgm.py でコードから合成したオリジナル（外部の音源は使っていない）。作り方は docs/opening.md。
 
 | 黒服の集団 9体の3Dモデル（kuro_m・kuro_f・kodama・osugi・kamen・morita・ueno・kiyoshi・anokata） | Claude が作成（tools/make_kurofuku.py で組み立て。顔の土台と 仮面の男の髪は 主人公のモデルから） | assets/models/npc/ |
