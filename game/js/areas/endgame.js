@@ -139,7 +139,7 @@ async function egDesk(){const F=G.flags,N='うけつけ',n=Object.keys(F.badges|
   await say(['チャンピオンリーグへ ようこそ！','ジムバッジ 8つ、たしかに 確認しました。','4人の リーグせんしに 勝ちぬき、決勝で 勝つと チャンピオンです。','途中で センターは 使えません。勝った あとに、道具で 準備して ください。'],N);
   if(await choose(['挑戦する！','やめておく'])!==0){await say(['準備が できたら、また どうぞ。'],N);return;}F.trainers=F.trainers||{};['lg1','lg2','lg3','lg4','lgF'].forEach(k=>delete F.trainers[k]);F.lgTeams=egRoll();G.lastHeal={map:'stadiumIn',spawn:'nurse'};await say(['それでは、まいります！ ごうんを 祈ります！'],N);await goMap('lg1','door');}
 /* リーグの 手持ち：15タイプから 6つ、進化しない モンスター（伝説・幻は のぞく）を 1体ずつ */
-const EG_NG=/^(null|hisui.*|shounon|uppy|minezou|sazanami|voidrem|rinshion|reiou|yuira|koume|kotarou|sasuke)$/,EG_LV=[[70,72],[71,73],[73,75],[75,77]];
+const EG_NG=/^(null|hisui.*|shounon|uppy|minezou|sazanami|voidrem|rinshion|reiou|yuira|koume|kotarou|sasuke)$/,EG_LV=[[72,74],[73,75],[75,77],[77,79]];
 function egRoll(){const pool={};Object.values(MON).forEach(m=>{if(!m.evo&&!m.reserve&&!EG_NG.test(m.id)&&m.t)(pool[m.t]=pool[m.t]||[]).push(m.id);});const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};return EG_LV.map(([a,b])=>sh(Object.keys(pool)).slice(0,6).map(t=>[pool[t][Math.random()*pool[t].length|0],a+(Math.random()*(b-a+1)|0)]).sort((p,q)=>p[1]-q[1]));}
 
 /* ---------- リーグの 部屋（1〜4と 決勝） ---------- */
@@ -153,7 +153,7 @@ function buildLeague(id){const o=EG_ROOM[id],mp=newMap(),g=mp.g,F=G.flags,fin=id
   const dz=z0+0.35,dr=new THREE.Group();if(!fin){pkPut(dr,'lgdoor'+id,K=>{[-1,1].forEach(s=>{K.box(1.25,2.9,0.16,s*0.63,1.45,0,{k:'metal',c:pkTone(o.c,0.8,0.7),b:0.03});K.box(1.0,0.10,0.06,s*0.63,2.2,0.1,{k:'gold',c:0xe0b848});K.box(1.0,0.10,0.06,s*0.63,0.7,0.1,{k:'gold',c:0xe0b848});});K.lathe([[0.42,0],[0.42,0.10],[0.26,0.14]],6,0,1.5,0.08,{rx:Math.PI/2,k:'glow',c:o.a});},0,0,0);dr.position.set(0,0,dz);g.add(dr);
     pkPut(g,'lgframe',K=>{[-1,1].forEach(s=>K.box(0.4,3.3,0.5,s*1.5,1.65,0,{k:'gold',c:0xd8b050}));K.box(3.6,0.45,0.55,0,3.4,0,{k:'gold',c:0xd8b050});K.box(2.5,3.0,0.05,0,1.5,-0.12,{k:'glow',c:0xfff4d8,b:0});},0,0,dz-0.12);}
   mp.open=()=>{if(mp.opened)return;mp.opened=1;if(!fin)mp.triggers.push({r:[-1.2,1.2,z0-0.5,z0+1.0],go:()=>goMap(o.next,'door')});};
-  const c=addTrainer(mp,id,0,fin?-10:-8,0,6.5);c.trainer.team=fin?[['kazekirio',77],['gansekidon',77],['raidenga',78],['maobasa',78],['ootsunoryuu',79],[kfEvo(rivalStarter(),80),80]]:((F.lgTeams&&F.lgTeams[i])||egRoll()[i]);
+  const c=addTrainer(mp,id,0,fin?-10:-8,0,6.5);c.trainer.team=fin?[['kazekirio',79],['gansekidon',79],['raidenga',80],['maobasa',80],['ootsunoryuu',81],[kfEvo(rivalStarter(),82),82]]:((F.lgTeams&&F.lgTeams[i])||egRoll()[i]);
   c.trainer.onWin=fin?()=>egChampion(mp,c):async()=>{sfx('reveal');G.shakeT=0.6;await say(['奥の とびらが 開いた！',i<3?'（道具で 準備を してから、次の 部屋へ 進もう）':'（道具で 準備を してから、決勝へ 進もう）']);await tween(0.9,k=>{dr.position.y=-3.1*k;});mp.open();};
   if(trainerDone(id)&&!fin){dr.position.y=-3.1;mp.open();}
   mp.inter.push({x:0,z:z1-1.0,r:1.5,act:()=>say(['入ってきた とびらは、固く 閉じている。','勝ち進むか、負けるまで もどれない。'])});

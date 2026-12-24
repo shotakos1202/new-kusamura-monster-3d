@@ -155,7 +155,7 @@ if(W){el.innerHTML='<div class="split"><div class="l">'+list+'</div><div class="
 el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{MENU.dexFilter=b.dataset.f;render();});$('dxT').onchange=e=>{MENU.dexType=e.target.value;render();};
 $('dxQ').oninput=e=>{MENU.dexQ=e.target.value.trim();const p=e.target.selectionStart;render();const q=$('dxQ');q.focus();try{q.setSelectionRange(p,p);}catch(_){}};
 el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!G.dex.seen[id]){toast('まだ見つけていないモンスターです',1300);return;}sfx('sel');MENU.detail={id};if(wide())render();else menuGo('dexd');});}
-function habText(id){const h=MON[id].hab||{};const ks=Object.keys(h);return ks.length?ks.map(k=>G.visited[k]?k+'（Lv'+h[k][0]+'〜'+h[k][1]+'）':'？？？').join('、'):'わかっていない';}
+function habText(id){const h=MON[id].hab||{};const ks=Object.keys(h);return ks.length?ks.map(k=>G.visited[k]?k+'（Lv'+h[k][0]+(h[k][1]>h[k][0]?'〜'+h[k][1]:'')+'）':'？？？').join('、'):'わかっていない';}
 function pDexD(el){dexDetail(el,MENU.detail.id,true);}
 function dexDetail(el,id,nav){const M0=MON[id],c=G.dex.caught[id];
 el.innerHTML=(nav?dnavH():'')+'<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+

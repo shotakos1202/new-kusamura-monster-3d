@@ -563,7 +563,7 @@
 "denkiito": {
 "n": "でんきいと",
 "t": "elec",
-"p": 30,
+"p": 45,
 "hitStat": {
 "stat": "spd",
 "st": -1,
@@ -575,7 +575,7 @@
 "biritackle": {
 "n": "ビリビリタックル",
 "t": "elec",
-"p": 70,
+"p": 75,
 "d": "",
 "fx": "volttackle"
 },
@@ -1358,7 +1358,7 @@
 "n": "いなずまのや",
 "t": "elec",
 "p": 120,
-"acc": 85,
+"acc": 90,
 "d": "めいちゅうが すこし ひくい",
 "fx": "x_inazumaya"
 },
@@ -1710,7 +1710,7 @@
 "tsuraranage": {
 "n": "つららなげ",
 "t": "ice",
-"p": 65,
+"p": 70,
 "crit": true,
 "fx": "icicle",
 "d": "きゅうしょに あたりやすい",
@@ -1719,7 +1719,7 @@
 "hyougaken": {
 "n": "ひょうがけん",
 "t": "ice",
-"p": 75,
+"p": 80,
 "fx": "icepunch",
 "col": 10479359,
 "hitStat": {
@@ -1733,8 +1733,8 @@
 "yukinadare": {
 "n": "ゆきなだれ",
 "t": "ice",
-"p": 85,
-"acc": 90,
+"p": 90,
+"acc": 95,
 "fx": "x_yukinadare",
 "d": "めいちゅうが すこし ひくい・たまに こおり",
 "new": true,
@@ -1745,7 +1745,7 @@
 "n": "ごっかんの いぶき",
 "t": "ice",
 "p": 120,
-"acc": 80,
+"acc": 85,
 "fx": "x_gokkan",
 "d": "めいちゅうが ひくい・たまに こおり",
 "new": true,
@@ -1995,7 +1995,7 @@
 "mushinomure": {
 "n": "むしの むれ",
 "t": "bug",
-"p": 60,
+"p": 65,
 "fx": "bugswarm",
 "d": "",
 "new": true
@@ -2022,7 +2022,7 @@
 "mushinototsugeki": {
 "n": "むしの とつげき",
 "t": "bug",
-"p": 85,
+"p": 90,
 "fx": "bugcharge",
 "d": "",
 "new": true
@@ -2030,8 +2030,8 @@
 "semishigure": {
 "n": "せみしぐれ",
 "t": "bug",
-"p": 95,
-"acc": 90,
+"p": 100,
+"acc": 95,
 "fx": "x_semi",
 "d": "めいちゅうが すこし ひくい",
 "new": true
@@ -2039,7 +2039,7 @@
 "kabutowari": {
 "n": "かぶとわり",
 "t": "bug",
-"p": 110,
+"p": 120,
 "acc": 85,
 "fx": "x_kabuto",
 "col": 16765008,

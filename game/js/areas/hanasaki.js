@@ -157,7 +157,7 @@ function buildHanasakiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='g
   const statue=(x)=>{spGymStatue(mp,x,8.6,0x9a958a,'rock',0x9a8a70);};statue(-2.2);statue(2.2);
   mp.inter.push({x:-2.2,z:9.5,fz:8.6,r:1,act:()=>say(G.flags.badges&&G.flags.badges.hanasaki?['ハナサキジム','リーダー イワイ','勝った トレーナー： きみの 名前が 刻まれている！']:['ハナサキジム','リーダー イワイ','いわの ように かたい 心の トレーナー'])});
   // ジムの案内人
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},3.6,8.4,-Math.PI/2,['よう、挑戦者！ ここは ハナサキジムだ。','リーダーの イワイさんは いわタイプの 使い手。','みず・くさ・かくとう・エスパーの 技が よく効くぞ！','回復は 町の かいふくセンターで できる。がんばれよ！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},3.6,8.4,-Math.PI/2,['よう、挑戦者！ ここは ハナサキジムだ。','リーダーの イワイさんは いわタイプの 使い手。','みず・くさ・かくとう・エスパーの 技が よく効くぞ！','仲間に いなければ、1ばんどうろの 草むらで くさタイプの カマリーフを 探すと いい。','回復は 町の かいふくセンターで できる。がんばれよ！']);
   // ジムトレーナーと リーダー
   // 岩の切れ目（x -7〜-5.7）を抜けた先で、切れ目の方を向いて立つ。切れ目を通ると必ず目が合う
   addTrainer(mp,'hs_gorou',-6.35,-2.5,0,5.5);
