@@ -253,5 +253,19 @@ async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;co
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';
   const team=T.team.map(([id,lv,mdl])=>newMon(id,lv,mdl));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
   if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}return res;}
+/* クリアの あと：9〜11ばんどうろ と チャンピオンリーグ。lg1〜lg4 の 手持ちは 挑戦の たびに 決まる（endgame.js の egRoll） */
+Object.assign(TRAINERS,{
+  r9_kei:{cls:'ちょうせんしゃ',name:'ケイ',rate:60,team:[['goroneko',61],['raidenga',61],['makyou',62]],look:{style:'spiky',hair:0x1c1820,top:0x2a6ad0,topD:0x1a4aa0,pants:0x3b3b5c},pre:['リーグに 行く 前の 腕だめしだ！'],win:'……まだまだ 修行が 足りないか。',after:['バッジを 8つ 集めた トレーナーだけが、リーグに 出られるんだ。']},
+  r9_mio:{cls:'ちょうせんしゃ',name:'ミオ',rate:60,team:[['yurari',61],['kazamidori',62],['uzushion',63]],look:{style:'bun',hair:0x2a1a14,top:0xe05a8a,topD:0xc03a6a,dress:true,pants:0xffd2a8},pre:['スタジアムは もうすぐよ。','でも、ここは 通さない！'],win:'強い……！',after:['スタジアムの 中にも、センターと 店が あるわ。']},
+  r10_riki:{cls:'ぶどうか',name:'リキ',rate:62,team:[['hakutaku',63],['gansekidon',63],['ganmogura',64]],look:{style:'short',hair:0x1c1820,top:0xf4f4f4,topD:0xd4d4d4,band:true,pants:0xf0f0ea},pre:['はっ！ その 気合い、ためさせて もらう！'],win:'おす！ まいった！',after:['この 橋の 先に、大きな スタジアムが あるぞ！']},
+  r10_ema:{cls:'がくしゃ',name:'エマ',rate:64,team:[['kodamame',63],['lunapowan',64],['yurameki',65]],look:{style:'bun',hair:0x2a1a14,top:0x7a5ac0,topD:0x5a3aa0,dress:true,pants:0xffd2a8},pre:['新しい モンスターの 研究中なの。','あなたの モンスターも 見せて！'],win:'なるほど……いい データが とれたわ。',after:['ユラリは Lv65で 進化するらしいわ。']},
+  r11_sora:{cls:'たびびと',name:'ソラ',rate:64,team:[['fukuroujii',64],['kazamidori',64],['maobasa',65]],look:{style:'spiky',hair:0x1c1820,top:0x3aa080,topD:0x2a8060,cap:0xf0e0a0,pants:0x6a5a3a},pre:['空を 見ながら 旅を しているんだ。','さあ、勝負！'],win:'いい 風が 吹いたね。',after:['夕やけの 風車は、旅の 中でも いちばんの けしきさ。']},
+  r11_gen:{cls:'ベテラン',name:'ゲン',rate:70,team:[['raiharion',66],['ookodama',66],['suishouou',67]],look:{style:'short',hair:0xe8e0c8,top:0x5a5a6a,topD:0x3a3a4a,beard:true,pants:0x3a3a3a},pre:['わしも 昔は、リーグに 挑戦したものじゃ。'],win:'ほっほっ……たいしたものじゃ。',after:['リーグの 4人は、挑戦の たびに ちがう モンスターを 使うぞ。']},
+  lg1:{cls:'リーグせんし',name:'ヤスシ',rate:150,bgm:'leader',team:[['glencon',70]],look:{style:'spiky',hair:0x1c1820,top:0xe05a3a,topD:0xb03a1a,cape:true,pants:0xf4f0e0},pre:['ようこそ、チャンピオンリーグへ！','最初の 相手は おれだ！','熱い 勝負を しようぜ！'],win:'……見事だ。次の 部屋へ 進め！',after:['次の 部屋へ 進みなさい。']},
+  lg2:{cls:'リーグせんし',name:'ガンダ',rate:150,bgm:'leader',team:[['glencon',71]],look:{style:'short',hair:0x1c1820,top:0x3a6ad0,topD:0x1a4aa0,beard:true,pants:0x2a2a3a},pre:['おれは ガンダ！','どんな タイプが 来ても、受けて 立つ！'],win:'くっ……おまえ、本物だな！',after:['次の 部屋へ 進みなさい。']},
+  lg3:{cls:'リーグせんし',name:'トモコ',rate:150,bgm:'leader',team:[['glencon',73]],look:{style:'bun',hair:0x2a1a14,top:0x6a4ab0,topD:0x4a2a90,dress:true,pants:0xffd2a8},pre:['……あなたの 心、もう 見えているわ。','でも、わたしの 手持ちは 読めないでしょう？'],win:'……予測を こえたわ。',after:['次の 部屋へ 進みなさい。']},
+  lg4:{cls:'リーグせんし',name:'イイダ',rate:150,bgm:'leader',team:[['glencon',75]],look:{style:'short',hair:0xe8e8e8,top:0xc89818,topD:0x987010,beard:true,pants:0x5a3a20},pre:['わしが 最後の とりでじゃ。','この先に 進みたければ、わしを こえて 行け！'],win:'……ほっほっ。決勝で 待っている 者が おるぞ。',after:['いよいよ 決勝じゃ。']},
+  lgF:{cls:'ライバル',name:'タツヤ',rate:200,bgm:'rival',team:[['kazekirio',77]],look:kfTatsuya(),pre:['……へへっ。やっぱり おまえが 来たか！','まよいの もりで 初めて 戦ってから……','ずっと、この日を 待ってたぜ！','さいきょー 決定戦だ！ 全力で 来い！！'],win:'……へへ。やっぱ おまえ、つえーや。',loss:'よっしゃー！ さいきょーは おれだー！',after:['また 勝負しようぜ！']}
+});
 /* 肩書きで 服が 決まる（mobs.js） */
 Object.keys(TRAINERS).forEach(id=>{const T=TRAINERS[id];if(T.look&&!T.look.model){T.look.mobCls=T.cls;T.look.mobId=id;}});

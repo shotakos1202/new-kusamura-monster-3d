@@ -1,6 +1,6 @@
 // areas/takane：6ばんどうろ（山道）→ ひびきの どうくつ → タカネシティ（風の町・ジム5 フウカ）
 // 段々の台地（上に草の面）と、手前から上がる階段
-function tkBox(mp,r,top,capT){const cliffT=rockT('#8a7e6a',Math.max(1,(r[1]-r[0])/5),0.5);mp.solids.push({r,top});
+function tkBox(mp,r,top,capT){const cliffT=rockT(capT?'#54443e':'#8a7e6a',Math.max(1,(r[1]-r[0])/5),0.5);mp.solids.push({r,top});
   mk(BX(r[1]-r[0],top,r[3]-r[2]),M(0xffffff,{map:cliffT}),(r[0]+r[1])/2,top/2,(r[2]+r[3])/2,mp.g);
   const gt=(capT?capT.clone():grassClone());gt.needsUpdate=true;gt.repeat.set((r[1]-r[0])/4,(r[3]-r[2])/4);const c=mk(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),M(0xffffff,{map:gt,flatShading:false}),(r[0]+r[1])/2,top+0.01,(r[2]+r[3])/2,mp.g,false);c.rotation.x=-Math.PI/2;}
 // 階段：台地の手前のふち zf（南側）に、x を中心に 幅3。base は 下の高さ
@@ -47,10 +47,10 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   {const f=mk(new THREE.PlaneGeometry(76,118),lkFx(M(0xffffff,{map:rockT('#4e4a5a',15,23),flatShading:false,roughness:1}),'land'),0,0,-56,g,false);f.rotation.x=-Math.PI/2;}
   // かべ：2マス刻みで、歩ける所の となりに 岩を 置く
   const isF=(x,z)=>W.some(a=>inA(a,x,z));const wallPts=[];
-  for(let x=-36;x<=36;x+=2)for(let z=0;z>=-114;z-=2){if(isF(x,z))continue;if([[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[2,-2],[-2,2]].some(([dx,dz])=>isF(x+dx,z+dz)))wallPts.push([x+rnd(-0.4,0.4),rnd(-0.3,0.2),z+rnd(-0.4,0.4),rnd(1.6,2.8),rnd(1.3,1.8),new THREE.Color().setHSL(0.7,0.06,rnd(0.22,0.32))]);}
+  for(let x=-36;x<=36;x+=2)for(let z=0;z>=-114;z-=2){if(isF(x,z))continue;if([[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[2,-2],[-2,2]].some(([dx,dz])=>isF(x+dx,z+dz)))wallPts.push([x+rnd(-0.4,0.4),rnd(-0.3,0.2),z+rnd(-0.4,0.4),rnd(1.6,2.8),rnd(1.3,1.8),new THREE.Color().setHSL(0.69,0.16,rnd(0.10,0.17))]);}
   inst(g,new THREE.DodecahedronGeometry(1,0),M(0xffffff),wallPts,false);
   // 地底の 湖と 橋
-  mp.water.push({e:[0,-58,16,9]});{const lk=mk(CY(1,1,0.04,32),M(0x2a5ab0,{transparent:true,opacity:0.85,flatShading:false,roughness:0.08,emissive:0x1a3a90,emissiveIntensity:0.5}),0,0.03,-58,g,false);lk.scale.set(16,1,9);}
+  mp.water.push({e:[0,-58,16,9]});{const lk=mk(CY(1,1,0.04,32),M(0x1c4a78,{transparent:true,opacity:0.88,flatShading:false,roughness:0.08,emissive:0x0c2a50,emissiveIntensity:0.5}),0,0.03,-58,g,false);lk.scale.set(16,1,9);}
   yhDeck(mp,[-1.2,1.2,-68,-48]);yhDeck(mp,[-18,0,-59.2,-56.8]);
   // でこぼこの 地面（モンスターが ひそむ）
   const rub=[E(-6,-8,3,2.4),E(24,-24,4,3),E(-24,-26,4,3.4),E(-22,-48,5,3),E(22,-68,6,3),E(20,-46,5,3),E(-20,-70,5,3),E(0,-96,5,3),E(26,-108,3,2.4)];
@@ -95,6 +95,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   {fenceLine(mp,22,-40,32,-40,0);fenceLine(mp,22,-40,22,-44,0);finishFences(mp,M(0xa07650));}
   mp.inter.push({x:28,z:-38.4,r:1.6,act:()=>say(['展望台から 下を ながめた……','はるか 下に、湯けむりの 上がる ユノハマシティが 見える。','その 向こうには 海が 広がっている。'])});
   // 北の 出口：がけくずれで 通れない
+  egGate(mp,{x:32.6,z:-62,ry:Math.PI/2,n:'11ばんどうろ',back:'タカネシティ',r:[33.6,34,-64,-60],map:'route11',sp:'west',gx:30.2,gz:-58.6,gry:0});
   entranceGate(mp,0,-78.4,0,'7ばんどうろ','オオアミシティ へ','タカネシティ','');
   const open7=F.badges&&F.badges.takane;
   if(!open7){const rk=M(0x8a7e6a);[[-1.6,-79.4,1.2],[1.2,-79.6,1.4],[0,-80.4,1.1]].forEach(([x,z,r])=>{const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.7,z,g);s.rotation.set(rnd(0,3),rnd(0,3),0);});mp.blocks.push([-3,3,-81,-78.8]);}
@@ -110,12 +111,12 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   mp.clouds=[];for(let i=0;i<8;i++){const c=new THREE.Group();for(let k=0;k<3;k++)mk(SP(rnd(1.6,2.6),8,6),M(0xffffff,{transparent:true,opacity:0.8,flatShading:false}),k*2-2,0,rnd(-0.6,0.6),c,false);c.position.set(rnd(-60,60),rnd(14,20),rnd(-90,-10));g.add(c);mp.clouds.push(c);}
   const tp=[];for(let z=-2;z>-80;z-=2.5){tp.push([-32.4+rnd(-0.3,0.3),z]);tp.push([32.4+rnd(-0.3,0.3),z]);}for(let x=-31;x<=31;x+=2.4)if(Math.abs(x)>4.4){tp.push([x,-0.4]);tp.push([x,-79.4]);}
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.8)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-35,-31.6,-81,1],[31.6,35,-81,1],[-35,-1.8,0.2,1.2],[1.8,35,0.2,1.2],[-35,-1.8,-81,-79.6],[1.8,35,-81,-79.6]);
+  mp.blocks.push([-35,-31.6,-81,1],[31.6,35,-81,-64],[31.6,35,-60,1],[-35,-1.8,0.2,1.2],[1.8,35,0.2,1.2],[-35,-1.8,-81,-79.6],[1.8,35,-81,-79.6]);
   [[-2.8,-12],[2.8,-12],[-2.8,-40],[2.8,-40],[-2.8,-66],[2.8,-66]].forEach(([x,z])=>lampPost(mp,x,z));
   flowerBed(mp,[-8,-4,-46,-45],[0xffffff,0x78c8f0]);flowerBed(mp,[4,8,-30,-29],[0xffd84a,0xffffff]);
   addGrass(mp,[-31,31,-78,-2],3500);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('cave','north')});
-  mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.2,0]};
+  mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.2,0],r11:[30.4,-62,-Math.PI/2]};
   mp.update=(dt,t)=>{mp.mills.forEach((h,i)=>h.rotation.z+=dt*(1.2+i*0.15));mp.clouds.forEach(c=>{c.position.x+=dt*1.5;if(c.position.x>70)c.position.x=-70;});};
   mp.camOff=[0,11,12];mp.song='takane';return mp;}
 

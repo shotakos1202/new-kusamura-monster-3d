@@ -10,6 +10,7 @@ function buildKamogawa(){const mp=newMap();mp.area='カモガワシティ';mp.bo
   addNPC(mp,{style:'bun',hair:0x2a6ab0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0x2a6ab0},4,-6,Math.PI,['ここは カモガワシティの 海上 エレベーター。','エレベーターで 海の 底の 町へ 下りられるわ。']);
   yhBoat(mp,0,10.6,Math.PI/2);yhBoatman(mp,-3,5.4,0,['ミライポートへ もどるかい？'],()=>goMap('mirai','ferry'));
   yhSign(mp,-4,-6,0,'カモガワシティ','海の 底の 町',['看板に書いてある。','「カモガワシティ」 ↑エレベーターで 海の 底へ']);
+  egProps(mp,[['crates',-9.2,-4],['barrel',-9.8,-1.4],['barrel',-8.7,-1.0],['nets',9.6,1.6,0.2],['anchor',9.0,-3.4,0.5],['cafe',7.2,4.6],['topiary',-4.6,-9.4],['topiary',4.6,-9.4],['vend',9.8,-7.6]]);[[-4.4,2.4],[4.4,2.4],[-10,-10.4],[10,-10.4]].forEach(([x,z])=>lampPost(mp,x,z));bench(mp,-8.2,2.8,0);flowerBed(mp,[-10.6,-6.4,-14.6,-13.6],[0xffffff,0x5ab0ff,0xf0c040]);flowerBed(mp,[6.4,10.6,-14.6,-13.6],[0xffffff,0x5ab0ff,0xf0c040]);
   mp.spawns={dock:[0,4,Math.PI],elev:[0,-5.4,Math.PI]};mp.camOff=[0,11,12];mp.song='routeSea';return mp;}
 
 /* ---------- カモガワシティ（海の 底）：空気の ドームに 守られた 町 ---------- */

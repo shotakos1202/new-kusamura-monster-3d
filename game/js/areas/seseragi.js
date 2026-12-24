@@ -67,6 +67,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   mp.triggers.push({r:[-1.8,1.8,-132,-131.6],go:()=>goMap('mirai','south')});
   {const gw=entranceGate(mp,-29.4,-101.5,-Math.PI/2,'セセラギビーチ','この先 海','セセラギシティ','');}
   mp.triggers.push({r:[-30,-29.6,-103,-100],go:()=>goMap('beach','east')});mp.blocks.push([-30.5,-29.2,-106,-103.6],[-30.5,-29.2,-99.4,-97]);
+  paveRect(mp,[-29.6,-24,-125.4,-122.6]);egGate(mp,{x:-28.6,z:-124,ry:-Math.PI/2,n:'9ばんどうろ',back:'セセラギシティ',r:[-30,-29.6,-126,-122],map:'route9',sp:'east',gx:-26.4,gz:-120.8,gry:0});mp.blocks.push([-30.5,-29.2,-131,-126.2],[-30.5,-29.2,-121.8,-119]);
   // 町の人
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0x5ab0ff,topD:0x3a90df,dress:true,pants:0xffd2a8},2.6,-63.2,-Math.PI/2,['ようこそ、セセラギシティへ！','この町は 運河が いっぱい。橋を わたって 移動するのよ。']);
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x4a4a3a},-4.4,-90.4,0,['ジムリーダーの シズクは、流れるような 戦い方じゃ。','くさや でんきの 技を 持っていくと よいぞ。'],(c,dt,t)=>{c.grp.rotation.y=Math.sin(t*0.3)*0.6;});
@@ -85,7 +86,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   for(let x=-28;x<=28;x+=2.4){if(Math.abs(x)>5&&!(x>13&&x<21))tp.push([x,-59+rnd(-0.4,0.4)]);}
   [[-24,-6],[-22,-20],[-25,-42],[-20,-52],[-9,-40],[6,-8],[8,-52],[25,-10],[27,-56],[-26,-76],[24,-70],[26,-84],[-26,-118],[24,-124],[-8,-126],[8,-126],[22,-116],[-24,-108],[10,-66],[-6,-58]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-31,-28.2,-133,-103.6],[-31,-28.2,-99.4,1],[28.2,31,-60.6,1],[34.2,37,-133,-60.6]);
+  mp.blocks.push([-31,-28.2,-133,-126],[-31,-28.2,-122,-103.6],[-31,-28.2,-99.4,1],[28.2,31,-60.6,1],[34.2,37,-133,-60.6]);
   // 町と道路の間は木と柵でしきる（門だけ通れる）
   for(let x=-28;x<=34;x+=1.5){if(Math.abs(x)<2.2||(x>13.2&&x<20.4))continue;fenceLine(mp,x,-60.2,Math.min(34,x+1.5),-60.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-29,-1.8,-60.6,-59.8],[1.8,13.6,-60.6,-59.8],[20.2,35,-60.6,-59.8]);
   addTall(mp,null,18);addDeep(mp);
@@ -93,7 +94,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   addGrass(mp,[-28,34,-130,0],9600);
   // 出入口
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('forest','north')});
-  mp.spawns={north:[0,-129.6,0],beach:[-27.8,-101.5,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
+  mp.spawns={north:[0,-129.6,0],beach:[-27.8,-101.5,Math.PI/2],r9:[-26.6,-124,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
   mp.update=(dt,t)=>{flowT.forEach(f=>{const k=1+Math.sin(t*4)*0.15;f.scale.set(k,1/k,k);});if(ring.visible){ring.rotation.y=t*2;ring.position.y=0.42+Math.sin(t*3)*0.05;}if(G.mode==='field')bgm(mp.song);};
   Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='3ばんどうろ'?'routeSea':'seseragi';},configurable:true});
   mp.camOff=[0,11,12];return mp;}

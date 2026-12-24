@@ -35,7 +35,7 @@ function onTrail(mp,x,z,m){return mp.trails.some(t=>inA(t,x,z,m||0));}
 // 道の上かどうか（道には草むらを生やさない・エンカウントしない）
 function onRoad(mp,x,z,m){m=m||0;return mp.paths.some(q=>inR(q,x,z,m))||onTrail(mp,x,z,m);}
 function addGrass(mp,area,n){const pts=[];const inW=(x,z)=>!mp.walk.length||mp.walk.some(w=>inA(w,x,z,1));for(let c=0;c<n*2&&pts.length<n;c++){const cx=rnd(area[0],area[1]),cz=rnd(area[2],area[3]);if(!inW(cx,cz))continue;for(let j=0;j<5;j++){const x=cx+rnd(-0.25,0.25),z=cz+rnd(-0.25,0.25);if(!mp.paths.some(r=>inR(r,x,z,0.15))&&!onTrail(mp,x,z,-0.1)&&!blockedPt(mp,x,z,0.1)&&!mp.tall.some(r=>inA(r,x,z))&&!mp.deep.some(d=>inA(d.a,x,z)))pts.push([x,0,z,rnd(0.6,1.5),1,new THREE.Color().setHSL(rnd(0.26,0.33),rnd(0.45,0.65),rnd(0.42,0.58))]);}}inst(mp.g,shortBlade,shortM,pts,false);}
-function areaBase(mp,a,y,col){let b;if(Array.isArray(a)){b=mk(new THREE.PlaneGeometry(a[1]-a[0],a[3]-a[2]),M(col,{flatShading:false}),(a[0]+a[1])/2,y,(a[2]+a[3])/2,mp.g,false);}else{b=mk(new THREE.CircleGeometry(1,28),M(col,{flatShading:false}),a.e[0],y,a.e[1],mp.g,false);b.scale.set(a.e[2],a.e[3],1);}b.rotation.x=-Math.PI/2;}
+function areaBase(mp,a,y,col){let b;if(Array.isArray(a)){b=mk(new THREE.PlaneGeometry(a[1]-a[0],a[3]-a[2]),lkFx(M(col,{flatShading:false}),'blade'),(a[0]+a[1])/2,y,(a[2]+a[3])/2,mp.g,false);}else{b=mk(new THREE.CircleGeometry(1,28),lkFx(M(col,{flatShading:false}),'blade'),a.e[0],y,a.e[1],mp.g,false);b.scale.set(a.e[2],a.e[3],1);}b.rotation.x=-Math.PI/2;}
 function areaPts(a,dens){const out=[];if(Array.isArray(a)){const n=Math.floor((a[1]-a[0])*(a[3]-a[2])*dens);for(let i=0;i<n;i++)out.push([rnd(a[0],a[1]),rnd(a[2],a[3])]);}else{const e=a.e,n=Math.floor(Math.PI*e[2]*e[3]*dens);for(let i=0;i<n;i++){const r=Math.sqrt(Math.random())*0.97,t=rnd(0,6.283);out.push([e[0]+Math.cos(t)*r*e[2],e[1]+Math.sin(t)*r*e[3]]);}}return out;}
 function addTall(mp,rects,dens){const pts=[];(rects||mp.tall).forEach(a=>{areaPts(a,dens||20).forEach(([x,z])=>{if(!onRoad(mp,x,z,0.35))pts.push([x,0,z,rnd(0.75,1.2),1.2,new THREE.Color().setHSL(rnd(0.27,0.32),rnd(0.5,0.7),rnd(0.38,0.5))]);});areaBase(mp,a,0.015,0x2f6a22);});inst(mp.g,tallBlade,tallM,pts,false);}
 function addDeep(mp){const pts=[];mp.deep.forEach(d=>{areaPts(d.a,13).forEach(([x,z])=>!onRoad(mp,x,z,0.35)&&pts.push([x,d.y,z,rnd(0.85,1.25),1.5,new THREE.Color().setHSL(rnd(0.34,0.42),rnd(0.45,0.6),rnd(0.26,0.36))]));areaBase(mp,d.a,d.y+0.02,0x1d4a26);});inst(mp.g,deepBlade,deepM,pts,false);}
@@ -105,10 +105,10 @@ function queueNatureTrees(mp,fallback,points,kind='CommonTree_1'){
   }).catch(e=>console.warn('Nature tree: using original',e));
 }
 // 街のビル（Gemini で作った .glb。tools/fix_building.py で地面 y=0・中心を原点にそろえたもの）。2026-12-07 低層（5階）から試用。高さ16（幅約9.7＝センターより広い）
-// 読み込むまでは同じ大きさの箱の仮ビルを出しておき、読めたら差し替える。読めないときは仮ビルのまま。?city=0 で仮ビルだけ
+// 読み込むまでは同じ大きさの箱の仮ビルを出しておき、読めたら差し替える。読めないときは仮ビルのまま。2026-12-24 からは 窓わく・ベランダ・1階の 店・屋上まで 作りこんだ ビル（setpieces.js の spHighrise）を 使う。?city=glb で 前の .glb
 // 色はゲーム側で決める：壁は置く場所ごとに wall で変える（ガラス・土台・屋上の機械は共通）
 const cityBldPromises=new Map(),CITY_BLD={building_low_5F:{h:16}};
-function cityBldEnabled(){return new URLSearchParams(location.search).get('city')!=='0';}
+function cityBldEnabled(){return new URLSearchParams(location.search).get('city')==='glb';}
 function cityBldParts(kind){
   if(!CITY_BLD[kind]||!cityBldEnabled())return Promise.resolve(null);
   if(!cityBldPromises.has(kind))cityBldPromises.set(kind,new Promise(resolve=>{
@@ -143,9 +143,10 @@ function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wal
   const h=CITY_BLD[o.kind].h,w=o.w||h*0.605,wallM=M(o.wall,{roughness:0.75}),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=o.ry;mp.g.add(g);
   const tmp=new THREE.Group();mk(BX(w,h*0.94,w),wallM,0,h*0.47,0,tmp);mk(BX(w*1.06,0.25,w*1.06),cityBldMat.base,0,0.12,0,tmp);
   for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
+  if(!cityBldEnabled()&&typeof spHighrise==='function'){tmp.children.slice().forEach(c=>tmp.remove(c));const hh=h*(0.80+pkHash(x,z)*0.36);pkPut(tmp,'city'+Math.round(x)+'_'+Math.round(z)+'_'+o.wall,K=>spHighrise(K,w,hh,o.wall),0,0,0);(mp.tallB=mp.tallB||[]).push({g:tmp,h:hh,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}
   g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);if(o.ground!==false)cityBldGround(mp,x,z,w,o.ry,o.apron);
   cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
-    try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));pkUpgrade(real);g.add(real);tmp.visible=false;}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
+    try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));pkUpgrade(real);g.add(real);tmp.visible=false;(mp.tallB=mp.tallB||[]).push({g:real,h,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
   return g;}
 // ビルのまわりの床：歩道（タイル）と縁石、正面（入口側）の石畳、入口わきの植え込み、角の街灯、裏の角の植木
 // ry は 0・±π/2・π（入口は ry=0 で南＝+z 向き）。ap：歩道の幅（既定1.8。せまい場所は小さく）

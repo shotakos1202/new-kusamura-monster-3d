@@ -96,8 +96,9 @@ function buildCrag(){const mp=newMap();mp.pine=0.6;mp.area='とがった いわ�
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5a2a6a,topD:0x3a1a4a,pants:0x3b3b5c},6,-6,Math.PI,['とがった いわの 山の りゅうは、かたくて 強いぞ。','岩や こおり……いや、ドラゴンには ドラゴンが 効くんだ！']);
   const tp=[];for(let z=-1;z>-30;z-=2.3){tp.push([-28.4,z]);tp.push([28.4,z]);}for(let x=-27;x<=27;x+=2.4)if(Math.abs(x)>4.4)tp.push([x,-0.6]);
   const ft=tp.filter(([x,z])=>!onRoad(mp,x,z,1)&&!mp.tall.some(a=>inA(a,x,z,0.5))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-31,-28,-93,1],[28,31,-93,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,31,-93,-91.6]);
+  mp.blocks.push([-31,-28,-93,1],[28,31,-93,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,16,-93,-91.4],[20,31,-93,-91.4]);
   addTall(mp,null,18);addDeep(mp);addGrass(mp,[-28,28,-29,-1],2500);
   entranceGate(mp,0,-1.2,0,'とがった いわの 山','りゅうの すみか','ぼうそうむら','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('bousou','north')});
-  mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='crag';return mp;}
+  egGate(mp,{x:18,z:-90,y:1.2,ry:0,n:'10ばんどうろ',back:'とがった いわの 山',r:[16.2,19.8,-92,-91],map:'route10',sp:'south',gx:21.6,gz:-87.4,gry:0});
+  mp.spawns={south:[0,-2.4,Math.PI],r10:[18,-88,0]};mp.camOff=[0,11,12];mp.song='crag';return mp;}

@@ -18,7 +18,7 @@ vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  else if(k==7){vec2 w=u*62.;float t=sin(w.x)*sin(w.y);vec3 a=pkT(u*.55+s*3.);c*=mix(.84,1.10,a.r)*(1.+t*.05);pkHt=a.g*.5+t*.06;pkRo=1.;}
  else if(k==8){pkEm=c*(.85+.15*pkT(u*1.7).r);pkRo=.6;}
  else if(k==9){vec3 a=pkT(u*1.3+s),b=pkT(u*6.1);c*=mix(.52,1.4,a.r*.4+b.g*.6);pkHt=b.g*1.3+a.r;pkRo=1.;}
- else if(k==10){vec3 a=pkT(u*1.1+s*7.);c*=mix(.70,1.28,a.r)*mix(vec3(.62,.72,.84),vec3(1.22,1.14,.86),clamp(normalize(lkN).y*.5+.5,0.,1.));pkRo=.9;}
+ else if(k==10){vec3 a=pkT(u*1.1+s*7.);c=lkTint(c);c*=mix(.70,1.28,a.r)*mix(vec3(.62,.72,.84),vec3(1.22,1.14,.86),clamp(normalize(lkN).y*.5+.5,0.,1.));pkRo=.9;}
  else if(k==12){vec2 q=vec2(u.x/.30,u.y/.115);float r=floor(q.y);q.x+=mod(r,2.)*.5;vec2 f=fract(q);vec2 id=vec2(floor(q.x),r);float hs=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453);float m=smoothstep(.0,.05,f.x)*smoothstep(1.,.95,f.x)*smoothstep(0.,.12,f.y)*smoothstep(1.,.88,f.y);vec3 a=pkT(u*3.3+hs);c=mix(vec3(.42,.38,.32)*mix(.8,1.1,a.g),c*mix(.66,1.26,hs)*mix(.82,1.15,a.r),m);pkHt=m*.75+a.r*.35;pkRo=.93;}
  else if(k==15){vec3 a=pkT(u*.23+s),b=pkT(u*1.3),d=pkT(u*5.3);c*=mix(.80,1.17,a.r*.45+b.g*.30+d.b*.25);pkHt=b.r*.30+d.g*.35;pkRo=.90;}
  else if(k==14){vec3 a=pkT(u*.31+s),b=pkT(u*1.9),d=pkT(u*6.1);float cr=1.-smoothstep(0.,.03,abs(a.g-.5+(b.g-.5)*.2));c*=mix(.74,1.22,a.r*.35+b.g*.35+d.b*.3);c*=1.-.30*cr*smoothstep(.45,.65,b.b);pkHt=b.r*.55+d.g*.45-cr*.4;pkRo=.86;}
@@ -30,9 +30,9 @@ vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  return c;}
 `;
 const PK_BUMP=`{vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(pkHt)*r1+dFdy(pkHt)*r2);float fd=1.-smoothstep(7.,20.,length(vViewPosition));vec3 gg=gr*.028*fd/max(abs(dt),1e-9);gg*=min(1.,.30/max(length(gg),1e-5));normal=normalize(normal-gg);}`;
-function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;
+function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;lkBioU(s);s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;
   s.vertexShader=LK_VPARS+vp+s.vertexShader.replace('#include <project_vertex>',LK_VMAIN+vm);
-  s.fragmentShader=LK_FPARS+fp+PK_GLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+call+`{float cl=texture2D(lkNoise,lkW.xz*.0075+vec2(lkTime*.0022,lkTime*.0011)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.80,.90),smoothstep(.52,.68,cl)*lkCloud);}`)
+  s.fragmentShader=LK_FPARS+fp+PK_GLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nlkSee();\n'+call+`{float cl=texture2D(lkNoise,lkW.xz*.0075+vec2(lkTime*.0022,lkTime*.0011)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.80,.90),smoothstep(.52,.68,cl)*lkCloud);}`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pkRo;').replace('#include <metalnessmap_fragment>','float metalnessFactor=pkMe;')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+PK_BUMP).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=pkEm;');};return m;}
 /* まとめた 形 用の 材質（色は 頂点、材質の 番号と 木目の 向きは pkA） */

@@ -113,7 +113,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   addTall(mp,null,16);addDeep(mp);addGrass(mp,[-35,43,-18,-21.5],1200);
   entranceGate(mp,42.6,-30,Math.PI/2,'セセラギビーチ','海の家・釣り','セセラギビーチ','セセラギシティ へ');
   mp.triggers.push({r:[43.6,44.2,-32,-28],go:()=>goMap('seseragi','beach')});
-  mp.spawns={east:[41.6,-30,-Math.PI/2],house:HB.spawn,shore:[22,-58,0],cove:[23,-90.6,0]};
+  mp.spawns={east:[41.6,-30,-Math.PI/2],house:HB.spawn,shore:[22,-58,0],cove:[23,-90.6,0]};egBeach(mp);
   /* ---------- 潮の満ち引き・波・ボール ---------- */
   let wasLow=null;mp.tideNow=()=>tideState(beachClock);
   mp.update=(dt,t)=>{beachClock+=dt;const s=tideState(beachClock);const lvl=0.04-0.26*s.k;sea.position.y=lvl;bar.position.y=-0.05-0.3*(1-s.k);

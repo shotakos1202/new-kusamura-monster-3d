@@ -47,11 +47,11 @@ const PLF=[-25,-18.6,-110,-102];box(PLF,2.4,rockM,M(0x5fb043,{flatShading:false}
 /* hedge maze (fixed seed, always solvable) */
 const MX=-24,MZ=-58,CS=3,NW=6,NH=5;let seed=7;const rr=()=>(seed=(seed*16807)%2147483647)/2147483647;const vis=new Set(),open=new Set(),st=[[2,0]];vis.add('2,0');
 while(st.length){const [cx,cz]=st[st.length-1];const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[cx+a,cz+b]).filter(([a,b])=>a>=0&&a<NW&&b>=0&&b<NH&&!vis.has(a+','+b));if(!nb.length){st.pop();continue;}const [nx,nz]=nb[Math.floor(rr()*nb.length)];open.add([cx,cz,nx,nz].join());open.add([nx,nz,cx,cz].join());vis.add(nx+','+nz);st.push([nx,nz]);}
-const hedge=[],hw=(x0,z0,x1,z1)=>{const r=[Math.min(x0,x1)-0.4,Math.max(x0,x1)+0.4,Math.min(z0,z1)-0.4,Math.max(z0,z1)+0.4];mp.blocks.push(r);hedge.push({m:mtx((r[0]+r[1])/2,0,(r[2]+r[3])/2,0,0,0,r[1]-r[0],1.15,r[3]-r[2]),c:new THREE.Color().setHSL(rnd(0.3,0.33),0.55,rnd(0.28,0.33))});};
+const hedge=[],hw=(x0,z0,x1,z1)=>{const r=[Math.min(x0,x1)-0.4,Math.max(x0,x1)+0.4,Math.min(z0,z1)-0.4,Math.max(z0,z1)+0.4];mp.blocks.push(r);hedge.push(r);if(0)hedge.push({m:mtx((r[0]+r[1])/2,0,(r[2]+r[3])/2,0,0,0,r[1]-r[0],1.15,r[3]-r[2]),c:new THREE.Color().setHSL(rnd(0.3,0.33),0.55,rnd(0.28,0.33))});};
 const X=c=>MX+c*CS,Z=c=>MZ-c*CS;
 for(let cz=0;cz<NH;cz++)for(let cx=0;cx<NW;cx++){if(cx<NW-1&&!open.has([cx,cz,cx+1,cz].join()))hw(X(cx+1),Z(cz),X(cx+1),Z(cz+1));if(cz<NH-1&&!open.has([cx,cz,cx,cz+1].join()))hw(X(cx),Z(cz+1),X(cx+1),Z(cz+1));}
 hw(X(0),Z(0),X(2),Z(0));hw(X(3),Z(0),X(NW),Z(0));hw(X(0),Z(NH),X(NW),Z(NH));hw(X(0),Z(0),X(0),Z(NH));hw(X(NW),Z(0),X(NW),Z(NH));
-chunkInst(g,TG.box,M(0xffffff,{roughness:0.95}),hedge,true,16);
+scnHedge(g,hedge);
 let far=[2,0],dist={'2,0':0},qq=[[2,0]];while(qq.length){const [a,b]=qq.shift();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const k=(a+u)+','+(b+v);if(dist[k]==null&&open.has([a,b,a+u,b+v].join())){dist[k]=dist[a+','+b]+1;if(dist[k]>dist[far.join()])far=[a+u,b+v];qq.push([a+u,b+v]);}});}
 const mzItem=[X(far[0])+CS/2,Z(far[1])-CS/2];mp.keep.push([MX-1.5,X(NW)+1.5,Z(NH)-1.5,MZ+2]);
 /* fallen log (jump over it) and boulders */

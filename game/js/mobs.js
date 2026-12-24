@@ -122,7 +122,7 @@ function makeMob(o){const q=o.scale||1;o=Object.assign({skin:0xffcfa4,hair:0x4a2
 
 /* ---------- look → 服・髪型・帽子・持ち物 ---------- */
 const MOB_CLS={'むしとり':'bug','つりびと':'angler','海の男':'fisher','ふなのり':'sailor','きこり':'lumber','たんけんか':'explorer','やまおとこ':'mountain','とりつかい':'bird','サラリーマン':'office','サーファー':'surfer','ビーチの':'beachw','しまの むすめ':'beachw','みずべの':'beachw','ピクニック':'picnic','ピクニックガール':'picnic','もりガール':'wood','ガール':'girl','おねえさん':'lady','キャンパー':'camper','ランナー':'runner','たんぱんこぞう':'boy','しょうねん':'boy','エスパー':'psy','エリート':'elite','ベテラン':'veteran','ドラゴンつかい':'dragon','剣士':'sword','ジムトレーナー':'gym'};
-const MOB_AREA=[[/^(yuno)/,'onsen'],[/^(bousou|crag)/,'dragon'],[/^(kamo|skyway)/,'sea'],[/^(taka|cave|route7|fuji)/,'mount'],[/^(oami|route8|tower)/,'city'],[/^(mirai|route5|sea5)/,'port'],[/^(beach|cove)/,'beach'],[/^ses/,'canal'],[/^(forest|hisui)/,'wood'],[/^(hanasaki|hs)/,'flower'],[/^route6/,'mount']];
+const MOB_AREA=[[/^(yuno)/,'onsen'],[/^(bousou|crag|route10)/,'dragon'],[/^(route11)/,'mount'],[/^(stadium|lg)/,'city'],[/^(route9)/,'flower'],[/^(isle)/,'beach'],[/^(kamo|skyway)/,'sea'],[/^(taka|cave|route7|fuji)/,'mount'],[/^(oami|route8|tower)/,'city'],[/^(mirai|route5|sea5)/,'port'],[/^(beach|cove)/,'beach'],[/^ses/,'canal'],[/^(forest|hisui)/,'wood'],[/^(hanasaki|hs)/,'flower'],[/^route6/,'mount']];
 const mobArea=n=>{for(const [r,a] of MOB_AREA)if(r.test(n||''))return a;return 'farm';};
 /* 昔の 明るすぎる色を、布らしい 落ちついた色に */
 function mobTone(hex,lo,hi){const c=new THREE.Color(hex),h={};c.getHSL(h);if(h.s<0.10&&h.l>0.85)return 0xf2eee4;c.setHSL(h.h,h.s*0.80,Math.min(hi||0.62,Math.max(lo||0.20,h.l)));return c.getHex();}

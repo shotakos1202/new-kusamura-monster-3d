@@ -81,4 +81,4 @@ function dressGym(mp){if(!mp.interior||mp.battleVenue!=='gym'||/tower/.test(G.ma
 /* マップに 入ったとき（looks.js の lookMap から） */
 function dressMap(mp){pkMapLook(mp);if(mp.pkDone)return;mp.pkDone=1;const skip=new Set();(mp.npcs||[]).forEach(c=>skip.add(c.grp));(mp.mons||[]).forEach(m=>skip.add(m));
   const T=(n,f)=>{try{f();}catch(e){console.warn(n,e);if(typeof errLog==='function')errLog(e,n);}};
-  T('質感',()=>pkUpgrade(mp.g,skip));T('ジム',()=>dressGym(mp));if(!mp.interior){T('がけ',()=>dressCliffs(mp));T('地面',()=>dressBare(mp));T('道の ふち',()=>dressRoads(mp));T('家の まわり',()=>dressHouses(mp));T('芝生',()=>dressLawn(mp));}}
+  T('質感',()=>pkUpgrade(mp.g,skip));T('ジム',()=>dressGym(mp));if(!mp.interior){T('がけ',()=>dressCliffs(mp));T('地面',()=>dressBare(mp));T('道の ふち',()=>dressRoads(mp));T('家の まわり',()=>dressHouses(mp));T('その土地の 物',()=>sceneryMap(mp));T('芝生',()=>dressLawn(mp));}}
