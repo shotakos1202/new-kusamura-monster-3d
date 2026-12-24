@@ -6,7 +6,9 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'terui':dict(map='route7',sp='south',at=[0,-69],f={'villageAttack':1,'r7done':1},go="const km=kfCast(G.map,'kamen',0,-71,0);km.talking=true;await rmTerui(G.map,km);")}
+SC={'raid1':dict(map='village',sp='title',at=[0,10],f={'raidOn':1,'raidSeen':1},go="await rdArrive(G.map);"),
+ 'raid2':dict(map='village',sp='title',at=[1,5],f={'raidOn':1,'raidSeen':1},go="await rdTaken(G.map);"),
+ 'terui':dict(map='route7',sp='south',at=[0,-69],f={'villageAttack':1,'r7done':1},go="const km=kfCast(G.map,'kamen',0,-71,0);km.talking=true;await rmTerui(G.map,km);")}
 async def main():
   a=sys.argv[1:];opt={}
   for k in('at','every','size','fps','port'):

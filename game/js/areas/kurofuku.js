@@ -73,22 +73,16 @@ function kfRaidMap(mp){const F=G.flags;mp.npcs.slice().forEach(c=>kfGone(mp,c));
   kd.onTalk=async()=>{await kfSay(kd,'sad',['おれさまは コダマ！ 今 いそがしいんだよ！','……って、この 箱、いもしか 入って ねえぞ！','まって？ これ、おれ悪い？'],'下っ端の コダマ');};
   os.onTalk=async()=>{await kfSay(os,'angry',['神の モンスターって やつは どこだ！ ツボの 中か！？','くそっ、こんな 下っ端の 仕事、元 幹部の オレが なんで……！','カチカチカチ……'],'下っ端の オオスギ');setFace(os,'normal');};
   el.onTalk=async()=>kfRaid(mp);ki.onTalk=async()=>kfRaid(mp);
-  mp.onEnter=async()=>{if(F.raidSeen)return;kfHold();await wait(300);setFace(player,'surprise');await say(['とよっちょむらは、めちゃくちゃに 荒らされて いた……']);kfCam(5.4,4.4,0.72);await wait(900);a.talking=b.talking=false;
-    await say(['森の 神の モンスターは どこに いる！'],N);await say(['この じいさん、ちっとも 口を 割らないわ。'],N2);await kfSay(el,'angry',['……おまえたちに 話す ことなど、何も ない。'],'長老');
-    await kfSay(ki,'normal',['かまわん。アジトで ゆっくり 聞けば いい。','すべては……あの方の ために。'],'なぞの 男');await kfSay(el,'sad',['……「あの方」、か。','……そうか。やはり、おまえたちの 後ろに いるのは……'],'長老');F.raidSeen=1;await say(['（おじいちゃんを 助けなきゃ！）']);setFace(el,'angry');kfEnd();};
+  mp.onEnter=async()=>{if(F.raidSeen)return;kfHold();await rdArrive(mp);/* ムービー（raid_movie.js） */F.raidSeen=1;setFace(el,'angry');kfEnd();};
   kfZone(mp,[1.0,8.6,2.2,7.4],()=>G.flags.raidOn&&!G.flags.villageAttack,()=>kfRaid(mp));}
 async function kfRaid(mp){const F=G.flags,{ki,el,a,b,kd,os,g3}=mp.raid,N='なぞの 男';if(F.villageAttack)return;kfHold();F.raidSeen=1;
   if(!trainerDone('kf_kiyoshi1')){kfFaceTo(ki,player);kfFaceTo(el,player);lookAt(player,ki);await kfAlert(ki);kfCam((player.grp.position.x+ki.grp.position.x)/2,4.6,0.66);
     await kfSay(ki,'normal',['……ん？'],N);await kfSay(ki,'angry',['あぁぁんっ！！！？？','なんだ、おまえは。'],N);await kfSay(el,'surprise',['お、おまえ……！ なぜ 来た！','逃げるんじゃ！ こやつは、おまえの かなう 相手では……！'],'長老');
     await kfSay(ki,'angry',['ほう……。じじいの 孫か。','おれは 人の 心が 読める。……おまえ、森の 神に 会ったな？'],N);setFace(player,'angry');}
   const r=await kfBattle(ki,'kf_kiyoshi1');if(!r){delete F.raidOn;return;}
-  ki.talking=false;kfFaceTo(ki,player);kfCam(4.6,4.6,0.7);await kfSay(ki,'smile',['……おもしろい。','子どもの くせに、いい 目を している。'],N);
-  await kfSay(ki,'normal',['おれの 名は キヨシ。おぼえて おけ。'],N);await kfSay(ki,'normal',['ひきあげるぞ。じじいを 連れていけ！'],'キヨシ');
-  await kfSay(el,'sad',['わしの ことは 心配するな！','……すまん。おまえには、話しておくべき ことが あった……'],'長老');setFace(player,'sad');
-  const run=(c,d,s)=>wait(d).then(()=>kfRun(mp,c,[[0.4,1.2],[0.2,-11.4],[0.2,-14.6]],s));G.camAt=[1.6,0.6,-1];G.camZoom=1;mp.blocks=[];
-  await Promise.all([run(a,0,5),run(el,250,4.8),run(b,500,5),run(ki,900,4.6),(async()=>{await wait(700);await Promise.all([kfRun(mp,os,[[-0.6,2.4],[-0.6,-14.6]],5.6),kfRun(mp,kd,[[-0.2,4],[0,-14.6]],4.8)]);})(),wait(1600).then(()=>kfRun(mp,g3,[[0,-14.6]],5))]);
-  await wait(300);F.villageAttack=1;delete F.raidOn;
-  await fade(1);await goMap('village','title',true);kfHold();await fade(0);await say(['黒服の 集団は 去っていった……','でも、おじいちゃんの 姿は どこにも ない。']);
+  await rdTaken(mp);/* ムービー（raid_movie.js）：キヨシが 名のり、長老が 連れ去られる */
+  F.villageAttack=1;delete F.raidOn;
+  await fade(1);await goMap('village','title',true);kfHold();setFace(player,'sad');await fade(0);await wait(400);
   const mom=addNPC(G.map,{style:'bun',hair:0x6b3e22,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:0xffd2a8,boot:0x8a5a32},-6.6,3,Math.PI/2,null,null);mom.talking=true;await say(['……！ けがは ない！？'],'ママ');await walkTo(mom,-1.3,5.0,4.6);lookAt(player,mom);
   await say(['よかった……本当に よかった……','村の みんなも、ちょっと すりむいた くらいで 済んだわ。','あら……？ 足もとに 何か 落ちてる。'],'ママ');F.oldMap=1;sfx('get');await say(['なぞの 地図を 拾った！','ひとつの 町に しるしが ついている……','「アジト：オオアミシティ」と 書いてある！','……わなかも しれない。でも、行くしか ない！']);setFace(player,'angry');
   await say(['……止めても、行くのよね。','その 顔、お父さんに そっくり。','でも、約束して。必ず 帰ってくるのよ。'],'ママ');F.momRaid=1;await fade(1);kfHeal();await wait(500);
