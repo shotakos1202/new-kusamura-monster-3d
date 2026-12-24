@@ -14,6 +14,7 @@ window.healAll=async w=>{if(w)G.lastHeal=w;};window.loadModel=()=>Promise.resolv
 const P0=player.grp.position;['x','y','z'].forEach(k=>{if(typeof P0[k]!=='number')P0[k]=0;});
 P0.set=(x,y,z)=>{P0.x=x;P0.y=y;P0.z=z;};window.goMap=async(n,sp)=>{G.mode='trans';const mp=BUILD[n]();G.map=mp;G.mapName=n;const q=mp.spawns[sp]||Object.values(mp.spawns)[0];player.grp.position.x=q[0];player.grp.position.z=q[1];G.mode='field';if(mp.onEnter)await mp.onEnter();};
 window.startBattle=async(e,d,tr)=>{LOG.push('★'+tr.id);if(!WIN){G.mode='trans';await goMap(G.lastHeal.map,G.lastHeal.spawn);G.mode='field';return 'lose';}G.flags.trainers[tr.id]=1;G.mode='field';return 'win';};
+window.__fsAuto=true;window.LOG_CAP=(n,t)=>LOG.push((n||'')+'｜'+t);
 const reset=(f,tr)=>{G.team=[newMon('hinokon',30)];G.party=G.team[0];G.bag={};G.visited={};G.lastHeal={map:'miraiC',spawn:'nurse'};G.flags=Object.assign({elderMet:true,starter:'hinokon',items:{},trainers:{},badges:{}},f);(tr||[]).forEach(k=>G.flags.trainers[k]=1);LOG.length=0;WIN=true;dlg.open=false;};
 const idle=()=>new Promise(r=>setTimeout(r,60));const go=async(x,z)=>{player.grp.position.x=x;player.grp.position.z=z;kfTick(G.map);for(let i=0,n=0;i<4000&&n<4;i++){await new Promise(r=>setTimeout(r,5));n=G.mode==='field'?n+1:0;}};
 const F=()=>G.flags,has=t=>LOG.some(l=>l.includes(t));
@@ -31,7 +32,7 @@ WIN=true;LOG.length=0;await goMap('yunohama','center');await go(0,-71);ok(F().tr
 await goMap('cave','south');WIN=false;await go(0,-103);ok(!F().trainers.c_morita&&G.mapName==='yunoC','モリタに 負ける');WIN=true;await goMap('cave','south');await go(0,-103);ok(F().trainers.c_morita&&G.mode==='field'&&!G.map.blocks.some(b=>b[2]===-106.4),'モリタに 勝つと 出口が 開く');
 reset({villageAttack:1,badges:{yunohama:1}});G.visited['6ばんどうろ']=1;ok(kfNorthOpen(),'前から 進んでいた セーブは 北へ 行ける');G.visited['タカネシティ']=1;await goMap('cave','north');ok(!G.map.morita,'タカネに 着いている セーブでは モリタは いない');
 // ---- 5章
-reset({villageAttack:1,badges:{takane:1}});await goMap('route7','south');await go(2,-69);ok(F().r7done&&LOG.includes('★r7_kamen')&&G.mode==='field'&&has('ブラックタワー'),'仮面の男 → キヨシ');ok(LOG.every(l=>!/兄|父/.test(l)||!/キヨシ｜|仮面の男｜/.test(l)),'正体は まだ 言わない');
+reset({villageAttack:1,badges:{takane:1}});await goMap('route7','south');await go(2,-69);ok(F().r7done&&LOG.includes('★r7_kamen')&&G.mode==='field'&&has('ブラックタワー'),'仮面の男 → キヨシ');ok(has('キヨシ｜……テルイ。')&&has('（それは……兄さんの 名前だ。）')===false&&!CINE.on&&!document.body.classList.contains('cine')&&player.grp.position.z===-71.2&&!G.map.npcs.some(n=>n.look&&/kamen|kiyoshi/.test(n.look.model||'')),'「……テルイ。」の ムービーが 終わって 元に もどる');ok(LOG.every(l=>!/兄|父/.test(l)||!/キヨシ｜|仮面の男｜/.test(l)),'正体は まだ 言わない');
 await goMap('oami','south');ok(!G.map.triggers.some(t=>/tower1/.test(String(t.go))),'見はりが いる 間は 入れない');await go(0,-74.4);ok(F().trainers.oa_guard&&G.map.triggers.some(t=>/tower1/.test(String(t.go))),'見はりに 勝つと 入れる');
 LOG.length=0;await kfGym6();ok(has('留守')&&G.mapName==='oami','ジム6は まだ 留守');
 """+REACH+r"""

@@ -49,4 +49,6 @@
 - 道具は movie.js：cineStart → cineCam（カメラ）・cineCap（字幕）・cinePose（姿勢）・cT（秒つきの動き）→ cineEnd。待ちは必ず cT・cW を使う（wait や tween はスキップで止まらない）。
 - スキップすると CINE.skip になり、残りの cT はすぐ終わる。読み込みやくり返しは CINE.skip を見て抜け、最後の形は必ず作る。
 - 画面の形：cineCam の w（横に入れたい半分の幅 m）に足りないと、カメラが自動で下がる。縦画面では、下がった先に人がいないか確かめる。
+- 7ばんどうろ：rmTerui（areas/route7_movie.js。キヨシが「……テルイ。」と 呼び、仮面の男を 連れ去る）。シナリオワープの「7ばんどうろ（仮面の男の前）」で 勝つと 見られる。
+- 歩かせるのは cineWalk（スキップしても すぐ 着く）、土けむりは cinePuff。見た目の 確認は `python3 tools/film_movie.py 出力 場面 --every 2`（画面の 大きさは --size。横・縦 390x844・Fold 882x980 を 見る）。新しい ムービーは film_movie.py の SC に 足す。
 - 山頂：fmFather（父さんの最後）→［笛を 吹く］→ fmRescue（三神）。シナリオワープの「エンディング」で見られる。
