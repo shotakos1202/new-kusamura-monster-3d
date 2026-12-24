@@ -13,7 +13,7 @@ function loop0(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;if
 for(let i=tweens.length-1;i>=0;i--){const tw=tweens[i];tw.t+=tdt;const k=Math.min(1,tw.t/tw.d);let bad=false;try{tw.fn(k);}catch(e){bad=true;errLog(e,'tween');}if(k>=1||bad){tweens.splice(i,1);tw.res();}}
 if(B.on){const bdt=tdt;if(B.em)idleMon(B.em,t,1);if(B.pm)idleMon(B.pm,t,2);
 for(let i=B.ems.length-1;i>=0;i--){const e=B.ems[i];e.t+=bdt;e.acc+=e.rate*bdt;let bad=false;try{while(e.acc>=1){e.acc--;e.fn(Math.min(1,e.t/e.dur));}}catch(er){bad=true;errLog(er,'emit');}if(e.t>=e.dur||bad){B.ems.splice(i,1);e.res();}}
-for(let i=B.parts.length-1;i>=0;i--){const p=B.parts[i];try{p.life-=(isFinite(bdt)&&bdt>0?bdt:dt);const k=Math.min(1,1-p.life/p.max);p.v.y+=p.g*bdt;if(p.drag)p.v.multiplyScalar(Math.max(0,1-p.drag*bdt));p.o.position.addScaledVector(p.v,bdt);if(p.s0!=null)p.o.scale.setScalar(p.s0+(p.s1-p.s0)*k);
+for(let i=B.parts.length-1;i>=0;i--){const p=B.parts[i];try{p.life-=(isFinite(bdt)&&bdt>0?bdt:dt);const k=Math.min(1,1-p.life/p.max);p.v.y+=p.g*bdt;if(p.drag)p.v.multiplyScalar(Math.max(0,1-p.drag*bdt));p.o.position.addScaledVector(p.v,bdt);if(p.s0!=null)p.o.scale.setScalar(p.s0+(p.s1-p.s0)*k);if(p.st&&typeof fxStreak==='function')fxStreak(p);
 if(p.mesh){p.o.rotation.x+=p.spin*bdt;p.o.rotation.y+=p.spin*0.7*bdt;if(p.o.material.transparent)p.o.material.opacity=1-k*k;}else{p.o.material.opacity=p.op*(1-k)*(k<0.08?k/0.08:1);if(p.rs)p.o.material.rotation+=p.rs*bdt;if(p.c1)p.o.material.color.copy(p.c0).lerp(p.c1,k);}
 }catch(e){p.life=0;}if(!(p.life>0)){battleScene.remove(p.o);try{p.o.material.dispose();if(p.mesh)p.o.geometry.dispose();}catch(e){}B.parts.splice(i,1);}}
 B.fl.intensity*=Math.exp(-B.flD*dt);B.shake=Math.max(0,B.shake-dt*1.4);const sk=B.shake;
