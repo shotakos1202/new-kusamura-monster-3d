@@ -79,7 +79,7 @@ function kfRaidMap(mp){const F=G.flags;mp.npcs.slice().forEach(c=>kfGone(mp,c));
   kfZone(mp,[1.0,8.6,2.2,7.4],()=>G.flags.raidOn&&!G.flags.villageAttack,()=>kfRaid(mp));}
 async function kfRaid(mp){const F=G.flags,{ki,el,a,b,kd,os,g3}=mp.raid,N='なぞの 男';if(F.villageAttack)return;kfHold();F.raidSeen=1;
   if(!trainerDone('kf_kiyoshi1')){kfFaceTo(ki,player);kfFaceTo(el,player);lookAt(player,ki);await kfAlert(ki);kfCam((player.grp.position.x+ki.grp.position.x)/2,4.6,0.66);
-    await kfSay(ki,'normal',['……ん？ なんだ、おまえは。'],N);await kfSay(el,'surprise',['お、おまえ……！ なぜ 来た！','逃げるんじゃ！ こやつは、おまえの かなう 相手では……！'],'長老');
+    await kfSay(ki,'normal',['……ん？'],N);await kfSay(ki,'angry',['あぁぁんっ！！！？？','なんだ、おまえは。'],N);await kfSay(el,'surprise',['お、おまえ……！ なぜ 来た！','逃げるんじゃ！ こやつは、おまえの かなう 相手では……！'],'長老');
     await kfSay(ki,'angry',['ほう……。じじいの 孫か。','おれは 人の 心が 読める。……おまえ、森の 神に 会ったな？'],N);setFace(player,'angry');}
   const r=await kfBattle(ki,'kf_kiyoshi1');if(!r){delete F.raidOn;return;}
   ki.talking=false;kfFaceTo(ki,player);kfCam(4.6,4.6,0.7);await kfSay(ki,'smile',['……おもしろい。','子どもの くせに、いい 目を している。'],N);
@@ -227,7 +227,7 @@ async function towerUeno(c){const N='幹部の ウエノ';await kfSay(c,'surpris
 async function towerMorita(c){const N='幹部の モリタ';await kfSay(c,'sad',['……認めよう。おまえは 強い。','だ、だが……キヨシさまは、わたしとは ちがう……','あの方に 認められた、ただ ひとりの お方……'],N);await kfSay(c,'surprise',['ひっ……！ い、今、上から 足音が……！'],N);await kfLeaveUp(c,'モリタは ふるえながら 去っていった……');}
 /* 55階：キヨシと 長老 */
 function kfTop(mp,X,Z){const F=G.flags;if(F.towerK||F.towerDone)return;const ki=kfCast(mp,'kiyoshi',X(5),Z(1)+0.4,0),el=kfCast(mp,'elder',X(7),Z(2),-0.3);setFace(el,'sad');mp.boss={ki,el};ki.onTalk=()=>kfTopScene(mp,X,Z);el.onTalk=()=>kfTopScene(mp,X,Z);kfZone(mp,[X(3)-1,X(7)+1,Z(1),Z(3)+0.8],()=>!G.flags.towerK,()=>kfTopScene(mp,X,Z));}
-async function kfTopScene(mp,X,Z){const F=G.flags,{ki,el}=mp.boss,K='キヨシ',E='長老';if(F.towerK)return;kfHold();if(!trainerDone('t55_kiyoshi')){kfCam(X(5.4),Z(2)+0.9,0.78);await walkPlayer(X(5),Z(3),0.8);lookAt(player,ki);await kfSay(ki,'normal',['……来たか、小僧。','よくぞ ここまで 上って きた。'],K);await kfSay(el,'surprise',['おまえ……！ どうして ここに……！','逃げろ！ そいつは 本気じゃ！'],E);await kfSay(ki,'angry',['だまれ、じじい！'],K);setFace(player,'angry');}
+async function kfTopScene(mp,X,Z){const F=G.flags,{ki,el}=mp.boss,K='キヨシ',E='長老';if(F.towerK)return;kfHold();if(!trainerDone('t55_kiyoshi')){kfCam(X(5.4),Z(2)+0.9,0.78);await walkPlayer(X(5),Z(3),0.8);lookAt(player,ki);await kfSay(ki,'normal',['……来たか、小僧。','よくぞ ここまで 上って きた。'],K);await kfSay(el,'surprise',['おまえ……！ どうして ここに……！','逃げろ！ そいつは 本気じゃ！'],E);await kfSay(ki,'angry',['あぁぁんっ！！！？？','だまれ、じじい！'],K);setFace(player,'angry');}
   if(!await kfBattle(ki,'t55_kiyoshi'))return;ki.talking=false;kfCam(X(5.4),Z(2)+0.9,0.78);await kfSay(ki,'surprise',['……この おれが、また 小僧に……'],K);await kfSay(ki,'angry',['だが もう 遅い！ 準備は とうに 整っているのだ！','じじい！ 来い！！'],K);await kfSay(el,'angry',['は、放せ！ 放さんか！'],E);F.towerK=1;
   await Promise.all([walkTo(ki,X(5),Z(0)+0.6,5).then(()=>kfGone(mp,ki)),wait(250).then(()=>walkTo(el,X(5.6),Z(1),4)).then(()=>walkTo(el,X(5),Z(0)+0.6,4)).then(()=>kfGone(mp,el))]);await say(['キヨシは 長老を 連れて、屋上へ かけあがっていった！','（追いかけなきゃ！）']);kfEnd();}
 
@@ -244,7 +244,7 @@ function buildTowerRoof(){const mp=newMap(),g=mp.g,F=G.flags;mp.area='ブラッ�
   if(!F.towerDone)mp.onEnter=()=>kfRoof(mp);return mp;}
 async function kfRoof(mp){const F=G.flags,K='キヨシ',E='長老';kfHold();const mz=await kfMinezou(mp,3.4);mz.position.set(0.6,0,-4.6);const ki=kfCast(mp,'kiyoshi',-1.5,-1.6,0),el=kfCast(mp,'elder',1.9,-1.5,0);kfDark(0.15);bgm('legend');await walkPlayer(0,2.2,0.7);kfCam(0,-1.2,0.95,1.2);
   await say(['ビュウウウ……。強い 風が ふきつけて くる。','屋上では、黒い つばさの ミネゾーウが 待ちかまえていた！']);await kfSay(el,'surprise',['おまえ……！ 来て くれたのか……！'],E);await kfSay(ki,'normal',['ふん……しつこい 小僧だ。'],K);setFace(player,'angry');await say(['（おじいちゃんを 返せ！）']);
-  await kfSay(ki,'normal',['返せ だと？ この じじいには、まだ やってもらう ことが ある。'],K);await kfSay(el,'angry',['わしは 何を されても、力は 貸さんぞ！'],E);ki.kfRy=Math.PI*0.86;await kfSay(ki,'normal',['……見ろ、小僧。遠くの 山が 見えるか？'],K);G.camAt=[9,9.5,-10];G.camZoom=1.1;mz.visible=false;await wait(1300);
+  await kfSay(ki,'smile',['返せ だと？ ……ばかじゃね…'],K);await kfSay(ki,'normal',['この じじいには、まだ やってもらう ことが ある。'],K);await kfSay(el,'angry',['わしは 何を されても、力は 貸さんぞ！'],E);ki.kfRy=Math.PI*0.86;await kfSay(ki,'normal',['……見ろ、小僧。遠くの 山が 見えるか？'],K);G.camAt=[9,9.5,-10];G.camZoom=1.1;mz.visible=false;await wait(1300);
   await say(['終末の 山、マウントフジ。','三神が 初めて 現れた 場所……','そして、この 世界が 生まれ変わる 場所だ。'],K);mz.visible=true;kfCam(0,-1.2,0.95,1.2);await kfSay(el,'angry',['……やめるんじゃ！ 三神の 力は、人が あつかえる ものでは ない！','昔 あの 山で 何が 起きたか……忘れた わけでは あるまい！'],E);
   ki.kfRy=0;G.shakeT=0.8;sfx('bump');await kfSay(ki,'angry',['だまれ！！'],K);await kfSay(ki,'sad',['……おれは ずっと、だれにも 認められなかった。','どれだけ 力を 見せても……だれも おれを 見ようと しなかった。','だが、あの方は ちがう。','あの方だけが、おれの 力を 認めて くださった。'],K);await kfSay(el,'sad',['キヨシ……。おまえも また、悲しい 男じゃな……'],E);await kfSay(ki,'angry',['……あわれむな！ ミネゾーウ！ 行くぞ！'],K);
   kfFlash();G.shakeT=1.2;await say(['ギャオオオ……ッ！！'],'ミネゾーウ');await Promise.all([walkTo(ki,-0.2,-3.4,4.4),walkTo(el,1.2,-3.4,3.6)]);kfGone(mp,ki);kfGone(mp,el);mz.userData.rider('kiyoshi');mz.userData.rider('elder');setFace(player,'surprise');

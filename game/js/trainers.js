@@ -192,7 +192,7 @@ const TRAINERS={
   fo_tatsuya:{cls:'ライバル',name:'タツヤ',rate:50,get team(){return [['tsubametto',11],['koroishi',11],[rivalStarter(),12]];},look:{model:'tatsuya',style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8},
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
   // 黒服の集団・タツヤ2回目（場面は js/areas/kurofuku.js）
-  kf_kiyoshi1:{cls:'なぞの',name:'男',rate:70,bgm:'leader',team:[['yamibasa',28],['goroiwa',28],['bakumu',29],['lunapowan',30]],look:kfLook('kiyoshi'),pre:['神の モンスターを 知っているな。','力ずくで 聞きだして やろう！'],win:'……ほう。やるな。',loss:'……つまらん。',after:['……']},
+  kf_kiyoshi1:{cls:'なぞの',name:'男',rate:70,bgm:'leader',team:[['yamibasa',28],['goroiwa',28],['bakumu',29],['lunapowan',30]],look:kfLook('kiyoshi'),pre:['神の モンスターを 知っているな。','力ずくで 聞きだして やろう！'],win:'……ほう。やるな。',loss:'ばかじゃね…',after:['……']},
   yh_kodama:{cls:'下っ端の',name:'コダマ',rate:40,team:[['yamibasa',29],['koromagu',29],['goroiwa',30]],look:kfLook('kodama'),pre:['見られたからには しょうがねえ！','おれさまの 強さに ビビるなよ！'],win:'まって？ おれ悪い？',loss:'へっ、見たか！',after:['……']},
   yh_tatsuya:{cls:'ライバル',name:'タツヤ',rate:60,get team(){return [['kazekirio',32],['gansekidon',32],['raidenga',33],[kfEvo(rivalStarter(),34),34]];},look:kfTatsuya(),pre:['いくぜ、さいきょー バトル！'],win:'うおっ……まじかよ！',loss:'よっしゃー！ さいきょー！',after:['……']},
   c_osugi:{cls:'下っ端の',name:'オオスギ',rate:46,team:[['ishigaeru',34],['koromagu',32],['gansekidon',35]],look:kfLook('osugi'),pre:['おう、ちっこいの！ ここは 通行止めだ！','オレは 元 幹部だぞ！ 元！'],win:'ぐぬぬ……！ カチカチカチ……',after:['（オオスギは イライラして 爪を かんでいる……）','チッ！ 幹部の 座さえ とられなきゃ、今ごろ オレは……！','あの 仮面の 野郎……。こそこそ 何か 調べてやがるしよ。'],
