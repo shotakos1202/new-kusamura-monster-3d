@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #qTimer{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:none;padding:8px 18px;border-radius:14px;background:rgba(20,26,54,.86);border:2px solid #ffd447;color:#fff;font-weight:bold;font-size:18px;white-space:nowrap;pointer-events:none}
 #fsSepia{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(214,170,96,.20),rgba(58,34,10,.72));opacity:0;pointer-events:none;transition:opacity .8s;z-index:7}
 #fsRoll{position:fixed;inset:0;z-index:60;display:none;color:#fff;text-align:center;overflow:hidden;font-weight:bold;word-break:keep-all;text-shadow:0 0 4px #000,0 2px 6px rgba(0,0,0,.9);background:linear-gradient(90deg,rgba(0,0,0,0) 48%,rgba(6,8,22,.62) 72%)}
-#fsRollM{position:absolute;inset:0;z-index:1}#fsSnap{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;will-change:transform,opacity}#fsSnap.go{animation:edz 9s linear forwards}@keyframes edz{to{transform:scale(1.05)}}#fsCap,#fsSkip{z-index:2}#fsRollT{position:absolute;right:0;top:0;width:44%;padding:0 3%;box-sizing:border-box;will-change:transform}
+#fsRollM{position:absolute;inset:0;z-index:1}#fsSnap{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;will-change:transform,opacity}#fsVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;pointer-events:none;background:#000}#fsSnap.go{animation:edz 9s linear forwards}@keyframes edz{to{transform:scale(1.05)}}#fsCap,#fsSkip{z-index:2}#fsRollT{position:absolute;right:0;top:0;width:44%;padding:0 3%;box-sizing:border-box;will-change:transform}
 #fsRollT div{margin:0 0 56px;display:flex;flex-direction:column;gap:7px;font-size:clamp(13px,2.5vmin,20px);line-height:1.5}
 #fsRollT b{color:#ffe08a;font-size:clamp(12px,2.2vmin,17px);letter-spacing:.06em}#fsRollT .ttl b{font-size:min(4.2vmin,3.3vw,34px);color:#fff;white-space:nowrap}
 #fsCap{position:absolute;left:4%;width:50%;bottom:calc(8% + env(safe-area-inset-bottom));text-align:left;font-size:clamp(15px,3.2vmin,26px);line-height:1.6;opacity:0;transition:opacity .9s}
@@ -214,7 +214,7 @@ body{text-wrap:pretty}
 <div id="kfDark"></div>
 <div id="qTimer"></div>
 <div id="fsSepia"></div>
-<div id="fsRoll"><canvas id="fsSnap"></canvas><div id="fsRollM"><div id="fsRollT"></div></div><div id="fsCap"></div><button type="button" id="fsSkip">スキップ</button><div id="fsFin"><b>くさむらモンスター３Ｄ</b><span class="fi">おしまい</span><div id="fsRec"></div><span>遊んで くれて ありがとう！</span><span class="tp">タップで つづける</span></div></div>
+<div id="fsRoll"><canvas id="fsSnap"></canvas><video id="fsVid" muted playsinline webkit-playsinline preload="none"></video><div id="fsRollM"><div id="fsRollT"></div></div><div id="fsCap"></div><button type="button" id="fsSkip">スキップ</button><div id="fsFin"><b>くさむらモンスター３Ｄ</b><span class="fi">おしまい</span><div id="fsRec"></div><span>遊んで くれて ありがとう！</span><span class="tp">タップで つづける</span></div></div>
 <div id="wipe" style="display:none"></div>
 <div id="flash"></div>
 <div id="fade"></div>

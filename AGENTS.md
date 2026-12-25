@@ -51,7 +51,7 @@
 - 道具は movie.js：cineStart → cineCam（カメラ）・cineCap（字幕）・cinePose（姿勢）・cT（秒つきの動き）→ cineEnd。待ちは必ず cT・cW を使う（wait や tween はスキップで止まらない）。
 - スキップすると CINE.skip になり、残りの cT はすぐ終わる。読み込みやくり返しは CINE.skip を見て抜け、最後の形は必ず作る。
 - 画面の形：cineCam の w（横に入れたい半分の幅 m）に足りないと、カメラが自動で下がる。縦画面では、下がった先に人がいないか確かめる。
-- エンディング：areas/ending_movie.js。edDawn（朝の 村）・edHome（目を 覚ます）・edRoll（スタッフロール。場面は ED_VIEW、文字は shumaku.js の FS_CREDIT）・edFin（相棒たちと 旅の 記録）・edDinner（ごはん）。家の 天井や 手前の かべは edRoom が ムービーの 間だけ 足す。 手を 相手に ふれさせる ときは edReach（かたと ひじを 計算）、起き上がりは edRise と ED_UP の 表。
+- エンディング：areas/ending_movie.js。edDawn（朝の 村）・edHome（目を 覚ます）・edRoll（スタッフロール。場面は ED_VIEW、文字は shumaku.js の FS_CREDIT）・edFin（相棒たちと 旅の 記録）・edDinner（ごはん）。家の 天井や 手前の かべは edRoom が ムービーの 間だけ 足す。 手を 相手に ふれさせる ときは edReach（かたと ひじを 計算）、起き上がりは edRise と ED_UP の 表。 スタッフロールの 背景は 撮っておいた 映像（assets/video/roll-wide・square・tall.mp4、edRollVideo が 流す）。ED_VIEW や 出てくる 人・町の 見た目を 直したら tools/film_roll.py で 撮り直す。映像が 使えない ときだけ edRoll が その場で 描く。ロールの 間は G.bgmHold で 曲を 切らない。
 - ムービーで 止まらない ために：明るく する 前に cineWarm（cF(0) が 自動で よぶ）が 描き方を 用意する。新しい 種類の 光や つぶを 足したら cineKit にも 足す。場面の つなぎは cineSnap（いまの 画面を 絵に して 見せておく）。
 - 山頂「あの方」：anReveal（areas/anokata_movie.js。思い出の 声＝anVoice、三年前の 夜＝anPast、涙＝anTears。止まる 雪は anSnow）。1回目だけ 流れ、負けて やり直すと 短い 登場に なる。
 - 山頂「仮面が 外れる」：kmMask（areas/mask_movie.js。仮面は mkGrab で 手に うつす。思い出は route7_movie.js の rmMemory の 続き。返り値 true＝ムービーの 中で 答えを えらんだ）。

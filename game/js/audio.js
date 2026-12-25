@@ -72,7 +72,7 @@ function bgmPlay(n,b){
   s.connect(g);g.connect(BGM.bus);s.start(t,off);BGM.cur={n,s,g,t0:t,off};
 }
 function bgm(name){
-  if(bgmName===name)return;bgmName=name;
+  if(G.bgmHold&&name!==G.bgmHold)return;/* エンドロールの 間は、マップが 変わっても 曲を 切らない */if(bgmName===name)return;bgmName=name;
   if(!AC)return;
   bgmStop(name&&/^(battle|trainer|leader|rival|legend)$/.test(name)?.12:.6);
   if(muted||!name||!BGM_LIST[name])return;
