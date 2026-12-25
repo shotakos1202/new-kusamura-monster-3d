@@ -6,7 +6,8 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'yuno':dict(map='yunohama',sp='gym',at=[-16,-55],f={'villageAttack':1,'minezouSeen':1,'badges':{'yunohama':1}},go="await ymFly(G.map);"),
+SC={'tower':dict(map='towerRoof',sp='down',at=[0,4.6],f={'towerDone':1},go="await tmRoof(G.map);"),
+ 'yuno':dict(map='yunohama',sp='gym',at=[-16,-55],f={'villageAttack':1,'minezouSeen':1,'badges':{'yunohama':1}},go="await ymFly(G.map);"),
  'raid1':dict(map='village',sp='title',at=[0,10],f={'raidOn':1,'raidSeen':1},go="await rdArrive(G.map);"),
  'raid2':dict(map='village',sp='title',at=[1,5],f={'raidOn':1,'raidSeen':1},go="await rdTaken(G.map);"),
  'terui':dict(map='route7',sp='south',at=[0,-69],f={'villageAttack':1,'r7done':1},go="const km=kfCast(G.map,'kamen',0,-71,0);km.talking=true;await rmTerui(G.map,km);")}
