@@ -7824,24 +7824,42 @@
   },
   {
    "code": "R5",
-   "id": null,
-   "name": "（予備）",
-   "type": null,
+   "id": "minamori",
+   "name": "ミナモリ",
+   "type": "ice",
    "type2": null,
-   "b": null,
-   "stage": null,
-   "final": null,
-   "single": null,
-   "moves": [],
-   "learn": {},
-   "desc": "",
+   "b": {
+    "hp": 126,
+    "atk": 105,
+    "def": 120,
+    "spd": 105
+   },
+   "stage": 1,
+   "final": true,
+   "single": true,
+   "moves": [
+    "shimofuri",
+    "tsumetaimanazashi"
+   ],
+   "learn": {
+    "30": "tsuraranage",
+    "40": "hyouheki",
+    "50": "yukinadare",
+    "60": "gokkannoibuki",
+    "65": "psychokinesis",
+    "70": "mn_mamori",
+    "75": "mn_okaeri"
+   },
+   "desc": "村の 池の 底で、ひとつの 灯を 抱いて 待ち続けた 氷の 精霊。その 灯は、大切な 人の 記憶だと いう。ふれた 手は 冷たいのに、そばに いると ふしぎと 心が あたたかく なる。",
    "habitat": {},
-   "model": null,
+   "model": "R5-memory",
    "forms": [],
-   "status": "予備",
-   "origin": "予備",
-   "note": "",
-   "dex": null
+   "status": "届いた",
+   "origin": "くさモン3D",
+   "note": "幻（151体目）。図鑑150体のごほうび。能力合計456。裏エンディングのムービーのあと、バトルなしで仲間になる（areas/ura.js）",
+   "dex": 151,
+   "exp": 320,
+   "cr": 0.03
   }
  ]
 }

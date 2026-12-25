@@ -1,8 +1,8 @@
-"""後編3の音（おかえり〜春の朝）。使い方：python3 tools/ura/sound5.py 出力.wav（46.4秒）"""
+"""後編3の音（おかえり〜春の朝）。使い方：python3 tools/ura/sound5.py 出力.wav（66秒）"""
 import sys,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-S=48000;TT=46.4;N=int(TT*S);t=np.arange(N)/S;rg=np.random.default_rng(21);dry=np.zeros(N);wet=np.zeros(N)
+S=48000;TT=66;N=int(TT*S);t=np.arange(N)/S;rg=np.random.default_rng(21);dry=np.zeros(N);wet=np.zeros(N)
 f=lambda m:440*2**((m-69)/12)
 def ss(a,b,x):k=np.clip((x-a)/(b-a),0,1);return k*k*(3-2*k)
 def flt(x,k,w,o=2):return sosfilt(butter(o,w,k,fs=S,output='sos'),x)
@@ -53,18 +53,22 @@ def bird(a,q,g):
 for a,q in((24.9,3100),(27.6,3500),(30.7,2900),(33.1,3300),(37.4,3200),(41.9,3000)):bird(a,q,.028)
 for k in range(9):a=25.1+k*.47;x=u(.35);add(wet,a,np.sin(2*np.pi*(520*x+500*x*x))*np.exp(-x*14)*.05);add(wet,a,bell((74,78,81,86,81,78,81,86,90)[k],.030))
 sc=[(38,57,62,66),(43,59,62,67),(40,59,64,67),(45,57,61,64)]
-for i in range(8):
-  L=sc[i%4];a=H+.2+i*bar;pad(a-.1,a+bar,L,.62 if i<4 else .8,.6)
+for i in range(16):
+  L=sc[i%4];a=H+.2+i*bar;pad(a-.1,a+bar,L,.62 if i<4 else .8 if i<12 else .95,.6)
   for k in range(8):
-    if a+k*bar/8<43.4:add(wet,a+k*bar/8,pluck(L[(0,2,3,2,1,2,3,2)[k]]+12,.075))
+    if a+k*bar/8<61.3:add(wet,a+k*bar/8,pluck(L[(0,2,3,2,1,2,3,2)[k]]+12,.075))
 for a,m,d in((24.7,74,.9),(25.7,78,.5),(26.25,76,.5),(26.8,73,1.0),(27.9,74,.55),(28.5,69,1.7),(30.4,74,.65),(31.1,78,.5),(31.7,81,1.2),(33.1,79,.4),(33.6,76,.5)):add(wet,a,flute(m,d,.090))
 # 手が ふれる 37.1 → 空へ
 T=37.1
 for j,m in enumerate((74,81,86,90)):add(wet,T+j*.08,bell(m,.075))
 x=u(1.2);add(wet,T,np.sin(2*np.pi*(300*x+60*x*x))*np.exp(-x*6)*.10)
 for a,m,d in((34.3,78,1.1),(35.5,76,1.2),(37.2,86,1.0),(38.3,90,.6),(38.95,88,.55),(39.55,85,1.0),(40.65,86,.6),(41.3,93,2.3)):add(wet,a,string(m-12,d,.042));add(wet,a,string(m-24,d,.022));add(wet,a,flute(m-12,d,.050))
-pad(42.6,45.6,(38,50,57,62,66,74),1.1,.8)
-for j,m in enumerate((74,78,81,86,90,93,98,102)):add(wet,43.2+j*.16,bell(m,.040))
+# 空と 感謝の 言葉 43.7〜：しらべを もう一度、ゆっくり
+for a,m,d in((44.3,74,1.1),(45.5,78,.7),(46.3,76,.7),(47.1,73,1.5),(48.9,74,.8),(49.8,69,2.2),(53.0,74,.8),(53.9,78,.7),(54.7,81,1.6),(56.6,79,.6),(57.3,78,.6),(58.0,76,1.3),(59.4,73,.8),(60.3,76,.8),(61.5,74,3.2)):add(wet,a,flute(m,d,.080));add(wet,a,string(m,d,.018 if a<53 else .034));add(wet,a,string(m-12,d,.012 if a<53 else .024))
+for a in(44.7,49.2,54.0):
+  for j,m in enumerate((86,90,93)):add(wet,a+j*.13,bell(m,.030))
+pad(61.4,64.6,(38,50,57,62,66,74),1.1,.8)
+for j,m in enumerate((74,78,81,86,90,93,98,102)):add(wet,61.5+j*.17,bell(m,.044))
 x=u(4.4);out=[]
 for c in(0,1):ir=np.random.default_rng(50+c).normal(0,1,len(x))*np.exp(-x*1.45);ir=flt(ir,'low',4800,1);ir/=np.sqrt((ir**2).sum());out.append(dry+wet*.8+fftconvolve(wet,ir)[:N]*.95)
-y=np.stack(out,1)*(np.minimum(1,t/.4)*(1-ss(44.6,46.4,t)))[:,None];y=np.tanh(y/np.percentile(np.abs(y),99.8)*.9);y=y/np.abs(y).max()*.62;wavfile.write(sys.argv[1],S,(y*32767).astype(np.int16))
+y=np.stack(out,1)*(np.minimum(1,t/.4)*(1-ss(63.6,65.9,t)))[:,None];y=np.tanh(y/np.percentile(np.abs(y),99.8)*.9);y=y/np.abs(y).max()*.62;wavfile.write(sys.argv[1],S,(y*32767).astype(np.int16))

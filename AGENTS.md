@@ -63,3 +63,4 @@
 - 歩かせるのは cineWalk（スキップしても すぐ 着く）、土けむりは cinePuff。見た目の 確認は `python3 tools/film_movie.py 出力 場面 --every 2`（画面の 大きさは --size。横・縦 390x844・Fold 882x980 を 見る）。新しい ムービーは film_movie.py の SC に 足す。
 - 新章「三つ星の夜」：stNight（はじまり）・stFinal（夜明け）＝areas/star_movie.js。物語と はざまの塔は docs/areas.md の「新章」。変えたら `tools/check_hazama.py`。
 - 山頂：fmFather（父さんの最後）→［笛を 吹く］→ fmRescue（三神）。シナリオワープの「エンディング」で見られる。
+- 裏エンディング：areas/ura.js（図鑑 150体 → 長老 → 最初の 相棒と ユイラ → 動画 → ミナモリ。バトルなし）。151体目は 出会うまで 図鑑に 出さない ので、図鑑の 数は `dexList()`・`dexCount()` を 使う。変えたら `tools/check_ura.py`。動画の 作り方は tools/ura/README.md。

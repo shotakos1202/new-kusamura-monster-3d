@@ -20,6 +20,7 @@ if hashlib.sha256(buf).hexdigest()!='6564770434d63092e4f4867a5a200c8ab86650f7b8f
 open(os.path.join(OUT,'video','kusamon3d-opening-v13.mp4'),'wb').write(buf)
 for q in ['wide','square','tall']:  # スタッフロールの 背景（tools/film_roll.py で 作る）
   if os.path.exists(os.path.join(R,'assets','video','roll-'+q+'.mp4')):shutil.copy(os.path.join(R,'assets','video','roll-'+q+'.mp4'),os.path.join(OUT,'video','roll-'+q+'.mp4'))
+shutil.copy(os.path.join(R,'assets','video','ura-ending.mp4'),os.path.join(OUT,'video','ura-ending.mp4'))  # 裏エンディング（tools/ura/ で 作る）
 shutil.copytree(os.path.join(R,'assets','bgm'),os.path.join(OUT,'audio'))  # BGM（tools/bgm/ で 作る）
 os.makedirs(os.path.join(OUT,'data'));os.makedirs(os.path.join(OUT,'models'),exist_ok=True)
 for f in ['monsters.json','moves.json','types.json']:shutil.copy(os.path.join(R,'data',f),os.path.join(OUT,'data',f))

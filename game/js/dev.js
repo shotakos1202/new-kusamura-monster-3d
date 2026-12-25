@@ -152,7 +152,7 @@ const F=s.f,f={starter:null,firstWin:!!s.lv,items:{},trainers:{}};if(F.elderMet)
 Object.keys(F).forEach(k=>{if(!['elderMet','starter','rival','badges','tr'].includes(k))f[k]=F[k];});/* そのほかのフラグはそのまま */if(F.badges){f.badges={};F.badges.forEach(k=>f.badges[k]=1);}if(F.tr){f.trainers={};F.tr.forEach(k=>f.trainers[k]=1);}
 G.flags=f;G.team=[];G.box=[];if(s.lv){const m=newMon(devEvo(st,s.lv),s.lv);m.fr=90;G.team.push(m);
   if(s.lv>=9)G.team.push(newMon(devEvo('piyotto',s.lv-1),s.lv-1));if(s.lv>=12)G.team.push(newMon(devEvo('koroishi',s.lv-1),s.lv-1));if(s.add)G.team.push(newMon(...s.add));(s.more||[]).forEach(q=>G.team.push(newMon(...q)));G.team.forEach(x=>dexCaught(x.id));}
-G.bag=Object.assign({},G.bag||{});if(s.lv){G.bag.ball=Math.max(G.bag.ball||0,10);G.bag.potion=Math.max(G.bag.potion||0,5);}
+if(s.dexall)DEX.forEach(id=>id!=='minamori'&&dexCaught(id));G.bag=Object.assign({},G.bag||{});if(s.lv){G.bag.ball=Math.max(G.bag.ball||0,10);G.bag.potion=Math.max(G.bag.potion||0,5);}
 G.lastHeal=s.heal||{map:'home',spawn:'mom'};G.devScene=true;showField(true);updHud();toast('シナリオワープ：'+s.n,1800);
 // goMap が画面を明るくしてから場面のイベント（長老の出迎えなど）を始める
 await goMap(s.map[0],s.map[1]);updHud();}
@@ -174,7 +174,7 @@ if(a==='enc')DEV.noEnc=!DEV.noEnc;
 if(a==='fol')FOL.on=!FOL.on;
 if(a==='items'){ITEM_ORDER.forEach(k=>{if(!ITEMS[k].key)G.bag[k]=99;});G.bag.pocketbox=1;toast('道具を全部99個にしました（どこでもボックス付き）');}
 if(a==='money'){G.money+=10000;toast('おかねを増やしました');}
-if(a==='dexall'){DEX.forEach(id=>dexCaught(id));toast('図鑑を全部うめました');}
+if(a==='dexall'){DEX.forEach(id=>id!=='minamori'&&dexCaught(id));toast('図鑑を150体 うめました');}
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}
 if((a==='w3'||a==='w4')&&!B.on){devClose();await fade(1);await goMap(a==='w3'?'hanasaki':'forest',a==='w3'?'north':'south',true);showField(true);await fade(0);G.mode='field';return;}
 if((a==='w1'||a==='w2')&&!B.on){devClose();await fade(1);await goMap(a==='w1'?'village':'home',a==='w1'?'north':'start',true);showField(true);await fade(0);G.mode='field';return;}

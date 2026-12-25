@@ -35,10 +35,10 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
 });return out;}"""
 sys.path.insert(0,os.path.join(R,'tools'))
 import story_index
-_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js','areas/shumaku.js','areas/hazama.js','areas/hztower.js')]
+_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js','areas/shumaku.js','areas/hazama.js','areas/hztower.js','areas/ura.js')]
 import re as _re
 _T=open(os.path.join(R,'game','js','trainers.js'),encoding='utf-8').read();_T=_T[_T.index('  kf_kiyoshi1:'):]
-_S=''.join(open(os.path.join(R,'game','js','areas',f),encoding='utf-8').read() for f in('side.js','hazama.js','hztower.js'))
+_S=''.join(open(os.path.join(R,'game','js','areas',f),encoding='utf-8').read() for f in('side.js','hazama.js','hztower.js','ura.js'))
 SIDE=[t.replace('\u3000',' ') for t in _re.findall(r"'([^'\n]*[ぁ-ん][^'\n]*[。！？…」）])'",_S)]
 STORY=SIDE+[l for b in _B for l in b['l'] if '〈' not in l]+[q for m in _re.finditer(r"(?:pre|after):\[(.*?)\]",_T) for q in _re.findall(r"'([^']+)'",m.group(1))]
 async def run(p,W,H):

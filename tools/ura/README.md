@@ -22,3 +22,8 @@
 - 春の朝 22.0秒：`film.py h1.mp4 --set home`（home.js。memory.js も自動で読む）。音 `sound5.py`
 - 字幕：uraLook が `cap:[文字, 濃さ]` を返すと film.py が焼きこむ（Noto Serif CJK Bold）
 - 2本同時に撮ると どちらも約45分。途中で止まったら `--from コマ番号` で続きだけ撮れる
+
+## さいごの 感謝の 言葉と、ゲームへの 組みこみ（2026-12-26）
+- home.js の さいごの 場面を 32秒に のばし、空だけ 撮る（`--set home --from 440`）→ `thanks.py` で 文字を のせる（文字だけなら 撮り直さずに 変えられる）。後編3は 66秒、音は sound5.py
+- 4本を つないで 1280x720・約34MB に したものが `assets/video/ura-ending.mp4`（約3分12秒）。build_game.py が video/ に 置き、areas/ura.js の urMovie が 流す
+- 確認：`python3 tools/check_ura.py`（本物の three.js で、長老に 話す ところから ゲットまで）

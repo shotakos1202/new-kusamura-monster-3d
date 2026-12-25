@@ -139,7 +139,7 @@ async function egDesk(){const F=G.flags,N='うけつけ',n=Object.keys(F.badges|
   await say(['チャンピオンリーグへ ようこそ！','ジムバッジ 8つ、たしかに 確認しました。','4人の リーグせんしに 勝ちぬき、決勝で 勝つと チャンピオンです。','途中で センターは 使えません。勝った あとに、道具で 準備して ください。'],N);
   if(await choose(['挑戦する！','やめておく'])!==0){await say(['準備が できたら、また どうぞ。'],N);return;}F.trainers=F.trainers||{};['lg1','lg2','lg3','lg4','lgF'].forEach(k=>delete F.trainers[k]);F.lgTeams=egRoll();G.lastHeal={map:'stadiumIn',spawn:'nurse'};await say(['それでは、まいります！ ごうんを 祈ります！'],N);await goMap('lg1','door');}
 /* リーグの 手持ち：15タイプから 6つ、進化しない モンスター（伝説・幻は のぞく）を 1体ずつ */
-const EG_NG=/^(null|hisui.*|shounon|uppy|minezou|sazanami|voidrem|rinshion|reiou|yuira|koume|kotarou|sasuke)$/,EG_LV=[[72,74],[73,75],[75,77],[77,79]];
+const EG_NG=/^(null|hisui.*|shounon|uppy|minezou|sazanami|voidrem|rinshion|reiou|yuira|minamori|koume|kotarou|sasuke)$/,EG_LV=[[72,74],[73,75],[75,77],[77,79]];
 function egRoll(){const pool={};Object.values(MON).forEach(m=>{if(!m.evo&&!m.reserve&&!EG_NG.test(m.id)&&m.t)(pool[m.t]=pool[m.t]||[]).push(m.id);});const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};return EG_LV.map(([a,b])=>sh(Object.keys(pool)).slice(0,6).map(t=>[pool[t][Math.random()*pool[t].length|0],a+(Math.random()*(b-a+1)|0)]).sort((p,q)=>p[1]-q[1]));}
 
 /* ---------- リーグの 部屋（1〜4と 決勝） ---------- */

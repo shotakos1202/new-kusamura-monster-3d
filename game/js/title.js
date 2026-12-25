@@ -25,11 +25,12 @@ function pickPlayerName(){
   });
 }
 
-function playOpening(){
+/* src を 変えると、ほかの 動画も 同じ 画面で 流せる（裏エンディング）。返り値：'end'・'skip'・'error' */
+function playOpening(src,label,hint){
   return new Promise(resolve=>{
     const dialog=document.createElement('dialog');
     dialog.id='opening';
-    dialog.setAttribute('aria-label','オープニング');
+    dialog.setAttribute('aria-label',label||'オープニング');
     dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:hidden';
     const video=document.createElement('video');
     video.playsInline=true;
@@ -44,7 +45,7 @@ function playOpening(){
     play.textContent='再生';
     play.style.cssText=skip.style.cssText+';inset:50% auto auto 50%;transform:translate(-50%,-50%)';
     let timeout,finished=false,attempt=0;
-    function finish(){
+    function finish(why){
       if(finished)return;
       finished=true;
       stopWatching();
@@ -54,11 +55,11 @@ function playOpening(){
       video.removeAttribute('src');
       video.load();
       dialog.remove();
-      resolve();
+      resolve(why);
     }
     function resetTimeout(){
       clearTimeout(timeout);
-      if(!audioPageHidden&&!play.isConnected)timeout=setTimeout(finish,15000);
+      if(!audioPageHidden&&!play.isConnected)timeout=setTimeout(()=>finish('error'),15000);
     }
     function startPlayback(){
       if(finished||audioPageHidden)return;
@@ -67,7 +68,7 @@ function playOpening(){
       resetTimeout();
       video.play().catch(err=>{
         if(finished||current!==attempt)return;
-        if(err.name!=='NotAllowedError')return finish();
+        if(err.name!=='NotAllowedError')return finish('error');
         clearTimeout(timeout);
         dialog.append(play);
         play.focus();
@@ -84,15 +85,16 @@ function playOpening(){
       }
     });
     play.addEventListener('click',startPlayback);
-    skip.addEventListener('click',finish);
-    dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
-    video.addEventListener('ended',finish);
-    video.addEventListener('error',finish);
+    skip.addEventListener('click',()=>finish('skip'));
+    dialog.addEventListener('cancel',event=>{event.preventDefault();finish('skip');});
+    video.addEventListener('ended',()=>finish('end'));
+    video.addEventListener('error',()=>finish('error'));
     video.addEventListener('timeupdate',resetTimeout);
     dialog.append(video,skip);
+    if(hint&&innerHeight>innerWidth){const tip=document.createElement('div');tip.textContent='よこ向きに すると 大きく 見られます';tip.style.cssText='position:absolute;left:0;right:0;top:max(24px,env(safe-area-inset-top));text-align:center;color:#cfd8e8;font-size:14px;transition:opacity 1s';dialog.append(tip);setTimeout(()=>{tip.style.opacity=0;},6000);}
     document.body.append(dialog);
     dialog.showModal();
-    video.src='video/kusamon3d-opening-v13.mp4';
+    video.src=src||'video/kusamon3d-opening-v13.mp4';
     startPlayback();
   });
 }

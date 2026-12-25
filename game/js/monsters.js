@@ -12,10 +12,10 @@ try{new THREE.GLTFLoader().load('models/'+m.model+'.gltf.json'+DATA_V,gl=>{const
 const bb=new THREE.Box3().setFromObject(sc),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(sz.y,sz.x*0.8,sz.z*0.8);sc.userData.fit=h>2.6?2.6/h:1;GLB[id]=sc;fin(sc);},undefined,()=>{GLB_P[id]=null;fin(null);});}catch(e){fin(null);}});return GLB_P[id];}
 function loadModels(ids){return Promise.all(ids.map(loadModel));}
 // モデルごとの動きの上書き（部位名の正規表現 → 動きの種類）
-const KIND_OVR={reiou:{'^spark':'wisp'},voidrem:{'^wing':'flap'}};
+const KIND_OVR={minamori:{'^orb':'wisp'},reiou:{'^spark':'wisp'},voidrem:{'^wing':'flap'}};
 // モンスターごとの動きの追加設定：hover＝体ごとふわふわ浮く高さ、waddle＝体ごと左右にゆれて小さくはねる大きさ、nest＝頭やしっぽにぶら下がった部品も動かす
 // （「Arm.L」のような点区切りの名前も左右の判定に使う：以前は左右が同じ向きに動いていた）
-const ANIM_OVR={yuira:{hover:0.08,nest:{'^ear':'sway','^wishseed':'float'}},
+const ANIM_OVR={minamori:{hover:0.12,nest:{'^hairback':'cloth','^lockvine':'sway'}},yuira:{hover:0.08,nest:{'^ear':'sway','^wishseed':'float'}},
  happaru:{waddle:0.06},kokedama:{waddle:0.08},namigame:{waddle:0.04},koromagu:{waddle:0.05},magumajiro:{waddle:0.04},kirakoro:{waddle:0.06},kiraseki:{waddle:0.03},
  hidane:{hover:0.12},chouchinko:{hover:0.12,waddle:0.07},umibouzu:{hover:0.06},mizuchi:{hover:0.1,waddle:0.04}};
 function glbMon(id){const root=GLB[id].clone(true),g=new THREE.Group(),P={glb:true,parts:[]};g.add(root);const fit=(GLB[id].userData.fit||1)*((typeof MON!=='undefined'&&MON[id]&&MON[id].bs)||1);/* bs：データの bsize（バトル・図鑑での大きさの倍率） */if(fit!==1)root.scale.multiplyScalar(fit);P.glow=[];
