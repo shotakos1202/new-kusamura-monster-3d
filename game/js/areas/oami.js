@@ -31,6 +31,8 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   const GY=townHouse(mp,{x:-18,z:-54,w:11,d:9,h:5,roof:0xf0c830,wall:0xf8f4e8,face:'s',label:'オオアミジム',label2:'リーダー シラサト',go:()=>kfGym6()});
   const H1=townHouse(mp,{x:18,z:-54,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('oamiH1','door')});
   const H2=townHouse(mp,{x:-30,z:-30,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'e',go:()=>goMap('oamiH2','door')});
+  const HW=townHouse(mp,{x:30,z:-30,w:6,d:5,h:3.2,roof:0x7a3a2a,wall:0xf0e6d0,face:'w',label:'わざの たつじん',label2:'忘れた技を 思い出す',go:()=>goMap('oamiW','door')});
+  paveRect(mp,[21,26.8,-31,-29],'#c8c4bc');paveRect(mp,[20,22,-38,-29]);
   paveRect(mp,[-17,-15,-21,-16],'#c8c4bc');paveRect(mp,[15,17,-21.5,-16],'#c8c4bc');paveRect(mp,[-19,-17,-49.5,-42]);paveRect(mp,[17,19,-51.5,-42]);paveRect(mp,[-26.8,-21,-31,-29],'#c8c4bc');paveRect(mp,[-17,-15,-38,-16]);paveRect(mp,[15,17,-38,-16]);paveRect(mp,[-22,-20,-38,-29]);
   // 大きな ビル
   [[-31,-86,0xd8d0c4],[31,-86,0xc8d0d8],[32,-12,0xe0d8c8],[-33,-58,0xd0c8c0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall,apron:1.2}));
@@ -51,7 +53,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   else mp.triggers.push({r:[39.6,40,-42,-38],go:()=>goMap('route8','west')});
   // 町の人
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a5a8a,topD:0x3a3a6a,beard:true,pants:0x4a4a3a},4.6,-58,Math.PI/2,['オオアミシティは むかしから 道が 集まる 町じゃ。','あの 黒い 塔は ある日 とつぜん 建ったんじゃよ……']);
-  addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,pants:0xffd2a8},-4.6,-20,Math.PI/2,['オオアミシティは 大きな 町。いろんな 人が 集まるのよ。']);
+  addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xe86a8a,topD:0xc85070,dress:true,pants:0xffd2a8},-4.6,-20,Math.PI/2,['オオアミシティは 大きな 町。いろんな 人が 集まるのよ。','東の 赤い 屋根の 家には、わざの たつじんが 住んでるわ。','モンスターが 忘れた技を、思い出させて くれるんですって。']);
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x40a070,topD:0x208050,pants:0x303030},-6,-62,0,['ジムリーダーの シラサトさんは、でんきと ノーマルの 使い手。','いわの 技が よく効くよ！ ジムは でんきの ゲートが しかけさ。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0xffffff,topD:0xdddddd,pants:0x3b3b5c,scale:0.8},24,-40,Math.PI,['東の 門に、こわい 人たちが 立ってるんだ……']);
   yhItems(mp,[['oma',-37,-96,0,'hyperpotion',2],['omb',37,-66,0,'maxrevive',1]]);
@@ -63,7 +65,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   addGrass(mp,[-37,37,-98,-2],2500);
   entranceGate(mp,0,-1.2,0,'オオアミシティ','道の 集まる 町','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route7','north')});
-  mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};
+  mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,waza:HW.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};
   mp.camOff=[0,11,12];mp.song='oami';kfOami(mp);return mp;}
 
 function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。','あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。']});}
@@ -78,6 +80,24 @@ function buildOamiH1(){return buildSimpleHouse({back:'oami',sp:'h1',area:'オオ
 function buildOamiH2(){return buildSimpleHouse({back:'oami',sp:'h2',area:'オオアミシティ',wall:0xeef0f6,rug:0x3a6a5a,people:[
   {look:{style:'short',hair:0x3a2a1a,top:0x3a6a5a,topD:0x2a4a3a,pants:0x3b3b5c},lines:['塔が 建つ 前、あそこは 星見の 丘 だったんだ。','黒い 服の 人たちは、夜に なると 塔へ 何かを 運んでいるよ。']},
   {look:{style:'bun',hair:0x8a4a2a,top:0xf0a040,topD:0xd08020,dress:true,pants:0xffd2a8},lines:['東の ぼうそうむらへ 行く 道も、ふさがれちゃって 困ってるの。']}]});}
+
+/* ---------- わざの たつじんの 家：忘れた技を 思い出す（menu.js の pRecall） ---------- */
+function buildOamiWaza(){const mp=hmRoom({wall:0xefe2c4,back:'oami',sp:'waza',area:'オオアミシティ'});
+  hmShelf(mp,3.3,-3.7,true);hmShelf(mp,-3.5,-3.7,true);hmPlant(mp,4.1,2.9);
+  // たたみの けいこ場
+  rmPut(mp,'wzTatami',K=>{for(let i=0;i<4;i++){const x=(i%2?1:-1)*0.92,z=(i>1?1:-1)*0.92;K.box(1.80,0.07,1.80,x,0.035,z,{k:'cloth',c:i%3?0xb9b878:0xc6c488,b:0.012,j:0.01});[-1,1].forEach(s=>K.box(1.80,0.012,0.10,x,0.075,z+s*0.85,{k:'cloth',c:0x2f4a38,b:0,j:0}));}},1.7,0.5);
+  // かけじく（奥の かべ）
+  rmPut(mp,'wzScroll',K=>{[0,1].forEach(i=>{const x=i*1.0;K.box(0.72,1.62,0.02,x,1.86,0,{k:'cloth',c:0x5a3a4a,b:0});K.box(0.54,1.14,0.02,x,1.88,0.014,{k:'plaster',c:0xf4ecd8,b:0});[2.68,1.04].forEach(y=>K.bar([x-0.42,y,0.02],[x+0.42,y,0.02],0.032,8,{c:0x4a2e1a}));
+    [[0,2.20,0.30,0.055,0.3],[0.03,1.98,0.055,0.36,0.12],[-0.10,1.78,0.055,0.30,-0.5],[0.12,1.70,0.055,0.26,0.6],[0,1.52,0.26,0.05,-0.15]].forEach(([dx,y,w,h,rz],q)=>{if(i&&q===2)return;K.push(x+dx,y,0.03,0,0,rz);K.box(w,h,0.008,0,0,0,{k:'paint',c:0x1c1c22,b:0,j:0});K.pop();});});},0.9,-4.02);
+  // けいこ用の 木人
+  rmPut(mp,'wzDummy',K=>{K.cyl(0.42,0.46,0.10,14,0,0.05,0,{c:0x5a3a22});K.cyl(0.17,0.19,1.45,12,0,0.82,0,{c:0x9a6a3c});K.ball(0.20,0,1.68,0,{c:0xa87848});[[0.62,1.28,0.7],[-0.62,1.28,0.5],[0.5,0.86,0.9]].forEach(([x,y,z])=>K.bar([0,y,0.05],[x*0.8,y+0.04,z*0.6],0.045,8,{c:0x7a4e2c}));[0.62,1.12].forEach(y=>K.cyl(0.185,0.185,0.09,12,0,y,0,{k:'cloth',c:0xb03a30}));},-3.2,0.4,0.6);mp.circles.push([-3.2,0.4,0.6]);
+  mp.inter.push({x:-2.4,z:1.2,fz:0.4,r:1.2,act:()=>say(['けいこ用の 木人だ。','数えきれない ほどの 打ちこみの あとが ある。'])},{x:1.4,z:-3.1,fz:-4,r:1.2,act:()=>say(['かけじくだ。','「忘れることも、また 修行」と 書いてある。'])});
+  const N='わざの たつじん ゲンサイ',ma=addNPC(mp,{style:'bald',beard:true,hair:0xe8e4dc,top:0x8a3a2a,topD:0x6a2a1c,pants:0x3a342c,band:true},1.7,-0.7,0,null,(c,dt)=>turnTo(c,0,dt,3));
+  ma.onTalk=async()=>{const F=G.flags;if(!G.team.length)return;
+    if(!F.wazaMet){F.wazaMet=1;await say(['わしは ゲンサイ。人は 「わざの たつじん」と 呼ぶ。','技というものは、忘れても 体の おくに 残っておる。','わしが ちょいと 気合を 入れれば、すぐに 思い出すぞ。'],N);}
+    await say([F.wazaFree?'モンスターに 技を 思い出させるか？ 1回 1,000円じゃ。':'モンスターに 技を 思い出させるか？ はじめの 1回は ただで よいぞ。'],N);
+    if(await choose(['思い出させる','また 今度'])!==0){await say(['いつでも 来るが よい。'],N);return;}setTimeout(openRecall,60);};
+  return mp;}
 
 /* ---------- オオアミジム：でんきの ゲート。スイッチを ふむと、Aの ゲートと Bの ゲートが 入れかわる ---------- */
 // 入口 → (S1で A を開ける) → A1 → 西の部屋 → (S2で B を開ける) → B2 → シラサト。東の部屋（B1）は より道

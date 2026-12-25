@@ -23,6 +23,20 @@ G.team=[newMon('hinokon',20),newMon('mizutama',20),newMon('happaru',20),newMon('
 G.learnQ=[{m:G.team[1],id:'mizuteppou'}].filter(x=>MV[x.id]);if(!G.learnQ.length)G.learnQ=[{m:G.team[1],id:Object.keys(MV)[0]}];await menuLearnQ();ok($('mnuConf').style.display!=='flex','技：メニューの 外では 出ない');menuOpen();await z(400);ok($('mnuConf').style.display==='flex','技：メニューを 開くと 聞かれる');menuBack();await z(50);G.learnQ=[];$('mnuConf').style.display='none';close();
 // 音の オフを おぼえる
 if(!muted)$('mute').onclick();ok(JSON.parse(localStorage.getItem('ksm3d_settings')).mute===true,'音：オフを 記録する');$('mute').onclick();
+// ボックス：並べ替え・検索
+G.box=['happaru','hinokon','mizutama','piyotto'].map((i,n)=>newMon(i,[9,30,5,20][n]));G.box[3].nick='そらまめ';SET.boxS='got';openBox();const ord=()=>QA('#mnuB [data-w=b]').map(e=>G.box[+e.dataset.i].lv).join();const setS=v=>{$('bxS').value=v;$('bxS').dispatchEvent(new Event('change'));};
+ok(ord()==='9,30,5,20','ボックス：捕まえた順');setS('lvd');ok(ord()==='30,20,9,5','ボックス：レベル順');setS('dex');ok(QA('#mnuB [data-w=b]').map(e=>MON[G.box[+e.dataset.i].id].dex).every((x,i,a)=>!i||a[i-1]<=x),'ボックス：図鑑順');
+const bq=$('bxQ');bq.value='ソラ';bq.dispatchEvent(new InputEvent('input'));ok(ord()==='20','ボックス：ニックネームで さがせる');Q('#mnuB [data-w=b]').click();G.team=G.team.slice(0,3);render();$('bxTake').click();ok(G.team[3].nick==='そらまめ'&&G.box.length===3&&!G.box.some(m=>m.nick),'ボックス：さがした 1体を 正しく つれていく');setS('got');close();openBox();ok(!$('bxQ').value,'ボックス：開き直すと 検索は 空');close();
+// 技の 思い出し
+{const m=newMon('homurakon',30);m.moves=m.moves.slice(0,4);G.team=[m];G.flags.wazaFree=0;G.money=1500;const ids=recallList(m);ok(ids.length>0&&ids.every(k=>!m.moves.includes(k)&&MV[k]),'思い出し：候補 '+ids.length+'こ（'+ids.map(k=>MV[k].n).join('・')+'）');const lvOk=ids.every(k=>['hinokon','homurakon'].some(i=>MON[i].ls.some(l=>l[1]===k&&l[0]<=30)));ok(lvOk,'思い出し：いまの レベルまでの 技だけ');
+const run=async()=>{openRecall();if(!wide())Q('#mnuB [data-i]').click();const k=Q('#mnuB [data-rc]').dataset.rc;Q('#mnuB [data-rc]').click();await z(20);const n0=m.moves.length;if(n0>=4){Q('#mnuConf [data-pk="1"]').click();await z(20);}$('cfY').click();await z(20);return k;};
+let k=await run();ok(m.moves[1]===k&&G.money===1500&&G.flags.wazaFree===1,'思い出し：1回目は ただ');close();k=await run();ok(m.moves[1]===k&&G.money===500,'思い出し：2回目は 1000円');close();openRecall();if(!wide())Q('#mnuB [data-i]').click();ok(Q('#mnuB [data-rc]').disabled,'思い出し：おかねが ないと 選べない');if(!wide()){menuBack();ok(MENU.open&&Q('#mnuB [data-i]'),'思い出し：もどるで 手持ちへ');}close();}
+// 状態異常の 薬
+{const m=G.team[0];G.bag.mint=2;ok(!!canUseOn('mint',m),'ミント：元気なら 使えない');m.st='par';const r=applyItem('mint',m);ok(!m.st&&G.bag.mint===1&&r.includes('まひ'),'ミント：'+r);m.st='slp';m.hp=0;ok(!!canUseOn('mint',m),'ミント：ひんしには 使えない');m.hp=stat(m).hp;m.st=null;B.on=true;B.p=m;B.ps={conf:3};ok(!canUseOn('mint',m)&&applyItem('mint',m).includes('こんらん')&&!B.ps.conf,'ミント：こんらんも 治る');B.on=false;ok(shopItems().includes('mint'),'ミント：お店に ならぶ');}
+// 技ボタンの 印
+B.e=newMon('happaru',10);B.e.knw=false;const fk=Object.keys(MV).find(k=>MV[k].t==='fire'&&MV[k].p),wk=Object.keys(MV).find(k=>MV[k].t==='water'&&MV[k].p),nk=Object.keys(MV).find(k=>MV[k].t==='fire'&&!MV[k].p);ok(!mvMark(fk),'印：はじめて 会う 相手には 出ない');B.e.knw=true;ok(mvMark(fk).includes('抜群')&&mvMark(wk).includes('今ひとつ')&&(!nk||!mvMark(nk)),'印：抜群・今ひとつ・変化技は なし');
+// マップの 町の 説明
+G.flags.badges={hanasaki:1};G.flags.q={h_honey:{s:1,b:0,n:0}};const mh=mapInfoH('ハナサキタウン');ok(/イワイ/.test(mh)&&/入手ずみ/.test(mh)&&/花みつ/.test(mh)&&/どうぐや/.test(mh),'マップ：町の 施設・ジム・お願いごと');ok(/まだ/.test(mapInfoH('セセラギシティ'))&&WMAP.every(w=>typeof mapInfoH(w[0])==='string'),'マップ：どの 場所も 説明が 作れる');ok(/野生/.test(mapInfoH('1ばんどうろ')),'マップ：道路は 野生の モンスター');
 // ホーム：タイルが 1画面に おさまる
 menuOpen();const L=QA('#mnuB .tile').map(e=>e.getBoundingClientRect().bottom);ok(Math.max(...L)<=innerHeight,'ホーム：タイルが ぜんぶ 見える');close();
 // どの 場所でも 地図に いまの 場所が 出る

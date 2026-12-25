@@ -8,7 +8,7 @@ function showLine(){const txt=dlg.lines[dlg.i];dlg.full=txt;let n=0,tk=0;const s
 function dlgNext(){if(dlg.typing){clearInterval(dlg.tm);dlg.typing=false;$('dlgT').textContent=dlg.full;return;}sfx('sel');dlg.i++;if(dlg.i>=dlg.lines.length){dlg.open=false;$('dlg').style.display='none';const r=dlg.res;dlg.res=null;if(r)setTimeout(r,60);}else showLine();}
 $('dlg').addEventListener('pointerdown',e=>{e.preventDefault();dlgNext();});
 let menu=null;
-function showMenu(el,items,cols,init){return new Promise(res=>{el.innerHTML=items.map((it,i)=>'<button data-i="'+i+'"'+(it.dis?' style="opacity:.4"':'')+'></button>').join('');[...el.children].forEach((b,i)=>{const it=items[i];b.textContent=it.label;if(it.sub){const s=document.createElement('small');s.textContent=it.sub;b.appendChild(s);}if(it.info){let tm=null,lp=false;b.onpointerdown=e=>{e.preventDefault();lp=false;clearTimeout(tm);tm=setTimeout(()=>{lp=true;menu.i=i;paint();if(navigator.vibrate)navigator.vibrate(10);},380);};b.onpointerup=e=>{e.preventDefault();clearTimeout(tm);if(lp||!menu)return;if(it.dis)return;sfx('sel');close(i);};b.onpointerleave=b.onpointercancel=()=>clearTimeout(tm);b.oncontextmenu=e=>e.preventDefault();}
+function showMenu(el,items,cols,init){return new Promise(res=>{el.innerHTML=items.map((it,i)=>'<button data-i="'+i+'"'+(it.dis?' style="opacity:.4"':'')+'></button>').join('');[...el.children].forEach((b,i)=>{const it=items[i];b.textContent=it.label;if(it.sub){const s=document.createElement('small');s.textContent=it.sub;if(it.mark)s.insertAdjacentHTML('afterbegin',it.mark);b.appendChild(s);}if(it.info){let tm=null,lp=false;b.onpointerdown=e=>{e.preventDefault();lp=false;clearTimeout(tm);tm=setTimeout(()=>{lp=true;menu.i=i;paint();if(navigator.vibrate)navigator.vibrate(10);},380);};b.onpointerup=e=>{e.preventDefault();clearTimeout(tm);if(lp||!menu)return;if(it.dis)return;sfx('sel');close(i);};b.onpointerleave=b.onpointercancel=()=>clearTimeout(tm);b.oncontextmenu=e=>e.preventDefault();}
 else b.onpointerdown=e=>{e.preventDefault();if(it.dis)return;sfx('sel');close(i);};});el.style.display=cols?'grid':'flex';menu={el,items,i:Math.max(0,Math.min(init||0,items.length-1)),cols:cols||1,close};paint();
 function close(i){el.style.display='none';menu=null;infoBox(null);res(i);}});}
 // わざなどの説明を出す小さな窓（選んでいる項目に info があるとき）
@@ -20,6 +20,9 @@ function choose(opts){$('choice').style.flexDirection='column';return showMenu($
 function mvInfoH(k){const v=MV[k];if(!v)return '';const T=TYPES[v.t]||['?','#888'];return '<div class="mi-t"><b>'+v.n+'</b><span class="mi-tp" style="background:'+T[1]+'">'+T[0]+'</span></div><div class="mi-s">'+(typeof mvDesc==='function'?mvDesc(v):'')+'</div>'+(v.d?'<div class="mi-d">'+v.d+'</div>':'');}
 
 function learnMoveInfo(id){return '<div class="learn-label">新しい技</div>'+mvInfoH(id);}
+
+// 前に 会ったことのある 相手だけ：効果が 抜群か 今ひとつかの 印
+function mvMark(id){const v=MV[id];if(!v||!v.p||!B.e||!B.e.knw)return '';const x=effOf(v.t,B.e);return x>1?'<span class="efm hi">抜群</span>':x<1?'<span class="efm lo">今ひとつ</span>':'';}
 
 // バトルの技ボタンに出す短い目印（大事な特徴だけ）
 function mvTags(v){const t=[];if(v.pri>0)t.push('先制');if(v.pri<0)t.push('後攻');if(v.hits)t.push(v.hits[0]+'〜'+v.hits[1]+'回');if(v.sure)t.push('必中');else if(v.acc&&v.acc<100)t.push('命中'+v.acc);

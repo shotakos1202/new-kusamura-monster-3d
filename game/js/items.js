@@ -4,6 +4,7 @@ const ITEMS={
   potion:{n:'くすり',tab:'heal',price:300,badge:0,d:'モンスター1体の HP を 20 回復する。',heal:20},
   superpotion:{n:'いいくすり',tab:'heal',price:700,badge:2,d:'モンスター1体の HP を 60 回復する。',heal:60},
   hyperpotion:{n:'すげーくすり',tab:'heal',price:1500,badge:4,d:'モンスター1体の HP を 200 回復する。',heal:200},
+  mint:{n:'スッキリミント',tab:'heal',price:250,badge:0,d:'どく・まひ・やけど・ねむり・こおり・こんらんを 治す。',cure:1},
   revive:{n:'げんきのつぶ',tab:'heal',price:1500,badge:1,d:'ひんしのモンスターを HP 半分で復活させる。',revive:0.5},
   maxrevive:{n:'げんきのけっしょう',tab:'heal',price:4000,badge:7,d:'ひんしのモンスターを HP 満タンで復活させる。',revive:1},
   candy:{n:'ふしぎなキャンディ',tab:'heal',price:0,d:'モンスター1体のレベルを 1 上げる。（店では買えない）',candy:1},
@@ -29,12 +30,14 @@ function bagSetOrder(ks){const all=ITEM_ORDER.slice().sort((a,b)=>bagRank(a)-bag
 function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
   if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx)return '元気いっぱい';return '';}
   if(it.revive){return m.hp>0?'ひんしではない':'';}
+  if(it.cure){if(m.hp<=0)return 'ひんしには使えない';return m.st||(B.on&&m===B.p&&B.ps.conf)?'':'おかしな所は ない';}
   if(it.candy){return m.lv>=100?'これ以上上がらない':'';}
   return 'ここでは使えない';}
 // 使う（フィールド用）。戻り値はメッセージ、使えなければ null
 function applyItem(k,m){const it=ITEMS[k];if(canUseOn(k,m))return null;const mx=stat(m).hp,nm=mName(m);G.bag[k]--;
   if(it.heal){const b=m.hp;m.hp=Math.min(mx,m.hp+it.heal);return nm+'の HP が '+Math.ceil(m.hp-b)+' 回復した！';}
   if(it.revive){m.hp=Math.max(1,Math.floor(mx*it.revive));m.st=null;return nm+'は 元気を とりもどした！';}
+  if(it.cure){const s=m.st&&STATUS_NM[m.st]?STATUS_NM[m.st][0]:'こんらん';m.st=null;m.slp=0;if(B.on&&m===B.p)B.ps.conf=0;return nm+'の '+s+'が 治った！';}
   if(it.candy){const b=stat(m);m.lv++;m.exp=m.lv**3;const a=stat(m);m.hp=Math.min(a.hp,m.hp+a.hp-b.hp);
     // 空きがある技はここで覚え、表示だけ後で行う。入れ替えが必要なら選択を待つ。
     for(const [l,id] of MON[m.id].ls){

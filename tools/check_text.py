@@ -61,7 +61,7 @@ async def run(p,W,H):
   await E("document.getElementById('toast').style.display='none'")
   for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),
                ('マップ',"__dbg.menuOpenAt('map')"),('お願い帳',"(Object.keys(QUESTS).forEach((k,i)=>{G.flags.q=G.flags.q||{};G.flags.q[k]={s:i%3===0?99:i%3===1?1:2,b:255,n:1};}),__dbg.menuOpenAt('quest'))"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
-               ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')")]:
+               ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')"),('わざを 思い出す',"openRecall();document.querySelector('#mnuB [data-i]').click()"),('マップ：町の 説明',"G.visited['オオアミシティ']=1;__dbg.menuOpenAt('map');document.getElementById('mapInfo').innerHTML=mapInfoH('オオアミシティ')")]:
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
     if n=='バッグ':
       await E("G.team[0].hp=1;document.querySelector('#mnu [data-k=potion]').click();document.querySelector('#bagUse [data-i]').click()")
