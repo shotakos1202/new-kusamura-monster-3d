@@ -24,6 +24,8 @@ def gather(f):
         Nw=(np.linalg.inv(W[:3,:3]).T@N.T).T;Nw/=np.maximum(np.linalg.norm(Nw,axis=1,keepdims=True),1e-9)
         m=j['materials'][p.get('material',0)] if j.get('materials') else {};pb=m.get('pbrMetallicRoughness',{})
         col=np.array(pb.get('baseColorFactor',[1,1,1,1])[:3]);em=np.array(m.get('emissiveFactor',[0,0,0]));rough=pb.get('roughnessFactor',1)
+        if 'COLOR_0' in p['attributes']:vc=acc(j,bb,p['attributes']['COLOR_0'])[I.reshape(-1,3)];col=np.concatenate([vc.mean(1)[:,None]*col],1)  # 頂点の色（三角形ごとの平均）
+        if m.get('alphaMode')=='BLEND' and 'COLOR_0' in p['attributes'] and pb.get('baseColorFactor',[1,1,1,1])[3]<0.5:continue  # うすい殻は描かない
         out.append((Pw[I.reshape(-1,3)],Nw[I.reshape(-1,3)],col,em,rough))
     for c in n.get('children',[]):walk(c,W)
   for r in j['scenes'][j.get('scene',0)]['nodes']:walk(r,np.eye(4))
@@ -49,7 +51,7 @@ def render(parts,yaw,S=420):
       if not m.any():continue
       n=w0[...,None]*Nv[t,0]+w1[...,None]*Nv[t,1]+w2[...,None]*Nv[t,2];n/=np.maximum(np.linalg.norm(n,axis=-1,keepdims=True),1e-9)
       d=np.clip(n@L,0,1);sp=np.power(np.clip(n@H,0,1),4+60*(1-rough))*(1-rough)*0.9
-      sh=col*(0.32+0.75*d)[...,None]+sp[...,None]+em
+      sh=(col[t] if col.ndim>1 else col)*(0.32+0.75*d)[...,None]+sp[...,None]+em
       sub[m]=z[m];img[y0:y1,x0:x1][m]=lin2s(np.clip(sh,0,1))[m]
   return Image.fromarray((np.clip(img,0,1)*255).astype(np.uint8))
 if __name__=='__main__':

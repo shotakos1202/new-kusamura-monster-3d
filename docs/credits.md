@@ -50,3 +50,5 @@
 
 - `assets/bgm/*.m4a`（公開時に `audio/`） — 29曲と 短い曲6つ。作曲・編曲は すべて このゲームの ための オリジナル（楽譜は `tools/bgm/songs.py`）。くわしくは docs/bgm.md。
 - 演奏の 楽器の音：MuseScore_General SoundFont（MIT License。© 2018-2021 S. Christian Collins。Fluid (R3) Mono GM © 2014-2017 Michael Cowgill、Fluid R3 GM © 2000-2002, 2008 Frank Wen、Temple Blocks © 2002 Ethan Winer を 土台に したもの。一部は CC0／パブリックドメイン）。音源ファイルそのものは リポジトリに 入れていない（録音した 曲だけ）。
+
+- `assets/models/monsters/R5-memory.glb`（151体目・仮の名前）：Claude がコードで作成（`tools/make_r5.py`）。外部の素材は使っていない。

@@ -55,6 +55,9 @@ def lum(m):
   c=m.get('pbrMetallicRoughness',{}).get('baseColorFactor',[1,1,1,1]);return sum(c[:3])/3,c
 def run(src,dst):
   j,bb=load(src);rep=[]
+  # 仕上げずみのモデル（tools/make_r5.py など。頂点の色・法線を持つ）は、そのまま使う
+  if j.get('asset',{}).get('extras',{}).get('keep'):
+    import shutil;shutil.copyfile(src,dst);return ['仕上げずみ（keep）：そのまま使う']
   names0=[(n.get('name'),n.get('children'),n.get('translation'),n.get('rotation'),n.get('scale')) for n in j['nodes']]
   # ---- 目の分離（Head 内の黒い小さな左右対の部品と白いハイライト） ----
   head=next((i for i,n in enumerate(j['nodes']) if n.get('name')=='Head' and 'mesh' in n),None)
