@@ -95,7 +95,7 @@ function buildOamiWaza(){const mp=hmRoom({wall:0xefe2c4,back:'oami',sp:'waza',ar
   const N='わざの たつじん ゲンサイ',ma=addNPC(mp,{style:'bald',beard:true,hair:0xe8e4dc,top:0x8a3a2a,topD:0x6a2a1c,pants:0x3a342c,band:true},1.7,-0.7,0,null,(c,dt)=>turnTo(c,0,dt,3));
   ma.onTalk=async()=>{const F=G.flags;if(!G.team.length)return;
     if(!F.wazaMet){F.wazaMet=1;await say(['わしは ゲンサイ。人は 「わざの たつじん」と 呼ぶ。','技というものは、忘れても 体の おくに 残っておる。','わしが ちょいと 気合を 入れれば、すぐに 思い出すぞ。'],N);}
-    await say([F.wazaFree?'モンスターに 技を 思い出させるか？ 1回 1,000円じゃ。':'モンスターに 技を 思い出させるか？ はじめの 1回は ただで よいぞ。'],N);
+    await say([F.wazaFree?'モンスターに 技を 思い出させるか？ 1回 '+RECALL_FEE.toLocaleString()+'円じゃ。':'モンスターに 技を 思い出させるか？ はじめの 1回は ただで よいぞ。'],N);
     if(await choose(['思い出させる','また 今度'])!==0){await say(['いつでも 来るが よい。'],N);return;}setTimeout(openRecall,60);};
   return mp;}
 

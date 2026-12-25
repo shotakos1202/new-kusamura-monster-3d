@@ -238,7 +238,7 @@ $('shGo').onclick=()=>{if(P.n<1)return;if(buy){G.money-=pr*P.n;G.bag[k]=(G.bag[k
 {const c=el.querySelector('.card.cur'),a=$('shAct');if(!W&&c){const over=c.getBoundingClientRect().bottom-a.getBoundingClientRect().top+8;if(over>0)el.scrollTop+=over;}}}}
 function openShop(id){menuOpenAt('shop',{shop:id||'town',shopTab:'buy',pick:null});}
 // わざの たつじん（オオアミシティ）：忘れた技・覚えなかった技を 思い出す。進化する前に 覚えた技も ふくむ
-const RECALL_FEE=1000;
+const RECALL_FEE=5000;
 function recallList(m){const ids=[],pre={};Object.values(MON).forEach(x=>{if(x.evo)pre[x.evo.to]=x.id;});let k=m.id,n=0;const L=[];while(k&&MON[k]&&n++<4){L.push(...MON[k].ls.filter(l=>l[0]<=m.lv));k=pre[k];}
 L.sort((a,b)=>b[0]-a[0]).forEach(([,id])=>{if(MV[id]&&!m.moves.includes(id)&&!ids.includes(id))ids.push(id);});return ids;}
 function openRecall(){menuOpenAt('recall',{pick:null,detail:null});}

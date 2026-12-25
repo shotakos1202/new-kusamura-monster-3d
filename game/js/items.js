@@ -4,7 +4,7 @@ const ITEMS={
   potion:{n:'くすり',tab:'heal',price:300,badge:0,d:'モンスター1体の HP を 20 回復する。',heal:20},
   superpotion:{n:'いいくすり',tab:'heal',price:700,badge:2,d:'モンスター1体の HP を 60 回復する。',heal:60},
   hyperpotion:{n:'すげーくすり',tab:'heal',price:1500,badge:4,d:'モンスター1体の HP を 200 回復する。',heal:200},
-  mint:{n:'スッキリミント',tab:'heal',price:250,badge:0,d:'どく・まひ・やけど・ねむり・こおり・こんらんを 治す。',cure:1},
+  mint:{n:'スッキリミント',tab:'heal',price:500,badge:0,d:'どく・まひ・やけど・ねむり・こおり・こんらんを 治す。',cure:1},
   revive:{n:'げんきのつぶ',tab:'heal',price:1500,badge:1,d:'ひんしのモンスターを HP 半分で復活させる。',revive:0.5},
   maxrevive:{n:'げんきのけっしょう',tab:'heal',price:4000,badge:7,d:'ひんしのモンスターを HP 満タンで復活させる。',revive:1},
   candy:{n:'ふしぎなキャンディ',tab:'heal',price:0,d:'モンスター1体のレベルを 1 上げる。（店では買えない）',candy:1},
