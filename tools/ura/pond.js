@@ -3,14 +3,14 @@
 const PC=[8,9],PR=2.46,U={T:null};
 const NOISE=`float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}float fb(vec3 p){return vn(p)*.5+vn(p*2.03+7.)*.27+vn(p*4.1+3.)*.15+vn(p*8.3)*.08;}`;
 const MOON=new THREE.Vector3(0.10,0.342,1).normalize();
-const uni={t:{value:0},s:{value:0},glow:{value:0},moon:{value:MOON},refl:{value:null},rm:{value:new THREE.Matrix4()},lit:{value:0},hasR:{value:1},camP:{value:new THREE.Vector3()}};
+const uni={t:{value:0},s:{value:0},glow:{value:0},moon:{value:MOON},refl:{value:null},rm:{value:new THREE.Matrix4()},lit:{value:0},hasR:{value:1},day:{value:0},camP:{value:new THREE.Vector3()}};
 const TM='#include <tonemapping_fragment>\n#include <encodings_fragment>';
 // 空：星・月・うすい雲
 function skyDome(){const m=new THREE.Mesh(new THREE.SphereGeometry(150,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:uni,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:NOISE+`varying vec3 d;uniform vec3 moon;uniform float t;void main(){vec3 n=normalize(d);float h=clamp(n.y,0.,1.);vec3 c=mix(vec3(.050,.115,.27),vec3(.006,.014,.060),pow(h,.55));c*=mix(.16,1.,smoothstep(-.02,.10,n.y));float md=dot(n,moon);
+ fragmentShader:NOISE+`varying vec3 d;uniform vec3 moon;uniform float t,day;void main(){vec3 n=normalize(d);float h=clamp(n.y,0.,1.);vec3 c=mix(vec3(.050,.115,.27),vec3(.006,.014,.060),pow(h,.55));c*=mix(.16,1.,smoothstep(-.02,.10,n.y));float md=dot(n,moon);
  vec3 q=n*170.;vec3 id=floor(q);float r=h3(id);vec3 f=fract(q)-.5;float st=step(.9915,r)*smoothstep(.34,.0,length(f))*(.6+.4*sin(t*3.+r*400.));c+=st*vec3(.75,.85,1.)*1.6*smoothstep(.02,.25,h);
  float mk=smoothstep(.99905-.00012,.99905+.00012,md);float cr=fb(n*42.);c+=vec3(.35,.5,.85)*.55*pow(max(md,0.),90.)+vec3(.5,.65,1.)*.35*pow(max(md,0.),900.);c=mix(c,vec3(1.5,1.55,1.5)*(.72+.45*cr),mk);
- float cl=smoothstep(.48,.80,fb(vec3(n.x*3./(h+.22)+t*.012,n.z*1.6/(h+.22),t*.01)));c=mix(c,mix(vec3(.045,.085,.20),vec3(.42,.52,.75),pow(max(md,0.),14.)),cl*.55*smoothstep(.02,.18,h));gl_FragColor=vec4(c,1.);
+ float cl=smoothstep(.48,.80,fb(vec3(n.x*3./(h+.22)+t*.012,n.z*1.6/(h+.22),t*.01)));c=mix(c,mix(vec3(.045,.085,.20),vec3(.42,.52,.75),pow(max(md,0.),14.)),cl*.55*smoothstep(.02,.18,h));if(day>.5){vec3 b=mix(vec3(.36,.62,.95),vec3(.06,.24,.74),pow(h,.6));float k=smoothstep(.56,.80,fb(vec3(n.x*5./(h+.30)+t*.01,n.z*5./(h+.30),2.)));b=mix(b,vec3(1.05,1.0,.92),k*.8*smoothstep(.01,.12,h));b+=vec3(1.,.80,.45)*pow(max(dot(n,normalize(vec3(-.5,.42,-.8))),0.),6.)*.5;c=b;}gl_FragColor=vec4(c,1.);
 ${TM}
 }`}));m.renderOrder=-20;m.frustumCulled=false;return m;}
 // 水：割れ具合 s。左右へよって、ふちが持ち上がる。表面と、割れ目の かべ
@@ -20,15 +20,15 @@ void main(){vec3 p=position;/* x:-1..1（符号＝左右）, y:深さ(壁), z:-1
  float x=mix(g,e,ax);/* ax=0 割れ目, 1 岸 */float d=(x-g)*R;float H=s*(1.15*e+.12)*exp(-d*1.55);H+=s*.10*sin(z*9.+t*2.2+sg)*exp(-d*2.);H*=smoothstep(0.,.10,e);float rip=(sin(length(vec2(x*sg,z-.9))*26.-t*5.)*.012*exp(-length(vec2(x*sg,z-.9))*1.2))*(1.-s);
  vec3 w=vec3(sg*x*R,H-.10+rip,z*R);wall=wl;crest=H;if(wl>.5){float k=p.y;w.y=mix(-3.6,H-.10,k);w.x=sg*(g*R+(.42*s*sin(k*3.14)*(1.-k*.2)-.10*s*pow(k,6.)) );w.x+=.05*s*sin(k*13.-t*3.5+z*8.);}
  q=vec2(z*R,w.y);w+=vec3(${PC[0]}.,0.,${PC[1]}.);wp=w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
-const WF=NOISE+`uniform float s,t,glow,hasR;uniform vec3 moon,camP;uniform sampler2D refl;uniform mat4 rm;varying vec3 wp;varying float wall,crest;varying vec2 q;
+const WF=NOISE+`uniform float s,t,glow,hasR,day;uniform vec3 moon,camP;uniform sampler2D refl;uniform mat4 rm;varying vec3 wp;varying float wall,crest;varying vec2 q;
 float hgt(vec2 p){return fb(vec3(p*1.7,t*.42))*.6+fb(vec3(p*4.6+4.,t*.7))*.25;}
 void main(){vec3 V=normalize(camP-wp),g=cross(dFdx(wp),dFdy(wp));g=normalize(g);if(dot(g,V)<0.)g=-g;vec3 n;vec2 uv=wall>.5?vec2(q.x,q.y*.7-t*.55*s):wp.xz;float e=.03,a=hgt(uv),bx=hgt(uv+vec2(e,0.)),by=hgt(uv+vec2(0.,e));vec2 dn=vec2(a-bx,a-by)/e;float am=mix(.16,.55,s);
  n=wall>.5?normalize(g+vec3(0.,dn.y,dn.x)*am):normalize(g+vec3(dn.x,0.,dn.y)*am);float f=.03+.97*pow(1.-max(dot(n,V),0.),5.);vec3 r=reflect(-V,n);float md=max(dot(r,moon),0.);
- vec3 sky=mix(vec3(.05,.115,.27),vec3(.008,.018,.07),pow(clamp(r.y,0.,1.),.55))+vec3(.35,.5,.85)*.5*pow(md,40.);
+ vec3 sky=mix(vec3(.05,.115,.27),vec3(.008,.018,.07),pow(clamp(r.y,0.,1.),.55))+vec3(.35,.5,.85)*.5*pow(md,40.);if(day>.5){sky=mix(vec3(.30,.52,.80),vec3(.08,.28,.70),pow(clamp(r.y,0.,1.),.6));md=max(dot(r,normalize(vec3(-.5,.42,-.8))),0.);}
  if(hasR>.5&&wall<.5){vec4 c=rm*vec4(wp+vec3(n.x*.9,0.,n.z*.9)*.55,1.);vec3 R2=texture2D(refl,clamp(c.xy/c.w,.002,.998)).rgb;sky=mix(sky,R2,1.-s*.85);}
  float ca=pow(1.-abs(fb(vec3(uv*2.6,t*.6))*2.-1.),7.)+pow(1.-abs(fb(vec3(uv*4.4+9.,t*.8))*2.-1.),9.)*.7;
  vec3 deep=mix(vec3(.004,.020,.055),vec3(.010,.11,.22),smoothstep(-3.2,.9,wp.y)*s);float up=wall>.5?exp((-wp.y-3.6)*.55+1.6):.35*s;up=min(up,1.1);vec3 tr=deep+vec3(.012,.16,.58)*glow*(.10+.34*up)+vec3(.16,.58,1.)*ca*glow*(wall>.5?.24:.07);
- vec3 c=mix(tr,sky,clamp(f*(wall>.5?1.:1.25)+(wall<.5?.20*(1.-s):0.),0.,1.));c+=vec3(.95,1.,1.05)*pow(md,900.)*3.2+vec3(.7,.85,1.)*pow(md,130.)*.20;
+ if(day>.5)tr=vec3(.012,.13,.16)+vec3(.03,.22,.20)*(.4+hgt(wp.xz*.6))+vec3(.5,.7,.55)*ca*.10;vec3 c=mix(tr,sky,clamp(f*(wall>.5?1.:1.25)+(wall<.5?.20*(1.-s):0.),0.,1.));c+=vec3(.95,1.,1.05)*pow(md,900.)*3.2+vec3(.7,.85,1.)*pow(md,130.)*.20;
  float fo=smoothstep(.45,1.05,crest)*smoothstep(.42,.70,fb(vec3(wp.xz*5.,t*.9)+wp.y));float ed=wall>.5?smoothstep(.16,.0,crest-.10-wp.y):0.;c+=vec3(.50,.72,.95)*(fo*.20+ed*.34)*s;gl_FragColor=vec4(c,wall>.5?.92*smoothstep(-2.6,-.5,wp.y):mix(.985,.95,s));
 ${TM}
 }`;
@@ -98,4 +98,4 @@ async function uraFrame(T){let c=0,u=T;while(c<CUT.length-1&&u>=CUT[c].d){u-=CUT
  const tt=performance.now()/1000;U.yu.visible=U.el.grp.visible=player.grp.visible=c<2;if(c<2){const P={root:[0,0,0],armL:[-1.24,1.08,.32],armR:[-1.12,0,-.54],elbowL:-.72,elbowR:-.03,head:[.05+.03*Math.sin(t*1.2),.03*Math.sin(t*.8),0]};if(dn)CINE.poses.clear();cinePose(player,P,.001);glbIdle(U.yu.userData.P,t,0);}
  cam.position.set(...q.p);cam.fov=q.f;cam.near=.05;cam.far=320;cam.up.set(0,1,0);if(c===2)cam.up.set(Math.cos(q.r),0,Math.sin(q.r));cam.updateProjectionMatrix();cam.lookAt(...q.l);cam.updateMatrixWorld();SH.cam=()=>({p:q.p,l:q.l,f:q.f});sunFollow(new THREE.Vector3(8,0,10.5));uraTick(t);const r=U.fl;if(c<2){r.visible=true;r.position.set(8,.985+Math.sin(t*1.3)*.003,11.98);}else r.visible=false;
  U.fire.material.opacity=.85+.15*Math.sin(t*5);U.fire.scale.setScalar(3.0+.22*Math.sin(t*6));U.fire.visible=c===2;U.mist.visible=false;U.mist.material.opacity=.35;uni.hasR.value=c<2?1:0;}
-Object.assign(window,{uraSet,uraFrame,uraTOT:TOT,uraMirror:mirror,uraUni:uni,uraPre:(d,t)=>{fieldUpdate(d,t);grassPushTick(t);},uraDof:()=>null,URA:{NOISE,TM,shaft,stairs,STEP,stoneTex,ez,P0,PC}});})();
+Object.assign(window,{uraSet,uraFrame,uraTOT:TOT,uraMirror:mirror,uraUni:uni,uraPre:(d,t)=>{fieldUpdate(d,t);grassPushTick(t);},uraDof:()=>null,URA:{NOISE,TM,shaft,stairs,STEP,stoneTex,ez,P0,PC,U,uni,tick:uraTick,mirror}});})();
