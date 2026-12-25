@@ -1,7 +1,7 @@
 // areas/fuji_movie：山頂の ムービー（父さんの 最後 → 笛 → 三神）。道具は movie.js、前後の 流れは shumaku.js の fsEnding
 const FM_AIR={dusk:[0x3a3856,16,62,0.78,0xd4d4f8,0.60,0xa8aed8],dark:[0x1c142c,10,54,0.62,0xcdb4ff,0.50,0x9078c0],void:[0x050308,6,40,0.55,0xc090ff,0.30,0x6a4a98],mem:[0xeea868,30,120,0.95,0xffc080,0.55,0xffd0a0],dawn:[0xffd2a0,40,130,1.25,0xffe2b0,0.80,0xffe8d0],day:[0x9fd4ff,40,120,1.25,0xfff4e0,0.80,0xbfe3ff]};
 const FM_KNEEL={root:[0,-0.44,0],rootR:[0.10,0,0],legR:-1.86,kneeR:1.86,ankleR:-0.05,legL:0.10,kneeL:1.72,ankleL:0.5,armR:[-0.95,0,0.10],elbowR:-0.55,armL:[0.10,0,-0.22],elbowL:-0.35,head:[0.52,0,0]};
-const cF=v=>CINE.skip?Promise.resolve():fade(v);
+const cF=v=>CINE.skip?Promise.resolve():v===0&&CINE.on&&!CINE.warm?cineWarm().then(()=>CINE.skip?0:fade(0)):fade(v);
 function fmFace(c,to){const p=c.grp.position,q=to.grp?to.grp.position:{x:to[0],z:to[1]},a=Math.atan2((q.x||0)-(p.x||0),(q.z||0)-(p.z||0));c.kfRy=a;c.st.faceT=a;c.grp.rotation.y=a;return a;}
 function fmPut(c,x,z,ry){c.grp.position.x=x;c.grp.position.z=z;c.kfRy=ry;c.st.faceT=ry;c.grp.rotation.y=ry;c.talking=false;}
 /* 笛（光りながら 手から 手へ わたる） */
