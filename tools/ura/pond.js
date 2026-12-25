@@ -3,14 +3,14 @@
 const PC=[8,9],PR=2.46,U={T:null};
 const NOISE=`float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}float fb(vec3 p){return vn(p)*.5+vn(p*2.03+7.)*.27+vn(p*4.1+3.)*.15+vn(p*8.3)*.08;}`;
 const MOON=new THREE.Vector3(0.10,0.342,1).normalize();
-const uni={t:{value:0},s:{value:0},glow:{value:0},moon:{value:MOON},refl:{value:null},rm:{value:new THREE.Matrix4()},lit:{value:0},hasR:{value:1},day:{value:0},camP:{value:new THREE.Vector3()}};
+const uni={t:{value:0},s:{value:0},glow:{value:0},moon:{value:MOON},refl:{value:null},rm:{value:new THREE.Matrix4()},lit:{value:0},hasR:{value:1},day:{value:0},grey:{value:0},camP:{value:new THREE.Vector3()}};
 const TM='#include <tonemapping_fragment>\n#include <encodings_fragment>';
 // 空：星・月・うすい雲
 function skyDome(){const m=new THREE.Mesh(new THREE.SphereGeometry(150,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:uni,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:NOISE+`varying vec3 d;uniform vec3 moon;uniform float t,day;void main(){vec3 n=normalize(d);float h=clamp(n.y,0.,1.);vec3 c=mix(vec3(.050,.115,.27),vec3(.006,.014,.060),pow(h,.55));c*=mix(.16,1.,smoothstep(-.02,.10,n.y));float md=dot(n,moon);
+ fragmentShader:NOISE+`varying vec3 d;uniform vec3 moon;uniform float t,day,grey;void main(){vec3 n=normalize(d);float h=clamp(n.y,0.,1.);vec3 c=mix(vec3(.050,.115,.27),vec3(.006,.014,.060),pow(h,.55));c*=mix(.16,1.,smoothstep(-.02,.10,n.y));float md=dot(n,moon);
  vec3 q=n*170.;vec3 id=floor(q);float r=h3(id);vec3 f=fract(q)-.5;float st=step(.9915,r)*smoothstep(.34,.0,length(f))*(.6+.4*sin(t*3.+r*400.));c+=st*vec3(.75,.85,1.)*1.6*smoothstep(.02,.25,h);
  float mk=smoothstep(.99905-.00012,.99905+.00012,md);float cr=fb(n*42.);c+=vec3(.35,.5,.85)*.55*pow(max(md,0.),90.)+vec3(.5,.65,1.)*.35*pow(max(md,0.),900.);c=mix(c,vec3(1.5,1.55,1.5)*(.72+.45*cr),mk);
- float cl=smoothstep(.48,.80,fb(vec3(n.x*3./(h+.22)+t*.012,n.z*1.6/(h+.22),t*.01)));c=mix(c,mix(vec3(.045,.085,.20),vec3(.42,.52,.75),pow(max(md,0.),14.)),cl*.55*smoothstep(.02,.18,h));if(day>.5){vec3 b=mix(vec3(.36,.62,.95),vec3(.06,.24,.74),pow(h,.6));float k=smoothstep(.56,.80,fb(vec3(n.x*5./(h+.30)+t*.01,n.z*5./(h+.30),2.)));b=mix(b,vec3(1.05,1.0,.92),k*.8*smoothstep(.01,.12,h));b+=vec3(1.,.80,.45)*pow(max(dot(n,normalize(vec3(-.5,.42,-.8))),0.),6.)*.5;c=b;}gl_FragColor=vec4(c,1.);
+ float cl=smoothstep(.48,.80,fb(vec3(n.x*3./(h+.22)+t*.012,n.z*1.6/(h+.22),t*.01)));c=mix(c,mix(vec3(.045,.085,.20),vec3(.42,.52,.75),pow(max(md,0.),14.)),cl*.55*smoothstep(.02,.18,h));if(day>.5){vec3 b=mix(vec3(.36,.62,.95),vec3(.06,.24,.74),pow(h,.6));float k=smoothstep(.56,.80,fb(vec3(n.x*5./(h+.30)+t*.01,n.z*5./(h+.30),2.)));b=mix(b,vec3(1.05,1.0,.92),k*.8*smoothstep(.01,.12,h));b+=vec3(1.,.80,.45)*pow(max(dot(n,normalize(vec3(-.5,.42,-.8))),0.),6.)*.5;c=b;}if(grey>0.){vec3 q2=mix(vec3(.60,.67,.76),vec3(.34,.41,.52),pow(h,.5))*(.82+.36*fb(vec3(n.x*4./(h+.3)+t*.02,n.z*4./(h+.3),3.)));c=mix(c,q2*(day>.5?1.:.10),grey);}gl_FragColor=vec4(c,1.);
 ${TM}
 }`}));m.renderOrder=-20;m.frustumCulled=false;return m;}
 // 水：割れ具合 s。左右へよって、ふちが持ち上がる。表面と、割れ目の かべ
