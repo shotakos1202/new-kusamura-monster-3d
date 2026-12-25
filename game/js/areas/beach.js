@@ -46,10 +46,8 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   /* ---------- 防波堤（西）：岩をジャンプでわたる ---------- */
   [[-25,-61.6,0.85],[-27.2,-63.5,0.8],[-28.8,-65.8,0.8],[-30.2,-68.2,0.8],[-31.6,-70.6,0.8],[-33.2,-73.4,1.35]].forEach(([x,z,r])=>{mp.solids.push({c:[x,z,r],top:0.5});const k=mk(new THREE.DodecahedronGeometry(r*1.05,0),M(0x9a948a),x,0.15,z,g);k.scale.y=0.6;});
   /* ---------- 見張り台（はしごで登る） ---------- */
-  {const T=[2.5,5.5,-47.5,-44.5];mp.solids.push({r:T,top:3.0});const tw=new THREE.Group(),wd=M(0xffffff),rd=M(0xd84848);[[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]].forEach(([x,z])=>mk(BX(0.18,3,0.18),wd,x,1.5,z,tw));mk(BX(3,0.2,3),wd,0,2.9,0,tw);
-    [[0,-1.45,3,0.06],[0,1.45,3,0.06]].forEach(([x,z,w,d])=>mk(BX(w,0.6,d),rd,x,3.3,z,tw));[[-1.45,0],[1.45,0]].forEach(([x,z])=>mk(BX(0.06,0.6,3),rd,x,3.3,z,tw));mk(new THREE.ConeGeometry(2.2,0.9,4),rd,0,4.6,0,tw).rotation.y=Math.PI/4;[[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]].forEach(([x,z])=>mk(BX(0.08,1.2,0.08),wd,x,3.6,z,tw));
-    tw.position.set(4,0,-46);g.add(tw);mp.blocks.push([2.4,3.6,-44.6,-44.4],[4.4,5.6,-44.6,-44.4]);
-    mp.ladders.push({r:[3.4,4.6,-44.4,-43.6],dir:[0,-1],top:3.0});[3.45,4.55].forEach(x=>mk(BX(0.08,3.1,0.08),M(0x8a6040),x,1.55,-44.3,g));for(let y=0.3;y<3.1;y+=0.32)mk(BX(1.1,0.06,0.06),M(0xa07650),4,y,-44.3,g);
+  {const T=[2.5,5.5,-47.5,-44.5];mp.solids.push({r:T,top:3.0});thWatch(g,4,-46);mp.blocks.push([2.4,3.6,-44.6,-44.4],[4.4,5.6,-44.6,-44.4]);
+    mp.ladders.push({r:[3.4,4.6,-44.4,-43.6],dir:[0,-1],top:3.0});thLadder(g,4,-44.3,0,3.1,0);
     mp.inter.push({x:3.2,z:-47,y:3.0,fz:-48,r:1.0,act:()=>say(['見張り台の 双眼鏡を のぞいた……','沖の 岩場の 小島が 見える。','潮が 引くと、砂浜から 小島まで 白い 道が 続いているようだ。','小島の 北の 崖には、黒い すき間が 見える……'])});}
   /* ---------- 海の家 ---------- */
   const HB=townHouse(mp,{x:30,z:-44,w:8,d:6,h:3,roof:0xe86a3a,wall:0xfff4e0,face:'s',label:'海の家',label2:'かき氷 あります',go:()=>goMap('beachHouse','door')});
@@ -58,8 +56,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   const plank=M(0xc8a070,{flatShading:false});mk(BX(32,0.06,3.6),plank,28,0.04,-30,g,false);mk(BX(2.2,0.06,9.4),plank,30,0.04,-36,g,false);
   /* ---------- 砂のお城 ---------- */
   const castle=new THREE.Group(),sandM=M(0xe8d098);castle.position.set(-6,0,-42.6);g.add(castle);const tiers=[];
-  tiers.push(mk(BX(1.6,0.45,1.6),sandM,0,0.22,0,castle));tiers.push((()=>{const t2=new THREE.Group();mk(BX(1.0,0.45,1.0),sandM,0,0.67,0,t2);[[-0.7,-0.7],[0.7,-0.7],[-0.7,0.7],[0.7,0.7]].forEach(([x,z])=>mk(CY(0.2,0.22,0.7,8),sandM,x,0.55,z,t2));castle.add(t2);return t2;})());
-  tiers.push((()=>{const t3=new THREE.Group();mk(CY(0.3,0.36,0.6,8),sandM,0,1.18,0,t3);mk(new THREE.ConeGeometry(0.32,0.4,8),sandM,0,1.68,0,t3);mk(BX(0.02,0.4,0.02),M(0x6a4a2a),0,2.05,0,t3,false);mk(BX(0.25,0.16,0.02),M(0xd84848),0.13,2.18,0,t3,false);castle.add(t3);return t3;})());
+  [0,1,2].forEach(q=>tiers.push(thCastle(castle,q)));
   tiers.forEach((t,i)=>t.visible=!!F.castle);mp.circles.push([-6,-42.6,0.95]);
   const kid=addNPC(mp,{model:'mob_boy',style:'spiky',hair:0x2a1a12,top:0xffd84a,topD:0xe0b830,pants:0x3a7ad0,scale:0.75},-4.4,-41.6,-Math.PI/2*1.2,null,(c,dt)=>turnTo(c,-2.0,dt,3));
   kid.onTalk=async()=>{const N='砂遊びの 子';if(F.castle){await say(['見て見て！ ぼくたちの お城！','波が 来ても こわれないように、かためたんだ！'],N);return;}
@@ -76,17 +73,17 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   // 釣り場の目印（2026-12-09）：桟橋の先の床の丸い印・青い「釣り場」の旗・バケツと竿立て・遠くから見える浮かぶ魚マーク
   {const cv=document.createElement('canvas');cv.width=cv.height=128;const k=cv.getContext('2d');k.fillStyle='rgba(40,120,200,0.85)';k.beginPath();k.arc(64,64,60,0,6.3);k.fill();k.strokeStyle='#fff';k.lineWidth=6;k.beginPath();k.arc(64,64,52,0,6.3);k.stroke();
     k.fillStyle='#fff';k.beginPath();k.ellipse(58,64,26,14,0,0,6.3);k.fill();k.beginPath();k.moveTo(80,64);k.lineTo(104,48);k.lineTo(104,80);k.closePath();k.fill();k.fillStyle='rgba(40,120,200,1)';k.beginPath();k.arc(46,60,4,0,6.3);k.fill();
-    const mark=mk(new THREE.PlaneGeometry(1.6,1.6),M(0xffffff,{map:new THREE.CanvasTexture(cv),transparent:true,flatShading:false,depthWrite:false}),-18,0.615,-80.6,g,false);mark.rotation.x=-Math.PI/2;
+    const sTx=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;};const mark=mk(new THREE.PlaneGeometry(1.6,1.6),M(0xffffff,{map:sTx(cv),transparent:true,flatShading:false,depthWrite:false}),-18,0.615,-80.6,g,false);mark.rotation.x=-Math.PI/2;
     const flagCv=document.createElement('canvas');flagCv.width=128;flagCv.height=80;const f=flagCv.getContext('2d');f.fillStyle='#2a78c8';f.fillRect(0,0,128,80);f.fillStyle='#fff';f.font='bold 34px sans-serif';f.textAlign='center';f.textBaseline='middle';f.fillText('釣り場',64,42);
-    const pole=M(0xdddddd);[[-19.45,1],[-16.55,-1]].forEach(([x,sd])=>{mk(CY(0.05,0.05,2.6,6),pole,x,1.9,-81.7,g,false);const fl=mk(new THREE.PlaneGeometry(1.1,0.68),M(0xffffff,{map:new THREE.CanvasTexture(flagCv),side:THREE.DoubleSide,flatShading:false}),x+sd*0.58,2.8,-81.7,g,false);mp.fishFlags=(mp.fishFlags||[]).concat([fl]);});
+    const pole=M(0xdddddd);[[-19.45,1],[-16.55,-1]].forEach(([x,sd])=>{pkPut(g,'thFlagPole',K=>{K.bar([0,0,0],[0,2.75,0],0.045,7,{k:'board',c:0xf4f0e6});K.ball(0.075,0,2.80,0,{k:'gold',c:0xe0b848});},x,0.55,-81.7);const fl=mk(new THREE.PlaneGeometry(1.1,0.68),M(0xffffff,{map:sTx(flagCv),side:THREE.DoubleSide,flatShading:false}),x+sd*0.58,2.8,-81.7,g,false);mp.fishFlags=(mp.fishFlags||[]).concat([fl]);});
     const bk=M(0x3a8ad8);mk(CY(0.22,0.18,0.4,10),bk,-16.95,0.8,-78.2,g);mk(CY(0.2,0.2,0.04,10),M(0x4aa0e0,{flatShading:false}),-16.95,0.98,-78.2,g,false);mp.circles.push([-16.95,-78.2,0.3]);
     const rodM=M(0x2a2a2a);[0,0.18].forEach(dz=>{const r=mk(CY(0.02,0.03,1.8,5),rodM,-16.8,1.5,-77.4+dz,g,false);r.rotation.x=0.12;});mk(BX(0.12,0.5,0.5),M(0x8a5a32),-16.8,0.85,-77.3,g);
     const icv=document.createElement('canvas');icv.width=icv.height=64;const ic=icv.getContext('2d');ic.fillStyle='#fff';ic.strokeStyle='#2a78c8';ic.lineWidth=4;ic.beginPath();ic.arc(32,30,24,0,6.3);ic.fill();ic.stroke();ic.fillStyle='#2a78c8';ic.beginPath();ic.ellipse(28,30,13,8,0,0,6.3);ic.fill();ic.beginPath();ic.moveTo(40,30);ic.lineTo(52,22);ic.lineTo(52,38);ic.closePath();ic.fill();
-    mp.fishIcon=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(icv),transparent:true,depthWrite:false}));mp.fishIcon.scale.set(0.9,0.9,1);mp.fishIcon.position.set(-18,2.6,-80.6);g.add(mp.fishIcon);}
+    mp.fishIcon=new THREE.Sprite(new THREE.SpriteMaterial({map:sTx(icv),transparent:true,depthWrite:false}));mp.fishIcon.scale.set(0.9,0.9,1);mp.fishIcon.position.set(-18,2.6,-80.6);g.add(mp.fishIcon);}
   /* ---------- 潮の看板 ---------- */
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:typeof lines==='function'?lines:()=>say(lines)});};
   sign(17,-56.6,0,'潮の 時刻','沖の 小島',async()=>{const s=tideState(beachClock);await say(['看板に書いてある。','「潮が 引くと、沖の 小島まで 砂の 道が 現れます」','「満ち潮に 気をつけましょう」',s.low?'いまは 潮が 引いている。あと '+Math.ceil(s.left)+'秒くらいで 満ちてきそうだ。':s.phase==='fall'?'ちょうど 潮が 引きはじめた！':'いまは 潮が 満ちている。あと '+Math.ceil(s.phase==='rise'?s.left+TIDE.period-TIDE.fall-TIDE.low-TIDE.rise:s.left)+'秒くらいで 引きそうだ。']);});
-  sign(38,-26.6,0,'セセラギビーチ','海の家・釣り・小島',['看板に書いてある。','「セセラギビーチ」','西に 桟橋（釣り）、北の 沖に 小島。海の家で ひと休み。']);
+  sign(33.6,-26.6,0,'セセラギビーチ','海の家・釣り・小島',['看板に書いてある。','「セセラギビーチ」','西に 桟橋（釣り）、北の 沖に 小島。海の家で ひと休み。']);
   sign(-12,-56.6,0,'釣り場 ↑','桟橋の いちばん 先',['看板に書いてある。','「桟橋の いちばん 先が 釣り場です」','「青い 旗の あいだの 丸い 印で 釣りざおを たらそう」']);
   /* ---------- 貝がら ---------- */
   const shellM=M(0xffd8e8,{emissive:0xff90c0,emissiveIntensity:0.35,flatShading:false});mp.shells=[];
@@ -104,14 +101,14 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xd84848,topD:0xb03030,pants:0xf0f0f0},-2,-48,0,['潮が 引いた ときだけ、沖の 小島に 歩いて 行けるんだ。','でも 満ちてくると 道は 海の 中！ 早めに もどってね。'],(c,dt,t)=>{c.grp.rotation.y=Math.sin(t*0.4)*0.8;});
   addNPC(mp,{style:'bun',hair:0xf0d070,top:0xf8d050,topD:0xe0b030,dress:true,pants:0xffd2a8},12,-50,Math.PI,['小島の 北の 岩場の おくに、ひみつの いりえが あるらしいわ。','岩の すき間は せまいから、しゃがんで 通るのよ。']);
   /* ---------- パラソル・タオル・ビーチボール ---------- */
-  [[-4,-30,0xe84a4a],[8,-28,0x3a8ad8],[-22,-36,0xf0c030],[18,-44,0x5ac04a],[-30,-46,0xe86ab0]].forEach(([x,z,c],i)=>{const u=new THREE.Group();mk(CY(0.05,0.05,2.4,6),M(0xffffff),0,1.2,0,u);const cn=mk(new THREE.ConeGeometry(1.5,0.6,10),M(c),0,2.4,0,u);mk(BX(1.0,0.02,1.8),M(i%2?0xffffff:c),1.0,0.02,0.3,u,false);u.position.set(x,0,z);g.add(u);mp.circles.push([x,z,0.25]);});
+  [[-4,-30,0xe84a4a],[8,-28,0x3a8ad8],[-22,-36,0xf0c030],[18,-44,0x5ac04a],[-30,-46,0xe86ab0]].forEach(([x,z,c],i)=>{thParasol(g,x,z,c,[0.2,-0.3,2.9,0.5,-0.15][i]);mp.circles.push([x,z,0.25]);});
   const balls=[[-12,-38],[2,-34]].map(([x,z])=>{const b=new THREE.Group();[0xe84a4a,0xffffff,0x3a8ad8,0xf0c030].forEach((c,i)=>{const s=mk(new THREE.SphereGeometry(0.3,10,8,i*Math.PI/2,Math.PI/2),M(c,{flatShading:false}),0,0,0,b,false);});b.position.set(x,0.3,z);g.add(b);return {b,x,z,vx:0,vz:0};});
   /* ---------- 砂丘とヤシの木 ---------- */
   [[-33,-20],[-27,-23],[-19,-21],[-11,-23],[-3,-20],[6,-23],[14,-20],[22,-23],[30,-20],[38,-21],[-33,-34],[42,-44],[-33,-52]].forEach(([x,z],i)=>{makePalm(g,x,z,rnd(4.2,5.6),rnd(0.15,0.4),rnd(0,6));mp.circles.push([x,z,0.35]);});
   mp.tall.push(E(-28,-19.6,4,1.6),E(-12,-19.6,4,1.4),E(10,-19.6,4,1.4),E(26,-19.6,4,1.4),E(-31,-30,2.4,5));
   mp.blocks.push([-38,-35.6,-97,-15],[43.6,46,-97,-32.4],[43.6,46,-27.6,-15],[-46,46,-18,-15]);
   addTall(mp,null,16);addDeep(mp);addGrass(mp,[-35,43,-18,-21.5],1200);
-  entranceGate(mp,42.6,-30,Math.PI/2,'セセラギビーチ','海の家・釣り','セセラギビーチ','セセラギシティ へ');
+  entranceGate(mp,42.6,-30,Math.PI/2,'セセラギシティ','水の 町','セセラギビーチ','海の家・釣り');
   mp.triggers.push({r:[43.6,44.2,-32,-28],go:()=>goMap('seseragi','beach')});
   mp.spawns={east:[41.6,-30,-Math.PI/2],house:HB.spawn,shore:[22,-58,0],cove:[23,-90.6,0]};egBeach(mp);
   /* ---------- 潮の満ち引き・波・ボール ---------- */

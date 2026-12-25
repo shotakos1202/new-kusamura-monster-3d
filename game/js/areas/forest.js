@@ -15,7 +15,7 @@ function forestDeco(mp,list,geo,mat,shadow){if(list.length)chunkInst(mp.g,geo,ma
 function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepArea='まよいの もり';mp.bounds=[-50,50,-192,2.5];mp.natureCap=36;mp.natureRatio=0.25;
   mp.sky=0x86b3a0;mp.fog=[0x86b3a0,18.3,50.3];mp.noBirds=true;mp.light=[0.62,0.95];const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
-  {const t=forestFloorT.clone();t.needsUpdate=true;t.repeat.set(110/4,200/4);const p=mk(new THREE.PlaneGeometry(110,200),M(0xffffff,{map:t,flatShading:false,roughness:1}),0,0,-95,g,false);p.rotation.x=-Math.PI/2;}
+  {const t=forestFloorT.clone();t.needsUpdate=true;t.repeat.set(110/4,224/4);const p=mk(new THREE.PlaneGeometry(110,224),M(0xffffff,{map:t,flatShading:false,roughness:1}),0,0,-83,g,false);p.rotation.x=-Math.PI/2;/* 南の 入口の 手前にも 地面と 木を 続ける（切れ目を 見せない） */{const q=[];for(let i=0;i<34;i++){const x=-32+i*2,z=5+((i*37)%9);if(Math.abs(x)>4.6)q.push([x,z,0.9+((i*13)%5)*0.06]);}addForest(mp,q,false);}}
   const rockT=rockMap('#7a7464',2,1),rockM=M(0xffffff,{map:rockT}),mossM=M(0x4f8a3a,{flatShading:false});
   const woodM=M(0x8a6040),woodD=M(0x5a3a20),barkM=M(0x5e4430),ropeM=M(0xc8b080);
   const water=M(0x3f8fb0,{transparent:true,opacity:0.86,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a4a60,emissiveIntensity:0.3});
@@ -71,7 +71,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   mk(BX(WP[1]-WP[0],0.3,WP[3]-WP[2]),woodM,(WP[0]+WP[1])/2,4.35,(WP[2]+WP[3])/2,g);mk(CY(1.8,2.4,4.4,10),barkM,-30.5,2.2,-100,g);
   const wpTree=new THREE.Group();wpTree.position.set(-30.5,0,-100);g.add(wpTree);mk(CY(1.5,1.8,11,10),barkM,0,9.8,0,wpTree);bigLeaf([[0,14,0,5],[2.5,13,2,3.6],[-2.6,13.4,-1.4,3.8]],canM2,wpTree,57);
   fenceRect(mp,WP,4.5,{e:[BR[2],BR[3]],w:[-100.8,-99.2]},woodD);fenceRect(mp,DK,4.5,{w:[BR[2],BR[3]],e:[-103.2,-96.8]},woodD);
-  mp.ladders.push({r:[-35.7,-34.6,-100.6,-99.4],dir:[1,0],top:4.5});[-100.55,-99.45].forEach(z=>mk(BX(0.08,4.8,0.08),woodD,-34.75,2.4,z,g));for(let y=0.3;y<4.6;y+=0.32)mk(BX(0.06,0.06,1.1),woodM,-34.75,y,-100,g);
+  mp.ladders.push({r:[-35.7,-34.6,-100.6,-99.4],dir:[1,0],top:4.5});thLadder(g,-34.75,-100,0,4.8,-Math.PI/2);
   // 橋の下は深い谷（歩けない）
   {const pit=mk(new THREE.PlaneGeometry(13.6,20),M(0x0e1a10,{flatShading:false}),-19.8,0.012,-99,g,false);pit.rotation.x=-Math.PI/2;
     for(let i=0;i<26;i++){const x=rnd(-26.5,-13),z=i%2?rnd(-109,-106):rnd(-92,-89);const r=mk(new THREE.DodecahedronGeometry(rnd(0.5,1),0),rockM,x,0.3,z,g);r.scale.y=0.6;}}
@@ -101,8 +101,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const shaftM=M(0xfff8d0,{transparent:true,opacity:0.12,flatShading:false,emissive:0xfff0c0,emissiveIntensity:0.6});shaftM.depthWrite=false;
   [[0,-146,2.6],[-6,-136,1.4],[7,-134,1.2]].forEach(([x,z,r])=>{const sh=mk(new THREE.CylinderGeometry(r*0.6,r,16,12,1,true),shaftM,x,8,z,g,false);sh.rotation.z=0.12;});
   /* ---------- きこりの広場と北の門 ---------- */
-  [[29.5,-167,0.3],[31,-162,-0.2]].forEach(([x,z,ry])=>{const pile=new THREE.Group();for(let i=0;i<6;i++){const l=mk(CY(0.38,0.38,3.2,8),woodM,(i%3-1)*0.8,0.38+Math.floor(i/3)*0.68,0,pile);l.rotation.x=Math.PI/2;}pile.position.set(x,0,z);pile.rotation.y=ry;g.add(pile);mp.circles.push([x,z,1.6]);});
-  [[20,-160],[22,-168],[27,-159]].forEach(([x,z])=>{mk(CY(0.7,0.8,0.6,10),woodM,x,0.3,z,g);mk(CY(0.7,0.7,0.02,10),M(0xd8b888),x,0.61,z,g,false);mp.circles.push([x,z,0.75]);});
+  [[29.5,-167,0.3],[31,-162,-0.2]].forEach(([x,z,ry])=>{thLogPile(g,x,z,ry);mp.circles.push([x,z,1.6]);});
+  [[20,-160],[22,-168],[27,-159]].forEach(([x,z],i)=>{thStump(g,x,z,i);mp.circles.push([x,z,0.75]);});
   entranceGate(mp,22,-186,0,'3ばんどうろ','川ぞいの 道','まよいの もり','');
   mp.triggers.push({r:[19.6,24.4,-192,-191.2],go:()=>goMap('seseragi','south')});
   /* ---------- 入口 ---------- */
@@ -139,7 +139,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   mp.roots=roots;
   /* ---------- 看板 ---------- */
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-  sign(2.2,-5.8,0,'まよいの もり','森の 神が すむ',['看板に書いてある。','「まよいの もり」','森の 神が すむと 言われる、ふかい 森。']);
+  sign(4.2,-6.4,0,'まよいの もり','森の 神が すむ',['看板に書いてある。','「まよいの もり」','森の 神が すむと 言われる、ふかい 森。']);
   sign(-8.6,-34.2,0,'← 霧の谷 →滝','↑ 千年樹',['看板に書いてある。','「← 霧の 谷」「→ 滝つぼ」','「↑ 千年樹（どちらからでも 行けます）」']);
   sign(-1.6,-117.6,0,'千年樹','らせん階段で 展望台へ',['看板に書いてある。','「千年樹」','「幹を 回る 階段で、展望台まで 登れます」']);
   sign(-2.4,-127.6,0,'この先','森の 神の ほこら',['看板に書いてある。','「この先 森の 神の ほこら」','「しずかに お参りしましょう」']);

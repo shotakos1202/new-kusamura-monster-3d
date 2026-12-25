@@ -81,7 +81,7 @@ function natureTreeParts(kind){
         const center=bounds.getCenter(new THREE.Vector3());
         parts.forEach(p=>{p.geo.translate(-center.x,-bounds.min.y,-center.z);
           p.geo.scale(3.2/size.x,5.05/size.y,3.2/size.z);if(!p.wood)p.geo=leafWrap(p.geo,{seed:natureTreeKinds.indexOf(kind)*9+5});
-          p.geo.computeBoundingBox();p.geo.computeBoundingSphere();});
+          p.geo.computeBoundingBox();p.geo.computeBoundingSphere();p.geo.userData.tree=1;});
         resolve(parts);
       }catch(e){console.warn('Nature tree: using original',e);resolve(null);}
     },undefined,()=>resolve(null));}catch(e){resolve(null);}
@@ -100,7 +100,7 @@ function queueNatureTrees(mp,fallback,points,kind='CommonTree_1'){
         const items=points.map(([x,z,sc,ry])=>({m:mtx(x,0,z,0,ry,0,sc),c:p.wood?undefined:leafMs[Math.abs(Math.round(x*7+z*11))%leafMs.length].color.clone()}));
         chunkInst(alt,p.geo,p.mat,items,true,20);
       });
-      mp.g.add(alt);fallback.visible=false;
+      mp.g.add(alt);fallback.visible=false;if(typeof clearSignTrees==='function'&&G.map)clearSignTrees(G.map);
     }catch(e){alt.traverse(o=>{if(o.geometry)o.geometry.dispose();});console.warn('Nature tree: using original',e);}
   }).catch(e=>console.warn('Nature tree: using original',e));
 }

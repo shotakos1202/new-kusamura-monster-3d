@@ -45,7 +45,7 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   box(T1,1.2,rockM,capM(22,26));box(T2,2.4,rockM,capM(16,20));box(T3,3.6,rockM,capM(10,12));
   for(let i=0;i<4;i++){const t=(i+1)*0.3;mp.solids.push({r:[6+i*0.5-0.02,6.5+i*0.5+0.02,-44,-41],top:t});mk(BX(0.5,t,3),stoneM,6.25+i*0.5,t/2,-42.5,g);}
   for(let i=0;i<4;i++){const t=1.2+(i+1)*0.3;mp.solids.push({r:[12+i*0.5-0.02,12.5+i*0.5+0.02,-48,-45],top:t});mk(BX(0.5,t,3),stoneM,12.25+i*0.5,t/2,-46.5,g);}
-  mp.ladders.push({r:[23.4,24.6,-37.6,-36.8],dir:[0,-1],top:3.6});[23.45,24.55].forEach(x=>mk(BX(0.08,1.5,0.08),woodD,x,3.15,-37.9,g));for(let y=2.6;y<3.7;y+=0.3)mk(BX(1.1,0.06,0.06),woodM,24,y,-37.9,g);
+  mp.ladders.push({r:[23.4,24.6,-37.6,-36.8],dir:[0,-1],top:3.6});thLadder(g,24,-37.9,2.4,3.9,0);
   fenceRect(mp,T3,3.6,{s:[23.2,24.8]},fenceM);mp.keep.push([5,31,-58,-28]);
   // 風車（羽根は回る）
   const wm=spWindmill(mp,26.5,-44,-0.35,6),hub=wm.userData.hub;
@@ -85,7 +85,7 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   mp.tall.push(E(-21,-120,5,3.2),E(-4,-116,3.4,2.6),E(16,-122,6,3.4),E(-22,-55,5,4),E(-12,-140,4,3),E(13,-139,4,3));
   mp.keep.push([-28,-12,-118,-96]);
   /* F. 森の門 */
-  entranceGate(mp,0,-147.6,0,'まよいの もり','2ばんどうろ','2ばんどうろ','ハナサキタウン へ');
+  entranceGate(mp,0,-147.6,0,'まよいの もり','この先','2ばんどうろ','ハナサキタウン へ');
   const warden=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x4a6a3a,topD:0x2a4a2a,cap:0x2a3a1a,pants:0x3a3a2a,beard:true},-2.9,-145.6,Math.PI/2,null,(c,dt)=>turnTo(c,Math.PI/2,dt,3));
   warden.onTalk=async()=>{const N='森の 番人';if(G.flags.badges&&G.flags.badges.hanasaki){await say(['その バッジ……ハナサキジムを 突破したんだな。','まよいの もりは 一度 入ると なかなか 出られん。','霧の 谷では、青く 光る キノコを たどるんだぞ。'],N);return;}
     await say(['ここから先は まよいの もり。','森の 神さまが すむ、ふかい 森だ。','ハナサキジムの バッジを 持たない トレーナーは 通せないんだ。'],N);};
@@ -103,7 +103,7 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   items.forEach(([id,x,z,y,kind,n])=>{if(G.flags.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(G.flags.items[id])return;G.flags.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
   /* 看板 */
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-  sign(3.2,-3,0,'2番道路','↑ まよいの もり',['看板に書いてある。','「2番道路」 ↑まよいの もり','↓ハナサキタウン']);
+  sign(4.6,-3,0,'2ばんどうろ','↑ まよいの もり',['看板に書いてある。','「2ばんどうろ」 ↑まよいの もり','↓ハナサキタウン']);
   sign(3.8,-40.5,0,'風車の 丘','階段と はしごで 登れる',['看板に書いてある。','「風車の 丘」','「西の 階段から 登れます。3段目へは はしごで」']);
   sign(-3.2,-63.5,0,'はすの 池','葉っぱは 渡れます',['看板に書いてある。','「はすの 池」','「はすの 葉っぱは じょうぶなので、ジャンプで 渡れます」']);
   sign(9.6,-100.2,0,'キャンプ場','たき火で ひと休み',['看板に書いてある。','「キャンプ場」 たき火で ひと休み。']);
@@ -130,5 +130,5 @@ function buildRoute2(merged){const mp=newMap();mp.area='2ばんどうろ';mp.nat
   mp.update=(dt,t)=>{hub.rotation.z-=dt*0.9;flames.forEach((f,i)=>{const k=1+Math.sin(t*(9+i*3)+i)*0.18;f.scale.set(k,1.5+Math.sin(t*7+i*2)*0.25,k);});fireL.intensity=1.1+Math.sin(t*13)*0.15+Math.sin(t*7.3)*0.1;};
   if(!merged)mp.triggers.push({r:[-1.6,1.6,0.6,3],go:()=>goMap('hanasaki','north')});
   mp.camOff=[0,11,12];mp.song='route';return mp;}
-// ハナサキタウンに2番道路をつなげる（町の北の門の先）
+// ハナサキタウンに2ばんどうろをつなげる（町の北の門の先）
 function mergeRoute2(mp){const r=buildRoute2(true);mergeSub(mp,r,R2_OZ);mp.zones=[{r:[-32,32,-48.5-151,-48.5],area:'2ばんどうろ',song:'route'}];mp.areas=[mp.bounds,[-32,32,-48.5-151,-48.4]];}

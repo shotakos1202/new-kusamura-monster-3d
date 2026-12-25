@@ -23,7 +23,7 @@ mp.trails=[C(1.2,-60.5,2.2,-60.5,0.8),C(-1.2,-56.5,-16.5,-57.4,0.8),C(1.2,-121.5
 /* river, lake, bridge, stepping stones, island */
 mp.water.push({r:[-28,28,-41.5,-36.5]},{e:[-17,-40,9,7]});
 mk(BX(56,0.04,5),water,0,0.03,-39,g,false);const lk=mk(CY(1,1,0.04,40),water,-17,0.035,-40,g,false);lk.scale.set(9,1,7);
-mk(BX(56,0.03,0.5),M(0x6a5a3a,{flatShading:false}),0,0.02,-36.4,g,false);mk(BX(56,0.03,0.5),M(0x6a5a3a,{flatShading:false}),0,0.02,-41.6,g,false);
+
 mp.solids.push({r:[-1.5,1.5,-42,-36],top:0.45},{r:[-1.5,1.5,-36,-35.3],top:0.3},{r:[-1.5,1.5,-35.3,-34.6],top:0.15},{r:[-1.5,1.5,-42.7,-42],top:0.3},{r:[-1.5,1.5,-43.4,-42.7],top:0.15});
 spPlanks(g,[-1.5,1.5,-42,-36],0.45,{lx:false,rail:0.82,ph:0.1});[[-35.65,0.3],[-34.95,0.15],[-42.35,0.3],[-43.05,0.15]].forEach(([z,t])=>spPlanks(g,[-1.5,1.5,z-0.35,z+0.35],t,{lx:false,piles:false}));mp.blocks.push([-1.8,-1.45,-42.2,-35.8],[1.45,1.8,-42.2,-35.8]);
 const stone=(x,z)=>{mp.solids.push({c:[x,z,0.55],top:0.25});mk(CY(0.55,0.6,0.32,10),stoneM,x,0.12,z,g);};
@@ -34,7 +34,7 @@ mp.keep.push([-28,28,-48,-33]);
 const PLT=[6,26,-85,-55];box(PLT,2.4,rockM,capM(20,30));
 for(let i=0;i<8;i++){const t=(i+1)*0.3;mp.solids.push({r:[2+i*0.5-0.02,2.5+i*0.5+0.02,-62,-59],top:t});mk(BX(0.5,t,3),stoneM,2.25+i*0.5,t/2,-60.5,g);}
 [-62.1,-58.9].forEach(z=>{for(let i=0;i<8;i++)mk(BX(0.5,(i+1)*0.3+0.15,0.12),stoneM,2.25+i*0.5,((i+1)*0.3+0.15)/2,z,g);});mp.blocks.push([1.9,6,-62.4,-62.05],[1.9,6,-58.95,-58.6]);
-mp.ladders.push({r:[17.9,19.1,-55.1,-54.3],dir:[0,-1],top:2.4});[17.95,19.05].forEach(x=>mk(BX(0.08,2.7,0.08),woodD,x,1.35,-54.9,g));for(let y=0.3;y<2.6;y+=0.32)mk(BX(1.1,0.06,0.06),woodM,18.5,y,-54.9,g);
+mp.ladders.push({r:[17.9,19.1,-55.1,-54.3],dir:[0,-1],top:2.4});thLadder(g,18.5,-54.9,0,2.7,0);
 fenceRect(mp,PLT,2.4,{w:[-62,-59],s:[17.8,19.2]},fenceM);mp.keep.push([0.5,27,-87,-52]);
 /* ledge terrace: too high to jump up, so reach it by the north stairs and hop down the south edge */
 const TER=[10,26,-118,-100];box(TER,1.8,rockM,capM(16,18));mk(BX(16,0.12,0.5),M(0xc8b890),18,1.8,-100.2,g);
@@ -42,7 +42,7 @@ for(let i=0;i<6;i++){const t=(i+1)*0.3,z1=-118-0.5*(5-i);mp.solids.push({r:[12,1
 mp.blocks.push([11.6,11.95,-121.2,-118],[15.05,15.4,-121.2,-118]);[11.78,15.22].forEach(x=>mk(BX(0.12,1.2,3),stoneM,x,0.6,-119.5,g));
 fenceRect(mp,TER,1.8,{n:[11.9,15.1],s:[TER[0],TER[1]]},fenceM);mp.keep.push([8,27,-123,-98]);
 /* parkour pillars to a fenced platform */
-[[-12,-96,0.6],[-14.2,-98.4,1.2],[-16.4,-100.4,1.8],[-18.2,-102.7,2.4]].forEach(([x,z,t])=>{mp.solids.push({c:[x,z,0.7],top:t});mk(CY(0.7,0.8,t,10),rockM,x,t/2,z,g);mk(CY(0.7,0.7,0.04,10),M(0x5fb043),x,t+0.01,z,g,false);});
+[[-12,-96,0.6],[-14.2,-98.4,1.2],[-16.4,-100.4,1.8],[-18.2,-102.7,2.4]].forEach(([x,z,t])=>{mp.solids.push({c:[x,z,0.7],top:t});thPillar(g,x,z,0.7,t);});
 const PLF=[-25,-18.6,-110,-102];box(PLF,2.4,rockM,M(0x5fb043,{flatShading:false}));fenceRect(mp,PLF,2.4,{e:[-104.4,-102]},fenceM);mp.keep.push([-26,-9,-112,-93]);
 /* hedge maze (fixed seed, always solvable) */
 const MX=-24,MZ=-58,CS=3,NW=6,NH=5;let seed=7;const rr=()=>(seed=(seed*16807)%2147483647)/2147483647;const vis=new Set(),open=new Set(),st=[[2,0]];vis.add('2,0');
@@ -55,7 +55,7 @@ scnHedge(g,hedge);
 let far=[2,0],dist={'2,0':0},qq=[[2,0]];while(qq.length){const [a,b]=qq.shift();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const k=(a+u)+','+(b+v);if(dist[k]==null&&open.has([a,b,a+u,b+v].join())){dist[k]=dist[a+','+b]+1;if(dist[k]>dist[far.join()])far=[a+u,b+v];qq.push([a+u,b+v]);}});}
 const mzItem=[X(far[0])+CS/2,Z(far[1])-CS/2];mp.keep.push([MX-1.5,X(NW)+1.5,Z(NH)-1.5,MZ+2]);
 /* fallen log (jump over it) and boulders */
-mp.solids.push({r:[-15,-8.5,-29.3,-28.7],top:0.6});const lg=mk(CY(0.32,0.34,6.5,10),woodD,-11.75,0.3,-29,g);lg.rotation.z=Math.PI/2;
+mp.solids.push({r:[-15,-8.5,-29.3,-28.7],top:0.6});[-13.6,-11.75,-9.9].forEach((x,i)=>pkPut(g,'p_log',PROP.log.f,x,0,-29,i%2?Math.PI:0,1.45));
 const rocks=[[-20,-8,1.1],[17,-6,0.9],[22,-30,1.2],[-23,-50,1.0],[14,-48,0.8],[-4,-78,0.9],[24,-92,1.1],[-24,-88,1.0],[3,-112,0.9],[-6,-140,1.1],[22,-143,1.0],[-26,-120,1.2]];
 rocks.forEach(([x,z,sc])=>{const r=mk(new THREE.DodecahedronGeometry(sc,0),rockM,x,sc*0.55,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);r.scale.y=0.75;mp.circles.push([x,z,sc*0.95]);});
 /* しゃがみでくぐる岩の割れ目と、奥の小さな空き地 */
@@ -69,7 +69,7 @@ const ledges=[
 ];
 for(const r of ledges){
   mp.blocks.push(r);
-  mk(BX(r[1]-r[0],1.95,r[3]-r[2]),rockM,(r[0]+r[1])/2,0.98,(r[2]+r[3])/2,g);
+  thRockWall(g,r,1.95);
 }
 mp.lowPassages.push([-5.2,-3.6,-135.7,-133.5]);
 mk(BX(1.6,0.58,2.3),rockM,-4.4,1.27,-134.6,g);
@@ -110,7 +110,7 @@ const inner=[];clusters.forEach(([cx,cz])=>{const n=3+Math.floor(Math.random()*4
 mp.circles=mp.circles.filter(c=>!inner.some(t=>t[0]===c[0]&&t[1]===c[1]));addForest(mp,border,false);addForest(mp,inner,true);addBushes(mp,bush,true);
 /* signs */
 const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-sign(2.8,-1.6,0,'1番道路','↑ ハナサキタウン',['看板に書いてある。','「1番道路」 ↑ハナサキタウン']);
+sign(4.5,-1.4,0,'1ばんどうろ','↑ ハナサキタウン',['看板に書いてある。','「1ばんどうろ」 ↑ハナサキタウン']);
 sign(-2.25,-132.9,0,'岩の すきま','しゃがんで くぐろう',['足元に 低い岩の すきまがある。','しゃがんで 進めば、奥まで 行けそうだ。']);
 sign(-3,-32.5,0,'この先 川','西の小島へは 飛び石で',['看板に書いてある。','「この先 川あり。橋をわたろう」','「西の小島へは、飛び石をジャンプで」']);
 sign(-2.6,-58.4,0,'みどりの迷路','いちばん奥に 宝物',['看板に書いてある。','「みどりの迷路」','「いちばん奥に、宝物があるらしい」']);

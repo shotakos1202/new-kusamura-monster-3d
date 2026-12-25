@@ -23,8 +23,8 @@ function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea=
   mp.tall.push(E(-24,-10,6,4),E(16,-16,7,5),E(-28,-50,5,6),E(26,-62,6,5),E(-4,-90,6,3),E(24,-86,6,4),E(-26,-30,4,4));mp.deep.push({a:E(30,-40,3.4,2.6),y:1.2});
   addTrainer(mp,'r5_riku',-5,-14,Math.PI/2,5);addTrainer(mp,'r5_sakura',-20,-32,-Math.PI/2,4);addTrainer(mp,'r5_yamada',4,-46,Math.PI,5);addTrainer(mp,'r5_misa',16,-70,Math.PI/2,4);addTrainer(mp,'r5_gen',-26,-90.6,0,3);
   yhBoatman(mp,-31.4,-83.6,-Math.PI/2,['船で 海を わたれば、ユノハマシティだ。','とちゅうの 島にも 寄っていけるぞ。'],()=>goMap('sea5','east'));
-  yhSign(mp,3.4,-3.4,0,'5番道路','↑船着き場',['看板に書いてある。','「5番道路」 ↑船着き場 → ユノハマシティ','↓ミライポート']);
-  yhSign(mp,-24,-82.4,0,'船着き場','ユノハマ行き',['看板に書いてある。','「5番道路 船着き場」','船で ユノハマシティへ 行けます。']);
+  yhSign(mp,3.4,-3.4,0,'5ばんどうろ','↑船着き場',['看板に書いてある。','「5ばんどうろ」 ↑船着き場 → ユノハマシティ','↓ミライポート']);
+  yhSign(mp,-24,-82.4,0,'船着き場','ユノハマ行き',['看板に書いてある。','「5ばんどうろ 船着き場」','船で ユノハマシティへ 行けます。']);
   addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5ac04a,topD:0x3aa02a,pants:0x6a5a3a,cap:0xf0e0b0},26,-30,Math.PI,['高台からは、海の 向こうの 湯けむりが 見えるんだ。','あれが ユノハマシティさ。']);
   mp.inter.push({x:34,z:-44,y:1.2,r:1.6,act:()=>say(['高台から 北西の 海を ながめた……','海の 向こうに、白い 湯けむりが 何本も 上がっている。'])});
   yhItems(mp,[['r5a',-36,-6,0,'superpotion',3],['r5b',36,-28,1.2,'ballplus',3],['r5c',36,-90,0,'revive',1]]);
@@ -35,7 +35,7 @@ function buildRoute5(){const mp=newMap();mp.area='5ばんどうろ';mp.deepArea=
   mp.blocks.push([-41,-37.4,-70,1],[37.4,41,-101,1],[-41,-2,0.2,1.2],[2,41,0.2,1.2]);
   addTall(mp,null,18);addDeep(mp);makeFlowers(g,220,[-36,36,-94,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-37,37,-95,-1],6500);
-  entranceGate(mp,0,-1.2,0,'5番道路','','ミライポート','');
+  entranceGate(mp,0,-1.2,0,'5ばんどうろ','','ミライポート','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('mirai','north')});
   mp.spawns={south:[0,-2.4,Math.PI],pier:[-30.6,-86,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeHero';kfMessenger(mp,[-39,38,-95,-77]);return mp;}
 
@@ -78,7 +78,7 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
 function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bounds=[-40,40,-82,0.6];mp.natureCap=34;groundPlane(mp,84,88,0,-40);const g=mp.g,F=G.flags;
   // 南は 海と 砂浜。東の 桟橋から 5ばんどうろ（うみ）へ
   mp.water.push({r:[-40,40,-4,0.6]});mk(BX(80,0.04,4.6),yhWaterM(),0,0.03,-1.7,g,false);{const sea=mk(new THREE.PlaneGeometry(200,60),yhWaterM(),0,0.02,28,g,false);sea.rotation.x=-Math.PI/2;}
-  paveRect(mp,[-40,40,-8,-4],'#e8d8a8');  mp.water.push({r:[33.6,40,-11.8,-8]});mk(BX(6.4,0.04,3.8),yhWaterM(),36.8,0.03,-9.9,g,false);yhDeck(mp,[33.6,40,-14.2,-11.8]);
+  thSand(mp,[-40,40,-8,-4]);  mp.water.push({r:[33.6,40,-11.8,-8]});mk(BX(6.4,0.04,3.8),yhWaterM(),36.8,0.03,-9.9,g,false);yhDeck(mp,[33.6,40,-14.2,-11.8]);
   // 道
   paveRect(mp,[-36,33.6,-16,-12]);paveRect(mp,[-2,2,-78,-16]);paveRect(mp,[-30,30,-48,-44]);paveRect(mp,[-8,8,-52,-40],'#c8bca8');
   const CT=townHouse(mp,{x:-14,z:-24,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('yunoC','door')});
@@ -90,10 +90,10 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   paveRect(mp,[-15,-13,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[-17,-15,-57.5,-48]);paveRect(mp,[15,17,-58,-48]);paveRect(mp,[-23,-12,-35,-33],'#c8c4bc');paveRect(mp,[12,23,-35,-33],'#c8c4bc');paveRect(mp,[-14,-12,-44,-16]);paveRect(mp,[12,14,-44,-16]);
   // 町の まん中の 足湯と、湯けむりの 出る 穴
   const yuM=M(0x8ad8d0,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x2a8a80,emissiveIntensity:0.3});
-  {const ft=new THREE.Group();mk(BX(6,0.5,4),M(0x8a7e6a),0,0.25,0,ft);mk(BX(5.2,0.05,3.2),yuM,0,0.5,0,ft,false);[[-3.4,0],[3.4,0]].forEach(([x])=>mk(BX(0.8,0.45,4),M(0x9a6e44),x,0.22,0,ft));ft.position.set(0,0,-46);g.add(ft);mp.blocks.push([-3,3,-48,-44]);
+  {thFootbath(g,0,-46);const ft=new THREE.Group();mk(BX(5.3,0.05,3.3),yuM,0,0.40,0,ft,false);ft.position.set(0,0,-46);g.add(ft);mp.blocks.push([-3.9,3.9,-48.1,-43.9]);
     mp.inter.push({x:0,z:-43.2,fz:-44,r:1.4,act:async()=>{await say(['足湯だ。くつを ぬいで 足を つけてみた……','ぽかぽか して 気持ちいい！']);if(!F.yhFoot){F.yhFoot=1;await say(['となりの おばあさん「あら、いい 顔ね。これ、温泉たまご。どうぞ」']);await hmGive('superpotion',2);}}});}
   addNPC(mp,{style:'bun',hair:0xdddddd,top:0x8a5ad0,topD:0x6a3ab0,dress:true,pants:0xffd2a8},4.2,-46,-Math.PI/2,['足湯は だれでも 入れるのよ。','この 町の お湯は、むかし 空から 落ちた 炎の あとに わいたんですって。']);
-  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.35,flatShading:false});const vent=(x,z)=>{mk(CY(0.6,0.8,0.3,10),M(0x7a6e5e),x,0.15,z,g);mp.circles.push([x,z,0.8]);for(let i=0;i<5;i++){const s=mk(SP(0.5,8,6),stM.clone(),x,1,z,g,false);mp.steam.push({m:s,x,z,ph:i/5});}};
+  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.35,flatShading:false});const vent=(x,z)=>{thVent(g,x,z,0x8a7e6e);mp.circles.push([x,z,0.8]);for(let i=0;i<5;i++){const s=thPuff(g,0.4);mp.steam.push({m:s,x,z,ph:i/5});}};
   [[-30,-24],[28,-20],[-6,-70],[30,-72],[-32,-52],[6,-36]].forEach(([x,z])=>vent(x,z));
   yhSign(mp,-4,-17.4,0,'ユノハマシティ','湯けむりと 海の 町',['看板に書いてある。','「ユノハマシティ」 湯けむりと 海の 観光地']);
   yhSign(mp,8,-49,0,'足湯','ご自由に',['看板に書いてある。','「足湯」 どなたでも ご自由に どうぞ']);
@@ -127,7 +127,7 @@ function buildYunoOnsen(){const mp=newMap();interiorRoom(mp,0xf4e8d0);const g=mp
   const yuM=M(0x8ad8d0,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x2a8a80,emissiveIntensity:0.3});
   mk(BX(6,0.5,3.2),M(0x8a7e6a),0,0.25,-2.4,g);mk(BX(5.4,0.05,2.6),yuM,0,0.5,-2.4,g,false);mp.blocks.push([-3,3,-4,-0.8]);
   for(let i=0;i<7;i++){const r=mk(new THREE.DodecahedronGeometry(0.35,0),M(0x6a6258),-3+i,0.55,-0.8,g);r.rotation.y=i;}
-  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.3,flatShading:false});for(let i=0;i<8;i++){const s=mk(SP(0.4,8,6),stM.clone(),0,1,0,g,false);mp.steam.push({m:s,x:-2.4+i*0.7,z:-2.4,ph:i/8});}
+  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.3,flatShading:false});for(let i=0;i<8;i++){const s=thPuff(g,0.4);mp.steam.push({m:s,x:-2.4+i*0.7,z:-2.4,ph:i/8});}
   const ow=addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0xf4f4f4,topD:0xd4d4d4,apron:0x5a3a2a,dress:true,pants:0xffd2a8},3.4,0.4,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));
   ow.onTalk=async()=>{await say(['いらっしゃい！ ユノハマおんせんへ ようこそ。','お湯は どなたでも ご自由に どうぞ。モンスターも いっしょに 入れますよ。'],'おかみさん');};
   mp.inter.push({x:0,z:-0.2,fz:-0.8,r:1.6,act:async()=>{await say(['湯けむりが もくもく 上がっている。','お湯に つかりますか？']);const i=await choose(['つかる','やめておく']);if(i!==0)return;await say(['ざぶーん……','モンスターたちも 気持ちよさそうだ……']);await healAll({map:'yunoOnsen',spawn:'bath'});await say(['体の 芯まで ぽかぽかに なった！','モンスターは みんな 元気に なった！']);}});

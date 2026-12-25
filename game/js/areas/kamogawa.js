@@ -83,7 +83,7 @@ function buildFuji1(){const mp=newMap();mp.area='マウントフジ ちゅうふ
   mp.tall.push(E(10,-12,6,4),E(-18,-40,6,4),E(16,-44,6,4),E(-14,-50,5,3));mp.deep.push({a:E(-16,-80,6,4),y:1.2},{a:E(16,-82,6,4),y:1.2});
   addTrainer(mp,'fj_ren',6,-36,-Math.PI/2,5);addTrainer(mp,'fj_aya',-10,-78,Math.PI/2,5);
   // 湯気の 穴・岩
-  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.3,flatShading:false});[[-22,-8],[22,-30],[-24,-62],[24,-74],[8,-42]].forEach(([x,z])=>{mk(CY(0.6,0.8,0.3,10),M(0x3a3030),x,0.15,z,g);mp.circles.push([x,z,0.8]);for(let i=0;i<5;i++){const s=mk(SP(0.5,8,6),stM.clone(),x,1,z,g,false);mp.steam.push({m:s,x,z,ph:i/5});}});
+  mp.steam=[];const stM=M(0xffffff,{transparent:true,opacity:0.3,flatShading:false});[[-22,-8],[22,-30],[-24,-62],[24,-74],[8,-42]].forEach(([x,z])=>{thVent(g,x,z,0x4a3c38);mp.circles.push([x,z,0.8]);for(let i=0;i<5;i++){const s=thPuff(g,0.4);mp.steam.push({m:s,x,z,ph:i/5});}});
   const rk=M(0x4a3c36);for(let i=0;i<26;i++){const x=rnd(-28,28),z=rnd(-90,-2);if(z>-22&&x<3&&x>-19)continue;/* 入口から 橋までの 道は あけておく */if(Math.abs(x)<5||Math.abs(x+14)<4.5||Math.abs(x-16)<4.5||Math.abs(z+50)<3||Math.abs(z+24)<4||Math.abs(z+58)<4||Math.abs(z+66)<3)continue;const r=rnd(0.7,1.4);const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.5+(z<-66?1.2:0),z,g);mp.circles.push([x,z,r*0.9]);}
   yhItems(mp,[['fja',26,-10,0,'maxrevive',1],['fjb',-26,-46,0,'hyperpotion',3],['fjc',26,-88,1.2,'ballultra',3]]);
   yhSign(mp,4,-4,0,'マウントフジ','ちゅうふく',['看板に書いてある。','「マウントフジ ちゅうふく」 溶岩の 川は 石の 橋を わたること']);

@@ -29,7 +29,7 @@ async function kmMask(mp,km){const g=mp.g,M0='仮面の男',NI='兄さん',NP=[0
   // 6 再会
   cineCam({p:[2.5,1.15,-12.5],l:[0,1.12,-13.8],f:35,w:1.5},{p:[2.15,1.18,-12.6],l:[0,1.14,-13.8]},4.2);await cineCap(NI,'……久しぶりだな。',{c:km,face:'smile',sec:2.4});cineCam({p:[0.50,1.33,-13.35],l:[0,1.35,-14.9],f:26,w:0.42},{p:[0.38,1.34,-13.5],l:[0,1.36,-14.9]},9);cinePose(km,{head:[0.26,0,0]},0.6);await cineCap(NI,'ずっと だましてて、ごめんな。',{c:km,face:'sad',sec:2.7});cinePose(km,{head:[0.04,0,0]},0.7);await cineCap(NI,'父さんを 捜す 旅の 途中で、\n黒服の 計画を 知ってしまったんだ。',{c:km,face:'normal',sec:4.2});
   cineCam({p:[-1.15,0.50,-12.5],l:[0.0,0.74,-14.9],f:50,w:1.05},{p:[-1.0,0.54,-12.6],l:[0.02,0.76,-14.9]},4.6);await cineCap(NI,'だから 仮面を つけて、\nやつらの 中に もぐりこんだ。',{c:km,face:'normal',sec:3.8});
-  cineCam({p:[-0.75,1.40,-11.4],l:[0.05,1.28,-14.6],f:32,w:0.85},{p:[-0.65,1.40,-11.7],l:[0.05,1.29,-14.6]},8.5);await cineCap(NI,'4番道路で おまえを 見たときは、\nあせったよ。',{c:km,face:'smile',sec:3.4});await cineCap(NI,'……おまえだけは、\n巻きこみたく なかったんだ。',{c:km,face:'sad',sec:3.4,gap:0.1});
+  cineCam({p:[-0.75,1.40,-11.4],l:[0.05,1.28,-14.6],f:32,w:0.85},{p:[-0.65,1.40,-11.7],l:[0.05,1.29,-14.6]},8.5);await cineCap(NI,'4ばんどうろで おまえを 見たときは、\nあせったよ。',{c:km,face:'smile',sec:3.4});await cineCap(NI,'……おまえだけは、\n巻きこみたく なかったんだ。',{c:km,face:'sad',sec:3.4,gap:0.1});
   // 7 主人公の 答え
   setFace(player,'sad');cinePose(player,{head:[0.20,0,0],armL:[-0.12,0,-0.05],armR:[-0.12,0,0.05],elbowL:-0.35,elbowR:-0.35},0.9);cineCam({p:[0.45,1.22,-14.0],l:[0,1.33,-12.6],f:26,w:0.40},{p:[0.32,1.24,-13.9],l:[0,1.35,-12.6]},5);await cW(1.5);
   if(!CINE.skip){const sk=cineDom().sk;sk.style.display='none';const c=await choose(['ずっと 捜してたんだよ！','……ちがってて ほしかった。']);sk.style.display='block';ans=true;

@@ -133,7 +133,7 @@ async function kfMorita(mp,mo,wall){const N='幹部の モリタ';kfHold();if(!t
 function kfRoute7(mp){const F=G.flags;kfMessenger(mp,[-29,29,-9,-5]);if(F.r7done||F.towerDone)return;kfZone(mp,[-29,29,-71,-68],()=>G.flags.villageAttack&&!G.flags.r7done,()=>kfKamen(mp));}
 async function kfKamen(mp){const F=G.flags,M='仮面の男',p=player.grp.position;kfHold();const km=kfCast(mp,'kamen',p.x,p.z-7,0);
   if(!trainerDone('r7_kamen')){await say(['……待て。'],'？？？');player.st.faceT=Math.PI;await walkTo(km,p.x,p.z-2.0,3.4);km.kfRy=0;kfCam(p.x,p.z-1,0.72);
-    if(!F.r7seen){await say([F.masked1?'（あの 仮面……4番道路で 見かけた 人だ！）':'（黒い 服に 仮面……。あやしい 人だ……）']);await kfSay(km,'normal',['この先は オオアミシティ。','おまえの ような 子どもが 行く ところでは ない。','……ひきかえせ。'],M);setFace(player,'angry');await say(['（おじいちゃんが 待ってるんだ！ 引きかえす もんか！）']);
+    if(!F.r7seen){await say([F.masked1?'（あの 仮面……4ばんどうろで 見かけた 人だ！）':'（黒い 服に 仮面……。あやしい 人だ……）']);await kfSay(km,'normal',['この先は オオアミシティ。','おまえの ような 子どもが 行く ところでは ない。','……ひきかえせ。'],M);setFace(player,'angry');await say(['（おじいちゃんが 待ってるんだ！ 引きかえす もんか！）']);
       await say(['…………','……その 目。昔と 同じ だな……'],M);await say(['仮面の男は、一瞬 言葉を つまらせた……']);await say(['……っ！ 迷っている 場合か！'],M);F.r7seen=1;}
     else await say(['……また 来たのか。何度 来ても 同じだ。'],M);}
   if(!await kfBattle(km,'r7_kamen'))return;km.talking=true;lookAt(player,km);kfCam(p.x,p.z-1.2,0.72);await say(['……強く なったな。','ほら、モンスターを 休ませて やる。'],M);kfHeal();await wait(500);await say(['モンスターたちは 元気に なった！']);setFace(player,'surprise');

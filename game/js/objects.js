@@ -65,19 +65,27 @@ function makeHouse(w,d,h,roofC,wallC,o){o=o||{};const g=new THREE.Group(),seed=(
   mk(geo,PROPM,0,0,0,g);g.userData.house={w,d,h,seed};return g;}
 
 /* ---------- 看板：字は 前と 同じ 大きさ。板の 絵を 木目に ---------- */
-function signTex(l1,l2,W,H,o){o=o||{};const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d');let sd=(l1+l2).length*77+13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};k.fillStyle=o.bg||'#dcb884';k.fillRect(0,0,W,H);const n=o.rows||3;for(let i=0;i<n;i++){const y=i*H/n;k.globalAlpha=0.10+rn()*0.12;k.fillStyle=i%2?'#5a3a1c':'#f0d0a0';k.fillRect(0,y,W,H/n);k.globalAlpha=1;}
-  for(let i=0;i<W*0.35;i++){const y=rn()*H,x=rn()*W,l=30+rn()*W*0.35;k.globalAlpha=0.07+rn()*0.13;k.strokeStyle=rn()<0.65?'#4a2c12':'#ffe6bc';k.lineWidth=0.8+rn()*1.6;k.beginPath();k.moveTo(x,y);k.bezierCurveTo(x+l*0.3,y+rn()*5-2.5,x+l*0.7,y+rn()*5-2.5,x+l,y+rn()*4-2);k.stroke();}
-  for(let i=0;i<4;i++){const x=rn()*W,y=rn()*H;for(let q=5;q>0;q--){k.globalAlpha=0.13;k.strokeStyle='#3a2210';k.lineWidth=1.2;k.beginPath();k.ellipse(x,y,q*2.6,q*1.5,0,0,7);k.stroke();}}k.globalAlpha=0.40;k.fillStyle='#2e1a0a';for(let i=1;i<n;i++)k.fillRect(0,i*H/n-1.2,W,2.4);
-  const gr=k.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(40,22,8,.30)');gr.addColorStop(0.2,'rgba(40,22,8,0)');gr.addColorStop(0.8,'rgba(40,22,8,0)');gr.addColorStop(1,'rgba(40,22,8,.35)');k.globalAlpha=1;k.fillStyle=gr;k.fillRect(0,0,W,H);k.textAlign='center';k.textBaseline='middle';
-  const T=(t,x,y,f)=>{k.font=f;k.lineJoin='round';k.strokeStyle='rgba(255,232,190,.55)';k.lineWidth=5;k.strokeText&&k.strokeText(t,x,y+1.5);k.fillStyle=o.fg||'#2c1809';k.fillText(t,x,y);};
-  const s=W/320,F=' "M PLUS Rounded 1c",sans-serif';T(l1,W/2,l2?H*0.37:H*0.5,'800 '+Math.round((o.f1||44)*s)+'px'+F);if(l2)T(l2,W/2,H*0.74,'800 '+Math.round((o.f2||28)*s)+'px'+F);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+function signTex(l1,l2,W,H,o){o=o||{};const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d'),F=' "M PLUS Rounded 1c",sans-serif',n=o.rows||3;
+  /* 字は 板の はばと 高さに おさまる いちばん 大きい 寸法。長い 名前は 自動で 小さくなる */
+  const fit=(t,m)=>{k.font='800 100px'+F;const n0=(t.match(/[←→↑↓]/g)||[]).length,p=t.replace(/[←→↑↓]/g,''),q=k.measureText&&k.measureText(p),w=(q&&q.width>0?q.width:p.length*100)+n0*100;return Math.floor(Math.min(m,W*0.90/w*100));};
+  const draw=()=>{let sd=(l1+l2).length*77+13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};k.globalAlpha=1;k.fillStyle=o.bg||'#dcb884';k.fillRect(0,0,W,H);for(let i=0;i<n;i++){const y=i*H/n;k.globalAlpha=0.08+rn()*0.08;k.fillStyle=i%2?'#5a3a1c':'#f0d0a0';k.fillRect(0,y,W,H/n);k.globalAlpha=1;}
+  for(let i=0;i<W*0.30;i++){const y=rn()*H,x=rn()*W,l=30+rn()*W*0.35;k.globalAlpha=0.05+rn()*0.09;k.strokeStyle=rn()<0.65?'#4a2c12':'#ffe6bc';k.lineWidth=0.8+rn()*1.6;k.beginPath();k.moveTo(x,y);k.bezierCurveTo(x+l*0.3,y+rn()*5-2.5,x+l*0.7,y+rn()*5-2.5,x+l,y+rn()*4-2);k.stroke();}
+  k.globalAlpha=0.28;k.fillStyle='#2e1a0a';for(let i=1;i<n;i++)k.fillRect(0,i*H/n-1.2,W,2.4);
+  const gr=k.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(40,22,8,.22)');gr.addColorStop(0.16,'rgba(40,22,8,0)');gr.addColorStop(0.86,'rgba(40,22,8,0)');gr.addColorStop(1,'rgba(40,22,8,.28)');k.globalAlpha=1;k.fillStyle=gr;k.fillRect(0,0,W,H);k.textAlign='center';k.textBaseline='middle';
+  /* 矢印は 書体に よって 細いので、太い 絵で 描く */const arrow=(ch,x,y,f)=>{const a={'→':0,'↓':1,'←':2,'↑':3}[ch]*Math.PI/2,h=f*0.40;k.save();k.translate(x,y);k.rotate(a);k.beginPath();[[-h,-h*0.34],[h*0.05,-h*0.34],[h*0.05,-h*0.92],[h*1.05,0],[h*0.05,h*0.92],[h*0.05,h*0.34],[-h,h*0.34]].forEach((p,i)=>i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1]));k.closePath();k.fillStyle='#a8341c';k.fill();k.restore();};
+  const T=(t,x,y,f)=>{k.font='800 '+f+'px'+F;if(/[←→↑↓]/.test(t)&&k.save&&k.rotate){const q=t.split(/([←→↑↓])/).filter(s=>s!==''),w=q.map(s=>/^[←→↑↓]$/.test(s)?f:(k.measureText(s)||{}).width||s.length*f),W0=w.reduce((a,b)=>a+b,0);let X=x-W0/2;q.forEach((s,i)=>{if(/^[←→↑↓]$/.test(s))arrow(s,X+w[i]/2,y,f);else if(s.trim())T(s,X+w[i]/2,y,f);X+=w[i];});return;}k.lineJoin='round';k.strokeStyle='rgba(255,236,200,.75)';k.lineWidth=f*0.12;k.strokeText&&k.strokeText(t,x,y);k.fillStyle=o.fg||'#241206';k.fillText(t,x,y);};
+  const f1=fit(l1,H*(l2?0.48:0.56));T(l1,W/2,l2?H*0.36:H*0.52,f1);if(l2)T(l2,W/2,H*0.77,Math.min(f1*0.72,fit(l2,H*0.26)));};
+  draw();const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  /* 日本語の 書体は 字ごとに あとから とどく。とどいたら 描き直す（先に 描くと 別の 書体の ままに なる） */
+  if(document.fonts&&document.fonts.load&&document.fonts.check){const f='800 40px'+F.split(',')[0],q=l1+(l2||'');try{if(!document.fonts.check(f,q))document.fonts.load(f,q).then(()=>{draw();t.needsUpdate=true;}).catch(()=>{});}catch(e){}}
+  return t;}
 const signM=t=>new THREE.MeshStandardMaterial({map:t,roughness:0.9});
-function makeSign(l1,l2){const g=new THREE.Group(),v=(l1.length*3+(l2||'').length)%3;
-  pkPut(g,'sign'+v,K=>{[-0.62,0.62].forEach((x,i)=>{K.box(0.13,1.62+(i===v%2?0.05:0),0.13,x,0.80,-0.10,{c:HC.tim,rz:K.r(-0.015,0.015),b:0.025});K.lathe([[0.10,0],[0.0,0.10]],4,x,1.60+(i===v%2?0.05:0),-0.10,{c:HC.old,ry:Math.PI/4});for(let q=0;q<4;q++)K.rock(K.r(0.09,0.15),K.r(0.07,0.12),K.r(0.09,0.14),x+Math.cos(q*1.6+v)*0.15,0.03,-0.10+Math.sin(q*1.6+v)*0.14,{c:0x8d887a,j:0.15});});
-    [0.90,1.15,1.40].forEach(y=>K.box(1.66,0.245,0.07,0,y,-0.01,{c:0x8a6038,j:0.12}));K.box(1.80,0.075,0.12,0,1.545,0,{c:HC.tim});K.box(1.80,0.075,0.12,0,0.755,0,{c:HC.tim});[-1,1].forEach(s=>{K.box(0.075,0.86,0.12,s*0.865,1.15,0,{c:HC.tim});[0.755,1.545].forEach(y=>K.ball(0.026,s*0.865,y,0.065,{k:'metal',c:0x55585e,lo:1}));});
-    /* 小さな 屋根 */[-1,1].forEach(s=>K.box(2.0,0.045,0.26,0,1.70,s*0.10-0.03,{c:0x6b4a2e,rx:s*0.55,j:0.08}));K.box(2.02,0.06,0.07,0,1.765,-0.03,{c:HC.tim});
-    for(let i=0;i<9;i++){const s=i%2?1:-1;K.leaf(s*0.62+K.r(-0.24,0.24),0,-0.1+K.r(-0.16,0.2),K.r(0,6.28),K.r(0.9,1.4),K.r(0.16,0.32),0.045,{c:0x5a9a3c});}},0,0,0);
-  const f=new THREE.Mesh(new THREE.PlaneGeometry(1.62,0.71),signM(signTex(l1,l2,480,210)));f.position.set(0,1.15,0.032);f.receiveShadow=true;g.add(f);return g;}
+const SIGN_RX=-0.46;/* 板を 上へ 向ける 角度：カメラは 斜め上から 見るので、まっすぐ 立てると 字が つぶれる */
+function makeSign(l1,l2){const G0=new THREE.Group();G0.userData.sign=1;const g=new THREE.Group(),v=(l1.length*3+(l2||'').length)%3;
+  pkPut(g,'sign'+v,K=>{[-0.66,0.66].forEach((x,i)=>{K.box(0.14,1.30,0.14,x,0.62,-0.17,{c:HC.tim,rz:K.r(-0.015,0.015),b:0.025});K.bar([x,0.42,-0.16],[x,0.80,0.12],0.035,4,{c:HC.old});for(let q=0;q<4;q++)K.rock(K.r(0.09,0.15),K.r(0.07,0.12),K.r(0.09,0.14),x+Math.cos(q*1.6+v)*0.16,0.03,-0.17+Math.sin(q*1.6+v)*0.15,{c:0x8d887a,j:0.15});});
+    K.push(0,1.12,0,0,SIGN_RX);[-0.29,0,0.29].forEach(y=>K.box(1.90,0.285,0.075,0,y,-0.01,{c:0x8a6038,j:0.12}));[-1,1].forEach(s=>K.box(2.06,0.085,0.13,0,s*0.475,0,{c:HC.tim}));[-1,1].forEach(s=>{K.box(0.085,1.03,0.13,s*0.99,0,0,{c:HC.tim});[-1,1].forEach(q=>K.ball(0.030,s*0.99,q*0.475,0.070,{k:'metal',c:0x6a6c74,lo:1}));});K.pop();
+    for(let i=0;i<9;i++){const s=i%2?1:-1;K.leaf(s*0.66+K.r(-0.24,0.24),0,-0.17+K.r(-0.16,0.2),K.r(0,6.28),K.r(0.9,1.4),K.r(0.16,0.32),0.045,{c:0x5a9a3c});}},0,0,0);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(1.88,0.86),signM(signTex(l1,l2,656,300,{bg:'#cfa468'})));f.position.set(0,1.12+0.034*Math.sin(-SIGN_RX),0.034*Math.cos(SIGN_RX));f.rotation.x=SIGN_RX;f.receiveShadow=true;g.add(f);g.scale.setScalar(1.18);G0.add(g);return G0;}
 
 /* ---------- 街灯：台座・飾り輪・うで・ガラスの ランタン ---------- */
 function lampPost(mp,x,z){const g=new THREE.Group();pkPut(g,'lamp',K=>{const ir={k:'metal',c:0x2c3436,j:0.05};K.lathe([[0.24,0],[0.24,0.10],[0.17,0.16],[0.15,0.42],[0.17,0.46],[0.10,0.56]],8,0,0,0,ir);K.lathe([[0.062,0.5],[0.048,2.20]],8,0,0,0,ir);[0.95,1.75].forEach(y=>K.lathe([[0.055,-0.05],[0.085,0],[0.055,0.05]],8,0,y,0,ir));
@@ -111,7 +119,9 @@ function entranceGate(mp,x,z,ry,a1,b1,a2,b2){const g=new THREE.Group();pkPut(g,'
     K.box(5.5,0.26,0.30,0,3.56,0,{c:0x5e3a1e,b:0.04});[-1.0,1.0].forEach(s=>K.bar([s*1.3,3.50,0.0],[s*1.3,3.14,0],0.02,4,{k:'metal',c:HC.iron}));
     hkRoof(K,6.1,0.50,0.34,3.74,0x5a6a78);hkGable(K,6.1,0.50,0.34,3.74,0x5e3a1e);
     /* 板の わく */[2.06,3.14].forEach(y=>K.box(3.56,0.12,0.24,0,y,0,{c:0x5e3a1e}));[-1,1].forEach(s=>K.box(0.12,1.16,0.24,s*1.73,2.60,0,{c:0x5e3a1e}));K.box(3.4,1.02,0.14,0,2.60,0,{c:HC.wood,b:0});},0,0,0);
-  const board=(t1,t2,f)=>{if(!t1)return;const p=new THREE.Mesh(new THREE.PlaneGeometry(3.36,0.98),signM(signTex(t1,t2,640,186,{bg:'#e6d3ab',f1:t2?33:38,f2:18})));p.position.set(0,2.60,f*0.078);if(f<0)p.rotation.y=Math.PI;p.receiveShadow=true;g.add(p);};board(a1,b1,1);board(a2,b2,-1);
-  g.position.set(x,0,z);g.rotation.y=ry||0;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));
+  const board=(t1,t2,f)=>{if(!t1)return;const p=new THREE.Mesh(new THREE.PlaneGeometry(3.36,0.98),signM(signTex(t1,t2,704,206,{bg:'#e6d3ab'})));p.position.set(0,2.60,f*0.078);if(f<0)p.rotation.y=Math.PI;p.receiveShadow=true;g.add(p);};if(Math.abs(Math.sin(ry||0))>0.5){board(a1,b1,-1);board(a2,b2,1);}else{board(a1,b1,1);board(a2,b2,-1);}
+  /* 東西の 門は 板が 横を 向いて カメラから 読めない。門の 北わきに、矢印の 看板を カメラへ 向けて 立てる。東西の 門は a＝この先の 名前、b＝今いる 所の 名前（外がわの 板）*/
+  if(Math.abs(Math.sin(ry||0))>0.5&&mp.bounds){const out=Math.sin(ry)>0?1:-1,X=x-out*2.1,Z=z-3.8,q=makeSign(out>0?a1+' →':'← '+a1,b1||'');q.position.set(X,0,Z);mp.g.add(q);mp.blocks.push([X-1.0,X+1.0,Z-0.3,Z+0.3]);mp.inter.push({x:X,z:Z+0.6,fz:Z,r:1.3,act:()=>say(['看板に 書いてある。','「'+(out>0?a1+' →':'← '+a1)+'」'+(b1?' '+b1:'')])});}
+  g.position.set(x,0,z);g.rotation.y=ry||0;if(Math.abs(Math.sin(ry||0))<0.5)g.userData.sign=2;mp.g.add(g);const c=Math.cos(ry||0),s=Math.sin(ry||0);[-2.3,2.3].forEach(o=>mp.circles.push([x+o*c,z-o*s,0.32]));
   // 門の名前の板に木がかぶらないよう、門のまわり（横に4.6・前後に3）には木を植えない（2026-12-07）。門より後に植える木に効く
   {const hx=4.6*Math.abs(c)+3*Math.abs(s),hz=4.6*Math.abs(s)+3*Math.abs(c);(mp.clear=mp.clear||[]).push([x-hx,x+hx,z-hz,z+hz]);}return g;}

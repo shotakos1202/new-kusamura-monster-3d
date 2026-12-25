@@ -3,12 +3,12 @@
 function buildRoute8(){const mp=newMap();mp.area='8ばんどうろ';mp.bounds=[-2,96,-24,14];mp.natureCap=30;groundPlane(mp,104,44,47,-5);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   mp.water.push({r:[-2,96,6,14]});mk(BX(98,0.04,8),yhWaterM(),47,0.03,10,g,false);{const sea=mk(new THREE.PlaneGeometry(200,60),yhWaterM(),47,0.02,44,g,false);sea.rotation.x=-Math.PI/2;}
-  paveRect(mp,[-2,96,2,6],'#e8d8a8');yhDeck(mp,[38.8,41.2,6,12]);
+  thSand(mp,[-2,96,2,6]);yhDeck(mp,[38.8,41.2,6,12]);
   mp.trails.push(C(-2,0,20,-2,1.35),C(20,-2,44,0,1.35),C(44,0,70,-4,1.35),C(70,-4,96,0,1.35));addTrails(mp);
   mp.tall.push(E(12,-12,6,4),E(32,-14,6,4),E(56,-14,7,4),E(80,-12,6,4),E(88,-18,4,3));
   addTrainer(mp,'r8_shion',40,11,Math.PI,3);addTrainer(mp,'r8_nagisa',22,4,Math.PI/2,4);addTrainer(mp,'r8_gorou',66,-10,0,5);
   addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0xffd84a,topD:0xe0b830,dress:true,pants:0xffd2a8},60,3.4,Math.PI,['この 海の 向こうの どこかに、海の 底の 町が あるんだって。']);
-  yhSign(mp,4,-3.6,0,'8番道路','→ぼうそうむら',['看板に書いてある。','「8番道路」 →ぼうそうむら','←オオアミシティ']);
+  yhSign(mp,6.6,-3.6,0,'8ばんどうろ','→ぼうそうむら',['看板に書いてある。','「8ばんどうろ」 →ぼうそうむら','←オオアミシティ']);
   yhItems(mp,[['r8a',30,-20,0,'hyperpotion',2],['r8b',76,4.4,0,'maxrevive',1],['r8c',92,-20,0,'ballultra',2]]);
   // 岩場
   const rk=M(0x8a7e6a);[[10,5],[52,5.4],[84,5]].forEach(([x,z])=>{const s=mk(new THREE.DodecahedronGeometry(0.9,0),rk,x,0.5,z,g);mp.circles.push([x,z,0.9]);});
@@ -16,7 +16,7 @@ function buildRoute8(){const mp=newMap();mp.area='8ばんどうろ';mp.bounds=[-
   const ft=tp.filter(([x,z])=>!onRoad(mp,x,z,1)&&!mp.tall.some(a=>inA(a,x,z,0.5))&&!(x<3&&Math.abs(z)<4)&&!(x>93&&Math.abs(z)<4)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-3,97,-25,-23]);
   addTall(mp,null,18);makeFlowers(g,160,[0,94,-21,1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[0,94,-22,1],5000);
-  entranceGate(mp,0.2,0,-Math.PI/2,'8番道路','','オオアミシティ','');entranceGate(mp,94,0,Math.PI/2,'ぼうそうむら','りゅうの さと','8番道路','');
+  entranceGate(mp,0.2,0,-Math.PI/2,'オオアミシティ','道の 集まる 町','8ばんどうろ','');entranceGate(mp,94,0,Math.PI/2,'ぼうそうむら','りゅうの さと','8ばんどうろ','');
   mp.triggers.push({r:[-2,-1.6,-2,2],go:()=>goMap('oami','east')},{r:[95.6,96,-2,2],go:()=>goMap('bousou','west')});
   mp.spawns={west:[1.6,0,-Math.PI/2],east:[92.6,0,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeSea';return mp;}
 
@@ -32,7 +32,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   // りゅうの 像
   {const st=new THREE.Group();spDragon(st);st.position.set(-8,0,-30);g.add(st);mp.blocks.push([-9.6,-6.4,-31.6,-28.4]);
     mp.inter.push({x:-8,z:-27.6,fz:-28.4,r:1.4,act:()=>say(['りゅうの 像だ。','「この 地を まもる りゅうへ」と ほられている。'])});}
-  addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x4a4a3a},-4,-26,Math.PI/2,['ぼうそうむらは りゅうの さとと 呼ばれて おるんじゃ。','北の とがった いわの 山には、りゅうが たくさん すんでおる。']);
+  addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a2a6a,topD:0x3a1a4a,beard:true,pants:0x4a4a3a},-4,-26,Math.PI/2,['ぼうそうむらは りゅうの さとと 呼ばれて おるんじゃ。','北の とがった いわの やまには、りゅうが たくさん すんでおる。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x5a2a6a,topD:0x3a1a4a,pants:0x3b3b5c,scale:0.8},6,-36,0,['マツナガさんは 村いちばんの ドラゴン使い なんだ！','長老さまとは むかしからの 友だち なんだって。']);
   {const w=addNPC(mp,{style:'bun',hair:0xe0a040,top:0x6a3a2a,topD:0x4a2a1a,dress:true,pants:0xffd2a8},20,-30,Math.PI,null,(c,dt)=>turnTo(c,Math.PI,dt,3));w.onTalk=()=>say(F.matsunagaTold?['ミライポートから カモガワシティへ、フェリーが 出ているのよ。']:['マツナガさんに 勝ったら、きっと いい 話が 聞けるわ。']);}
   yhItems(mp,[['bsa',-33,-68,0,'maxrevive',1],['bsb',33,-6,0,'hyperpotion',2]]);
@@ -41,11 +41,11 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-37,-35.6,-73,-32],[-37,-35.6,-28,1],[35.6,37,-73,1],[-37,37,0.2,1.2],[-37,-2,-73,-71.4],[2,37,-73,-71.4]);
   flowerBed(mp,[-4,4,-12,-11],[0xb06ad8,0xffffff]);makeFlowers(g,180,[-33,33,-69,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5));addGrass(mp,[-33,33,-69,-2],3500);
-  entranceGate(mp,-35.4,-30,-Math.PI/2,'ぼうそうむら','りゅうの さと','8番道路','');entranceGate(mp,0,-70.6,0,'とがった いわの 山','','ぼうそうむら','');
+  entranceGate(mp,-35.4,-30,-Math.PI/2,'8ばんどうろ','オオアミシティ へ','ぼうそうむら','りゅうの さと');entranceGate(mp,0,-70.6,0,'とがった いわの やま','','ぼうそうむら','');
   mp.triggers.push({r:[-36,-35.6,-32,-28],go:()=>goMap('route8','east')},{r:[-1.8,1.8,-72,-71.6],go:()=>goMap('crag','south')});
   mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};mp.camOff=[0,11,12];mp.song='bousou';return mp;}
 function buildBousouCenter(){return buildCenterFor({key:'bousouC',area:'ぼうそうむら',back:'bousou',sp:'center',lines:['ドラゴンには ドラゴンの 技が よく効くんだ。こおりも いいぞ。']});}
-function buildBousouShop(){return buildShopFor({area:'ぼうそうむら',back:'bousou',sp:'shop',wall:0xf4f0ea,lines2:['とがった いわの 山へ 行くなら、げんきのつぶを 持っていきな。']});}
+function buildBousouShop(){return buildShopFor({area:'ぼうそうむら',back:'bousou',sp:'shop',wall:0xf4f0ea,lines2:['とがった いわの やまへ 行くなら、げんきのつぶを 持っていきな。']});}
 function buildBousouHouse(){return buildSimpleHouse({back:'bousou',sp:'h1',area:'ぼうそうむら',wall:0xf6ead0,rug:0x5a2a6a,kitchen:true,people:[
   {look:{style:'bun',hair:0xdddddd,top:0x6a4a2a,topD:0x4a2a1a,dress:true,pants:0xffd2a8},lines:['むかしむかし……マウントフジの 空が まっくらに なった 日が あったそうな。','その 日から、三神の すがたを 見た ものは いないと いう。','……でも、笛の 調べが ひびく とき、神さまは 目を さますんじゃと。']},
   {look:{style:'spiky',hair:0x2a1a12,top:0x6a3a2a,topD:0x4a2a1a,scale:0.78},lines:['おばあちゃんの 昔話、ぼく 何回も 聞いたよ。']}]});}
@@ -67,7 +67,7 @@ function buildBousouGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym
       const k=mp.input.length-1;if(mp.order[k]!==i){mp.input=[];sfx('bump');await say(['像の 目が 暗く なった……','（順番が ちがうようだ。鐘を 鳴らして もう一度 見よう）']);return;}
       if(mp.input.length===mp.order.length){mp.gateOpen=true;F.bgGate=1;mp.blocks=mp.blocks.filter(b=>b!==gateR);gate.visible=false;sfx('reveal');await say(['りゅうの 像が いっせいに ほえた！','奥の 門が 開いた！']);}}});});
   // りゅうの 鐘：鳴らすと 像の 目が 順番に 光る
-  {const b=new THREE.Group();mk(BX(0.15,2.4,0.15),M(0x6b4422),-0.8,1.2,0,b);mk(BX(0.15,2.4,0.15),M(0x6b4422),0.8,1.2,0,b);mk(BX(1.8,0.15,0.2),M(0x6b4422),0,2.4,0,b);mk(CY(0.35,0.55,0.8,10),M(0xc8a040,{metalness:0.6,roughness:0.3}),0,1.8,0,b);b.position.set(0,0,5.4);g.add(b);mp.blocks.push([-1,1,5.1,5.7]);
+  {const b=new THREE.Group();thBell(b);b.position.set(0,0,5.4);g.add(b);mp.blocks.push([-1,1,5.1,5.7]);
     mp.inter.push({x:0,z:6.6,fz:5.7,r:1.3,act:async()=>{if(mp.gateOpen){await say(['りゅうの 鐘だ。']);return;}sfx('reveal');await say(['ゴーーン……']);mp.input=[];for(const i of mp.order){const e=mp.statues[i].em;e.emissiveIntensity=1;sfx('sel');await wait(700);e.emissiveIntensity=0;await wait(250);}await say(['像の 目が 順番に 光った……']);}});}
   mp.solids.push({r:[-3,3,-13,-10],top:0.5});mk(BX(6,0.5,3),M(0x5a3a6a),0,0.25,-11.5,g);
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ぼうそうむら ジムへ！','リーダーの マツナガさんは ドラゴンタイプの 使い手。','鐘を 鳴らすと、りゅうの 像の 目が 順番に 光る。同じ 順番で 像に ふれるんだ！']);
@@ -81,10 +81,10 @@ function buildCrag(){const mp=newMap();mp.pine=0.6;mp.area='とがった いわ�
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   tkBox(mp,[-28,28,-92,-30],1.2);tkStairs(mp,-10,-30,0);
   tkBox(mp,[-28,10,-92,-52],2.4);tkStairs(mp,0,-52,1.2);
-  tkBox(mp,[-28,-6,-92,-70],3.6);mp.ladders.push({r:[-16.6,-15.4,-69.6,-68.8],dir:[0,-1],top:3.6});[-16.55,-15.45].forEach(x=>mk(BX(0.08,1.5,0.08),M(0x6b4422),x,3.15,-69.9,g));for(let y=2.6;y<3.7;y+=0.3)mk(BX(1.1,0.06,0.06),M(0x9a6e44),-16,y,-69.9,g);
+  tkBox(mp,[-28,-6,-92,-70],3.6);mp.ladders.push({r:[-16.6,-15.4,-69.6,-68.8],dir:[0,-1],top:3.6});thLadder(g,-16,-69.9,2.4,3.9,0);
   tkBox(mp,[-22,-10,-92,-80],4.8);tkStairs(mp,-16,-80,3.6);
   // とがった 岩（ふれられない）
-  const rk=M(0x7a7268);[[-24,-10],[22,-8],[-20,-24],[20,-22],[24,-44,1.2],[-24,-40,1.2],[18,-62,1.2],[4,-80,2.4],[-26,-62,2.4],[-10,-74,3.6],[26,-86,1.2],[8,-66,2.4]].forEach(([x,z,y])=>{const h=rnd(4,7);const c=mk(new THREE.ConeGeometry(rnd(1,1.6),h,5),rk,x,(y||0)+h/2,z,g);c.rotation.y=rnd(0,3);mp.circles.push([x,z,1.2]);});
+  const rk=M(0x7a7268);[[-24,-10],[22,-8],[-20,-24],[20,-22],[24,-44,1.2],[-24,-40,1.2],[18,-62,1.2],[4,-80,2.4],[-26,-62,2.4],[-10,-74,3.6],[26,-86,1.2],[8,-66,2.4]].forEach(([x,z,y])=>{const h=4.4+((x*7+z*3)%5+5)%5*0.55;thSpire(g,x,y||0,z,h,Math.abs(Math.round(x+z)));mp.circles.push([x,z,1.2]);});
   mp.tall.push(E(-14,-14,6,4),E(12,-14,6,4));mp.deep.push({a:E(16,-42,6,3),y:1.2},{a:E(-18,-46,5,3),y:1.2},{a:E(-16,-62,5,3),y:2.4},{a:E(4,-60,3,3),y:2.4},{a:E(-20,-76,3,2.4),y:3.6});
   addTrainer(mp,'cr_gouzan',14,-36,-Math.PI/2,5);addTrainer(mp,'cr_kaede',-6,-62,Math.PI/2,5);
   // てっぺん：りゅうの 祭だん
@@ -93,12 +93,12 @@ function buildCrag(){const mp=newMap();mp.pine=0.6;mp.area='とがった いわ�
   mp.inter.push({x:-12,z:-82,y:4.8,r:1.6,act:()=>say(['山の てっぺんから ながめた……','南に ぼうそうむら。そして 北の 遠くに、雪を かぶった 大きな 山が 見える。','あれが マウントフジ……？'])});
   {const fj=new THREE.Group();mk(new THREE.ConeGeometry(60,40,8),M(0x6a7a9a),0,20,0,fj,false);mk(new THREE.ConeGeometry(18,12,8),M(0xffffff),0,34,0,fj,false);fj.position.set(0,0,-220);g.add(fj);}
   yhItems(mp,[['cra',26,-34,1.2,'hyperpotion',2],['crb',8,-88,2.4,'maxrevive',1],['crc',-26,-88,3.6,'ballultra',3],['crd',-26,-4,0,'revive',2]]);
-  addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5a2a6a,topD:0x3a1a4a,pants:0x3b3b5c},6,-6,Math.PI,['とがった いわの 山の りゅうは、かたくて 強いぞ。','岩や こおり……いや、ドラゴンには ドラゴンが 効くんだ！']);
+  addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5a2a6a,topD:0x3a1a4a,pants:0x3b3b5c},6,-6,Math.PI,['とがった いわの やまの りゅうは、かたくて 強いぞ。','岩や こおり……いや、ドラゴンには ドラゴンが 効くんだ！']);
   const tp=[];for(let z=-1;z>-30;z-=2.3){tp.push([-28.4,z]);tp.push([28.4,z]);}for(let x=-27;x<=27;x+=2.4)if(Math.abs(x)>4.4)tp.push([x,-0.6]);
   const ft=tp.filter(([x,z])=>!onRoad(mp,x,z,1)&&!mp.tall.some(a=>inA(a,x,z,0.5))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-31,-28,-93,1],[28,31,-93,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,16,-93,-91.4],[20,31,-93,-91.4]);
   addTall(mp,null,18);addDeep(mp);addGrass(mp,[-28,28,-29,-1],2500);
-  entranceGate(mp,0,-1.2,0,'とがった いわの 山','りゅうの すみか','ぼうそうむら','');
+  entranceGate(mp,0,-1.2,0,'とがった いわの やま','りゅうの すみか','ぼうそうむら','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('bousou','north')});
-  egGate(mp,{x:18,z:-90,y:1.2,ry:0,n:'10ばんどうろ',back:'とがった いわの 山',r:[16.2,19.8,-92,-91],map:'route10',sp:'south',gx:21.6,gz:-87.4,gry:0});
+  egGate(mp,{x:18,z:-90,y:1.2,ry:0,n:'10ばんどうろ',back:'とがった いわの やま',r:[16.2,19.8,-92,-91],map:'route10',sp:'south',gx:21.6,gz:-87.4,gry:0});
   mp.spawns={south:[0,-2.4,Math.PI],r10:[18,-88,0]};mp.camOff=[0,11,12];mp.song='crag';return mp;}

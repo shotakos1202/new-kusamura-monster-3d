@@ -21,8 +21,8 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   mp.tall.push(E(-18,-14,6,4),E(-20,-40,6,5),E(8,-16,3.6,3),E(9,-52,3.4,4),E(-12,-56,4,3));mp.deep.push({a:E(-25,-54,3,2.4),y:0});
   addTrainer(mp,'r4_emi',-5.6,-27,Math.PI/2,5);addTrainer(mp,'r4_shou',5.2,-44,-Math.PI/2,5);
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-  sign(3.4,-3.4,0,'4番道路','↑ミライポート',['看板に書いてある。','「4番道路」 ↑ミライポート','↓セセラギシティ']);
-  sign(10,-32.4,0,'岬の 灯台','海が 見える',['看板に書いてある。','「岬の 灯台」','晴れた日には、ずっと 遠くの 島まで 見えるそうだ。']);
+  sign(3.4,-3.4,0,'4ばんどうろ','↑ミライポート',['看板に書いてある。','「4ばんどうろ」 ↑ミライポート','↓セセラギシティ']);
+  sign(13.6,-32.4,0,'岬の 灯台','海が 見える',['看板に書いてある。','「岬の 灯台」','晴れた日には、ずっと 遠くの 島まで 見えるそうだ。']);
   mp.inter.push({x:21,z:-30.5,r:1.4,act:()=>say(['灯台の そばから 海を ながめた……','東の 水平線の 向こうに、小さな 島の 影が 見える。','風が 気持ちいい。'])});
   // あせる仮面の男（村の襲撃より前、1回だけ）
   if(!F.masked1&&!F.villageAttack){const mm=addNPC(mp,{model:'kamen',style:'spiky',hair:0x2a2a2a,hair2:0x3a3a3a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,cap:0x111111},0,-16,Math.PI,null,(c,dt,t)=>{if(c.talking)return;c.grp.rotation.y=Math.PI+Math.sin(t*1.5)*0.9;});
@@ -58,7 +58,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
     ship(29.6,-112,1.1,0x2a4a8a);ship(30.6,-137,0.8,0xe8e8e8);}
   // 公園と噴水（ハトがいる）
   spFountain(mp,-18,-102);
-  mp.pigeons=[];for(let i=0;i<7;i++){const pg=new THREE.Group();mk(SP(0.16,8,6),M(0x9a9aa8),0,0.14,0,pg,false);mk(SP(0.09,6,5),M(0x7a7a8a),0,0.3,0.12,pg,false);const a=rnd(0,6.28),r=rnd(3.2,5);pg.position.set(-18+Math.cos(a)*r,0,-102+Math.sin(a)*r);pg.rotation.y=rnd(0,6);g.add(pg);mp.pigeons.push({g:pg,x0:pg.position.x,z0:pg.position.z,fly:0});}
+  mp.pigeons=[];for(let i=0;i<7;i++){const pg=new THREE.Group();thPigeon(pg);const a=rnd(0,6.28),r=rnd(3.2,5);pg.position.set(-18+Math.cos(a)*r,0,-102+Math.sin(a)*r);pg.rotation.y=rnd(0,6);g.add(pg);mp.pigeons.push({g:pg,x0:pg.position.x,z0:pg.position.z,fly:0});}
   bench(mp,-24.4,-96,Math.PI/2);bench(mp,-24.4,-108,Math.PI/2);bench(mp,-11.6,-96,-Math.PI/2);bench(mp,-11.6,-108,-Math.PI/2);
   flowerBed(mp,[-29,-26,-114,-113],[0xd84a8a,0xffffff,0xb06ad8]);flowerBed(mp,[-10,-7,-114,-113],[0xffffff,0xd84a8a]);
   [[-2.8,-64],[2.8,-64],[-2.8,-82],[2.8,-82],[-2.8,-90],[2.8,-90],[-2.8,-114],[2.8,-114],[-2.8,-122],[2.8,-122],[-20,-86],[16,-86],[-20,-118],[16,-118]].forEach(([x,z])=>lampPost(mp,x,z));
@@ -151,7 +151,7 @@ function buildMiraiHill(){const mp=newMap();mp.area='ミライの おか';mp.dee
   const T1=[-24,8,-66,-44],T2=[-20,4,-64,-48],T3=[-14,-2,-62,-50];box(T1,1.2);box(T2,2.4);box(T3,3.6);
   for(let i=0;i<4;i++){const t=(i+1)*0.3;mp.solids.push({r:[-15.5,-12.5,-44+0.5*(3-i)-0.02+0.0,-43.5+0.5*(3-i)+0.02],top:t});mk(BX(3,t,0.5),stoneM,-14,t/2,-43.75+0.5*(3-i),g);}
   for(let i=0;i<4;i++){const t=1.2+(i+1)*0.3;mp.solids.push({r:[4+0.5*(3-i)-0.02,4.5+0.5*(3-i)+0.02,-58,-55],top:t});mk(BX(0.5,t,3),stoneM,4.25+0.5*(3-i),t/2,-56.5,g);}
-  mp.ladders.push({r:[-8.6,-7.4,-49.6,-48.8],dir:[0,-1],top:3.6});[-8.55,-7.45].forEach(x=>mk(BX(0.08,1.5,0.08),M(0x6b4422),x,3.15,-49.9,g));for(let y=2.6;y<3.7;y+=0.3)mk(BX(1.1,0.06,0.06),M(0x9a6e44),-8,y,-49.9,g);
+  mp.ladders.push({r:[-8.6,-7.4,-49.6,-48.8],dir:[0,-1],top:3.6});thLadder(g,-8,-49.9,2.4,3.9,0);
   // 天文台（入れない）
   {const ob=new THREE.Group();spObserv(ob);ob.position.set(-19,1.2,-56);g.add(ob);mp.circles.push([-19,-56,2.9]);}
   // 星の石：てっぺんの5つの石に ふれると光る。ぜんぶ光ると……
@@ -178,6 +178,6 @@ function buildMiraiHill(){const mp=newMap();mp.area='ミライの おか';mp.dee
   const inner=[[-24,-24],[16,-24],[-4,-12],[24,-10],[-20,-4],[6,-4]].map(([x,z])=>[x,z,rnd(0.9,1.2)]);addForest(mp,inner,true);
   addTall(mp,null,16);addDeep(mp);makeFlowers(g,300,[-27,27,-69,-1],(x,z)=>!onTrail(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3))&&!mp.solids.some(q=>q.r&&inR(q.r,x,z,0.3)));
   addGrass(mp,[-27,27,-69,-1],7000);
-  entranceGate(mp,28.4,-40,Math.PI/2,'ミライの おか','','ミライの おか','ミライポート へ');
+  entranceGate(mp,28.4,-40,Math.PI/2,'ミライポート','港の 町','ミライの おか','星の 見える 丘');
   mp.triggers.push({r:[29.6,30,-42,-38],go:()=>goMap('mirai','hill')});mp.spawns={east:[27.4,-40,-Math.PI/2]};
   mp.camOff=[0,11,12];mp.song='route';return mp;}

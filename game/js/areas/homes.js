@@ -107,7 +107,7 @@ const TATSU_GIFT=[['potion',2],['revive',1],['superpotion',3],['ballplus',5],['h
 function buildTatsuya(){const mp=hmRoom({wall:0xe8eefc,back:'village',sp:'tatsuDoor',area:'とよっちょむら'});
   hmBed(mp,3.5,-2.5,0xd84848);hmKitchen(mp,-2.8,-3.75);hmTable(mp,-1.6,0.2);hmShelf(mp,0.9,-3.7,true);hmPlant(mp,-4.1,2.9);hmRug(mp,1.6,1,1.4,0x4a6ad0);
   // タツヤの部屋のポスター「さいきょー！」
-  {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffd84a';g.fillRect(0,0,256,128);g.fillStyle='#d83a2a';g.font='bold 52px sans-serif';g.textAlign='center';g.fillText('さいきょー！',128,84);
+  {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffd84a';g.fillRect(0,0,256,128);g.fillStyle='#d83a2a';g.font='bold 38px sans-serif';g.textAlign='center';g.fillText('さいきょー！',128,78);
     const ps=mk(new THREE.PlaneGeometry(1.4,0.7),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}),3.4,1.9,-3.98,mp.g,false);
     mp.inter.push({x:3.4,z:-0.9,fz:-3.9,r:1.0,act:()=>say(['ポスターに 大きく 書いてある。','「さいきょー！」','……タツヤの 字だ。'])});}
   const N='タツヤの ママ';const tm=addNPC(mp,{style:'bun',hair:0x2a1a12,top:0x4a9ad0,topD:0x2a7ab0,dress:true,apron:0xffffff,pants:0xffd2a8},-2.4,-2.6,0,null,(c,dt)=>turnTo(c,0,dt,3));
@@ -147,7 +147,7 @@ function buildVillageGuide(){
         'とよっちょむらは、昔から モンスターと 人が ともに 暮らしてきた 小さな村じゃ。',
         '村の池は 昔は もっと 大きかったと 伝えられておる。',
         '旅立つ 若者は 長老のもとを 訪ね、最初の 相棒と 出会うのじゃ。',
-        '北の 1番道路を 進めば、花の町 ハナサキタウンに たどり着くぞ。']],
+        '北の 1ばんどうろを 進めば、花の町 ハナサキタウンに たどり着くぞ。']],
       ['モンスターについて',[
         '草むらには 野生の モンスターが いる。背の高い 草むらには 強い 仲間が いることも あるぞ。',
         '相手の HPを 減らし、ボールを 投げると 仲間に できる。眠りや まひも 捕獲の 助けに なるぞ。',

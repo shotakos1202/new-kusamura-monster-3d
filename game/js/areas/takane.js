@@ -20,14 +20,14 @@ function buildRoute6(){const mp=newMap();mp.area='6ばんどうろ';mp.deepArea=
   mp.tall.push(E(-18,-12,6,4),E(18,-10,6,4),E(-20,-40,6,4),E(16,-42,6,5));mp.deep.push({a:E(18,-60,6,3),y:1.2},{a:E(-16,-64,5,3),y:1.2},{a:E(-18,-84,6,3),y:2.4},{a:E(20,-84,5,3),y:2.4});
   addTrainer(mp,'r6_gou',-6,-14,Math.PI/2,5);addTrainer(mp,'r6_miyu',4,-60,-Math.PI/2,5);addTrainer(mp,'r6_souta',-6,-80,Math.PI/2,5);
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x7a5a3a},5,-88,-Math.PI/2,['この 先の どうくつは、声が よく ひびくんじゃ。','中は 広くて 迷いやすい。気を つけて 行くんじゃぞ。']);
-  yhSign(mp,3.4,-3.4,0,'6番道路','↑ひびきの どうくつ',['看板に書いてある。','「6番道路」 ↑ひびきの どうくつ → タカネシティ','↓ユノハマシティ']);
+  yhSign(mp,3.4,-3.4,0,'6ばんどうろ','↑ひびきの どうくつ',['看板に書いてある。','「6ばんどうろ」 ↑ひびきの どうくつ → タカネシティ','↓ユノハマシティ']);
   yhItems(mp,[['r6a',26,-88,2.4,'hyperpotion',1],['r6b',-26,-36,0,'revive',1],['r6c',26,-16,0,'ballultra',1]]);
   const tp=[];for(let z=-1;z>-26;z-=2.3){tp.push([-28.4+rnd(-0.3,0.3),z]);tp.push([28.4+rnd(-0.3,0.3),z]);}for(let z=-31;z>-52;z-=2.3){tp.push([-28.4,z]);tp.push([28.4,z]);}
   for(let x=-27;x<=27;x+=2.4)if(Math.abs(x)>4.4)tp.push([x,-0.6+rnd(-0.3,0.3)]);[[-22,-20],[22,-22],[6,-40],[-26,-48],[26,-48]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.solids.some(q=>inR(q.r,x,z,1))&&!mp.tall.some(a=>inA(a,x,z,0.5))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-31,-28.6,-93,1],[28.6,31,-93,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2]);
   addTall(mp,null,18);addDeep(mp);addGrass(mp,[-28,28,-50,-1],4000);
-  entranceGate(mp,0,-1.2,0,'6番道路','山道','ユノハマシティ','');
+  entranceGate(mp,0,-1.2,0,'6ばんどうろ','山道','ユノハマシティ','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('yunohama','north')},{r:[-1.8,1.8,-92,-91.4],go:()=>goMap('cave','south')});
   mp.spawns={south:[0,-2.4,Math.PI],cave:[0,-89.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';return mp;}
 
@@ -105,7 +105,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a5a8a,topD:0x3a3a6a,beard:true,pants:0x4a4a3a},6,-62,0,['さいきん 空を 黒い 影が 飛ぶのを よく 見るんじゃ……','何か 悪い ことの 前ぶれで なければ よいが。']);
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x40a070,topD:0x208050,pants:0x303030},4.4,-44,Math.PI/2,['ジムリーダーの フウカさんは、ひこうタイプの 使い手だよ。','いわや でんきの 技が よく効くって うわさだ！','ジムの 中は、風が ふいて 体が 流されるんだって。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x78c8f0,topD:0x58a8d0,pants:0x3b3b5c,scale:0.8},-6,-8,0,['ひびきの どうくつを ぬけて きたの？ すごいね！']);
-  yhSign(mp,-4,-4,0,'タカネシティ','風の 町',['看板に書いてある。','「タカネシティ」 山の 上の 風の 町']);
+  yhSign(mp,-4,-8.4,0,'タカネシティ','風の 町',['看板に書いてある。','「タカネシティ」 山の 上の 風の 町']);
   yhItems(mp,[['tka',-31,-40,0,'hyperpotion',2],['tkb',31,-60,0,'ballultra',1]]);
   // 雲（遠くを 流れる）
   mp.clouds=[];for(let i=0;i<8;i++){const c=new THREE.Group();for(let k=0;k<3;k++)mk(SP(rnd(1.6,2.6),8,6),M(0xffffff,{transparent:true,opacity:0.8,flatShading:false}),k*2-2,0,rnd(-0.6,0.6),c,false);c.position.set(rnd(-60,60),rnd(14,20),rnd(-90,-10));g.add(c);mp.clouds.push(c);}

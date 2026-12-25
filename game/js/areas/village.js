@@ -38,7 +38,7 @@ const h3=makeHouse(5,4,2.8,0x4a6ad0);h3.position.set(-9,0,9.5);mp.g.add(h3);mp.b
 {const house=makeHouse(6,4.6,3,0xb67c35,0xffeed3);house.position.set(15,0,-7.5);mp.g.add(house);mp.blocks.push([11.7,18.3,-10.1,-5.05]);
 const sign=makeSign('案内の家','旅の 知恵');sign.scale.setScalar(.8);sign.position.set(11.9,0,-4.45);mp.g.add(sign);mp.blocks.push([11.2,12.6,-4.7,-4.2]);mp.inter.push({x:11.9,z:-3.7,fz:-4.45,r:1.2,act:()=>say(['「案内の家」','旅の ことなら 何でも お聞きください。'])});
 }
-const sg=makeSign('とよっちょむら','↑ 1番道路');sg.position.set(2.6,0,-10.5);sg.rotation.y=-0.2;mp.g.add(sg);mp.blocks.push([1.7,3.5,-10.8,-10.2]);mp.inter.push({x:2.6,z:-10,r:1.2,act:()=>say(['看板に書いてある。','「とよっちょむら」 ↑1番道路'])});
+const sg=makeSign('とよっちょむら','↑ 1ばんどうろ');sg.position.set(2.6,0,-10.5);sg.rotation.y=-0.2;mp.g.add(sg);mp.blocks.push([1.7,3.5,-10.8,-10.2]);mp.inter.push({x:2.6,z:-10,r:1.2,act:()=>say(['看板に書いてある。','「とよっちょむら」 ↑1ばんどうろ'])});
 mk(CY(2.55,2.55,0.05,28),spPondM(),8,0.025,9,mp.g,false);mp.circles.push([8,9,2.6]);spPond(mp,8,9,2.5);
 const fm=M(0xa07650);fenceLine(mp,-25,-15,-2.4,-15,0);fenceLine(mp,2.4,-15,25,-15,0);finishFences(mp,fm);mp.blocks.push([-25.3,-2.4,-15.25,-14.75],[2.4,25.3,-15.25,-14.75]);
 const tp=[];for(const side of [-1,1]){for(let z=-13.5;z<=26;z+=1.85)for(const dx of [0,2])tp.push([side*(25+dx),z+(dx?.8:0),1.2]);}for(let x=-25;x<=25;x+=1.85)for(const z of [26,28])tp.push([x,z,1.2]);addForest(mp,tp,false);

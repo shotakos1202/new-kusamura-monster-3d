@@ -31,7 +31,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   addTrainer(mp,'r3_tarou',16.2,-30,-Math.PI/2,6);addTrainer(mp,'r3_nana',-3.2,-44.5,Math.PI/2,5);
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x3a7ad0,topD:0x2a5ab0,cap:0xd8c090},-4.4,-8.5,Math.PI/2,['この 川を くだると セセラギシティだよ。','町の まんなかには 運河が 流れているんだ。']);
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-  sign(3.4,-3.2,0,'3番道路','川ぞいの みち',['看板に書いてある。','「3番道路」 ↑セセラギシティ','↓まよいの もり']);
+  sign(3.4,-3.2,0,'3ばんどうろ','川ぞいの みち',['看板に書いてある。','「3ばんどうろ」 ↑セセラギシティ','↓まよいの もり']);
   sign(11.4,-44.5,0,'飛び石','東の岸へ',['看板に書いてある。','「飛び石を ジャンプで わたると、東の 岸へ 行けます」']);
   /* ---------- セセラギシティ ---------- */
   entranceGate(mp,0,-60.4,0,'セセラギシティ','水の 町','3ばんどうろ','まよいの もり へ');

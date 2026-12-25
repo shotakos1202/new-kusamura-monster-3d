@@ -22,7 +22,7 @@ function townHouse(mp,o){const {x,z,w,d,h,roof,wall,face}=o;const kind=o.model?'
   const trig=out[1]?[door[0]-0.8,door[0]+0.8,Math.min(door[1],door[1]+out[1]*0.7),Math.max(door[1],door[1]+out[1]*0.7)]:[Math.min(door[0],door[0]+out[0]*0.7),Math.max(door[0],door[0]+out[0]*0.7),door[1]-0.8,door[1]+0.8];
   const spawn=[door[0]+out[0]*1.5,door[1]+out[1]*1.5,Math.atan2(out[0],out[1])];
   if(o.go)mp.triggers.push({r:trig,go:o.go});else mp.inter.push({x:door[0]+out[0]*0.9,z:door[1]+out[1]*0.9,r:1.1,act:()=>say(o.locked||['鍵が かかっている。'])});
-  if(o.label){const sg=makeSign(o.label,o.label2||'');sg.scale.setScalar(0.8);const sx=door[0]+out[0]*0.25+(out[1]?1.9:0),sz=door[1]+out[1]*0.25+(out[0]?1.9:0);sg.position.set(sx,0,sz);sg.rotation.y=ry;mp.g.add(sg);mp.blocks.push([sx-0.45,sx+0.45,sz-0.45,sz+0.45]);}
+  if(o.label){const sg=makeSign(o.label,o.label2||'');sg.scale.setScalar(0.9);const sx=door[0]+out[0]*1.9+(out[1]?2.05:0),sz=door[1]+out[1]*0.85+(out[0]?1.9:0);sg.position.set(sx,0,sz);mp.g.add(sg);mp.blocks.push([sx-0.45,sx+0.45,sz-0.45,sz+0.45]);}
   return {g,door,spawn,blk};}
 /* 街灯 lampPost・ベンチ bench・花だん flowerBed は objects.js */
 
@@ -55,7 +55,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   [[-2.2,-4],[2.2,-4],[-6.8,-13.2],[6.8,-13.2],[-6.8,-25.8],[6.8,-25.8],[-2.2,-33],[2.2,-33],[-2.2,-45],[2.2,-45],[-15.5,-7],[15.5,-7],[-17,-30.5],[17,-30.5]].forEach(([x,z])=>lampPost(mp,x,z));
   // 町の看板
   const sign=(x,z,ry,a,b,lines)=>{const s2=makeSign(a,b);s2.position.set(x,0,z);s2.rotation.y=ry;g.add(s2);mp.blocks.push([x-0.9,x+0.9,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.6,fz:z,r:1.3,act:()=>say(lines)});};
-  sign(3.2,-1.2,0,'ハナサキタウン','花の さく 町',['看板に書いてある。','「ハナサキタウン」','花の さく 町。']);
+  sign(4.7,1.2,0,'ハナサキタウン','花の さく 町',['看板に書いてある。','「ハナサキタウン」','花の さく 町。']);
   // 北の出口：2ばんどうろへ（柵のすき間から道が続く）
   for(let x=-24;x<=24;x+=1.5){if(Math.abs(x)<2.2)continue;fenceLine(mp,x,-48.2,Math.min(24,x+1.5),-48.2,0);}finishFences(mp,M(0xa07650));mp.blocks.push([-25,-1.8,-49,-48],[1.8,25,-49,-48]);
   // 町の人
@@ -76,7 +76,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   mp.triggers.push({r:[-1.6,1.6,0.6,1.2],go:()=>goMap('village','hanasakiSouth')});
   mp.spawns={north:[0,-49.6,0],south:[0,-0.4,Math.PI],center:C.spawn,shop:S.spawn,gym:GY.spawn,house:H.spawn,laugh:H1.spawn,flower:H2.spawn,dex:H3.spawn,nap:H4.spawn,wood:H5.spawn,piyo:[-9,-44.6,Math.PI]};
   mp.camOff=[0,11,12];mp.song='hanasaki';mergeRoute2(mp);
-  // 町と2番道路で曲を切りかえる（場所で決まる）
+  // 町と2ばんどうろで曲を切りかえる（場所で決まる）
   Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='2ばんどうろ'?'route':'hanasaki';},configurable:true});
   {const u0=mp.update;mp.update=(dt,t)=>{if(u0)u0(dt,t);if(G.mode==='field')bgm(mp.song);};}
   return mp;}

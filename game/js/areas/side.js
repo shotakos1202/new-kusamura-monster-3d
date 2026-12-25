@@ -6,17 +6,10 @@ const SL={girl:{model:'mob_girl',style:'bun',hair:0x3a2414,top:0xe86a8a,topD:0xc
   man:{style:'short',hair:0x4a2e1a,top:0xd08a4a,topD:0xb06a2a,pants:0x4a4a5a},lady:{style:'bun',hair:0x8a4a2a,top:0x5ab0a0,topD:0x3a9080,dress:true,pants:0xffd2a8}};
 const sL=(k,o)=>Object.assign({},SL[k],o||{});
 // 見た目の 部品
-const sPlank=g=>{for(let i=0;i<3;i++){const b=mk(BX(1.1,0.09,0.2),M(0xa07650),0,0.07+i*0.09,0,g);b.rotation.y=i*0.5;}};
-const sFlower=c=>g=>{mk(CY(0.03,0.03,0.4,5),M(0x4a9a4a),0,0.2,0,g);for(let i=0;i<5;i++)mk(SP(0.08,6,5),M(c),Math.cos(i*1.257)*0.1,0.42,Math.sin(i*1.257)*0.1,g,false);};
-const sMush=g=>{const m=M(0x6ad8ff,{emissive:0x2aa8e8,emissiveIntensity:0.9});[[0,0,1],[0.25,0.12,0.7],[-0.2,0.2,0.55]].forEach(([x,z,s])=>{mk(CY(0.05*s,0.07*s,0.3*s,6),M(0xf0ead8),x,0.15*s,z,g);mk(new THREE.SphereGeometry(0.17*s,9,6,0,6.3,0,1.6),m,x,0.28*s,z,g,false);});};
-const sBox=g=>{mk(BX(0.8,0.65,0.8),M(0x9a6e44),0,0.33,0,g);mk(BX(0.86,0.1,0.86),M(0x6b4422),0,0.6,0,g);};
-const sBag=c=>g=>{const b=mk(SP(0.3,8,6),M(c),0,0.24,0,g);b.scale.y=0.8;mk(new THREE.TorusGeometry(0.13,0.03,5,10),M(0x5a3a1e),0,0.5,0,g);};
-const sPaper=g=>{const p=mk(BX(0.34,0.02,0.44),M(0xf5ecd0),0,0.05,0,g);p.rotation.y=0.4;mk(BX(0.3,0.02,0.06),M(0x8a5a32),0,0.07,-0.12,g).rotation.y=0.4;};
-const sValve=c=>g=>{mk(CY(0.16,0.2,0.8,8),M(0x6a7078,{metalness:0.5}),0,0.4,0,g);const w=mk(new THREE.TorusGeometry(0.28,0.05,6,14),M(c),0,0.86,0,g);w.rotation.x=1.2;mk(BX(0.5,0.05,0.05),M(c),0,0.86,0,g);};
-const sLamp=g=>{mk(CY(0.06,0.1,2.4,6),M(0x3a4050,{metalness:0.4}),0,1.2,0,g);const l=mk(SP(0.24,8,6),M(0x5a5a60),0,2.5,0,g);g.userData.lamp=l;};
-const sPearl=g=>{mk(new THREE.SphereGeometry(0.3,9,5,0,6.3,0,1.6),M(0xffc8d0),0,0.02,0,g).rotation.x=-0.5;mk(SP(0.12,8,6),M(0xfdf6ff,{roughness:0.1,emissive:0xc8c0ff,emissiveIntensity:0.4}),0,0.2,0.08,g);};
-const sMask=c=>g=>{const m=mk(new THREE.SphereGeometry(0.26,9,6,0,6.3,0,1.6),M(c),0,0.12,0,g);m.rotation.x=0.9;[-1,1].forEach(s=>mk(CO(0.06,0.24,5),M(0xf4e8c8),s*0.16,0.36,-0.05,g));};
-const sStone=g=>{mk(new THREE.IcosahedronGeometry(0.2,0),M(0x8ad0c0,{emissive:0x2a8070,emissiveIntensity:0.5}),0,0.18,0,g);};
+const sTh=(k,f)=>g=>pkPut(g,'th_'+k,f||TH[k],0,0,0);
+const sPlank=sTh('plank'),sMush=sTh('mush'),sBox=g=>pkPut(g,'p_crate',PROP.crate.f,0,0,0,0.2,1.2),sPaper=sTh('paper'),sPearl=sTh('pearl'),sStone=sTh('stone');
+const sFlower=c=>sTh('fl'+c,thFlower(c)),sBag=c=>sTh('bag'+c,thBag(c)),sValve=c=>sTh('vl'+c,thValve(c)),sMask=c=>sTh('mk'+c,thMask(c));
+const sLamp=g=>{thLampBody(g);const l=mk(SP(0.17,10,8),M(0x5a5a60),0,2.51,0,g);g.userData.lamp=l;};
 // 集める 場所を まとめて 置く：全部 集まったら 段階2へ
 function sPick(mp,id,spots,m,line,all,o){spots.forEach(([x,z],i)=>qThing(mp,x,z,Object.assign({m,show:()=>qS(id)===1&&!qHas(id,i+((o&&o.off)||0)),act:async()=>{if(o&&o.need){const ok=await o.need();if(!ok)return;}sfx('get');const total=(o&&o.total)||spots.length,n=qBit(id,i+((o&&o.off)||0));await say([].concat(typeof line==='function'?line(i):line,n>=total?all:['（'+n+'／'+total+'）']));if(n>=total)qGo(id,2);}},o&&o.th||{})));}
 async function sTrBattle(c,id){kfHold();lookAt(player,c);const r=await kfBattle(c,id);if(r)G.mode='field';return r;}
@@ -103,10 +96,10 @@ qOn('seseragi',mp=>{const id='s_flyer',N='サングラスの 男',c=qNpc(mp,kfLo
     if(!s){await qAsk(id,N,['お、おい そこの！ ちょっと いいか？','おれさまは……えーと、ふつうの 会社の ふつうの 社員だ！ あやしくない！','この ビラを はる 仕事なんだけどよ、100枚 あるのに ひとりで やれって……ひどくね？','3枚だけでいい！ 手伝ってくれ！'],['マジか！ いいやつだな おまえ！','町の 目立つ ところに たのむぜ！'],['ちぇーっ。まって？ おれの たのみ方 悪い？']);return;}
     if(s===1){await say(['あと '+(3-qBits(id))+'枚！ たのんだぜ！','……うう、のりが 手に くっついて とれねえ……'],N);return;}
     if(s===2){await say(['おおーっ！ 終わったのか！ おまえ、天才か！？'],N);kfHold();await say(['コラァ！ いつまで やってんだ！！','ビラに 会社の 名前も 場所も 書いてねえぞ！ どうやって 応募 すんだよ！'],'遠くからの どなり声');setFace(c,'surprise');await say(['えっ！？ まって？ それ、おれ悪い！？'],N);await say(['こ、これ やるから、ここで 会った ことは ひみつな！','おまえ、弟みたいで 話しやすかったわ。じゃあな！'],N);await qEnd(id);c.gone=true;await kfRun(mp,c,[[0,-79],[0,-62]],6);await say(['サングラスの 男は あわてて 走っていった……','（……けっきょく、何の 会社 だったんだろう？）']);kfEnd();return;}},qMk(id,()=>qS(id)===2),()=>!G.flags.villageAttack&&!qDone(id)&&!!sB().hanasaki);
-  sPick(mp,id,[[-14,-84],[4,-94],[-24,-101]],g=>{mk(BX(0.08,1.3,0.08),M(0x7a5232),0,0.65,0,g);mk(BX(0.9,0.7,0.06),M(0xc89a60),0,1.2,0,g);},i=>['ビラを はった！',['「なかま ぼしゅう！ 黒い 服 支給！」','「力を ためしたい 若者へ。三食 昼寝つき（うそ）」','「あの方の ために 働こう！ ※あの方が だれかは ひみつ」'][i]],['ぜんぶ はった！ ……なんだか、すごく あやしい ビラだ。'],{th:{h:1.9}});});
+  sPick(mp,id,[[-14,-84],[4,-94],[-24,-101]],g=>{sTh('poster')(g);},i=>['ビラを はった！',['「なかま ぼしゅう！ 黒い 服 支給！」','「力を ためしたい 若者へ。三食 昼寝つき（うそ）」','「あの方の ために 働こう！ ※あの方が だれかは ひみつ」'][i]],['ぜんぶ はった！ ……なんだか、すごく あやしい ビラだ。'],{th:{h:1.9}});});
 
 QUESTS.b_melon={t:'スイカわり 名人',a:'セセラギビーチ',w:'ビーチの ナツ',ch:2,st:['ナツに 話しかけて、スイカを わる。（声を よく 聞こう）'],rw:{superpotion:2,ballplus:2}};
-qOn('beach',mp=>{const id='b_melon',N='ビーチの ナツ';const g=new THREE.Group(),[gx,gz]=qSpot(mp,4,-36);g.position.set(gx,0,gz);mk(SP(0.42,12,9),M(0x2a8a3a,{flatShading:false}),0,0.36,0,g);for(let i=0;i<4;i++){const r=mk(new THREE.TorusGeometry(0.42,0.03,4,18),M(0x145a22),0,0.36,0,g,false);r.rotation.y=i*0.785;}mp.g.add(g);
+qOn('beach',mp=>{const id='b_melon',N='ビーチの ナツ';const g=new THREE.Group(),[gx,gz]=qSpot(mp,4,-36);g.position.set(gx,0,gz);sTh('melon')(g);mp.g.add(g);
   qNpc(mp,sL('girl',{scale:0.9,top:0xffd84a,topD:0xe0b030,hair:0x2a1a10}),1.6,-35,Math.PI/2,async()=>{const s=qS(id);
     if(s>=99){await say(['スイカ、おいしかったね！ もう一回 やる？'],N);}else if(!s){if(!await qAsk(id,N,['ねえねえ、スイカわり しない？','目かくしを して、わたしの 声の とおりに 歩くの！'],['じゃあ、いくよー！ 声を よく 聞いててね！']))return;}
     else await say(['もう一回 やる？ 声を よく 聞いてね！'],N);
@@ -140,10 +133,10 @@ QUESTS.mh_star={t:'星を よむ 人',a:'ミライの おか',w:'天文学者 �
 qOn('miraiHill',mp=>{const id='mh_star',N='天文学者 ステラ';qNpc(mp,sL('lady',{hair:0x3a3a7a,top:0x2a3a7a,topD:0x1a2a5a}),17,-31,-Math.PI/2,async()=>{const s=qS(id);
     if(s>=99){await say(['今夜も 三つ星が きれいよ。','……でも、空の 星だけが 少し ゆれて いるの。なぜかしら。'],N);return;}
     if(!s){if(!await qAsk(id,N,['こんにちは。わたしは 星を しらべて いるの。','星の 言い伝えを、どれくらい 知っている？ 3つの 問題に 答えられたら、いいものを あげるわ。'],['むずかしかったら、丘に ある 2つの 石板を 読んでみて。']))return;}
-    if(await choose(['問題に 答える','まだ 考える'])!==0)return;const Q=[['夜空の「三つ星」は、何を あらわして いる？',['三人の 王さま','森と 空と 海の 神','三びきの 相棒'],1],['三つ星が 一列に ならぶのは、何年に 一度？',['十年','百年','千年'],2],['三つ星が ならぶ 山の 名前は？',['マウントフジ','ミライタワー','とがった いわの 山'],0]];
+    if(await choose(['問題に 答える','まだ 考える'])!==0)return;const Q=[['夜空の「三つ星」は、何を あらわして いる？',['三人の 王さま','森と 空と 海の 神','三びきの 相棒'],1],['三つ星が 一列に ならぶのは、何年に 一度？',['十年','百年','千年'],2],['三つ星が ならぶ 山の 名前は？',['マウントフジ','ミライタワー','とがった いわの やま'],0]];
     for(const [q,o,a] of Q){await say([q],N);if(await choose(o)!==a){sfx('bump');await say(['うーん、ざんねん。','石板を 読んで、もう一度 おいで。'],N);return;}sfx('get');await say(['正解！'],N);}
     await say(['ぜんぶ 正解！ すばらしいわ。','千年に 一度、三つ星は 終末の 山の 上に ならぶ。','……それが、今年 なの。何も 起きなければ いいけれど。'],N);await qEnd(id);},qMk(id));
-  [[-18,-34,['古い 石板だ。','「三つ星は 三柱の 神の 目。森・空・海を 見守る」']],[8,-20,['古い 石板だ。','「千年に 一度、三つ星は 山の 上に ならぶ」','「その 山の 名は マウントフジ。はじまりと 終わりの 山」']]].forEach(([x,z,t])=>qThing(mp,x,z,{plain:1,m:g=>{mk(BX(1.1,1.2,0.25),M(0x8a8a90),0,0.6,0,g).rotation.x=-0.1;mk(BX(1.4,0.2,0.5),M(0x6a6a70),0,0.1,0,g);},show:()=>true,act:()=>say(t)}));});
+  [[-18,-34,['古い 石板だ。','「三つ星は 三柱の 神の 目。森・空・海を 見守る」']],[8,-20,['古い 石板だ。','「千年に 一度、三つ星は 山の 上に ならぶ」','「その 山の 名は マウントフジ。はじまりと 終わりの 山」']]].forEach(([x,z,t])=>qThing(mp,x,z,{plain:1,m:g=>{sTh('stele')(g);},show:()=>true,act:()=>say(t)}));});
 
 /* ===== 第3・4章 ===== */
 QUESTS.v_fence={t:'村の 柵を なおそう',a:'とよっちょむら',w:'大工の ゲンさん',ch:3,ready:()=>!!G.flags.villageAttack,st:['村に ちらばった 材木を 4つ 集める。（{b}／4）','ゲンさんに 渡す。'],rw:{superpotion:5,money:2000}};
@@ -167,7 +160,7 @@ qOn('sea5',mp=>{const id='s5_sea',N='海の 見はり ミサキ';qNpc(mp,sL('lad
   if(s===1){await say(['あと '+(4-qBits(id))+'つよ。島の うらがわも 見てみて！'],N);return;}
   if(s===2){await say(['うわっ、すごい におい！ ……「ウエノ特製」？ なにかしら、これ。','だれかが、毒を つめて 海に すてたのね。ゆるせない！'],N);await say(['でも、もう だいじょうぶ。ほら、トビウオンが はねてる！'],N);await qEnd(id);return;}
   await say(['海が きれいだと、海の 神さまも よろこぶって。おばあちゃんが 言ってた。'],N);},qMk(id,()=>qS(id)===2));
-  sPick(mp,id,[[34,-10],[6,-14],[-26,-26],[-34,-22]],g=>{const c=mk(CY(0.26,0.26,0.62,10),M(0x24202c),0,0.28,0,g);c.rotation.z=1.4;mk(CY(0.27,0.27,0.14,10),M(0x9a4ad0),0,0.28,0,g).rotation.z=1.4;},['黒い かんを 拾った。……くさい！'],['ぜんぶ 拾った！ ミサキに 渡そう。'],{th:{col:0xc07aff}});});
+  sPick(mp,id,[[34,-10],[6,-14],[-26,-26],[-34,-22]],g=>{sTh('can')(g);},['黒い かんを 拾った。……くさい！'],['ぜんぶ 拾った！ ミサキに 渡そう。'],{th:{col:0xc07aff}});});
 
 QUESTS.y_yu={t:'温泉の 湯が 出ない！',a:'ユノハマシティ',w:'湯守の ゴンロク',ch:4,st:['町の 3つの バルブを、言い伝えの 順番で 回す。','ゴンロクに 報告する。'],rw:{hyperpotion:3,revive:2}};
 qOn('yunohama',mp=>{const id='y_yu',N='湯守の ゴンロク',O=['赤','青','緑'],V=[[-30,-71,0,0xd84040],[30,-24,1,0x4080e0],[31,-70,2,0x40a860]];
@@ -184,7 +177,7 @@ qOn('yunohama',mp=>{const id='y_inn',N='宿の おかみ ツバキ';qNpc(mp,sL('
   if(s===1){await say(['その お客さん、夜に なると いつも 海の 向こうを 見ていたわ。','「弟に、みやげを 持って帰るって 約束 したんだ」って。'],N);return;}
   if(s===2){await say(['まあ、きれいな 木ぼり……。村の 家と、子どもが ふたり。','うらに 文字が あるわ。「たんじょうび おめでとう。すぐ 帰る。──兄より」'],N);setFace(player,'surprise');await say(['（……お兄ちゃんだ……！）']);await say(['やっぱり、あなたの お兄さん だったのね。','お父さんの 手がかりを 見つけたって、北の 山へ いそいで 行ってしまったの。','……これは、あなたが 持って いてあげて。'],N);setFace(player,'sad');await say(['兄の 木ぼりを うけとった。','（二年前、お兄ちゃんは たしかに ここに いたんだ。）','（待ってて。ぜったいに 見つけるから。）']);setFace(player,'normal');await qEnd(id);return;}
   await say(['お兄さんに 会えたら、ふたりで 泊まりに いらっしゃい。','いちばん いい 部屋を あけて おくわ。'],N);},qMk(id,()=>qS(id)===2));
-  qThing(mp,-24,-8.6,{show:()=>qS(id)===1,m:g=>{mk(BX(1.7,0.1,0.5),M(0x9a6e44),0,0.48,0,g);[-0.7,0.7].forEach(x=>mk(BX(0.1,0.48,0.44),M(0x6b4422),x,0.24,0,g));},keep:()=>true,act:async()=>{await say(['ベンチの 下に、小さな 木ぼりの かざりが 落ちていた。','ずいぶん 前の ものの ようだ。ていねいに ほられている……']);sfx('get');qGo(id,2);}});});
+  qThing(mp,-24,-8.6,{show:()=>qS(id)===1,m:g=>{sTh('bench')(g);},keep:()=>true,act:async()=>{await say(['ベンチの 下に、小さな 木ぼりの かざりが 落ちていた。','ずいぶん 前の ものの ようだ。ていねいに ほられている……']);sfx('get');qGo(id,2);}});});
 
 QUESTS.r6_gear={t:'山男たちの わすれもの',a:'6ばんどうろ',w:'山男の ダイゴ',ch:4,st:['山道に おちた 3つの 道具を さがす。（{b}／3）','ダイゴに 渡す。'],rw:{hyperpotion:2,money:3000}};
 qOn('route6',mp=>{const id='r6_gear',N='山男の ダイゴ';qNpc(mp,sL('man',{beard:true,top:0xb04a3a,topD:0x8a3020,cap:0x5a4a3a}),4.4,-10,-Math.PI/2,async()=>{const s=qS(id);

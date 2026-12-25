@@ -28,7 +28,7 @@ async function fsTatsuya3(mp){const N='タツヤ',p=player.grp.position,F=G.flag
   else{await kfSay(t,'smile',['来たな！ もう一回 勝負だ！'],N);}
   setFace(player,'angry');if(!await kfBattle(t,'mp_tatsuya')){return false;}
   t.talking=true;lookAt(player,t);kfCam(t.grp.position.x+0.3,t.grp.position.z-0.6,0.66);await kfSay(t,'sad',['……へへっ。まいった。'],N);await kfSay(t,'smile',['おまえ、ほんとに 強く なったよな。','小さい ころは、おれの 後ろを ついて きてたのに。'],N);
-  await kfSay(t,'normal',['……なあ。おまえの 父ちゃんと、兄ちゃんの こと。','おれ、まだ あきらめて ないからな。'],N);setFace(player,'sad');await say(['（7番道路で 聞いた 名前……。タツヤには、まだ 言えない……）']);
+  await kfSay(t,'normal',['……なあ。おまえの 父ちゃんと、兄ちゃんの こと。','おれ、まだ あきらめて ないからな。'],N);setFace(player,'sad');await say(['（7ばんどうろで 聞いた 名前……。タツヤには、まだ 言えない……）']);
   await kfSay(t,'normal',['おれは この 町で、黒服を 見はって おく。'],N);await kfSay(t,'smile',['だから おまえは、前だけ 見て 進め！','じいちゃん、ぜったい 助けろよ！ さいきょー！！'],N);setFace(player,'smile');t.talking=false;await kfRun(mp,t,[[p.x-1.2,p.z+7]],5.4);await say(['タツヤは 町の ほうへ かけていった……']);kfHeal();kfEnd();kfHold();return true;}
 
 /* ---------- 深海の 遺跡 ---------- */
@@ -119,7 +119,7 @@ async function fsTerui(mp,km){const F=G.flags,p=player.grp.position,M0='仮面�
   setFace(player,'angry');if(!await kfBattle(km,'fj_terui'))return;/* ムービー（mask_movie.js）：仮面を 外す → 思い出の 続き → 兄さん */const told=await kmMask(mp,km);
   if(!told){setFace(player,'sad');fsMe();await wait(300);const c=await choose(['ずっと 捜してたんだよ！','……ちがってて ほしかった。']);lookAt(player,km);fsHim(km,1.2);await kfSay(km,'sad',c===0?['……うん。知ってる。ぜんぶ、見てた。','ひとりで よく がんばったな。']:['……そうだよな。敵の 中に いたんだ。','こわかったろ。……ごめんな。'],NI);}
   if(F.q&&F.q.y_inn&&F.q.y_inn.s>=99)await kfSay(km,'smile',['木ぼり、受け取って くれたんだな。……遅い 誕生日プレゼントに なっちゃった。'],NI);
-  await kfSay(km,'normal',['……でも、もう 止めない。','この 先に いる「あの方」の 正体は……'],NI);await kfSay(km,'sad',['……おれの 口からは、言えない。','おまえの 目で、たしかめて くれ。'],NI);setFace(player,'normal');await say(['（……でも、兄さん。どうして 森の 神 ウッピーを……？）']);await kfSay(km,'normal',['……ウッピーの ことか。','4番道路で おまえを 見た あと、おれは ひとりで 迷いの森へ 行ったんだ。'],NI);
+  await kfSay(km,'normal',['……でも、もう 止めない。','この 先に いる「あの方」の 正体は……'],NI);await kfSay(km,'sad',['……おれの 口からは、言えない。','おまえの 目で、たしかめて くれ。'],NI);setFace(player,'normal');await say(['（……でも、兄さん。どうして 森の 神 ウッピーを……？）']);await kfSay(km,'normal',['……ウッピーの ことか。','4ばんどうろで おまえを 見た あと、おれは ひとりで 迷いの森へ 行ったんだ。'],NI);
   await fsKaisou();const mp2=G.map,k2=mp2.km;await kfSay(k2,'normal',['ウッピーは、おまえの ことも 知って いたよ。','「小さき 者」……。おまえの ことを、そう 呼んでた。'],NI);await kfSay(k2,'smile',['……さあ、行こう。いっしょに。'],NI);kfHeal();await wait(600);await say(['兄さんが モンスターたちを 元気に してくれた！']);await fsAltar(mp2);}
 // 回想：まよいの もりの ほこらで
 async function fsKaisou(){await fade(1);G.mode='trans';const fo=FOL.on;FOL.on=false;const F=G.flags,ku=F.uppy;F.uppy=1;await goMap('forest','shrine',true);if(ku)F.uppy=ku;else delete F.uppy;kfHold();const mp=G.map;player.grp.visible=false;showField(false);const e=$('fsSepia');if(e)e.style.opacity=1;bgm('forest');

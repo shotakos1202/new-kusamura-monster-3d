@@ -10,7 +10,7 @@ function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-
   mp.tall.push(E(-18,-18,7,5),E(18,-16,6,5),E(-22,-70,6,5),E(20,-72,6,5),E(-6,-84,4,3),E(22,-40,4,6));
   addTrainer(mp,'r7_ryuji',-10,-22,Math.PI/2,5);addTrainer(mp,'r7_sayaka',12,-28,-Math.PI/2,5);addTrainer(mp,'r7_genji',-14,-64,Math.PI/2,5);addTrainer(mp,'r7_yuzu',12,-60,-Math.PI/2,4);
   addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5ac04a,topD:0x3aa02a,pants:0x6a5a3a,cap:0xf0e0b0},-20,-46,Math.PI/2,['湖の 向こうに 見える 黒い 塔、ブラックタワーって いうんだ。','ある日 とつぜん 建ったらしいよ。']);
-  yhSign(mp,3.4,-14,0,'7番道路','↑オオアミシティ',['看板に書いてある。','「7番道路」 ↑オオアミシティ','↓タカネシティ']);
+  yhSign(mp,3.4,-14,0,'7ばんどうろ','↑オオアミシティ',['看板に書いてある。','「7ばんどうろ」 ↑オオアミシティ','↓タカネシティ']);
   yhItems(mp,[['r7a',-27,-46,0,'hyperpotion',2],['r7b',27,-86,0,'ballultra',2],['r7c',-26,-90,0,'revive',2]]);
   // 遠くの 黒い 塔（目じるし）
   {const t=mk(BX(8,40,8),M(0x1a1a22),0,20,-150,g,false);}
@@ -19,7 +19,7 @@ function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-
   const ft=tp.filter(([x,z])=>!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.tall.some(a=>inA(a,x,z,0.5))&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.8)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-31,-28.6,-97,1],[28.6,31,-97,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,-2,-97,-95.6],[2,31,-97,-95.6]);
   addTall(mp,null,18);makeFlowers(g,200,[-27,27,-94,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[-28,28,-95,-1],5500);
-  entranceGate(mp,0,-1.2,0,'7番道路','','タカネシティ','');entranceGate(mp,0,-94.6,0,'オオアミシティ','この先','7番道路','');
+  entranceGate(mp,0,-1.2,0,'7ばんどうろ','','タカネシティ','');entranceGate(mp,0,-94.6,0,'オオアミシティ','この先','7ばんどうろ','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('takane','north')},{r:[-1.8,1.8,-96,-95.6],go:()=>goMap('oami','south')});
   mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';kfRoute7(mp);return mp;}
 

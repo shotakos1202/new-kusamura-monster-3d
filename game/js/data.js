@@ -25,7 +25,7 @@ function hasType(x,t){const [a,b]=typesOf(x);return a===t||b===t;}
 // 場所ごとの出現表（habitat から作る）
 function wildTable(area){const out=[];Object.values(MON).forEach(m=>{const r=m.hab[area];if(r&&!m.reserve)out.push({id:m.id,lo:r[0],hi:r[1],rare:area==='1ばんどうろ'&&['hinokon','mizutama','happaru'].includes(m.id)});});return out;}
 
-// 1番道路の御三家は各3%（合計9%）。通常種だけ・希少種だけの場合も選べる。
+// 1ばんどうろの御三家は各3%（合計9%）。通常種だけ・希少種だけの場合も選べる。
 function pickWildEntry(table,random=Math.random){
   if(!table.length)return null;
   const rare=table.filter(e=>e.rare),normal=table.filter(e=>!e.rare);

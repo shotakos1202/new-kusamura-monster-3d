@@ -27,7 +27,7 @@ function buildRoute9(){const mp=newMap(),g=mp.g;mp.area='9ばんどうろ';mp.bo
   yhDeck(mp,[48.7,51.3,-16.5,-9.4]);yhDeck(mp,[46.6,53.4,-19.2,-16.4]);
   mp.tall.push(EG_E(14,-14,6,4.5),EG_E(28,10,7,4),EG_E(72,11,7,4),EG_E(86,-14,6,5),EG_E(28,-19,5,3.4),EG_E(72,-20,4.5,3));
   addTrainer(mp,'r9_kei',36,-1.6,0,4);addTrainer(mp,'r9_mio',66,5.6,Math.PI,4.5);
-  yhSign(mp,93,-4,0,'9番道路','←スタジアム',['看板に書いてある。','「9番道路 桜の 街道」 ←チャンピオンスタジアム','→セセラギシティ']);
+  yhSign(mp,93,-4,0,'9ばんどうろ','←スタジアム',['看板に書いてある。','「9ばんどうろ 桜の 街道」 ←チャンピオンスタジアム','→セセラギシティ']);
   addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0xf4b8cc,topD:0xe098ac,dress:true,pants:0xffd2a8},51.8,-18.2,-0.6,['この 桜は、一年じゅう 咲いているの。','昔の チャンピオンが、勝つたびに 1本ずつ 植えたんですって。']);
   yhItems(mp,[['r9a',96,-22,0,'maxrevive',1],['r9b',4,13,0,'candy',1],['r9c',50,-18.6,0.3,'hyperpotion',3]]);
   const tp=[];for(let x=0;x<=98;x+=3.0)tp.push([x+rnd(-0.4,0.4),-26.6+rnd(-0.4,0.4)],[x+rnd(-0.4,0.4),16.4+rnd(-0.4,0.4)]);/* 道ぞいの 並木 */for(let x=7;x<96;x+=6.2){const y=x<18?-3*x/18:x<36?-3+(x-18)*5/18:x<64?2:x<82?2-(x-64)*5/18:-3+(x-82)/6;if(Math.abs(x-50)>4)tp.push([x,y-4.4]);tp.push([x+2,y+4.4]);}egTrees(mp,tp.filter(([x,z])=>!(x<4&&Math.abs(z)<4)&&!(x>94&&Math.abs(z)<4)&&Math.hypot(x-36,z+1.6)>2&&Math.hypot(x-66,z-5.6)>2&&!(x>90&&x<96&&z<-2&&z>-6)));
@@ -49,7 +49,7 @@ function buildRoute10(){const mp=newMap(),g=mp.g;mp.area='10ばんどうろ';mp.
   mp.tall.push(EG_E(-15,-12,6,4.5),EG_E(15,-14,6,4.5),EG_E(-14,-34,6,5),EG_E(16,-34,6,4),EG_E(-14,-76,6,4),EG_E(14,-77,6,4));mp.deep.push({a:EG_E(-15,-104,6,4),y:2.4},{a:EG_E(16,-104,6,4),y:2.4});
   /* 高台の 石だたみ */pkPut(g,'r10pave',K=>{for(let i=0;i<12;i++)for(let q=-1;q<=1;q++)K.box(1.0+K.r(-0.1,0.1),0.08,1.75,q*1.12+K.r(-0.05,0.05),1.215,-88.6-i*1.92+K.r(-0.1,0.1),{k:'stone',c:0xb8b0a0,j:0.10,b:0.03,ry:K.r(-0.04,0.04)});for(let i=0;i<11;i++)[-1,1].forEach(s=>K.box(0.95,0.07,0.9,s*(2.9+i*1.0),1.21,-94.4+K.r(-0.15,0.15),{k:'stone',c:0xa8a294,j:0.10,b:0.03,ry:K.r(-0.1,0.1)}));},0,0,0);
   addTrainer(mp,'r10_riki',-3.4,-24,Math.PI/2,5);addTrainer(mp,'r10_ema',3.6,-78,-Math.PI/2,5);
-  yhSign(mp,4,-4,0,'10番道路','↑スタジアム',['看板に書いてある。','「10番道路 雲の 尾根」 つり橋の 先に スタジアム']);
+  yhSign(mp,4,-4,0,'10ばんどうろ','↑スタジアム',['看板に書いてある。','「10ばんどうろ 雲の 尾根」 つり橋の 先に スタジアム']);
   mp.inter.push({x:3.4,z:-44.4,r:1.5,act:()=>say(['橋の 下は、見わたすかぎりの 雲の 海だ。','雲の 切れ間に、とよっちょむらの 赤い 屋根が 小さく 見えた。'])});
   yhItems(mp,[['r10a',-23,-108,2.4,'candy',1],['r10b',23,-108,2.4,'ballultra',5],['r10c',-22,-3,0,'maxrevive',1]]);
   const tp=[];for(let z=-3;z>-44;z-=4)tp.push([-24.6,z],[24.6,z]);for(let z=-70;z>-84;z-=4)tp.push([-24.6,z],[24.6,z]);egTrees(mp,tp);
@@ -57,7 +57,7 @@ function buildRoute10(){const mp=newMap(),g=mp.g;mp.area='10ばんどうろ';mp.
   mp.blocks.push([-27,-2,0.2,1.2],[2,27,0.2,1.2],[-27,-2,-113,-111.4],[2,27,-113,-111.4],[-27,-1.75,-46.6,-45],[1.75,27,-46.6,-45],[-27,-1.75,-68.6,-67],[1.75,27,-68.6,-67],[-27,-25.6,-113,1],[25.6,27,-113,1]);
   addTall(mp,null,18);addDeep(mp);makeFlowers(g,120,[-24,24,-84,-1],(x,z)=>(z>-44||z<-69)&&!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   {const fj=new THREE.Group();mk(new THREE.ConeGeometry(46,44,9),M(0x7a88aa),0,8,0,fj,false);mk(new THREE.ConeGeometry(15.7,15,9),M(0xffffff),0,22.6,0,fj,false);fj.position.set(-60,-6,-170);g.add(fj);}
-  entranceGate(mp,0,-1.4,0,'10番道路','雲の 尾根','とがった いわの 山','');entranceGate(mp,0,-110.4,0,'スタジアム','チャンピオンリーグ','10番道路','');
+  entranceGate(mp,0,-1.4,0,'10ばんどうろ','雲の 尾根','とがった いわの やま','');entranceGate(mp,0,-110.4,0,'スタジアム','チャンピオンリーグ','10ばんどうろ','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('crag','r10')},{r:[-1.8,1.8,-112,-111.6],go:()=>goMap('stadium','south')});
   mp.spawns={south:[0,-3.2,Math.PI],north:[0,-108.6,0]};mp.camOff=[0,11,12];mp.song='crag';return mp;}
 
@@ -69,7 +69,7 @@ function buildRoute11(){const mp=newMap(),g=mp.g;mp.area='11ばんどうろ';mp.
   mp.inter.push({x:56,z:-24.4,y:1.2,r:2,act:()=>say(['丘の 上から、西の 空を ながめた……','オレンジ色の 空に、一番星が 光っている。','遠くに、スタジアムの 金色の 屋根が かがやいて 見える。'])});
   mp.tall.push(EG_E(10,-11,6,4),EG_E(26,9,7,4.5),EG_E(34,-16,6,5),EG_E(74,10,7,4),EG_E(78,-15,5,5),EG_E(92,9,4,4));
   addTrainer(mp,'r11_sora',44,2.8,Math.PI,4.5);addTrainer(mp,'r11_gen',68,-4.2,0,5);
-  yhSign(mp,5,-3.4,0,'11番道路','→スタジアム',['看板に書いてある。','「11番道路 風車の 丘」 →チャンピオンスタジアム','←タカネシティ']);
+  yhSign(mp,5,-3.4,0,'11ばんどうろ','→スタジアム',['看板に書いてある。','「11ばんどうろ 風車の 丘」 →チャンピオンスタジアム','←タカネシティ']);
   addNPC(mp,{style:'spiky',hair:0x5a3a1a,top:0xe8b040,topD:0xc89020,cap:0x7a5a3a,pants:0x4a5a7a},22,-7.4,0,['ここの 小麦は、パンに すると 最高なんだ！','スタジアムの 名物「チャンピオンパン」は、ぜんぶ この 畑の 小麦さ。']);
   yhItems(mp,[['r11a',95,-26,0,'hyperpotion',5],['r11b',3,14,0,'maxrevive',1],['r11c',63.6,-14,1.2,'candy',1]]);
   const tp=[];for(let x=0;x<=98;x+=3.2)tp.push([x+rnd(-0.4,0.4),-28.6+rnd(-0.4,0.4)],[x+rnd(-0.4,0.4),16.6+rnd(-0.4,0.4)]);egTrees(mp,tp);mp.blocks.push([-3,101,-31,-29.4],[-3,101,17.2,19]);
