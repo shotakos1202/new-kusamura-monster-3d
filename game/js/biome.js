@@ -30,6 +30,7 @@ const BIOME={
  isleA:  {edge:'none',g:[1.12,1.05,0.30,0.72],la:[2.1,0.62,0.95,0.92],lb:[2.4,1.3,1.6]},
  isleB:  {edge:'none',g:[0.62,0.82,1.15,0.72],la:[0.85,0.72,1.6,0.85],lb:[0.62,1.0,1.5]},
  isleC:  {edge:'none',g:[1.15,0.66,0.32,0.82],la:[1.2,0.8,0.3,0.7],lb:[1.4,0.6,0.2]},
+ hazama:{edge:'none'},hz1:{edge:'none'},hz2:{edge:'none'},hz3:{edge:'none'},hz4:{edge:'none'},twFloor:{edge:'none'},
  kamogawa:{edge:'none'},kamoSea:{edge:'none'},kamoRuins:{edge:'none'},skyway:{edge:'none'},towerRoof:{edge:'none'},
  fuji1:  {edge:'drop',h:24,north:'mount',bare:1,g:[1.15,0.62,0.36,0.90],la:[1.1,0.6,0.3,0.8],lb:[0.8,0.5,0.4],cl:0xb89a98,tr:0x6a564e},
  fuji2:  {edge:'drop',h:24,bare:1,g:[1.10,1.32,1.62,0.86],la:[0.9,1.1,1.4,0.8],lb:[1.0,1.2,1.5],cl:0xe6eef8,tr:0xd4dce8}

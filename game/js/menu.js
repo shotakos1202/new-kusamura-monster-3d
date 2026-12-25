@@ -2,7 +2,7 @@
 // スマホは1画面ずつ、横向き・Fold7を開いたときは「一覧＋詳細」の2列で表示する
 const MENU={open:false,page:'home',stack:[],sel:0,swapFrom:null,dexFilter:'all',dexType:'',dexQ:'',bagTab:'heal',detail:null,view:null};
 const BAG_TABS=[['heal','回復'],['ball','ボール'],['treasure','換金'],['key','大事なもの']];
-const SHOPS={peddler:{n:'行商人の みせ'},town:{n:'どうぐや'}};
+const SHOPS={hztower:{n:'コダマの 売店'},peddler:{n:'行商人の みせ'},town:{n:'どうぐや'}};
 // ---------- 見た目 ----------
 function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend',`<style>
 #mnuBtn{position:fixed;right:16px;bottom:140px;z-index:11;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(30,40,70,.75);color:#fff;font:inherit;font-size:22px;display:none;touch-action:none}
@@ -183,11 +183,11 @@ else if(it.ball)h+='<div class="msub">バトル中に、野生のモンスター
 else if(it.sellOnly)h+='<div class="note">お店で '+Math.floor(it.price/2).toLocaleString()+' 円で 売れる。</div>';
 else if(it.key)h+='<div class="msub">大事なもの。</div>';
 else h+='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace(' cur"','"').replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
-u.innerHTML=h;if($('bagBox'))$('bagBox').onclick=()=>{sfx('sel');MENU.pick=null;menuGo('box');};
+u.innerHTML=h;if($('bagBox'))$('bagBox').onclick=()=>{if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}sfx('sel');MENU.pick=null;menuGo('box');};
 u.querySelectorAll('[data-i]').forEach(c=>c.onclick=async()=>{const i=+c.dataset.i,m=G.team[i],candy=ITEMS[k].candy,before=candy?stat(m):null,r=applyItem(k,m);if(r){sfx(candy?'lvl':'heal');if(candy)await showLevelUp(m,before,stat(m));toast(r,1600);updHud();const sc=$('mnuB'),top=sc.scrollTop;render();sc.scrollTop=top;menuHealFx(i);setTimeout(menuLearnQ,600);}});navInit();if(!W&&reveal)u.scrollIntoView({behavior:'smooth',block:'start'});};
 el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,it=ITEMS[k];sfx('sel');
 if(W){MENU.bagSel=k;el.querySelectorAll('[data-k]').forEach(c=>c.classList.toggle('cur',c===b));use(k,true);return;}
-if(k==='pocketbox'){MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}if(it.key)return;MENU.bagSel=k;use(k,true);});
+if(k==='pocketbox'){if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}if(it.key)return;MENU.bagSel=k;use(k,true);});
 if(MENU.bagSel)use(MENU.bagSel,false);else if(W)$('bagUse').innerHTML='<div class="rhint">道具を タップすると<br>ここに くわしく出ます</div>';}
 
 const BOX_PER=30;
@@ -256,7 +256,7 @@ if(!MENU.open||G.money<fee||m.moves.includes(id))return;G.money-=fee;G.flags.waz
 // マップ（前作のエリアを、訪れた場所とその隣だけ表示）
 const WMAP=[['とよっちょむら',10,92,'t'],['1ばんどうろ',10,78,'r'],['ハナサキタウン',10,65,'t'],['まよいの もり',10,41,'c'],['3ばんどうろ',20,27,'r'],['セセラギシティ',34,27,'t'],['セセラギビーチ',33,13,'s'],['4ばんどうろ',50,27,'r'],['ミライポート',66,27,'t'],['ミライの おか',68,12,'s'],['5ばんどうろ',80,38,'r'],['5ばんどうろ（うみ）',89,51,'w'],['ユノハマシティ',89,66,'t'],['6ばんどうろ',83,77,'r'],['ひびきの どうくつ',73,82,'c'],['タカネシティ',50,75,'t'],['7ばんどうろ',39,68,'r'],['オオアミシティ',28,64,'t'],['8ばんどうろ',28,79,'r'],['ぼうそうむら',28,94,'t'],['とがった いわの やま',46,94,'c'],['カモガワシティ',92,22,'w'],['マウントフジ',92,7,'c'],['2ばんどうろ',10,53,'r'],['9ばんどうろ',47,38,'r'],['チャンピオンスタジアム',57,49,'t'],['10ばんどうろ',63,95,'r'],['11ばんどうろ',55,62,'r'],['セセラギおきの しま',14,13,'w'],['こうげんの かくれす',25,2,'w'],['とよっちょ にしの しま',46,2,'w']];
 /* 地図の 名前に まとめる（「ひびきの どうくつ おく」→「ひびきの どうくつ」など） */
-const WALIAS=[[/^ブラックタワー/,'オオアミシティ'],[/^チャンピオンリーグ/,'チャンピオンスタジアム'],[/^こもれびの くぼみ/,'1ばんどうろ']];
+const WALIAS=[[/^(はざま|さかさの|水の底の|終わらない|無の)/,'マウントフジ'],[/^ブラックタワー/,'オオアミシティ'],[/^チャンピオンリーグ/,'チャンピオンスタジアム'],[/^こもれびの くぼみ/,'1ばんどうろ']];
 function wmBase(a){if(!a)return a;for(const [r,n] of WALIAS)if(r.test(a))return n;if(WMAP.some(w=>w[0]===a))return a;const w=WMAP.filter(w=>a.startsWith(w[0])).sort((p,q)=>q[0].length-p[0].length)[0];return w?w[0]:a;}
 const WLINK=[[0,1],[1,2],[2,23],[23,3],[3,4],[4,5],[5,6],[5,7],[7,8],[8,9],[8,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[8,21],[21,22],[5,24],[24,25],[20,26],[26,25],[15,27],[27,25],[6,28],[6,29],[6,30]];
 function pMap(el){const here=wmBase(areaName()),VB=new Set(Object.keys(G.visited||{}).filter(k=>G.visited[k]).map(wmBase)),vis=i=>VB.has(WMAP[i][0])||WMAP[i][0]===here,near=i=>vis(i)||WLINK.some(([a,b])=>(a===i&&vis(b))||(b===i&&vis(a)));

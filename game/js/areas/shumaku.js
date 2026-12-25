@@ -98,7 +98,7 @@ function buildSkyway(){const mp=newMap(),g=mp.g,F=G.flags,home=!!G.fjBack;mp.are
   mp.update=(dt,t)=>{mp.cl.forEach(q=>{q.z+=dt*22;if(q.z>18)q.z-=183;q.c.position.set(q.x,q.y,q.z);});if(mp.fj&&mp.fj.position.z<-96)mp.fj.position.z+=dt*6;if(mp.saza)mp.saza.rotation.z=Math.sin(t*0.9)*0.05;};
   mp.spawns={sea:[0,0,Math.PI]};mp.camOff=[3.0,1.9,8.2];mp.song=home?'routeSea':'fuji';return mp;}
 // どこからでも：さざなみが 手持ちに いて、外に いるとき
-function fjCanFly(){const mp=G.map;if(!G.flags.sazanami)return '';if(!fsHas())return 'さざなみが 手持ちに いないと 飛べません。';if(!mp||mp.interior||/^(cave|kamoSea|kamoRuins|towerRoof|hisui|skyway)$/.test(G.mapName)||G.flags.raidOn)return 'ここでは 飛べません。外に 出てください。';return 'ok';}
+function fjCanFly(){const mp=G.map;if(!G.flags.sazanami)return '';if(!fsHas())return 'さざなみが 手持ちに いないと 飛べません。';if(!mp||mp.interior||/^(hazama|hz\d|twFloor|cave|kamoSea|kamoRuins|towerRoof|hisui|skyway)$/.test(G.mapName)||G.flags.raidOn)return 'ここでは 飛べません。外に 出てください。';return 'ok';}
 async function fjFly(){const back=/^fuji/.test(G.mapName),F=G.flags;if(fjCanFly()!=='ok')return;kfHold();let top=false;if(!back&&F.fujiTop){const c=await choose(['ちゅうふくへ','さんちょうへ','やめておく']);if(c===2){kfEnd();return;}top=c===1;}
   sfx('reveal');await say(['さざなみ「ヒュオオ……ン」','さざなみの 背中に 乗って、'+(back?'カモガワシティへ':'マウントフジへ')+' 飛びたった！']);await fade(1);const fo=FOL.on;FOL.on=false;G.fjBack=back;G.mode='trans';await goMap('skyway','sea',true);G.fjBack=false;kfHold();showField(false);player.st.faceT=Math.PI;G.camAt=[-1.2,1.7,-3];camT.set(-1.2,1.7,-3);await fade(0);await wait(1500);
   if(!back&&!F.fjFlown){await say(['雲の 上を、さざなみは すべるように 飛んで いく……','（あれが マウントフジ……。黒い 雲が うずを まいてる……！）','（おじいちゃん、待ってて。今 行くから……！）']);F.fjFlown=1;}else await wait(2600);

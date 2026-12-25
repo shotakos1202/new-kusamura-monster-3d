@@ -114,4 +114,4 @@ function buildFuji2(){const mp=newMap();mp.area='マウントフジ さんちょ
   entranceGate(mp,0,-1.2,0,'マウントフジ','さんちょう','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('fuji1','north')});
   mp.spawns={south:[0,-2.4,Math.PI]};mp.camOff=[0,11,12];mp.song='fuji';
-  mp.update=(dt,t)=>{mp.snow.forEach((s,i)=>{s.position.y-=dt*(0.8+i%3*0.3);s.position.x+=Math.sin(t+i)*dt*0.3;if(s.position.y<0)s.position.y=12;});};fsSummit(mp);return mp;}
+  mp.update=(dt,t)=>{mp.snow.forEach((s,i)=>{s.position.y-=dt*(0.8+i%3*0.3);s.position.x+=Math.sin(t+i)*dt*0.3;if(s.position.y<0)s.position.y=12;});};fsSummit(mp);if(typeof hzFuji==='function')hzFuji(mp);return mp;}

@@ -131,7 +131,7 @@ qOn('mirai',mp=>{const id='m_cargo',N='見習い記者 スズ';qNpc(mp,sL('lady'
 
 QUESTS.mh_star={t:'星を よむ 人',a:'ミライの おか',w:'天文学者 ステラ',ch:2,st:['ステラの 星の 問題に 3つ 正解する。（丘の 2つの 石板に ヒントが ある）'],rw:{ballplus:5,candy:1}};
 qOn('miraiHill',mp=>{const id='mh_star',N='天文学者 ステラ';qNpc(mp,sL('lady',{hair:0x3a3a7a,top:0x2a3a7a,topD:0x1a2a5a}),17,-31,-Math.PI/2,async()=>{const s=qS(id);
-    if(s>=99){await say(['今夜も 三つ星が きれいよ。','……でも、空の 星だけが 少し ゆれて いるの。なぜかしら。'],N);return;}
+    if(s>=99&&G.flags.hzDone){await say(['空の さけめを、閉じて くれたのね。','三つ星が、前より ずっと やさしく 光って いるわ。'],N);return;}if(s>=99&&G.flags.starNight){await say(['……見て。三つ星の 下で、空が われて いる。','千年に 一度の 夜。どうか、気を つけて……。'],N);return;}if(s>=99){await say(['今夜も 三つ星が きれいよ。','……でも、空の 星だけが 少し ゆれて いるの。なぜかしら。'],N);return;}
     if(!s){if(!await qAsk(id,N,['こんにちは。わたしは 星を しらべて いるの。','星の 言い伝えを、どれくらい 知っている？ 3つの 問題に 答えられたら、いいものを あげるわ。'],['むずかしかったら、丘に ある 2つの 石板を 読んでみて。']))return;}
     if(await choose(['問題に 答える','まだ 考える'])!==0)return;const Q=[['夜空の「三つ星」は、何を あらわして いる？',['三人の 王さま','森と 空と 海の 神','三びきの 相棒'],1],['三つ星が 一列に ならぶのは、何年に 一度？',['十年','百年','千年'],2],['三つ星が ならぶ 山の 名前は？',['マウントフジ','ミライタワー','とがった いわの やま'],0]];
     for(const [q,o,a] of Q){await say([q],N);if(await choose(o)!==a){sfx('bump');await say(['うーん、ざんねん。','石板を 読んで、もう一度 おいで。'],N);return;}sfx('get');await say(['正解！'],N);}

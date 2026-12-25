@@ -18,6 +18,7 @@ const ITEMS={
   silverNugget:{n:'銀の塊',tab:'treasure',price:10000,sellOnly:true,d:'売ると5000円になる 銀の塊。'},
   goldNugget:{n:'金の塊',tab:'treasure',price:20000,sellOnly:true,d:'売ると10000円になる 金の塊。'},
   rareCard:{n:'レアなくさモンカード',tab:'treasure',price:50000,sellOnly:true,d:'めったに見つからないカード。売ると25000円になる。'},
+  hzCrown:{n:'はざまの かんむり',tab:'key',price:0,d:'はざまの塔 100階を 登りきった あかし。もっていると、もらえる 経験値が 1.5倍に なる。',key:1},
   pocketbox:{n:'どこでもボックス',tab:'key',price:0,d:'どこにいても、ボックスのモンスターを出し入れできる。',key:1},
 };
 const ITEM_ORDER=Object.keys(ITEMS);
@@ -27,7 +28,7 @@ function bagRank(k){const o=G.bagOrder||[],i=o.indexOf(k);return i<0?1000+ITEM_O
 function bagList(tab){return ITEM_ORDER.filter(k=>ITEMS[k].tab===tab&&(G.bag[k]||0)>0).sort((a,b)=>bagRank(a)-bagRank(b));}
 function bagSetOrder(ks){const all=ITEM_ORDER.slice().sort((a,b)=>bagRank(a)-bagRank(b));const rest=all.filter(k=>!ks.includes(k));const first=all.findIndex(k=>ks.includes(k));G.bagOrder=rest.slice(0,first).concat(ks,rest.slice(first));}
 // 使えるかどうか（理由つき）
-function canUseOn(k,m){const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
+function canUseOn(k,m){if(G.mapName==='twFloor')return '塔では 使えない';const it=ITEMS[k];if(!it||!(G.bag[k]>0))return 'もっていない';const mx=stat(m).hp;
   if(it.heal){if(m.hp<=0)return 'ひんしには使えない';if(m.hp>=mx)return '元気いっぱい';return '';}
   if(it.revive){return m.hp>0?'ひんしではない':'';}
   if(it.cure){if(m.hp<=0)return 'ひんしには使えない';return m.st||(B.on&&m===B.p&&B.ps.conf)?'':'おかしな所は ない';}

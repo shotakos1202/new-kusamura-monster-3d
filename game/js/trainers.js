@@ -282,3 +282,16 @@ Object.assign(TRAINERS,{
 });
 /* 肩書きで 服が 決まる（mobs.js） */
 Object.keys(TRAINERS).forEach(id=>{const T=TRAINERS[id];if(T.look&&!T.look.model){T.look.mobCls=T.cls;T.look.mobId=id;}});
+/* 新章「三つ星の夜」：はざまの 世界の かげたち（旅の はじめに 会った 人の 思い出） */
+{const D=(o)=>Object.assign({top:0x3a3466,topD:0x282250,pants:0x1c1838,hair:0x1a1630,skin:0xb8b0dc},o);Object.assign(TRAINERS,{
+  hz1a:{cls:'かげの',name:'ケンタ',rate:70,team:[['kamasamurai',77],['kazekirio',77],['mushakabuto',78]],look:D({style:'short'}),pre:['……ねえ。むしモンスター、すきだった？','あの日の つづきを、しようよ。'],win:'……そっか。もう、つづきじゃ ないんだね。',after:['きみが 旅に 出た 日の、朝の においが する……。']},
+  hz1b:{cls:'かげの',name:'ミホ',rate:70,team:[['hakutaku',78],['sumiregasa',77],['makyou',78]],look:D({style:'bun',dress:true}),pre:['さかさまの 村では、さよならも さかさまなの。','「はじめまして」、チャンピオン。'],win:'「また あした」。……ふふ。',after:['鐘を 鳴らすと、橋が 入れかわるの。来た 道も、ちゃんと おぼえて おいてね。']},
+  hz1c:{cls:'かげの',name:'タクミ',rate:74,team:[['gansekidon',78],['raidenga',78],['zantetsuryu',79]],look:D({style:'spiky'}),pre:['オレたち、だれかの 思い出なんだって。','だったら、かっこよく おぼえて もらわないとな！'],win:'……いまの、かっこよかった？',after:['この先に、青い 火の 王さまが いるよ。迷子を まってるんだ。']},
+  hz2a:{cls:'かげの',name:'花屋',rate:74,team:[['kokenonushi',78],['kerodokuou',78],['daiogani',79]],look:D({style:'bun',dress:true,top:0x2a4a6a,topD:0x1a3a5a}),pre:['水の 底でも、花は 咲くのよ。','……だれかが、おぼえて いて くれれば。'],win:'きれいな 戦い。花びら みたい。',after:['大きな 貝に ふれると、海流の むきが 変わるわ。']},
+  hz2b:{cls:'かげの',name:'つりびと',rate:74,team:[['tobiuon',78],['mizuchi',79],['suishouou',79]],look:D({style:'short',top:0x2a4a6a,topD:0x1a3a5a,cap:0x1a3050}),pre:['ここじゃ、つるのは 魚じゃ ない。思い出さ。','おっ、大物が かかった！'],win:'……にがした 思い出は 大きいねえ。',after:['まちがえて おし流されても、だいじょうぶ。貝は どの 広場にも あるよ。']},
+  hz2c:{cls:'かげの',name:'むすめ',rate:78,team:[['lunapowan',79],['hyouen',79],['ootsunoryuu',80]],look:D({style:'bun',dress:true,top:0x3a5a8a,topD:0x2a4a7a}),pre:['しずかに。あの子が、光の わを まわして いるの。','じゃまを するなら、わたしが 相手よ。'],win:'……あなたの 心、まよって いないのね。',after:['リンシオンの わは、まよいが 晴れると なるのよ。']},
+  hz3a:{cls:'かげの',name:'旅人',rate:78,team:[['yamihabu',79],['maobasa',80],['gamaiwa',79]],look:D({style:'short',beard:true}),pre:['夜が 明けない。もう 三年 歩いて いる。','……きみは、朝を 知って いるか？'],win:'……ああ。まぶしいな、きみは。',after:['灯には じゅんばんが ある。石板を さがすと いい。']},
+  hz3b:{cls:'かげの',name:'旅人',rate:78,team:[['ganmogura',80],['parasodake',79],['kiraseki',80]],look:D({style:'spiky'}),pre:['灯を ともすのか。……消えるのが、こわくないのか？'],win:'……消えても、また ともせば いい。そうか。',after:['まちがえると、灯は ぜんぶ 消える。落ちついて いけ。']},
+  hz3c:{cls:'かげの',name:'黒服',rate:82,bgm:'leader',team:[['maobasa',80],['bakumu',80],['kazandori',80],['ganmogura',81]],look:kfLook('kuro_m'),pre:['この先は、あの方の 夜。','……おれたちは まだ、夜の 中に いる。'],win:'……朝に なったら、服を ぬごう。',after:['灯が 4つ そろえば、やみは 消える。']},
+  hz4k:{cls:'',name:'キヨシの 影',rate:120,bgm:'leader',team:[['maobasa',82],['gansekidon',82],['kazandori',83],['lunapowan',83],['bakumu',84],['minezou',85,'minezouJ']],look:kfLook('kiyoshi'),pre:['だれも おまえなど 見て いない……。','だから、力で ふりむかせるのだ！'],win:'……見て……いて……',loss:'……ほら。やはり、ひとりだ。',after:['……']}
+});}

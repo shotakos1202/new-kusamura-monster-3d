@@ -160,3 +160,12 @@
 - 建物の入口は、プレイ中のカメラ（南から北を見る）から見える向きにする。**北向きだけは避ける**（南向きが基本、横向きも見えればよい）
 
 - オオアミシティ：わざの たつじんの 家（oamiW、東の 赤い屋根）。たつじん ゲンサイが 忘れた技を 思い出させる（`menu.js` の pRecall。はじめの1回は ただ、つぎから 5,000円）
+
+## 新章「三つ星の夜」と はざまの塔（2026-12-25）
+- `game/js/areas/hazama.js`：hazama（つなぎの 島）・hz1〜hz4。進みは `F.starNight` → `F.hzN`（0〜4）→ `F.hzDone`。浮き島は `hzIsle`、橋は `hzBridge`（`tog` で 出したり 消したり）、門は `hzGate`、主の 場面は `hzLord`、最後は `hzFinal`。
+- なぞ：hz1＝鐘（`hzBell`・`hzFlip`）、hz2＝海流（`hzCurrent`・`hzValve`。`mp.rev`）、hz3＝灯の 順（`hzLight`・`HZ_LAMP`）、hz4＝近づくと 出る 石（`hzPath`）。
+- ムービー：`star_movie.js`（stNight・stFinal）。`film_movie.py` の star・star2。
+- 味方の えんご：`startBattle(…,{ally:['tatsuya']})`。2ターンに 1回 `hzAssist`（相手HPの 7%。とどめは ささない。父は 回復）。
+- `hpx`＝捕まえられる 強敵の HP倍率（捕まえると 外れる）、`bossMsg`＝にげる・ボールの ことば、`noBag`、`safe`（負けても お金と 場所が そのまま）、`mods`（強化）。
+- 塔：`game/js/areas/hztower.js`。強化は `TW_BUFF`、部屋は `TW_ROOM`、けしきは `TW_THEME`、番人は `TW_BOSS`、ごほうびは `TW_RW`。記録は `F.tw`。相手の 強さは `twTeam` と `twMods`。
+- 確認：`python3 tools/check_hazama.py`（なぞの 全部の 組み合わせ・負け／にげる／捕まえる・塔の 100階 通し）。

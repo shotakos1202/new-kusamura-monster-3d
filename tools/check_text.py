@@ -35,10 +35,10 @@ document.querySelectorAll(ANY).forEach(el=>{if(seen.has(el)||!vis(el))return;see
 });return out;}"""
 sys.path.insert(0,os.path.join(R,'tools'))
 import story_index
-_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js','areas/shumaku.js')]
+_B=[b for b in story_index.collect(os.path.join(R,'game'))[0] if b['k']=='say' and b['f'] in('areas/kurofuku.js','areas/side.js','areas/shumaku.js','areas/hazama.js','areas/hztower.js')]
 import re as _re
 _T=open(os.path.join(R,'game','js','trainers.js'),encoding='utf-8').read();_T=_T[_T.index('  kf_kiyoshi1:'):]
-_S=open(os.path.join(R,'game','js','areas','side.js'),encoding='utf-8').read()
+_S=''.join(open(os.path.join(R,'game','js','areas',f),encoding='utf-8').read() for f in('side.js','hazama.js','hztower.js'))
 SIDE=[t.replace('\u3000',' ') for t in _re.findall(r"'([^'\n]*[ぁ-ん][^'\n]*[。！？…」）])'",_S)]
 STORY=SIDE+[l for b in _B for l in b['l'] if '〈' not in l]+[q for m in _re.finditer(r"(?:pre|after):\[(.*?)\]",_T) for q in _re.findall(r"'([^']+)'",m.group(1))]
 async def run(p,W,H):
@@ -76,6 +76,9 @@ async def run(p,W,H):
   # 黒服の集団の 場面（js/areas/kurofuku.js と トレーナーの セリフ）を 1行ずつ 出して 調べる
   await E("dlg.typing=false;clearInterval(dlg.tm)")
   res.extend(await E("([src,L])=>{const f=eval('('+src+')'),o=[];L.forEach(t=>{document.getElementById('dlgT').textContent=t;f('セリフ').forEach(q=>{if(q.includes('#dlgT'))o.push(q);});});return o;}",[CHECK,STORY]))
+  # はざまの塔：強化を えらぶ 札
+  await E("dlg.typing=false;G.flags.tw={best:0,clear:0,rw:{},run:{f:12,b:{atk:3},t:'fight',s:0,seed:0.4}};void twPick('強化を ひとつ えらぼう（1／2）',['atk','rev','t_psychic'])");await chk('塔：強化を えらぶ',300)
+  await E("menu.close(0);void twPick('強化を 買う（もっている お金 1,234,567円）',['crit','guard','tough'],17000)");await chk('塔：商人',300);await E("menu.close(0)")
   # バトル：コマンド・状態異常の表示・技選択
   await pg.reload();await pg.wait_for_timeout(800);await E("localStorage.clear()");await pg.evaluate("(async()=>{await DATA_READY;G.team=[newMon('hinokon',5)];G.slot=0;document.getElementById('title').style.display='none';await goMap('village','homeDoor',true);showField(true);G.mode='field'})()")
   await E("SET.bspd=3;void __dbg.startBattle(__dbg.newMon('koroishi',5))")
