@@ -6,7 +6,8 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'mask':dict(map='fuji2',sp='south',at=[0,-12.6],f={'fjT':1,'fujiTop':1,'sazanami':1},go="const km=G.map.km;window.choose=async()=>0;await kmMask(G.map,km);"),
+SC={'ano':dict(map='fuji2',sp='south',at=[0,-46.6],f={'fjT':1,'fujiTop':1,'sazanami':1,'mzFree':1,'trainers':{'fj_terui':1,'fj_kiyoshi':1}},go="const mp=G.map,te=kfCast(mp,'kamen',1.6,-47,Math.PI),el=kfCast(mp,'elder',-3,-51,0.5),ki=kfCast(mp,'kiyoshi',1.9,-51.4,0);setPart(te,'Mask',false);mp.fsSet={te,el,ki};await anReveal(mp);"),
+ 'mask':dict(map='fuji2',sp='south',at=[0,-12.6],f={'fjT':1,'fujiTop':1,'sazanami':1},go="const km=G.map.km;window.choose=async()=>0;await kmMask(G.map,km);"),
  'saza':dict(map='kamoRuins',sp='south',at=[0,-27],f={'ruinsU':1,'trainers':{'kr_ueno':1}},go="const w=kfCast(G.map,'wakashio',-1.7,-26.6,Math.PI);await sgWake(G.map,w);"),
  'tower':dict(map='towerRoof',sp='down',at=[0,4.6],f={'towerDone':1},go="await tmRoof(G.map);"),
  'yuno':dict(map='yunohama',sp='gym',at=[-16,-55],f={'villageAttack':1,'minezouSeen':1,'badges':{'yunohama':1}},go="await ymFly(G.map);"),
