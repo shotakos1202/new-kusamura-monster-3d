@@ -6,7 +6,8 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'tower':dict(map='towerRoof',sp='down',at=[0,4.6],f={'towerDone':1},go="await tmRoof(G.map);"),
+SC={'saza':dict(map='kamoRuins',sp='south',at=[0,-27],f={'ruinsU':1,'trainers':{'kr_ueno':1}},go="const w=kfCast(G.map,'wakashio',-1.7,-26.6,Math.PI);await sgWake(G.map,w);"),
+ 'tower':dict(map='towerRoof',sp='down',at=[0,4.6],f={'towerDone':1},go="await tmRoof(G.map);"),
  'yuno':dict(map='yunohama',sp='gym',at=[-16,-55],f={'villageAttack':1,'minezouSeen':1,'badges':{'yunohama':1}},go="await ymFly(G.map);"),
  'raid1':dict(map='village',sp='title',at=[0,10],f={'raidOn':1,'raidSeen':1},go="await rdArrive(G.map);"),
  'raid2':dict(map='village',sp='title',at=[1,5],f={'raidOn':1,'raidSeen':1},go="await rdTaken(G.map);"),

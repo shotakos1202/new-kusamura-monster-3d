@@ -76,11 +76,10 @@ async function fsRuins(mp){const F=G.flags,{ue,a,b}=mp.ru,W='わかしお',U='�
   setFace(player,'angry');if(!await kfBattle(ue,'kr_ueno'))return;kfCam(0,-28.6,0.9,1.0);await kfSay(ue,'surprise',['ぐおお……！ オレさまの 毒が、きかねえ だと……！'],U);await kfSay(ue,'angry',['……ちっ。こんな ところで もたもた してられねえ。','キヨシさまに 報告だ！ ずらかるぞ！'],U);
   await Promise.all([kfRun(mp,ue,[[4.4,-26],[4.0,-10]],6),wait(200).then(()=>kfRun(mp,a,[[-3.8,-24],[-3.6,-10]],6)),wait(350).then(()=>kfRun(mp,b,[[3.6,-24],[3.2,-10]],6))]);(mp.fsMc||[]).forEach(q=>{mp.g.remove(q);mp.circles=mp.circles.filter(c=>c!==q.userData.c);});await say(['ウエノと 黒服たちは 逃げていった……']);await kfSay(w,'smile',['……よかった。さざなみは 無事ね。'],W);kfFaceTo(w,player);await kfSay(w,'normal',['奥へ 行きましょう。'],W);await fsSazanami(mp,w);}
 async function fsSazanami(mp,w){const F=G.flags,W='わかしお';kfHold();w=w||kfCast(mp,'wakashio',-2.0,-26.0,Math.PI);await Promise.all([walkPlayer(0,-29.6,0.9),walkTo(w,-2.0,-28.6,3)]);player.st.faceT=Math.PI;w.kfRy=Math.PI;const again=F.sazaTry;G.camZoom=1;fsWide([0,1.6,-33],0.95);
-  for(let i=0;i<80&&!mp.saza;i++)await wait(100);const s=mp.saza;G.shakeT=1.6;sfx('bump');bgm('legend');
-  if(!again){await say(['ゴゴゴゴ……！','遺跡が ゆれている……！']);setFace(player,'surprise');}
-  if(s){kfFlash();if(mp.fsL)tween(1.6,k=>{mp.fsL.intensity=0.8+k*1.4;});fsCut([0,1.7,-35],[-2.6,0.6,8.4]);await fsMove(s,[0,2.2,-35.4],1.8,'out');}
-  await say(again?['海の 神 さざなみが、こちらを じっと 見ている……']:['海の 神 さざなみが 目を 覚ました……！']);
-  if(!again){fsWide([0,1.6,-32.6],0.85);await kfSay(w,'surprise',['さざなみが……あなたを じっと 見ている。'],W);await kfSay(w,'normal',['海の 神は、心を 見るの。','……ためされて いるのよ。','全力で こたえて あげて！'],W);}
+  for(let i=0;i<80&&!mp.saza;i++)await wait(100);const s=mp.saza;
+  if(!again)await sgWake(mp,w);/* ムービー（ruins_movie.js）：紋様が 順に 光り、海の 神が 目を 覚ます */
+  else{G.shakeT=1.6;sfx('bump');bgm('legend');if(s){kfFlash();if(mp.fsL)tween(1.6,k=>{mp.fsL.intensity=0.8+k*1.4;});fsCut([0,1.7,-35],[-2.6,0.6,8.4]);await fsMove(s,[0,2.2,-35.4],1.8,'out');}await say(['海の 神 さざなみが、こちらを じっと 見ている……']);}
+  if(!again){await kfSay(w,'normal',['……ためされて いるのよ。','全力で こたえて あげて！'],W);}
   F.sazaTry=1;await healAll();await say(['わかしおが モンスターたちを 元気に してくれた！']);setFace(player,'angry');
   const r=await startBattle(newMon('sazanami',60),false,null,{boss:2.2,intro:'海の 神 さざなみが 立ちはだかった！',end:['さざなみは 静かに うなずいた……']});if(r!=='win')return;
   kfHold();setFace(player,'normal');fsCut([0,1.4,-33.6],[2.6,0.8,8.0]);bgm('kizuna');await say(['さざなみの 心が 伝わって くる……','「……澄んだ 心。あなたと ともに 行こう」']);if(s){await fsMove(s,[0,1.2,-32.2],1.6);}F.sazanami=1;await fsJoin('sazanami',60);

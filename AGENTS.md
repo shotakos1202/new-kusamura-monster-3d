@@ -49,6 +49,7 @@
 - 道具は movie.js：cineStart → cineCam（カメラ）・cineCap（字幕）・cinePose（姿勢）・cT（秒つきの動き）→ cineEnd。待ちは必ず cT・cW を使う（wait や tween はスキップで止まらない）。
 - スキップすると CINE.skip になり、残りの cT はすぐ終わる。読み込みやくり返しは CINE.skip を見て抜け、最後の形は必ず作る。
 - 画面の形：cineCam の w（横に入れたい半分の幅 m）に足りないと、カメラが自動で下がる。縦画面では、下がった先に人がいないか確かめる。
+- 深海の遺跡：sgWake（areas/ruins_movie.js。紋様は sgRunes、あわは sgBubbles、鳴き声は cineSfx('song')）。
 - ブラックタワー屋上：tmRoof（areas/tower_movie.js。キヨシの 過去は tmPast、雨は tmRain、いなずまは tmFlash、人を 影にするのは tmShade）。
 - ユノハマ：ymFly（areas/yuno_movie.js。ジムの あと、ミネゾーウが 影で 飛んでいく。影だけに するのは ymShade、湯けむりは ymMist）。
 - 村の襲撃：rdArrive（着いた とき）・rdTaken（勝った あと）＝areas/raid_movie.js。炎と 煙は rdFire。
