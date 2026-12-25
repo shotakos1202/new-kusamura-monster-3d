@@ -1,4 +1,5 @@
-"""151体目（R5・こおり・記憶の友だち）の3Dモデルを作る。
+"""151体目（R5・こおり・記憶の友だち）「氷の精霊」の3Dモデルを作る。
+夜の色の顔・光る目・雪の結晶の羽・花びらの衣。両手に 記憶の灯、首に 主人公の赤い布。
 体は「なめらかにつながる形（距離関数）」から面を起こし、法線は形そのものから計算、色は頂点ごとに塗る。
 使い方: python3 tools/make_r5.py 出力.glb   （numpy / scikit-image / fast-simplification が必要）"""
 import sys,json,struct,math
@@ -113,181 +114,8 @@ def gemdrop(c,s,col):
   Y=np.array([-1.0,-0.8,-0.35,0.15,0.7,1.25,1.7])*s;R=np.array([0.12,0.55,0.82,0.72,0.42,0.16,0.03])*s;return tube(np.column_stack([0*Y,Y,0*Y])+c,R,np.array([mix(col,WHITE,t) for t in np.linspace(0.1,0.7,7)]),9)
 def mir(m):V,N,F,C=m;s=A(-1,1,1);return V*s,N*s,F[:,::-1],C
 # ================================================================ 組み立て
-mat('Skin',0.36);mat('Gloss',0.12);mat('Ice',0.14,0.05,em=A(0.012,0.035,0.06));mat('Aurora',0.42);mat('Glow',0.2,em=A(0.05,0.42,0.72));mat('Eye',0.10);mat('EyeLight',0.1,em=A(0.9,0.9,0.9))
-mat('Shell',0.05,0.0,em=A(0.0,0.04,0.10),alpha=0.30);mat('Ember',0.6,em=A(1,0.13,0.0));mat('EmberMid',0.6,em=A(1,0.34,0.01));mat('EmberCore',0.6,em=A(1,0.85,0.40));mat('Wool',0.92,double=True);mat('Veil',0.26,em=A(0.008,0.02,0.05),alpha=0.80,double=True);mat('Line',0.5)
-HD=A(0,1.10,0.09)
-node('Body',None,(0,0.66,0.0));node('Head',None,HD);node('Tail',None,(0,0.40,-0.14))
-for s,x in (('.L',-1),('.R',1)):
-  node('Arm'+s,None,(x*0.135,0.905,0.10));node('Leg'+s,None,(x*0.12,0.45,-0.05))
-  for k,o in (('Upper',(0.17,0.30,-0.03)),('Mid',(0.235,0.19,-0.04)),('Lower',(0.225,0.075,-0.03))):node(k+'Frill'+s,'Head',HD+A(x*o[0],o[1],o[2]))
-  node('Eye'+s,'Head',HD+A(x*0.178,0.15,0.235));node('EyeHighlight'+s,'Head',HD+A(x*0.178,0.17,0.26))
-node('Emblem','Head',HD+A(0,0.30,0.18));node('Memory','Body',(0,0.80,0.295));node('Keepsake','Body',(0,1.0,0.09));node('ScarfPendant','Body',(0.11,1.0,-0.02))
-# ---- 頭 ----
-EC=A(0.178,0.150,0.205);EN=nrm(A(0.50,0.10,0.86))
-_h=[ell((0,0.160,0.03),(0.272,0.192,0.232)),ell((0,0.085,0.145),(0.235,0.118,0.165)),ell((0.15,0.075,0.10),(0.13,0.10,0.13)),ell((-0.15,0.075,0.10),(0.13,0.10,0.13)),chain([[0,-0.08,-0.045,0.105],[0,0.02,-0.03,0.118],[0,0.10,-0.01,0.14]],6)]
-_soc=[ell(EC*A(x,1,1)+nrm(EN*A(x,1,1))*0.032,(0.078,0.094,0.040),np.stack(basis(EN*A(x,1,1)),1)) for x in (1,-1)]
-def head0(p):
-  d=smin(_h[0](p),_h[1](p),0.10);d=smin(d,smin(_h[2](p),_h[3](p),0.02),0.07);d=smin(d,_h[4](p),0.08)
-  for s in _soc:d=smax(d,-s(p),0.022)
-  return d
-def zfront(x,y):
-  z=np.full_like(x,0.5)
-  for _ in range(60):z=z-head0(np.stack([x,y,z],-1))*0.8
-  return z
-mx=np.linspace(-0.150,0.150,25);my=0.058+0.030*(np.abs(mx)/0.150)**2.2-0.004*np.cos(mx/0.150*np.pi*1.0)*0+0.006*np.exp(-(mx/0.03)**2);mz=zfront(mx,my);MC=np.stack([mx,my,mz],-1)
-_mo=chain(np.column_stack([MC,0.0065*(1-(np.abs(mx)/0.17)**4)]),25)
-def headf(p):return smax(head0(p),-_mo(p),0.012)
-def headc(V,N):
-  y=V[:,1];z=V[:,2];back=sst(0.10,-0.20,z);top=sst(0.20,0.37,y);c=mix(PEARL,ICE,np.clip(back*0.8+top*0.75,0,1));c=mix(c,SKY,np.clip(sst(0.12,-0.12,z)*sst(0.10,0.30,y)*0.95,0,1));c=mix(c,AZURE,np.clip(sst(-0.02,-0.22,z)*sst(0.02,0.25,y)*0.75,0,1));vv=np.abs(V[:,0])-0.018-0.16*sst(0.17,0.36,y);c=mix(c,SKY,0.85*sst(0.03,-0.03,vv)*sst(0.205,0.275,y)*sst(-0.1,0.05,z));c=mix(c,AZURE,0.75*np.exp(-(np.linalg.norm((V-A(0,0.305,0.17))/A(1,1,1.4),axis=1)/0.070)**2))
-  for x in (-1,1):d=np.linalg.norm((V-A(x*0.222,0.055,0.185))/A(1,0.62,1),axis=1);c=mix(c,BLUSH,0.9*np.exp(-(d/0.056)**2))
-  d=_mo(V);return mix(c,hx('#6a4a86'),0.85*sst(0.004,-0.004,d))
-H=surf(headf,(-0.36,-0.22,-0.30),(0.36,0.42,0.38),0.0085,3000,headc);put('Head','Skin',H)
-# 口の線
-put('Head','Line',tube(np.column_stack([mx,my,mz-0.0015]),0.0042*(1-(np.abs(mx)/0.158)**6),hx('#5b3d78'),6))
-# 鼻のあな
-for x in (-1,1):
-  nx,ny=x*0.026,0.108;z=float(zfront(A(nx),A(ny))[0]);put('Head','Line',ball((nx,ny,z-0.0015),0.0062,hx('#8d78b8'),8,5,(1.2,0.7,0.6)))
-# ---- 目：色を細かく塗った ドーム ----
-def eye(x):
-  n=nrm(EN*A(x,1,1));bx,by,bz=basis(n);c=EC*A(x,1,1)+n*0.006;R,K=15,32;rr=np.linspace(0,1,R+1);an=np.arange(K)*2*np.pi/K;V=[];C=[];N=[]
-  W,HH,DD=0.069,0.085,0.034
-  for r in rr:
-    for q in an:
-      u,v=r*math.cos(q),r*math.sin(q);h=math.sqrt(max(0,1-r*r));V.append(c+bx*u*W+by*v*HH+bz*h*DD);N.append(nrm(bx*u/W+by*v/HH+bz*h/DD))
-      ir=min(1,r/0.90);t=sst(0.75,-0.85,v);col=mix(mix(hx('#1c1c5e'),hx('#4a5fd6'),min(1,t*1.6)),hx('#4fc4ee'),sst(0.40,1.0,t))       # 上は藍、下は水色
-      col=mix(col,hx('#c89af0'),0.5*sst(0.70,1.0,t)*sst(0.35,0.8,ir));ray=0.5+0.5*math.cos(q*20);col=col*(1+0.10*ray*sst(0.4,0.7,ir))
-      pr=math.hypot(u/0.40,(v-0.03)/0.47);col=mix(col,hx('#0b0a26'),sst(1.10,0.92,pr));col=mix(col,hx('#120f36'),sst(0.86,0.95,r));C.append(col)
-  F=[]
-  for i in range(R):
-    for j in range(K):k=(j+1)%K;a,b,d,e=i*K+j,i*K+k,(i+1)*K+j,(i+1)*K+k;F+=([[a,d,e]] if i==0 else [[a,d,e],[a,e,b]])
-  V=np.array(V);N=np.array(N);F=np.array(F);w=(np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]])*N[F].mean(1)).sum(1)<0;F[w]=F[w][:,::-1]
-  def on(u,v,l=0.002):h=math.sqrt(max(0,1-u*u-v*v));return c+bx*u*W+by*v*HH+bz*(h*DD+l),nrm(bx*u/W+by*v/HH+bz*h/DD)
-  return (V,N,F,np.array(C)),on,(bx,by,bz)
-for s,x in (('.L',-1),('.R',1)):
-  E,on,(bx,by,bz)=eye(x);put('Eye'+s,'Eye',E)
-  for (u,v,r) in ((-0.30,0.40,0.0185),(0.34,-0.36,0.0088)):
-    p,n=on(u,v,0.0004);R=np.stack(basis(n),1);put('EyeHighlight'+s,'EyeLight',ball(p,r,WHITE,16,5,(1,1.12,0.28),R))
-  # まぶた：外側へ やさしく下がる。まつげの線を1本
-  L=[];q=np.linspace(math.radians(168),math.radians(12),19) if x>0 else np.linspace(math.radians(12),math.radians(168),19)
-  for a in q:
-    out=math.cos(a)*x;u,v=math.cos(a)*1.0,math.sin(a)*(0.97 if out<0 else 0.97-0.10*out);k=1/max(1,math.hypot(u,v)/1.0);p=EC*A(x,1,1)+nrm(EN*A(x,1,1))*0.010+bx*u*k*0.070+by*v*k*0.086;L.append(p)
-  L=np.array(L);th=np.sin(np.linspace(0.12,math.pi-0.12,19));put('Eye'+s,'Eye',tube(L,0.0030+0.0062*th,hx('#1b1a4a'),6))
-  o=L[0] if x>0 and L[0][0]>L[-1][0] else L[-1];o=max((L[0],L[-1]),key=lambda p:p[0]*x);put('Eye'+s,'Eye',tube(np.array([o,o+A(x*0.014,0.004,-0.012),o+A(x*0.026,0.014,-0.026)]),A(0.0062,0.0042,0.001),hx('#1b1a4a'),6))
-# 凍った涙（ずっと待っていた しるし）
-for s,x in (('.L',-1),('.R',1)):
-  tx,ty=x*0.192,0.044;tz=float(zfront(A(tx),A(ty))[0]);put('Head','Glow',gemdrop(A(tx,ty,tz+0.004),0.017,CYAN))
-# ---- 額：雪の結晶の紋 ----
-ec=A(0,0.300,0);ez=float(zfront(A(0.0),A(0.300))[0]);en=nrm(np.array([0,head0(A(0,0.303,ez))-head0(A(0,0.297,ez)),head0(A(0,0.300,ez+.003))-head0(A(0,0.300,ez-.003))]));ux,uy,uz=basis(en);ec=A(0,0.300,ez)
-def onhead(u,v):
-  p=ec+ux*u+uy*v+uz*0.03
-  for _ in range(20):p=p-uz*head0(p)
-  return p
-for i in range(6):
-  a=math.pi/2+i*math.pi/3;L=0.064 if i in(0,3) else 0.050;p=onhead(math.cos(a)*0.014,math.sin(a)*0.014);q=onhead(math.cos(a)*L,math.sin(a)*L);put('Emblem','Glow',crystal(p,q-p,np.linalg.norm(q-p),0.0085,WHITE,CYAN,4,0.45,1.0,up=uz))
-  for g in (-1,1):
-    b=a+g*0.95;p=onhead(math.cos(a)*L*0.55,math.sin(a)*L*0.55);q=onhead(math.cos(a)*L*0.55+math.cos(b)*0.016,math.sin(a)*L*0.55+math.sin(b)*0.016);put('Emblem','Glow',crystal(p,q-p,np.linalg.norm(q-p),0.0050,WHITE,CYAN,4,0.45,1.0,up=uz))
-R=np.stack([ux,uy,uz],1);put('Emblem','Glow',ball(ec,0.0125,WHITE,10,6,(1,1,0.55),R))
-# ---- えら：やわらかい枝＋氷の結晶 ----
-GILL={'Upper':[(0.150,0.285,-0.04),(0.235,0.400,-0.10),(0.345,0.505,-0.17),(0.420,0.640,-0.19),(0.425,0.765,-0.15)],
-      'Mid':[(0.215,0.185,-0.05),(0.335,0.235,-0.11),(0.465,0.275,-0.18),(0.590,0.350,-0.20),(0.670,0.460,-0.17)],
-      'Lower':[(0.200,0.070,-0.04),(0.310,0.045,-0.11),(0.425,0.025,-0.17),(0.530,0.060,-0.20),(0.605,0.135,-0.18)]}
-for nm,P in GILL.items():
-  n=22;C=spline(P,n);u=np.linspace(0,1,n);Rr=0.040*(1-u)**0.75+0.007;cl=np.array([mix(mix(ICE,ROSE,sst(0.0,0.16,t)),mix(LILAC,SKY,sst(0.55,1,t)),sst(0.28,0.72,t)) for t in u]);g=[]
-  T,N,B=frames(C,A(0.25,0,1));T0=tube(C,Rr,cl,8,ref=(0.25,0,1),sq=0.85);g.append(('Aurora',T0))
-  K={'Upper':8,'Mid':8,'Lower':7}[nm]
-  for i in range(K):
-    t=0.17+0.78*i/(K-1);j=t*(n-1);a=int(j);f=j-a;a2=min(n-1,a+1);p=C[a]*(1-f)+C[a2]*f;tt=nrm(T[a]);bb=nrm(B[a]);nn=nrm(N[a]);r=np.interp(t,u,Rr);L=(0.215 if i%2==0 else 0.150)*(math.sin(math.pi*min(1,0.16+0.70*t))**0.8)*(1.0 if nm!='Lower' else 0.86)
-    for sd in (-1,1):
-      d=nrm(tt*0.95+bb*sd*0.80+nn*(0.16 if i%2 else -0.16));c0=mix(LILAC,SKY,t);g.append(('Ice',crystal(p+bb*sd*r*0.45,d,L*(1.0 if sd>0 else 0.88),0.0235*(1-0.30*t),mix(AZURE,LILAC,0.45),mix(CYAN,WHITE,0.35),5,0.40,0.55,up=nn)))
-  g.append(('Glow',crystal(C[-2],T[-1],0.105,0.017,SKY,WHITE,6,0.34)))
-  for sd,s in ((1,'.R'),(-1,'.L')):
-    for mt,m in g:
-      m=(m[0]+HD,m[1],m[2],m[3]);put(nm+'Frill'+s,mt,m if sd>0 else mir(m))
-for m in ():pass
-# ---- 体 ----
-BP=[[0,1.10,0.045,0.096],[0,1.00,0.070,0.112],[0,0.87,0.095,0.148],[0,0.73,0.080,0.160],[0,0.59,0.030,0.153],[0,0.46,-0.055,0.137],[0,0.355,-0.170,0.118]]
-_b=[chain(BP,24),ell((0,0.835,0.140),(0.130,0.115,0.110)),ell((0.13,0.90,0.085),(0.070,0.070,0.075)),ell((-0.13,0.90,0.085),(0.070,0.070,0.075)),ell((0.06,0.500,-0.030),(0.075,0.085,0.080)),ell((-0.06,0.500,-0.030),(0.075,0.085,0.080))]
-def bodyf(p):
-  d=smin(_b[0](p),_b[1](p),0.07)
-  for g in _b[2:]:d=smin(d,g(p),0.06)
-  return d
-BC=spline(BP,60)
-def backness(V,C):
-  """背中側ほど1：体の芯から見て後ろ向きの度合い"""
-  i=np.argmin(((V[:,None]-C[None,:,:3])**2).sum(-1),1);T=nrm(np.gradient(C[:,:3],axis=0));b=nrm(np.cross(T,A(1,0,0)));b=b*np.where((b@A(0,0.25,-1))<0,-1,1)[:,None];return (nrm(V-C[i,:3])*b[i]).sum(1),i/(len(C)-1)
-def bodyc(V,N):
-  bk,t=backness(V,BC);c=mix(PEARL,ICE,sst(-0.55,0.10,bk));c=mix(c,SKY,sst(-0.10,0.50,bk)*0.95);c=mix(c,AZURE,sst(0.25,0.85,bk)*(0.60+0.40*sst(0.2,0.9,t)));return c
-put('Body','Skin',surf(bodyf,(-0.30,0.20,-0.36),(0.30,1.24,0.34),0.0095,1900,bodyc))
-# 背中の氷：うなじから腰へ
-def bodypt(y,z0,d):
-  p=A(0,y,z0)
-  for _ in range(40):p=p-d*bodyf(p)
-  return p
-for i,(j,L,w) in enumerate(((9,0.085,0.021),(16,0.130,0.030),(23,0.170,0.036),(30,0.165,0.036),(37,0.140,0.031),(44,0.115,0.026),(51,0.090,0.021))):
-  c=BC[j,:3];T=nrm(np.gradient(BC[:,:3],axis=0))[j];b=nrm(np.cross(T,A(1,0,0)));b=b if b@A(0,0.25,-1)>0 else -b;r=BC[j,3];put('Body','Ice',crystal(c+b*(r-0.030),nrm(b+T*0.55),L+0.030,w,AZURE,mix(CYAN,WHITE,0.6),6,0.36,0.62,up=(1,0,0)))
-  if 0<i<6:
-    for sd in (-1,1):
-      q=nrm(b*0.9+A(sd*0.42,0,0));put('Body','Ice',crystal(c+q*(r-0.026)+T*0.045,nrm(q+T*0.6),L*0.55+0.02,w*0.62,AZURE,CYAN,6,0.36,0.7,up=T))
-# わき腹：星のならび（思い出の数だけ灯る点）
-for sd in (-1,1):
-  for i,(j,a,r) in enumerate(((13,0.95,0.0085),(18,1.10,0.0115),(23,1.02,0.0150),(28,1.12,0.0120),(33,1.02,0.0150),(38,1.10,0.0110),(43,1.00,0.0085))):
-    c=BC[j,:3];T=nrm(np.gradient(BC[:,:3],axis=0))[j];b=nrm(np.cross(T,A(1,0,0)));b=b if b@A(0,0.25,-1)>0 else -b;d=nrm(b*math.cos(a+0.35)+A(sd,0,0)*math.sin(a+0.35));p=c+d*0.35
-    for _ in range(50):p=p-d*bodyf(p)
-    put('Body','Glow',ball(p,r,mix(CYAN,WHITE,0.4),8,4,(1,1,0.45),np.stack(basis(d),1)))
-# ---- うで：胸の灯を そっと抱える ----
-def limb(P,fing,n=14,k=0.022):
-  fsx=[chain(P,n)]+[chain(f,6) for f in fing]
-  def f(p):
-    d=fsx[0](p)
-    for g in fsx[1:]:d=smin(d,g(p),k)
-    return d
-  return f
-AP=[[0.105,0.915,0.095,0.056],[0.180,0.850,0.120,0.048],[0.215,0.760,0.190,0.039],[0.180,0.705,0.285,0.033],[0.130,0.705,0.345,0.036]]
-AF=[[[0.130,0.705,0.345,0.027],[0.098,0.735,0.378,0.019],[0.070,0.775,0.392,0.013]],[[0.130,0.705,0.345,0.027],[0.088,0.708,0.390,0.019],[0.050,0.724,0.408,0.013]],[[0.130,0.705,0.345,0.027],[0.088,0.680,0.386,0.019],[0.048,0.680,0.400,0.013]],[[0.135,0.705,0.345,0.027],[0.104,0.660,0.366,0.018],[0.074,0.644,0.372,0.012]]]
-def limbc(ends,far):
-  E=np.array(ends)
-  def c(V,N):d=np.linalg.norm(V[:,None]-E[None],axis=-1).min(1);b=mix(mix(PEARL,ICE,sst(0.7,-0.1,N[:,2])),SKY,np.clip(sst(0.25,-0.8,N[:,2])*0.9,0,1));return mix(b,mix(CYAN,SKY,0.45),sst(far,0.0,d)*0.95)
-  return c
-af=limb(AP,AF);m=surf(af,(0.0,0.60,0.0),(0.32,1.02,0.43),0.0070,950,limbc([f[-1][:3] for f in AF],0.075))
-put('Arm.R','Skin',m);put('Arm.L','Skin',mir(m))
-LP=[[0.095,0.520,-0.010,0.076],[0.145,0.460,0.045,0.069],[0.176,0.385,0.080,0.049],[0.178,0.312,0.040,0.034],[0.180,0.262,0.022,0.033]]
-LF=[[[0.180,0.262,0.022,0.027],[0.180+dx*0.6,0.212,0.044,0.018],[0.180+dx,0.166,0.052+dz,0.011]] for dx,dz in ((-0.062,-0.02),(-0.024,0.004),(0.018,0.004),(0.060,-0.02))]
-lf=limb(LP,LF);m=surf(lf,(-0.04,0.10,-0.14),(0.32,0.62,0.20),0.0072,760,limbc([f[-1][:3] for f in LF],0.085))
-put('Leg.R','Skin',m);put('Leg.L','Skin',mir(m))
-# ---- しっぽ：後ろで大きく弧をえがく ----
-TP=[[0,0.400,-0.115,0.124],[0,0.290,-0.270,0.108],[0.015,0.225,-0.440,0.090],[0.080,0.235,-0.620,0.072],[0.200,0.345,-0.760,0.052],[0.340,0.520,-0.820,0.042],[0.430,0.730,-0.780,0.033],[0.425,0.930,-0.690,0.024],[0.335,1.080,-0.610,0.014]]
-TC=spline(TP,64);tf=chain(TP,46)
-def tailc(V,N):
-  i=np.argmin(((V[:,None]-TC[None,:,:3])**2).sum(-1),1);t=i/63;T,NN,BB=frames(TC[:,:3],A(1,0,0.35));up=(nrm(V-TC[i,:3])*TB[i]).sum(1);c=mix(PEARL,ICE,sst(-0.55-0.5*t,0.10-0.7*t,up));c=mix(c,SKY,sst(-0.10-0.7*t,0.50-0.9*t,up)*0.95);c=mix(c,AZURE,sst(0.25-1.1*t,0.85-1.0*t,up));return mix(c,INDIGO,sst(0.40,1.0,t)*0.9)
-# 背びれの向き：根元の「上」を、曲線にそってねじれないように運ぶ（弧の内側が背びれ、外側が大きな尻びれ）
-TT=nrm(np.gradient(TC[:,:3],axis=0));TB=[A(0,1,0)]
-for i in range(64):
-  v=TB[-1]-(TB[-1]@TT[i])*TT[i];TB.append(nrm(v))
-TB=np.array(TB[1:])
-put('Tail','Skin',surf(tf,(-0.16,0.12,-0.92),(0.52,1.14,0.02),0.0105,1700,tailc))
-def fin(i0,i1,side,hmax,shape,rays,amp,nv=6,nu=68,lean=0.0,ph=0.0,trail=0.0):
-  U=np.linspace(0,1,nu);J=i0+(i1-i0)*U;P=np.zeros((nu,nv,3));C=np.zeros((nu,nv,3))
-  for a,(uu,j) in enumerate(zip(U,J)):
-    k=min(62,int(j));f=j-k;c=TC[k,:3]*(1-f)+TC[k+1,:3]*f;t=nrm(TT[k]*(1-f)+TT[k+1]*f);b=nrm(TB[k]*(1-f)+TB[k+1]*f)*side;s=np.cross(t,b);r=TC[k,3]*(1-f)+TC[k+1,3]*f
-    rp=uu*rays;fr=rp-math.floor(rp);H=hmax*shape(uu)*(1-0.13*math.sin(math.pi*fr)**2);ray=math.cos(rp*2*math.pi)*0.5+0.5
-    for q in range(nv):
-      v=q/(nv-1);wv=math.sin(uu*9+ph+v*1.7)*amp*v**1.4+ (ray-0.5)*0.008*v;P[a,q]=c+b*(r*0.55+H*v)+t*(trail*H*v**1.5)+s*(wv+lean*H*v*v)
-      cc=mix(mix(AZURE,mix(SKY,LILAC,0.45),sst(0.05,0.55,v)),mix(CYAN,WHITE,0.35),sst(0.70,1.0,v));cc=mix(cc,INDIGO,0.55*(1-v)*uu);C[a,q]=np.clip(cc*(0.72+0.42*ray),0,1)
-  return sheet(P,C),P
-sh1=lambda t:math.sin(math.pi*min(1,0.01+t*0.93))**1.1*(0.30+0.85*t);sh2=lambda t:math.sin(math.pi*min(1,0.01+t*0.93))**1.2*(0.45+0.65*t)
-f1,P1=fin(4,63,-1,0.47,sh1,17,0.050,trail=0.45);f2,P2=fin(7,63,1,0.21,sh2,14,0.026,ph=1.2,trail=0.6);put('Tail','Veil',f1,f2)
-# 尾の先：ベールの房
-def plume(j,d,L,wd,ph,col1):
-  c=TC[j,:3];d=nrm(d);nu,nv=22,9;P=np.zeros((nu,nv,3));C=np.zeros((nu,nv,3));x=nrm(np.cross(d,A(0.5,0.1,-0.85)));y=np.cross(x,d)
-  for a in range(nu):
-    t=a/(nu-1);ctr=c+d*L*t+y*(math.sin(t*3.4+ph)*0.055*t)+x*(math.sin(t*2.6+ph)*0.06*t)+A(0,-0.16*t*t,0)
-    for q in range(nv):
-      v=q/(nv-1)*2-1;W=wd*math.sin(math.pi*min(1,0.05+0.93*t))**0.8;ry=0.5+0.5*math.cos(v*math.pi*3);P[a,q]=ctr+x*v*W+y*(0.35*W*(1-v*v)+0.012*math.sin(v*7+t*5));C[a,q]=np.clip(mix(mix(INDIGO,AZURE,sst(0,0.35,t)),mix(col1,WHITE,0.25*t),sst(0.25,0.95,t))*(0.74+0.38*ry),0,1)
-  return sheet(P,C)
-e=TT[63];put('Tail','Veil',plume(62,e*0.8+A(-0.55,0.35,0.30),0.46,0.080,0.0,CYAN),plume(61,e*0.5+A(-0.15,0.75,-0.10),0.50,0.085,1.4,LILAC),plume(60,e*0.6+A(-0.75,-0.10,0.10),0.38,0.066,2.6,ROSE))
-for j,L in ((63,0.12),(58,0.08),(52,0.075)):put('Tail','Ice',crystal(TC[j,:3]-TT[j]*0.02,nrm(TT[j]+TB[j]*(0 if j==63 else 1.2)),L,0.018,AZURE,WHITE,6,0.36,0.75))
-# ---- 胸の氷：とじこめられた 記憶の灯 ----
-mc=A(0,0.800,0.325)
+mat('Skin',0.40);mat('Face',0.22);mat('Hair',0.30);mat('Silk',0.38);mat('Ice',0.12,0.05,em=A(0.0,0.045,0.11));mat('Glow',0.2,em=A(0.05,0.42,0.72));mat('Eye',0.10,em=A(0.0,0.05,0.10));mat('EyeLight',0.1,em=A(0.9,0.9,0.9))
+mat('Shell',0.05,0.0,em=A(0.0,0.05,0.11),alpha=0.32,double=True);mat('Ember',0.6,em=A(1,0.13,0.0));mat('EmberMid',0.6,em=A(1,0.34,0.01));mat('EmberCore',0.6,em=A(1,0.85,0.40));mat('Wool',0.92);mat('Veil',0.26,em=A(0.008,0.02,0.05),alpha=0.72,double=True)
 def gem(c,hgt,r,k,col0,col1,sc=(1,1,1)):
   a=np.arange(k)*2*np.pi/k+np.pi/k;lv=((-1,0),(-0.52,0.80),(-0.05,1.0),(0.45,0.86),(0.78,0.45),(1,0));V=[];C=[];ids=[]
   for y,q in lv:
@@ -301,47 +129,124 @@ def gem(c,hgt,r,k,col0,col1,sc=(1,1,1)):
       if A0[i]!=A0[j]:F.append([A0[i],A1[j],A0[j]])
       if A1[i]!=A1[j]:F.append([A0[i],A1[i],A1[j]])
   return flat(np.array(V)*A(*sc)+c,F,np.array(C))
-put('Memory','Shell',gem(mc,0.125,0.086,8,INDIGO,SKY,(1,1,0.9)))
 fl=[(-0.055,0.004),(-0.045,0.022),(-0.022,0.034),(0.004,0.030),(0.028,0.018),(0.050,0.007),(0.064,0.001)]
 def flame(c,k,s,col):
   n=len(fl);Y=np.array([f[0] for f in fl])*s;Rr=np.array([f[1] for f in fl])*s*k;C=np.column_stack([0.006*np.sin(Y*60),Y,0*Y])+c;return tube(C,Rr,col,12)
-put('Memory','Ember',flame(mc+A(0,0.006,-0.012),1.25,1.25,hx('#6a1400')));put('Memory','EmberMid',flame(mc+A(0,-0.004,0.018),0.95,0.92,hx('#a04400')));put('Memory','EmberCore',flame(mc+A(0,-0.018,0.036),0.85,0.55,hx('#ffe9a8')))
-for sd in (-1,1):
-  for (dx,dy,L,an) in ((0.055,-0.050,0.085,-0.5),(0.064,0.000,0.090,0.10),(0.050,0.052,0.075,0.75)):put('Memory','Ice',crystal(mc+A(sd*dx*0.75,dy,-0.045),A(sd*math.cos(an),math.sin(an),0.10),L,0.016,AZURE,mix(CYAN,WHITE,0.5),6,0.36,0.7,up=(0,0,1)))
-# ---- 首の赤い布（幼い日の 主人公にもらった） ----
-RED=hx('#b8323c');RED2=hx('#7d1b28');RED3=hx('#d8606a')
-n=32;an=np.linspace(0,2*np.pi,n);cc=A(0,1.022,0.062);nk=[]
-for a in an:
-  d=A(math.sin(a),0,math.cos(a));p=cc+d*0.4+A(0,-0.030*math.cos(a),0)
-  for _ in range(60):p=p-d*min(0.05,float(bodyf(p)))*0.9
-  nk.append(p+d*0.012)
-nk=np.array(nk);nk[-1]=nk[0]
-def wrap(off,r,ph,col):
-  C=nk+A(0,off,0)+np.column_stack([np.zeros(n),0.007*np.sin(an*3+ph),np.zeros(n)]);k=9;a=np.arange(k)*2*np.pi/k;V=[];Cc=[]
-  for i in range(n):
-    d=nrm(A(math.sin(an[i]),0,math.cos(an[i])))
-    for q in a:
-      fo=1+0.10*math.cos(q*3+an[i]*4+ph);V.append(C[i]+(d*math.cos(q)*r*0.62+A(0,1,0)*math.sin(q)*r)*fo);Cc.append(mix(mix(RED2,RED,sst(-0.9,0.3,math.sin(q))),RED3,0.35*sst(0.3,1,math.sin(q))))
-  V=np.array(V).reshape(n,k,3);V[-1]=V[0];P=np.concatenate([V,V[:,:1]],1);Cc=np.array(Cc).reshape(n,k,3);Cc=np.concatenate([Cc,Cc[:,:1]],1);m=sheet(P,Cc);N=m[1].reshape(n,k+1,3).copy();s=nrm(N[:,0]+N[:,-1]);N[:,0]=N[:,-1]=s;s=nrm(N[0]+N[-1]);N[0]=N[-1]=s;ctr=np.repeat(C[:,None],k+1,1)
-  if ((P-ctr)*N).sum()<0:N=-N;return m[0],N.reshape(-1,3),m[2][:,::-1],m[3]
-  return m[0],N.reshape(-1,3),m[2],m[3]
-put('Keepsake','Wool',wrap(0.010,0.040,0.0,RED),wrap(-0.026,0.034,1.7,RED))
-kn=nk[4]+A(0.014,-0.020,0.026);put('Keepsake','Wool',ball(kn,0.034,lambda V,N:mix(RED2,RED,sst(-0.7,0.5,N[:,1])),14,9,(0.85,1.05,0.8)))
-def cloth(P0,wd,seed,holes=False):
-  C=spline(P0,20);T=nrm(np.gradient(C,axis=0));nv=9;P=np.zeros((20,nv,3));Cc=np.zeros((20,nv,3))
-  for i in range(20):
-    t=i/19;x=nrm(np.cross(T[i],A(0.35,0.25,0.9)));y=np.cross(x,T[i]);W=wd*(0.42+0.58*sst(0,0.4,t))
-    for q in range(nv):
-      v=q/(nv-1)*2-1;e=0.0
-      if i==19:e=0.012*(1 if q%2 else -0.6)                                       # すそは ほつれている
-      P[i,q]=C[i]+x*v*W+y*(0.010*math.sin(v*5+t*6+seed)*(0.4+t))+T[i]*e;st=1 if (0.72<t<0.80 or 0.86<t<0.92) else 0;Cc[i,q]=mix(mix(RED,RED2,0.35+0.35*math.sin(v*5+t*6+seed+1.2)),hx('#e9d9c0'),0.8*st)
-  return sheet(P,Cc)
-s0=nk[4]+A(0.020,-0.026,0.034)
-put('ScarfPendant','Wool',cloth([s0,s0+A(0.065,-0.005,0.012),s0+A(0.150,-0.020,-0.010),s0+A(0.250,-0.085,-0.060),s0+A(0.350,-0.110,-0.140),s0+A(0.430,-0.190,-0.170)],0.044,0.0),cloth([s0,s0+A(0.012,-0.050,0.030),s0+A(0.030,-0.110,0.040),s0+A(0.042,-0.180,0.052)],0.036,2.0))
-NODES['ScarfPendant']['o']=s0
-# ---- まわりに浮かぶ 記憶のかけら ----
-for i,(c,s,r) in enumerate((((-0.56,0.62,0.22),0.090,0.3),((0.60,0.98,0.20),0.075,-0.4),((-0.50,1.02,-0.40),0.070,0.9),((-0.36,0.24,0.34),0.055,-0.8))):
-  nm='Orb%d'%(i+1);node(nm,None,c);d=A(math.sin(r)*0.35,1,math.cos(r)*0.1);x,y,z=basis(d);c=A(*c);put(nm,'Shell',crystal(c-z*s,d,s*2,s*0.46,AZURE,CYAN,6,0.45,0.6,tw=r));put(nm,'EmberCore' if i==0 else 'Glow',ball(c,s*0.17,hx('#ffe2a0') if i==0 else WHITE,10,6))
+ICY=hx('#5fd0ff')
+def ramp(*cs):
+  def f(t):
+    x=min(max(t,0),1)*(len(cs)-1);i=min(len(cs)-2,int(x));return cs[i]*(1-(x-i))+cs[i+1]*(x-i)
+  return f
+def lens(pts,wd,side,col,nu=16,k=10,th=0.22,cup=0.0,prof=None,edge=0.0):
+  """平たい 房・花びら。厚みのある 閉じた形（影が きれいに 落ちる）。cup＝内側への そり"""
+  C=spline(pts,nu);T=nrm(np.gradient(C,axis=0));prof=prof or (lambda t:math.sin(math.pi*min(1,0.10+0.895*t))**0.8);an=np.arange(k+1)*2*np.pi/k;V=np.zeros((nu,k+1,3));K=np.zeros((nu,k+1,3));ctr=np.zeros((nu,k+1,3))
+  for i in range(nu):
+    t=i/(nu-1);x=A(*side(t)) if callable(side) else A(*side);x=nrm(x-(x@T[i])*T[i]);y=np.cross(x,T[i]);W=wd*max(0.012,prof(t));ca,sa=np.cos(an),np.sin(an);V[i]=C[i]+np.outer(ca*W,x)+np.outer(sa*W*th+cup*W*(ca*ca),y);ctr[i]=C[i]+np.outer(ca*W*0.8,x)+np.outer(cup*W*(ca*ca),y)
+    K[i]=np.clip(col(t)[None]*(1-0.16*np.cos(ca*math.pi*1.0)[:,None]*0.5)+edge*(np.abs(ca)**4)[:,None],0,1)
+  m=sheet(V,K);N=m[1].reshape(nu,k+1,3);e=nrm(N[:,0]+N[:,-1]);N[:,0]=N[:,-1]=e;F=m[2]
+  if ((V-ctr)*N).sum()<0:N=-N;F=F[:,::-1]
+  return V.reshape(-1,3),N.reshape(-1,3),F,K.reshape(-1,3)
+def join(F,k):
+  def f(p):
+    d=F[0](p)
+    for g in F[1:]:d=smin(d,g(p),k)
+    return d
+  return f
+def pr(m):put(m[0]+'.R',m[1],m[2]);put(m[0]+'.L',m[1],mir(m[2]))
+SD=(('.L',-1),('.R',1))
+node('Body',None,(0,0.62,0));node('Head',None,(0,1.12,0.01));node('Skirt','Body',(0,0.76,0));node('Memory','Body',(0,0.86,0.30));node('Keepsake','Body',(0,1.10,0));node('ScarfPendant','Body',(0.07,1.09,0.08));node('HairBack','Head',(0,1.30,-0.14))
+for s,x in SD:
+  node('Arm'+s,None,(x*0.095,0.985,0.0));node('Wing'+s,None,(x*0.06,1.0,-0.13));node('Eye'+s,'Head',(x*0.078,1.285,0.19));node('EyeHighlight'+s,'Head',(x*0.078,1.30,0.205));node('LockVine'+s,'Head',(x*0.12,1.42,0.12))
+# ---- 体 ----
+bf=join([chain([[0,1.12,.0,.056],[0,1.02,.0,.080],[0,.92,.004,.094],[0,.80,.0,.080],[0,.68,-.01,.105],[0,.54,-.03,.115],[0,.38,-.07,.075],[0,.24,-.13,.030]],22),ell((.07,.985,0),(.06,.045,.055)),ell((-.07,.985,0),(.06,.045,.055))],.05)
+def bodyc(V,N):
+  c=mix(PEARL,SKY,sst(.5,-.7,N[:,2])*.8);c=mix(c,LILAC,sst(.88,.74,V[:,1])*.7);return mix(c,INDIGO,sst(.72,.34,V[:,1]))
+put('Body','Skin',surf(bf,(-.2,.16,-.24),(.2,1.20,.18),.010,1300,bodyc))
+# 胸かざり：氷のえり
+for i in range(9):
+  a=(i-4)/4*2.3;d=A(math.sin(a),0,math.cos(a));put('Body','Ice',crystal(A(0,1.055,0)+d*.070,d+A(0,-.75,0),.115-.012*abs(i-4)*.5,.026,AZURE,mix(CYAN,WHITE,.4),6,.38,.45,up=d))
+# ---- 頭：夜色の顔を フードが包む ----
+FC=ell((0,1.290,.050),(.185,.168,.155))
+def facec(V,N):
+  c=mix(hx('#232a78'),hx('#0e103c'),sst(1.18,1.40,V[:,1]));return mix(c,hx('#5a3fa8'),.55*np.exp(-(np.linalg.norm((V-A(0,1.17,.18))/A(1.6,.7,1),axis=1)/.07)**2))
+put('Head','Face',surf(FC,(-.21,1.1,-.12),(.21,1.5,.24),.010,1100,facec))
+o=join([ell((0,1.325,-.02),(.226,.208,.202)),chain([[0,1.40,-.06,.15],[0,1.52,-.16,.088],[0,1.615,-.29,.044],[0,1.625,-.42,.020],[0,1.575,-.50,.007]],16)],.08)
+i_=join([ell((0,1.268,.14),(.176,.142,.21)),ell((0,1.36,.14),(.095,.105,.21))],.06)
+hood=lambda p:smax(o(p),-i_(p),.022)
+def hoodc(V,N):
+  c=mix(PEARL,ICE,sst(.16,-.05,V[:,2]));c=mix(c,SKY,sst(.02,-.18,V[:,2])*.85);c=mix(c,AZURE,sst(-.10,-.32,V[:,2])*.9);c=mix(c,INDIGO,sst(-.30,-.46,V[:,2])*.9);return mix(c,LILAC,.45*sst(1.24,1.12,V[:,1]))
+put('Head','Skin',surf(hood,(-.27,1.08,-.55),(.27,1.70,.25),.0095,3200,hoodc))
+# フードのふち：氷のつぶ
+for i in range(17):
+  a=-2.35+4.7*i/16;q=A(math.sin(a)*.172,1.283+math.cos(a)*(.150 if math.cos(a)<0 else .185),0);z=.0
+  zz=np.linspace(.25,-.05,120);P=np.stack([np.full(120,q[0]),np.full(120,q[1]),zz],-1);v=o(P);k=np.argmax(v<0);z=zz[k] if (v<0).any() else .1;put('Head','Glow' if i%4==0 else 'Ice',ball((q[0],q[1],z+.002),.0125 if i%4==0 else .0085,mix(CYAN,WHITE,.4),8,5))
+# 目：光る 大きな瞳
+for s,x in SD:
+  c=A(x*.074,1.283,.187);n=nrm(A(x*.34,.0,.94));bx,by,bz=basis(n);R=np.stack([bx,by,bz],1);w,h=.049,.066
+  rr=np.concatenate([np.linspace(0,.36,5),np.linspace(.42,.56,4),np.linspace(.64,.84,4),np.linspace(.88,1,5)]);kn=36;V=[];N=[];K=[]
+  for r_ in rr:
+    for g in np.arange(kn)*2*np.pi/kn:
+      u,v=r_*math.cos(g),r_*math.sin(g);z=math.sqrt(max(0,1-r_*r_));V.append(c+bx*u*w+by*v*h+bz*z*.017);N.append(nrm(bx*u/w+by*v/h+bz*z/.017))
+      k=mix(hx('#7ff2ff'),hx('#2a86ea'),sst(-.55,.35,v));k=mix(k,hx('#4a46d8'),sst(.30,.95,v));k=mix(k,hx('#f3b2ee'),.75*sst(-.45,-.92,v));k=k*(1+.10*math.cos(g*18)*sst(.5,.7,r_)*sst(.95,.85,r_));k=mix(k,hx('#0c0f45'),sst(.55,.44,r_));k=mix(k,hx('#3a3fb8'),.75*sst(.36,.05,r_)*sst(.3,-.5,v/.45));K.append(mix(k,hx('#8fe0ff'),sst(.90,.97,r_)))
+  F=[];m_=len(rr)
+  for i in range(m_-1):
+    for j in range(kn):
+      q=(j+1)%kn;A0,A1,B0,B1=i*kn+j,i*kn+q,(i+1)*kn+j,(i+1)*kn+q;F+=([[A0,B0,B1]] if i==0 else [[A0,B0,B1],[A0,B1,A1]])
+  V=np.array(V);N=np.array(N);F=np.array(F);fw=(np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]])*N[F].mean(1)).sum(1)<0;F[fw]=F[fw][:,::-1];put('Eye'+s,'Eye',(V,N,F,np.clip(np.array(K),0,1)))
+  for u,v,r in ((-.28,.40,.0125),(.34,-.30,.0060)):put('EyeHighlight'+s,'EyeLight',ball(c+bx*u*w+by*v*h+bz*.0165,r,WHITE,14,5,(1,1.15,.35),R))
+  p=A(x*.112,1.196,.0);zz=np.linspace(.3,0,200);z=zz[np.argmax(FC(np.stack([np.full(200,p[0]),np.full(200,p[1]),zz],-1))<0)];Y=np.array([-1,-.8,-.35,.15,.7,1.25,1.7])*.014;Rr=np.array([.12,.55,.82,.72,.42,.16,.03])*.014;put('Head','Glow',tube(np.column_stack([0*Y,Y,0*Y])+A(p[0],p[1],z+.004),Rr,mix(CYAN,WHITE,np.linspace(.1,.7,7)),9))
+# 小さな口
+q=np.linspace(-1,1,11);mx=q*.020;my=1.196+.007*q*q;zz=np.linspace(.3,0,300);mz=np.array([zz[np.argmax(FC(np.stack([np.full(300,a),np.full(300,b),zz],-1))<0)] for a,b in zip(mx,my)]);put('Head','Hair',tube(np.column_stack([mx,my,mz]),.0030*(1-q**6*.7),hx('#9fb2ff'),6))
+# 冠
+for x,b,d,L,w in ((0,(0,1.512,.075),(0,1,-.02),.36,.042),(1,(.085,1.492,.05),(.36,1,-.10),.27,.034),(1,(.150,1.445,.025),(.80,.90,-.18),.215,.029),(1,(.200,1.375,.0),(1,.42,-.25),.16,.024)):
+  m=crystal(A(*b)-nrm(A(*d))*.03,d,L,w,INDIGO,ICY,6,.30,.75,c2=CYAN);put('Head','Ice',m)
+  if x:put('Head','Ice',mir(m))
+put('Head','Glow',crystal((0,1.415,.196),(0,1,-.45),.092,.020,CYAN,WHITE,6,.5,.7))
+# 顔のわきの髪
+for pts,w,c,sd in (([(.030,1.480,.135),(.120,1.415,.195),(.186,1.270,.168),(.176,1.120,.150),(.205,.965,.150),(.260,.860,.120)],.043,ramp(PEARL,PEARL,ICE,SKY,LILAC),(1,.4,-.7)),([(.085,1.470,.090),(.185,1.380,.130),(.228,1.230,.095),(.222,1.060,.080),(.268,.890,.070),(.345,.790,.03)],.040,ramp(ICE,ICE,SKY,CYAN),(.8,.3,-1)),([(.0,1.487,.142),(.055,1.452,.196),(.100,1.395,.212),(.140,1.330,.198)],.027,ramp(PEARL,ICE,ICE),(1,.8,-.4))):pr(('LockVine','Hair',lens(pts,w,sd,c,18,10,.34)))
+# 後ろ髪：腰まで流れる
+HC=(ramp(ICE,SKY,AZURE,INDIGO),ramp(ICE,LILAC,ROSE,PEARL),ramp(PEARL,SKY,CYAN))
+for k in range(11):
+  a=(k-5)/5*1.45;sx,cz=math.sin(a),math.cos(a);b=A(sx*.170,1.33-.05*abs(sx),-.055-cz*.115);L=.92+.13*math.cos(a)+(.09 if k%2 else 0);put('HairBack','Hair',lens([b,b+A(sx*.07,-.14,-.10*cz-.02),b+A(sx*.13,-.42,-.17*cz-.02),b+A(sx*.27,-.70,-.17*cz-.03),b+A(sx*.44+.03*math.sin(k*2),-L,-.27*cz-.05),b+A(sx*.60+.05*math.sin(k*2),-L+.02,-.40*cz-.08)],.062 if k%2==0 else .050,(math.cos(a),0,math.sin(a)),HC[k%3],18,8,.30))
+# ---- 衣：重なる花びら ----
+pp=lambda t:(.42+.58*sst(0,.45,t))*max(.02,1-sst(.58,1.0,t)**1.3)
+for r,(n_,y0,L,w,c,out) in enumerate(((8,.60,.52,.118,ramp(INDIGO,AZURE,CYAN),.40),(8,.70,.50,.112,ramp(LILAC,hx('#6a5ad8'),SKY,CYAN),.33),(7,.80,.36,.098,ramp(PEARL,ICE,LILAC,ROSE),.27))):
+  for i in range(n_):
+    a=(i+.5*(r%2))*2*math.pi/n_;d=A(math.sin(a),0,math.cos(a));b=A(0,y0,-.015*r)+d*.070;L2=L*(1+.16*max(0,-math.cos(a)));put('Skirt','Silk',lens([b,b+d*.10+A(0,-L*.22,0),b+d*out*.55+A(0,-L2*.62,0),b+d*out*.86+A(0,-L2*.92,0),b+d*out*1.12+A(0,-L2*1.0,0)],w,(math.cos(a),0,-math.sin(a)),c,13,8,.10,cup=-.30 if r else -.22,prof=pp,edge=.10))
+for i in range(6):
+  a=i*2*math.pi/6+.26;d=A(math.sin(a),0,math.cos(a));put('Skirt','Ice',crystal(A(0,.80,0)+d*.088,d*.8+A(0,-1,0),.13,.022,AZURE,WHITE,6,.35,.7,c2=CYAN))
+# ---- うで：ゆったりした そで、灯を そっと包む手 ----
+for _ in (0,):
+  C=spline([[.088,.992,.0],[.170,.905,.040],[.178,.815,.135],[.100,.800,.245]],16);pr(('Arm','Skin',tube(C,np.interp(np.linspace(0,1,16),[0,.5,1],[.042,.036,.026]),mix(PEARL,ICE,np.linspace(0,1,16)),10)))
+  C2=spline([[.098,.985,.004],[.165,.910,.036],[.182,.835,.105],[.150,.800,.185]],14);R2=np.interp(np.linspace(0,1,14),[0,.35,1],[.050,.054,.088]);V,N,F,K=tube(C2,R2,mix(PEARL,mix(SKY,LILAC,.5),np.linspace(0,1,14)),14,ref=(0,1,0),sq=.72);pr(('Arm','Silk',(V,N,F,K)))
+  pr(('Arm','Silk',lens([(.165,.86,.10),(.195,.74,.130),(.215,.61,.120),(.265,.47,.085)],.072,(.25,.2,1),ramp(PEARL,SKY,AZURE,CYAN),14,10,.16)))
+  hf=limb_=join([ell((.078,.792,.268),(.030,.024,.034))]+[chain([[.078,.794,.275,.018],[.052+dx,.782+dy,.312,.012],[.030+dx,.800+dy,.338,.008]],6) for dx,dy in ((0,.030),(-.006,.008),(.004,-.014))],.014);pr(('Arm','Face',surf(hf,(0,.73,.20),(.13,.86,.37),.0045,620,lambda V,N:mix(hx('#3a48c0'),SKY,.8*sst(.066,.020,V[:,0])))))
+# ---- 記憶の灯 ----
+mc=A(0,.880,.312);put('Memory','Shell',gem(mc,.132,.082,8,AZURE,CYAN,(1,1,1)));put('Memory','Ember',flame(mc+A(0,.006,-.010),1.22,1.25,hx('#6a1400')));put('Memory','EmberMid',flame(mc+A(0,-.004,.018),.95,.92,hx('#a04400')));put('Memory','EmberCore',flame(mc+A(0,-.018,.036),.85,.55,hx('#ffe9a8')))
+for i in range(6):
+  a=i*math.pi/3+math.pi/6;d=A(math.cos(a),math.sin(a)*1.25,0);put('Memory','Ice',crystal(mc+d*.078-A(0,0,.03),d,.050,.0105,AZURE,WHITE,5,.4))
+# ---- 背中：雪の結晶の羽 ----
+for a,L,w in ((1.20,.80,.056),(.72,.98,.064),(.22,.86,.058),(-.24,.60,.046)):
+  d=nrm(A(math.cos(a),math.sin(a),-.28));b=A(.075,1.00,-.150);pr(('Wing','Ice',crystal(b,d,L,w,INDIGO,ICY,6,.40,.36,up=(0,0,1),c2=CYAN)))
+  for q,l in ((.36,.24),(.56,.30),(.76,.18)):
+    for g in (-1,1):e=a+g*.80;pr(('Wing','Ice',crystal(b+d*L*q,(math.cos(e),math.sin(e),-.28),L*l,w*.40,mix(INDIGO,LILAC,.6),ICY,5,.4,.4,up=(0,0,1),c2=CYAN)))
+  pr(('Wing','Glow',ball(b+d*L*.40+A(0,0,.018),.013,mix(CYAN,WHITE,.3),8,5)))
+for (a0,l0),(a1,l1) in zip(((1.20,.80),(.72,.98),(.22,.86)),((.72,.98),(.22,.86),(-.24,.60))):  # 羽の間の うすい膜
+  b=A(.075,1.0,-.158);nu,nv=11,6;Q=np.zeros((nu,nv,3));K=np.zeros((nu,nv,3))
+  for i in range(nu):
+    t=i/(nu-1)
+    for j in range(nv):
+      s=j/(nv-1);a=a0+(a1-a0)*s;l=(l0*(1-s)+l1*s)*.74*(1-.30*math.sin(math.pi*s));Q[i,j]=b+nrm(A(math.cos(a),math.sin(a),-.28))*l*(.08+.92*t);K[i,j]=ramp(INDIGO,LILAC,SKY,CYAN)(t)
+  pr(('Wing','Shell',sheet(Q,K)))
+# ---- 首の赤い布 ----
+RED=hx('#b8323c');RED2=hx('#7d1b28');an=np.linspace(0,2*np.pi,29)
+for off,rr,rx in ((.020,.030,.092),(-.014,.028,.098)):put('Keepsake','Wool',tube(np.stack([np.sin(an)*rx,1.110+off-.018*np.cos(an),np.cos(an)*rx+.002],-1),rr,mix(RED,RED2,.35+.3*np.sin(an*5)),9,ref=(0,1,0)))
+put('Keepsake','Wool',ball((.068,1.088,.088),.030,lambda V,N:mix(RED2,RED,sst(-.7,.5,N[:,1])),12,8,(.9,1.05,.85)))
+wl=lambda u:hx('#e9d9c0') if .72<u<.80 or .86<u<.92 else mix(RED,RED2,.3+.2*math.sin(u*9));fp=lambda t:.45+.55*sst(0,.4,t)
+put('ScarfPendant','Wool',lens([(.075,1.088,.09),(.20,1.075,.125),(.34,1.00,.130),(.48,1.005,.085),(.64,.905,.055)],.040,(.15,1,.35),wl,24,8,.16,prof=fp),lens([(.072,1.080,.095),(.100,1.02,.145),(.125,.95,.165),(.150,.87,.165)],.034,(1,.2,-.3),wl,20,8,.16,prof=fp))
+# ---- 記憶のかけら ----
+for i,(c,s,r) in enumerate((((-.62,.50,.26),.085,.3),((.66,.62,.24),.070,-.4),((-.52,1.62,.02),.060,.9),((.44,.22,.34),.052,-.8))):
+  nm='Orb%d'%(i+1);node(nm,None,c);d=nrm(A(math.sin(r)*.35,1,.1));c=A(*c);put(nm,'Shell',crystal(c-d*s,d,s*2,s*.46,AZURE,CYAN,6,.45,.6,tw=r));put(nm,'EmberCore' if i%2==0 else 'Glow',ball(c,s*.17,hx('#ffe2a0') if i%2==0 else WHITE,10,6))
 # ================================================================ 書き出し
 def write(dst):
   out=bytearray();views=[];accs=[];meshes=[];nodes=[{'name':'R5-memory','children':[]}];mi={k:i for i,k in enumerate(MATS)};idx={};tri=0
@@ -359,14 +264,12 @@ def write(dst):
       # 同じ頂点をまとめる
       key=np.concatenate([np.round(V*1e5),np.round(N*200),np.round(C*400)],1).astype(np.int64);_,fi,iv=np.unique(key,axis=0,return_index=True,return_inverse=True);V,N,C=V[fi],N[fi],C[fi];F=iv.reshape(-1)[F]
       tri+=len(F);ps.append({'attributes':{'POSITION':add(V.astype(np.float32),34962,True),'NORMAL':add(N.astype(np.float32),34962),'COLOR_0':add(C.astype(np.float32),34962)},'indices':add(F.reshape(-1).astype(np.uint16),34963),'material':mi[mt]})
-    meshes.append({'name':nm,'primitives':ps});nodes.append({'name':nm,'mesh':len(meshes)-1,'translation':(nd['o']-(NODES[nd['p']]['o'] if nd['p'] else 0)).tolist()});idx[nm]=len(nodes)-1
+    meshes.append({'name':nm,'primitives':ps});nodes.append({'name':nm,'mesh':len(meshes)-1,'translation':(nd['o']-(NODES[nd['p']]['o'] if nd['p'] else 0)).tolist(),**({'extras':{'painK':0.72,'painCol':0xbfefff}} if nm.startswith('Eye.') else {})});idx[nm]=len(nodes)-1
   for nm,nd in NODES.items():(nodes[idx[nd['p']]] if nd['p'] else nodes[0]).setdefault('children',[]).append(idx[nm])
   while len(out)%4:out+=b'\0'
   j={'asset':{'version':'2.0','generator':'tools/make_r5.py','extras':{'smoothNormals':True,'keep':True}},'scene':0,'scenes':[{'nodes':[0]}],'nodes':nodes,'meshes':meshes,'materials':list(MATS.values()),'accessors':accs,'bufferViews':views,'buffers':[{'byteLength':len(out)}]}
   js=json.dumps(j,separators=(',',':')).encode();js+=b' '*((4-len(js)%4)%4);open(dst,'wb').write(struct.pack('<4sII',b'glTF',2,28+len(js)+len(out))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(out),b'BIN\0')+bytes(out))
   for nm,nd in NODES.items():print(nm,{k:sum(len(m[2]) for m in L) for k,L in nd['g'].items()},end=' ')
   P=np.vstack([m[0]-nd['base']+nd['o'] for nd in NODES.values() for L in nd['g'].values() for m in L]);print('三角形',tri,'材質',len(MATS),'部品',len(NODES),'大きさ',np.round(P.max(0)-P.min(0),2),'下',round(P[:,1].min(),2),'KB',len(out)//1024)
-# 頭の形は頭の原点を(0,0,0)として作ったので、書き出しの基準をそろえる
-for nm,nd in NODES.items():
-  local=nm in('Head','Emblem') or nm.startswith('Eye');nd['base']=nd['o']-HD if local else nd['o']
+for nd in NODES.values():nd['base']=nd['o']
 write(sys.argv[1] if len(sys.argv)>1 else 'R5.glb')
