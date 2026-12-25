@@ -9,6 +9,7 @@ const SET={bspd:1,se:true,bgm:true,tspd:'mid',gfx:'auto',bgmV:'mid'};
 // 文字の速さ（会話の1コマ＝28ミリ秒あたりに出す文字数）
 const TEXT_SPD={slow:1,mid:2,fast:4,max:999};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('ksm3d_settings')||'{}'));}catch(e){}
+if(SET.mute){muted=true;$('mute').classList.add('off');$('mute').title='音：オフ';}/* 音の オフを つぎも おぼえておく */
 function saveSettings(){try{localStorage.setItem('ksm3d_settings',JSON.stringify(SET));}catch(e){}}
 // 図鑑
 function dexSeen(id){if(id&&MON[id])G.dex.seen[id]=1;}

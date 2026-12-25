@@ -163,7 +163,7 @@ else{G.mode='field';showField(true);bgm(G.map.song);updHud();await fade(0);if(re
 async function sendOutSilent(mon,pos,face){await loadModel(mon.id);const m=makeMon(mon.id);m.position.copy(pos);m.rotation.y=face;battleScene.add(m);return m;}
 async function bagMenu(){const ks=ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&(ITEMS[k].ball||ITEMS[k].heal||ITEMS[k].revive));
 if(!ks.length){await bmsg('使える道具がない。',900);return 'back';}
-const c=await showMenu($('moves'),ks.map(k=>({label:ITEMS[k].n+' ×'+G.bag[k]})).concat([{label:'戻る',back:true}]),2,Math.min(B.lastBag||0,ks.length-1));if(c===ks.length)return 'back';B.lastBag=c;const k=ks[c],it=ITEMS[k];
+const c=await showMenu($('moves'),ks.map(k=>({label:ITEMS[k].n,sub:'×'+G.bag[k]+'　'+(ITEMS[k].ball?'捕まえる':ITEMS[k].revive?'復活':ITEMS[k].candy?'Lvを 上げる':'回復')})).concat([{label:'戻る',back:true}]),2,Math.min(B.lastBag||0,ks.length-1));if(c===ks.length)return 'back';B.lastBag=c;const k=ks[c],it=ITEMS[k];
 if(it.ball){if(B.tr){await bmsg('人の モンスターは 捕まえられない！',1100);return 'back';}if(B.boss){await bmsg('神さまに ボールは 投げられない！',1200);return 'back';}return await throwBall(k);}
 const its=G.team.map(m=>({label:mName(m),sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp,dis:!!canUseOn(k,m)})).concat([{label:'戻る',back:true}]);
 if(its.every(x=>x.dis||x.back)){await bmsg('使える相手がいない。',900);return 'back';}
@@ -177,7 +177,7 @@ if(ok){await bmsg('やった！ '+mName(B.e)+'を 捕まえた！',1600);
 const caught=B.e;caught.lastMv=0;const isNew=!G.dex.caught[caught.id];dexCaught(caught.id);if(G.team.length<6){G.team.push(caught);await bmsg(mName(caught)+'は 手持ちに 加わった！',1200);}else{caught.hp=stat(caught).hp;caught.st=null;G.box.push(caught);await bmsg('手持ちが いっぱいなので、'+mName(caught)+'は ボックスに 送られた。',1400);}if(ball)battleScene.remove(ball);await menuShowCaught(caught,isNew);await camBack(0.3);return 'caught';}
 sfx('run');await bmsg(['ああ！ 出てきてしまった！','うーん、もうちょっと！','おしい！ もう少しだったのに！'][shakes],1100);await camBack(0.3);return 'used';}
 async function recall(m){flashMon(m,0xff4040,0.3);for(let i=0;i<10;i++)sp({tex:'glow',color:0xff6060,pos:m.position.clone().add(V(0,0.5,0)),vel:V(rnd(-1,1),rnd(0,2),rnd(-1,1)),life:0.35,s0:0.15,s1:0.02});await tween(0.3,k=>m.scale.setScalar(1-k));m.visible=false;}
-async function switchMenu(forced){const its=G.team.map(m=>({label:mName(m)+' Lv'+m.lv,sub:'HP '+Math.ceil(m.hp)+'/'+stat(m).hp+(m===B.p?'　場に出ている':''),dis:m.hp<=0||m===B.p})).concat(forced?[]:[{label:'戻る',back:true}]);
+async function switchMenu(forced){const its=G.team.map(m=>({label:mName(m),sub:'Lv'+m.lv+'　'+(m.hp<=0?'ひんし':'HP '+Math.ceil(m.hp)+'/'+stat(m).hp+(m===B.p?'　戦っている':'')),dis:m.hp<=0||m===B.p})).concat(forced?[]:[{label:'戻る',back:true}]);
 if(!forced&&its.every(x=>x.dis||x.back)){await bmsg('交代できるモンスターがいない！',900);return 'back';}
 const c=await showMenu($('moves'),its,2,its.findIndex(x=>!x.dis));if(!forced&&c===G.team.length)return 'back';const nm=G.team[c];
 if(!forced){await bmsg(mName(B.p)+'、もどれ！',600);await recall(B.pm);}battleScene.remove(B.pm);B.p.tsh=null;B.p=nm;B.ps={};await bmsg('行けっ！ '+mName(nm)+'！',600);B.pm=await sendOut(nm,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);updB();return 'ok';}

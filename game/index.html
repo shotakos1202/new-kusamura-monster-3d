@@ -180,6 +180,8 @@ body{text-wrap:pretty}
 #cont{background:linear-gradient(180deg,#5cc46e,#2b8f52);box-shadow:0 5px 0 #165a32,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.38)}
 @media (max-height:480px){#title .logo{font-size:min(11vw,52px);line-height:1}#title .logo b{display:inline;margin-left:.15em}#title .big{font-size:17px;padding:5px 34px}}
 @media(prefers-reduced-motion:reduce){#title .logo,.big,#dlg .nx{animation:none}}
+/* 後ろの 文字が すけて 重ならないように */#moves{background:linear-gradient(180deg,rgba(34,48,88,.985),rgba(14,21,46,.985))!important}#moves button{word-break:auto-phrase;overflow-wrap:anywhere}
+@media (max-width:400px){#moves button{font-size:15px;padding:7px 6px 7px 22px}#moves button.sel::before{left:5px}#moves button small{font-size:11px}}
 </style>
 </head>
 <body>

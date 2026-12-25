@@ -153,4 +153,4 @@ if(n==='evoGather'||n==='evoRise'||n==='evoReveal'){
 }
 if(n==='hit')impactNoise(t,.18,.25);}
 
-$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(muted){if(AC)bgmStop(.1);bgmName=n;}else bgm(n);};
+$('mute').onclick=()=>{muted=!muted;SET.mute=muted;saveSettings();$('mute').classList.toggle('off',muted);$('mute').title=muted?'音：オフ':'音：オン';const n=bgmName;bgmName='';if(muted){if(AC)bgmStop(.1);bgmName=n;}else bgm(n);};
