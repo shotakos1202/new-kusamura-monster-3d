@@ -16,3 +16,9 @@
 ## 後編2「あの日 → ひとりの年月」（48.2秒）
 - `film.py c1.mp4 --set memory2`（memory.js も自動で読む。約47分）。音 `sound4.py`
 - 7場面：凍った池 6.8／とび出す 3.0／だきしめる 9.0／はなれる手 7.6／雪の夜の長老 6.8／雨の夜 7.0／氷の中 8.0（秒）
+
+## 後編3「おかえり」（46.4秒・字幕あり）
+- 祭壇 24.4秒：`film.py f1.mp4 --set fin`（altar.js の URA_FIN。花・金色の波は uniform `gr` の半径で広がる）
+- 春の朝 22.0秒：`film.py h1.mp4 --set home`（home.js。memory.js も自動で読む）。音 `sound5.py`
+- 字幕：uraLook が `cap:[文字, 濃さ]` を返すと film.py が焼きこむ（Noto Serif CJK Bold）
+- 2本同時に撮ると どちらも約45分。途中で止まったら `--from コマ番号` で続きだけ撮れる

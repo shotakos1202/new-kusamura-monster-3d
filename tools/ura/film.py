@@ -7,6 +7,16 @@ for k in('at','size','pr','set','from','to'):
   if '--'+k in a:i=a.index('--'+k);o[k]=a[i+1];del a[i:i+2]
 w,h=map(int,o.get('size','1280x720').split('x'));pr=float(o.get('pr','1.5'));OW,OH=(1920,1080) if 'at' not in o else (w,h)
 yy,xx=np.mgrid[0:OH,0:OW].astype(np.float32);vg=(1-0.42*np.clip((((xx/OW-.5)/.72)**2+((yy/OH-.5)/.62)**2),0,1)**1.25)[...,None];rg=np.random.default_rng(1)
+from PIL import Image,ImageDraw,ImageFont
+CAPS={}
+def cap(im,tx,a):
+  """字幕：明朝・まわりを少し暗くして読みやすく"""
+  if a<=.004:return im
+  if tx not in CAPS:
+    f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc',int(OH*.060));L=Image.new('L',(OW,OH));d=ImageDraw.Draw(L);w=d.textlength(tx,font=f)+(len(tx)-1)*OH*.008;x=(OW-w)/2
+    for ch in tx:d.text((x,OH*.815),ch,font=f,fill=255);x+=d.textlength(ch,font=f)+OH*.008
+    t=np.asarray(L).astype(np.float32)/255;sh=np.clip(cv2.GaussianBlur(t,(0,0),OH*.010)*1.5+cv2.GaussianBlur(t,(0,0),OH*.035)*1.1,0,.80);CAPS[tx]=(t[...,None],sh[...,None])
+  t,sh=CAPS[tx];im=im*(1-sh*a);return im*(1-t*a)+np.array([.93,.98,1.0],np.float32)*t*a
 def dof(im,d,k):
   """ピントの外を ぼかす（手前の 人物は にじませない）"""
   m=cv2.imdecode(np.frombuffer(base64.b64decode(d),np.uint8),0);m=cv2.resize(m,(OW,OH),interpolation=cv2.INTER_AREA).astype(np.float32)/255;q=(OW//2,OH//2);a=cv2.resize(im,q);w=np.clip(cv2.resize(m,q)*1.05-.05,0,1)+1e-3;s=k*OW/1920/2;b=cv2.GaussianBlur(a*w[...,None],(0,0),s)/cv2.GaussianBlur(w,(0,0),s)[...,None];b=cv2.resize(b,(OW,OH));m=cv2.GaussianBlur(m,(0,0),1.2*OW/1920)[...,None];return im*(1-m)+b*m
@@ -28,11 +38,14 @@ def post(j,i):
   if L.get('warm'):k=float(L['warm']);im=im*(1-k)+k*np.array([.74,.93,1.0],np.float32)
   l=im.mean(2,keepdims=True);im=im+(im-l)*.10;im=np.clip(im,0,1);im=im*(1-.20*(1-im)*(1-im)*1.)+np.array([.012,.004,0],np.float32)*(1-im)
   e=TT-i/24;im=im*(1 if 'set' in o else min(1,max(0,e/.7))*min(1,(i+1)/14))
+  if L.get('cap'):im=cap(np.clip(im,0,1),L['cap'][0],float(L['cap'][1]))
   n=rg.normal(0,.010,(OH//2,OW//2,1)).astype(np.float32);im=im+cv2.resize(n,(OW,OH))[...,None];return (np.clip(im,0,1)*255).astype(np.uint8)
 with sync_playwright() as p:
   b,pg=start(p,w,h);pg.add_script_tag(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'pond.js'))
   if o.get('set')=='after':pg.evaluate('()=>{window.URA_AFTER=1}');o['set']='altar'
   if o.get('set')=='memory2':pg.add_script_tag(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'memory.js'))
+  if o.get('set')=='fin':pg.evaluate('()=>{window.URA_FIN=1}');o['set']='altar'
+  if o.get('set')=='home':pg.add_script_tag(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'memory.js'))
   if 'set' in o:pg.add_script_tag(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),o['set']+'.js'))
   pg.evaluate("async pr=>{await uraSet();loop=()=>{};VT.now=VT.pn();VT.q=[];VT.on=true;R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight);W=innerWidth;H=innerHeight;cam.aspect=W/H;if(typeof PF!=='undefined')PF.pr=pr;}",pr)
   SHOT="async([T,ms])=>{window.URA_T=T;VT.now+=ms;const t=VT.now/1000;uraPre(ms/1000,t);await uraFrame(T);for(let i=CINE.tw.length-1;i>=0;i--){const w=CINE.tw[i];w.fn(1);w.res();CINE.tw.splice(i,1);}cinePoseRun();await uraFrame(T);uraUni.hasR.value&&uraMirror(fieldScene);uraUni.camP.value.copy(cam.position);R.shadowMap.needsUpdate=true;POST_RAW(fieldScene,cam);const a=R.domElement.toDataURL('image/jpeg',.96).split(',')[1],D=uraDof(T),LK=window.uraLook?uraLook(T):null;if(!D)return [a,null,0,LK];DM.uniforms.f.value.set(D[0],D[1]);const s0=fieldScene.overrideMaterial,bg=fieldScene.background,hd=[];fieldScene.traverse(o=>{if(o.visible&&(o.isSprite||(o.isMesh&&o.material&&o.material.transparent&&!o.userData.solid))){o.visible=false;hd.push(o);}});fieldScene.overrideMaterial=DM;fieldScene.background=null;R.setClearColor(0xffffff,1);R.render(fieldScene,cam);const b=R.domElement.toDataURL('image/jpeg',.9).split(',')[1];hd.forEach(o=>o.visible=true);fieldScene.overrideMaterial=s0;fieldScene.background=bg;return [a,b,D[2],LK];}"
