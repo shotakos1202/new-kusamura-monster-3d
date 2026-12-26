@@ -31,7 +31,7 @@ function note(m,t,d,type,g){if(!AC||muted||audioPageHidden)return;const o=AC.cre
    曲の 一覧と 長さは bgm_list.js（tools/bgm/make_bgm.py が 書きだす）。ファイルは くり返し1周＋のりしろ なので、
    なかほどの 0.3秒〜0.3秒＋1周 を くり返すと つなぎ目が 聞こえない。フィールドの 曲は バトルから もどると つづきから 鳴る */
 const BGM={bus:null,jbus:null,cur:null,buf:new Map(),wait:new Map(),pos:{},fail:{}};
-const BGM_KEEP=['battle','victory'],BGM_NOPOS=/^(battle|trainer|leader|rival|legend|victory|shadow|title)$/;
+const BGM_KEEP=['battle','victory'],BGM_FIGHT=/^(battle|trainer|leader|rival|legend|last|kuro|kanbu|kiyoshi|kamen|final|void)$/,BGM_NOPOS=/^(battle|trainer|leader|rival|legend|last|kuro|kanbu|kiyoshi|kamen|final|void|victory|shadow|title)$/;
 const bgmVol=()=>({off:0,low:.2,mid:.42,high:.68})[SETV('bgmV','mid')]??.42;
 function SETV(k,d){return (typeof SET!=='undefined'&&SET[k])||d;}
 function audioInit(){
@@ -74,7 +74,7 @@ function bgmPlay(n,b){
 function bgm(name){
   if(G.bgmHold&&name!==G.bgmHold)return;/* エンドロールの 間は、マップが 変わっても 曲を 切らない */if(bgmName===name)return;bgmName=name;
   if(!AC)return;
-  bgmStop(name&&/^(battle|trainer|leader|rival|legend)$/.test(name)?.12:.6);
+  bgmStop(BGM_FIGHT.test(name)?.12:.6);
   if(muted||!name||!BGM_LIST[name])return;
   bgmLoad(name).then(b=>{
     if(bgmName!==name||muted||BGM.cur)return;

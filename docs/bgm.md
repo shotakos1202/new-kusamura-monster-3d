@@ -18,8 +18,19 @@
 | routeHero | 5・6・7ばんどうろ |
 | hanasaki〜kamogawa | それぞれの 町 |
 | forest / cave / beach / crag / fuji | まよいのもり・ヒスイの窪地／どうくつ／ビーチ・入り江／竜の岩山／マウントフジ |
-| battle / trainer / leader / rival / legend / victory | 野生／トレーナー／ジムリーダー／タツヤ／三神／勝利 |
-| shadow | 仮面の男の イベント |
+| battle / trainer / leader / rival / legend / victory | 野生／トレーナー／ジムリーダー・リーグせんし／タツヤ／三神・伝説／勝利 |
+| kuro | 黒服・下っ端（コダマ・オオスギ）との 戦い。`cls` が「黒服」「下っ端」で 始まると 自動で 鳴る |
+| kanbu | 幹部（モリタ・ウエノ）との 戦い |
+| kiyoshi | キヨシとの 戦い（キヨシの 影も） |
+| kamen | 仮面の男との 戦い（クリア後の 兄さんとも） |
+| final | リーグ決勝（タツヤ） |
+| void | ヴォイドレム、はざまの塔の ボスの間・100階 |
+| tower / tower2 | ブラックタワー 1階〜52階／53〜55階・屋上 |
+| ruins | 深海の遺跡 |
+| league | チャンピオンスタジアムと 試合の 部屋 |
+| hazama | はざまの間、はざまの塔の 入口 |
+| hzVillage / hzWater / hzNight / hzVoid | さかさの とよっちょむら（むらの曲の さかさ読み）／水の底の ハナサキ（ワルツを ゆっくり）／終わらない 夜（「ただいま」を 短調で）／無の はて（キヨシの曲を ピアノで） |
+| shadow | 仮面の男・黒服の イベント、襲撃された 村 |
 
 マップの 曲は 各マップの `mp.song`、バトルの 曲は `startBattle`（battle_flow.js）で 決める。
 
@@ -41,3 +52,9 @@
 - `kizuna`「やさしい 手の ひら」：兄の 仮面・ミネゾーウの 浄化・家の 場面
 - `ending`「ただいまの 空」：三神が 空を 晴らす ところから スタッフロールまで
 - 効果曲 `flute`：秘伝の たてぶえの 調べ
+
+## 2026-12-27 に 足した こと
+- 新しい曲 15：kuro, kanbu, kiyoshi, kamen, tower, tower2, ruins, league, final, hazama, hzVillage, hzWater, hzNight, hzVoid, void（ぜんぶ オリジナル。上の 表）
+- 書きかたの 追加：`C=(和音, 旋律)` で 3つめの 旋律、`form` の `A1+2` で 移調、`riff:`／`rbass:` で 決まった 音形（根音からの 半音を 16分で ならべる）、太鼓 `sneak / indus / half / blast / parade`
+- 野生・トレーナー・ジムリーダー・ライバル・道路3曲に 3つめの 旋律を 足した
+- 仕上げ：こもり（300Hz 前後）を 引き、輪かくと 空気感を 足した。暗い曲ほど 多めに 効く。すずだけの 太鼓 `dr:mist` は ひかえめに

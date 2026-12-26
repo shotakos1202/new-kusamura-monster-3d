@@ -7,7 +7,7 @@ from songs import S
 import make_bgm as B
 def clash(s):
   o=[]
-  for sec in 'AB':
+  for sec in [k for k in 'ABCD' if k in s]:
     for b,(c,m) in enumerate(zip(s[sec][0].split('|'),s[sec][1].split('|'))):
       cs=[B.chord(x) for x in c.split()];t=0;d=1
       for k in m.split():

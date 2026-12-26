@@ -12,7 +12,7 @@ SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3';SR=44100;TPB=480
 NN={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def pc(s):return (NN[s[0]]+s[1:].count('#')-s[1:].count('b'))%12
 def midi(t):m=re.match(r'([A-G][#b]*)(-?\d)$',t);return NN[t[0]]+m[1].count('#')-m[1].count('b')+12*(int(m[2])+1)
-Q={'':[0,4,7],'m':[0,3,7],'7':[0,4,7,10],'maj7':[0,4,7,11],'m7':[0,3,7,10],'m7b5':[0,3,6,10],'m6':[0,3,7,9],'sus':[0,5,7],'7sus':[0,5,7,10],'dim':[0,3,6]}
+Q={'':[0,4,7],'m':[0,3,7],'7':[0,4,7,10],'maj7':[0,4,7,11],'m7':[0,3,7,10],'m7b5':[0,3,6,10],'m6':[0,3,7,9],'sus':[0,5,7],'7sus':[0,5,7,10],'dim':[0,3,6],'dim7':[0,3,6,9],'6':[0,4,7,9],'add9':[0,2,4,7]}
 def chord(c):
   b=None
   if '/' in c:c,b=c.split('/')
@@ -21,29 +21,33 @@ def chord(c):
 I=dict(flute=(73,1,.98,1),oboe=(68,1,.98,.95),english=(69,1,.98,1),clarinet=(71,1,.98,1),bassoon=(70,1,.95,1),recorder=(74,1,.97,1),whistle=(74,1,.92,.9),shaku=(77,1.2,.98,1.05),alto=(65,.7,.95,.95),tenor=(66,.7,.93,.95),soprano=(64,.8,.96,.9),
  trumpet=(56,1,.92,.9),mute=(59,.8,.6,.9),trombone=(57,1,.93,.95),horn=(60,1.2,.98,1.05),brass=(61,.9,.85,.85),synbrass=(62,.5,.8,.8),violins=(48,1,1.02,1.0),violinsolo=(40,1,1,1),strings=(48,1,1.04,.9),trem=(44,1,1,1),pizz=(45,1,.4,1.15),cello=(42,1,1,1.05),fiddle=(110,.8,.95,.85),harp=(46,1.1,1.6,1.1),timpani=(47,1,1.2,1.05),
  choir=(52,1.3,1.03,1),ooh=(53,1.3,1.02,1),organ=(19,1,.98,.8),piano=(0,.7,.95,1),ep=(4,.7,1,1),celesta=(8,1.1,1.5,1.1),glock=(9,1.1,1.5,.9),musicbox=(10,1.1,1.6,1),vibes=(11,1.1,1.5,1.05),marimba=(12,.9,1,1.15),xylo=(13,.8,.6,1),tubular=(14,1.2,2,.9),accordion=(21,.7,.95,.8),nylon=(24,.6,1.1,1.1),steel=(25,.5,1,1),jazzgtr=(26,.5,.5,1),clean=(27,.6,.7,.9),ostmute=(28,.3,.4,1),od=(29,.3,.9,.7),dist=(30,.3,.9,.65),
- acbass=(32,.15,.9,1.1),fbass=(33,.08,.92,1.05),pick=(34,.08,.85,1.0),fretless=(35,.15,1,1.05),slap=(36,.08,.6,1),contrabass=(43,.5,.95,1.1),synlead=(81,.5,.9,.6),warm=(89,1,1.03,1),shamisen=(106,.6,.8,1.05),koto=(107,.9,1.4,1.05),steeldrum=(114,.8,1.1,1),taiko=(116,.8,1,1.05),mutegtr=(28,.3,.4,1))
-RNG={'violins':(55,100),'flute':(60,96),'horn':(43,74),'trumpet':(54,87),'cello':(38,67),'bassoon':(38,64),'clarinet':(50,88),'trombone':(41,70),'oboe':(58,89),'english':(52,81),'recorder':(65,96),'shaku':(57,88),'fiddle':(55,95),'choir':(48,84),'ooh':(50,82)}
-KIT=dict(k=36,s=38,r=37,h=42,o=46,c=49,d=51,b=53,t1=50,t2=47,t3=45,t4=41,m=70,w=76,W=77,g=81,T=54,p=39,C=63,D=64,B=60,y=65,L=75,q=56,S=40)
+ acbass=(32,.15,.9,1.1),fbass=(33,.08,.92,1.05),pick=(34,.08,.85,1.0),fretless=(35,.15,1,1.05),slap=(36,.08,.6,1),contrabass=(43,.5,.95,1.1),synlead=(81,.5,.9,.6),warm=(89,1,1.03,1),shamisen=(106,.6,.8,1.05),koto=(107,.9,1.4,1.05),steeldrum=(114,.8,1.1,1),taiko=(116,.8,1,1.05),mutegtr=(28,.3,.4,1),
+ synbass=(38,.1,.8,1.05),synbass2=(39,.12,.85,1),harpsi=(6,.7,.8,.9),clav=(7,.4,.6,.95),square=(80,.6,.85,.6),orchhit=(55,.6,.5,.8),glass=(92,1.3,1.05,.9),halo=(94,1.3,1.05,.9),metalpad=(93,1.2,1.05,.85),sweep=(95,1.3,1.05,.85),crystal=(98,1.2,1.2,.85),atmos=(99,1.1,1.1,.95),bright=(100,.8,.7,.8),echo=(102,1.1,1,.8),kalimba=(108,.9,1.2,1.1),tuba=(58,.8,.85,1.1),bari=(67,.6,.85,1),ensemble=(49,1.1,1.05,.95))
+RNG={'violins':(55,100),'flute':(60,96),'horn':(43,74),'trumpet':(54,87),'cello':(38,67),'bassoon':(38,64),'clarinet':(50,88),'trombone':(41,70),'oboe':(58,89),'english':(52,81),'recorder':(65,96),'shaku':(57,88),'fiddle':(55,95),'choir':(48,84),'ooh':(50,82),'tuba':(28,55),'bari':(37,68),'mute':(54,87),'cello2':(38,67)}
+KIT=dict(k=36,s=38,r=37,h=42,o=46,c=49,d=51,b=53,t1=50,t2=47,t3=45,t4=41,m=70,w=76,W=77,g=81,T=54,p=39,C=63,D=64,B=60,y=65,L=75,q=56,S=40,v=58,N=52,Z=57)
 # 16分の 並び（X強・x中・o弱）。ワルツと ジグは 12こ
 DR=dict(
  soft=[('r','....x.......x...'),('k','x.......x.o.....'),('m','x.o.x.o.x.o.x.o.')],march=[('k','X..o..x.x..o....'),('s','o.oox.o.o.oox.oo'),('h','x.x.x.x.x.x.x.x.')],pop=[('k','X.....x.x.......'),('s','....X.......X..o'),('h','x.o.x.o.x.o.x.o.'),('T','..x...x...x...x.')],
  drive=[('k','X...x.x.X...x...'),('s','....X..o.o..X...'),('d','x.o.x.o.x.o.x.o.')],rock=[('k','X..x..x.X.x.....'),('s','....X.......X..o'),('h','x.x.x.x.x.x.x.x.')],heavy=[('k','X.xxX.xxX.xxX.xx'),('s','....X..o....X.oo'),('d','x.x.x.x.x.x.x.x.')],
  funk=[('k','X..o..x...x..o..'),('s','....X..o.o..X..o'),('h','x.oox.oox.ooxxo.'),('p','............x...')],latin=[('k','x..x..x.x..x..x.'),('r','..x...x...x..x..'),('q','x...x.o.x...x.o.'),('C','..o.o..x..o.x..x'),('D','......x.......x.')],bossa=[('k','x..xx..xx..xx..x'),('r','x..x..x...x..x..'),('m','x.o.x.o.x.o.x.o.')],
  swing=[('k','x.......x.......'),('d','x...x..xx...x..x'),('r','....x.......x...')],waltz=[('k','x...........'),('r','....o...o...'),('g','x...........')],jig=[('k','X.....x.....'),('T','..o.x...o.x.'),('s','......o.....'),('B','x.oox.x.oox.')],
+ sneak=[('k','X.....x.X.....x.'),('r','....x..o....x.o.'),('m','xooxxooxxooxxoxo'),('v','..............x.')],
+ indus=[('k','X..x..X...X..x..'),('s','....X.......X...'),('h','xoxoxoxoxoxoxoxo'),('N','X.......o.....x.'),('p','............X...')],half=[('k','X.....x...X.....'),('s','........X.....o.'),('d','x...x...x...x...')],
+ blast=[('k','X.xxX.xxX.xxXxxx'),('s','....X.o.o.o.X.oo'),('d','x.x.x.x.x.x.x.x.'),('N','X.........x.....')],parade=[('S','X.ooX.ooX.ooXooo'),('b','X.......X..x....'),('Z','X.......x.......'),('T','..x...x...x...x.')],
  wa=[('W','x.......x..x....'),('w','....x.......x.x.'),('m','x...x...x...x...')],mist=[('g','x...............'),('m','..o...o...o...o.')],orch=[('S','X.oox.o.X.oox.oo'),('b','........o.......')])
 LAY=lambda s:s
 def build(name,s):
   R=random.Random(name);bt=s['beats'];ev=[];secs=[];step=4*bt
   chA,mA=s['A'];chB,mB=s['B'];pos=0
-  sect={'A':(chA.split('|'),mA.split('|')),'B':(chB.split('|'),mB.split('|'))}
+  sect={k:(s[k][0].split('|'),s[k][1].split('|')) for k in 'ABCD' if k in s}
   notes={i:[] for i in range(len(s['lay']))}  # (開始拍, 長さ, 音, 強さ)
   form=s['form'].split()
   for fi,f in enumerate(form):
-    lv=f[1];ch,ml=sect['A' if f[0]=='V' else f[0]]
+    lv=f[1];tr=int(f[2:] or 0);ch,ml=sect['A' if f[0]=='V' else f[0]]
     if f[0]=='V':ch=ch[:s.get('intro',4)];ml=None
     nb=len(ch);bars=[]
     for b,c in enumerate(ch):
-      cs=[chord(x) for x in c.split()];n=len(cs);w=bt/n
+      cs=[chord(x) for x in c.split()];cs=[dict(root=(x['root']+tr)%12,pcs=[(q+tr)%12 for q in x['pcs']],bass=(x['bass']+tr)%12) for x in cs] if tr else cs;n=len(cs);w=bt/n
       for i,x in enumerate(cs):bars.append((pos+b*bt+i*w,w,x))
     def at(t):
       for t0,w,x in bars:
@@ -55,7 +59,7 @@ def build(name,s):
         t=pos+b*bt;d=1
         for k in m.split():
           if ':' in k:k,x=k.split(':');d=float(x)
-          if k!='R':mel.append((t,d,midi(k)))
+          if k!='R':mel.append((t,d,midi(k)+tr))
           t+=d
     end=pos+nb*bt;last=fi==len(form)-1
     for li,L in enumerate(s['lay']):
@@ -170,6 +174,23 @@ def build(name,s):
               n=[q for q in range(r-7,r+8) if q%12==nxt][0];m=n-1 if n>r else n+1 if n<r else fifth
               if (m%12) not in x['pcs'] and w<2:m=fifth
             N.append((t0+i*.25,gap*.25,m,1.05 if i==0 else .9))
+      elif kind in('riff','rbass'):
+        # リフ：和音の 根音からの 半音の 数を 16分で ならべる（. は のばす、_ は 休み）
+        low={'rbass':28}.get(kind,52)+sh;pt=arg.split(',')
+        for t0,w,x in bars:
+          root=[m for m in range(low,low+12) if m%12==x['bass']][0]
+          if kind=='rbass' and root<31:root+=12
+          ns=int(round(w*4));off=int(round((t0-pos)*4))
+          for i in range(ns):
+            v=pt[(off+i)%len(pt)]
+            if v in '._':continue
+            g=1
+            while i+g<ns and pt[(off+i+g)%len(pt)]=='.':g+=1
+            # 和音に 合わせて 直す：3度は 長短を そろえ、長調の 和音では とがった音（半音上・増4度）を やわらげる
+            v=int(v);has=lambda k:(x['bass']+k)%12 in x['pcs']
+            if v==3:v=next((k for k in(3,4,5) if has(k)),3)
+            elif has(4) and v in(1,6):v={1:1 if has(10) else 2,6:7}[v]
+            N.append((t0+i*.25,g*.25,fold(root+v),1.08 if (off+i)%8==0 else .92 if (off+i)%4==0 else .84))
       elif kind=='timp':
         for bi,(t0,w,x) in enumerate(bars):
           r=[m for m in range(40,52) if m%12==x['bass']][0]
@@ -190,26 +211,28 @@ def build(name,s):
           t+=bt
       elif kind in('dr','perc'):
         st=[('T','x.o.x.o.x.o.x.o.')] if kind=='perc' else DR[arg];t=pos;b=0
-        if kind=='dr' and arg not in('mist','soft','waltz','wa','bossa') and (fi or name in('battle','trainer','leader','rival','legend')):N.append((pos,2,KIT['c'],.72))
+        if kind=='dr' and arg not in('mist','soft','waltz','wa','bossa') and (fi or form[0][0]=='V'):N.append((pos,2,KIT['c'],.72))
         while t<end-1e-6:
-          fl=(end-t<=bt+1e-6) and kind=='dr' and arg in('march','pop','drive','rock','heavy','funk','orch','latin')
+          fl=(end-t<=bt+1e-6) and kind=='dr' and arg in('march','pop','drive','rock','heavy','funk','orch','latin','indus','blast','sneak','half','parade')
           for dn,p in st:
             for i in range(step):
               c=p[i%len(p)]
               if c=='.' or (fl and i>=step//2 and dn in 'shSd'):continue
               N.append((t+i*.25,.25,KIT[dn],{'X':1.1,'x':.88,'o':.5}[c]*(.72 if dn in 'hdTmg' else 1)))
           if fl:
-            for i,dn in zip(range(step//2,step),['s','s','t1','t1','t2','t2','t3','t4']):N.append((t+i*.25,.25,KIT['S' if arg=='orch' else dn],.7+.05*(i-step//2)))
+            for i,dn in zip(range(step//2,step),['s','s','t1','t1','t2','t2','t3','t4']):N.append((t+i*.25,.25,KIT['S' if arg in('orch','parade') else dn],.7+.05*(i-step//2)))
           t+=bt;b+=1
     pos=end
   return notes,pos
 # 役割ごとの 目標の 音量（主旋律＝0dB）：(目標, songs.py の 音量の 基準, 効きぐあい)
-ROLE=dict(mel=(0,84,1.3),har=(-7,55,1),cnt=(-5,64,1),pad=(-12,52,1),arp8=(-10,58,1),arp16=(-10,52,1),ost=(-11,54,1),ostmute=(-12,54,1),stab=(-9,55,1),pick=(-8,60,1),waltz=(-9,66,1),jig=(-8,70,1),strum=(-9,58,1),power=(-12,42,1),bass=(-1,90,1),timp=(-8,68,1),bell=(-9,50,1),taiko=(-3,90,1),dr=(-2,80,1.6),perc=(-13,46,1),jg=(0,84,1))
+ROLE=dict(mel=(0,84,1.3),har=(-7,55,1),cnt=(-5,64,1),pad=(-12,52,1),arp8=(-10,58,1),arp16=(-10,52,1),ost=(-11,54,1),ostmute=(-12,54,1),stab=(-9,55,1),pick=(-8,60,1),waltz=(-9,66,1),jig=(-8,70,1),strum=(-9,58,1),power=(-12,42,1),bass=(-1,90,1),rbass=(-1,90,1),riff=(-7,60,1),timp=(-8,68,1),bell=(-9,50,1),taiko=(-3,90,1),dr=(-2,80,1.6),perc=(-13,46,1),jg=(0,84,1))
 def target(l):
-  t,r,k=ROLE[l[1].split(':')[0]];return -22+t+20*k*math.log10(l[2]/r)
+  t,r,k=ROLE[l[1].split(':')[0]]
+  if l[1]=='dr:mist':t-=8 # すずと マラカスだけの 太鼓は ひかえめに（高い音が 耳に つくため）
+  return -22+t+20*k*math.log10(l[2]/r)
 def level(x,l):
   # 0.4秒ごとの 大きさの 上位5%。低音と 太鼓は 低い音も ふくめて はかる
-  k=l[1].split(':')[0];y=x.mean(1);y=sosfilt(butter(2,[45,9000] if k in('bass','dr','taiko','timp') else [250,8000],'band',fs=SR,output='sos'),y);w=int(.4*SR);n=max(1,len(y)//w);e=(y[:n*w].reshape(n,-1)**2).mean(1);return 10*math.log10(np.percentile(e,95)+1e-10)
+  k=l[1].split(':')[0];y=x.mean(1);y=sosfilt(butter(2,[45,9000] if k in('bass','rbass','dr','taiko','timp') else [250,8000],'band',fs=SR,output='sos'),y);w=int(.4*SR);n=max(1,len(y)//w);e=(y[:n*w].reshape(n,-1)**2).mean(1);return 10*math.log10(np.percentile(e,95)+1e-10)
 def render(name,notes,total,s,lays,loop=True):
   # くり返しの つなぎ目が 自然に なるよう、2周ぶん＋α 演奏して 2周めを 切り出す
   tempo=int(round(60e6/s['bpm']));spb=tempo/1e6;L=total*spb;R=random.Random(name+'h');tmp=f'/tmp/bgm_{name}';stems=[]
@@ -220,7 +243,7 @@ def render(name,notes,total,s,lays,loop=True):
     mf=mido.MidiFile(ticks_per_beat=TPB);tt=mido.MidiTrack();tt.append(mido.MetaMessage('set_tempo',tempo=tempo));mf.tracks.append(tt);chs=[c for c in range(16) if c!=9];ci=0
     for li in ls:
       ins,pat,vol,pan=lays[li][:4];E=[];perc=ins in('kit','tamb')
-      if perc:c=9;prog={'orch':48,'jazz':32}.get('orch' if pat=='dr:orch' else 'jazz' if pat in('dr:soft','dr:swing','dr:waltz','dr:bossa') else '',16 if pat in('dr:heavy',) else 0);cal=1;ln=1
+      if perc:c=9;prog={'orch':48,'jazz':32}.get('orch' if pat in('dr:orch','dr:parade') else 'jazz' if pat in('dr:soft','dr:swing','dr:waltz','dr:bossa') else '',16 if pat in('dr:heavy','dr:blast','dr:half') else 24 if pat=='dr:indus' else 0);cal=1;ln=1
       else:
         c=chs[ci];ci+=1;prog,_,ln,cal=I[ins]
       E+=[(0,0,mido.Message('program_change',channel=c,program=prog)),(0,0,mido.Message('control_change',channel=c,control=10,value=int(64+pan*58))),(0,0,mido.Message('control_change',channel=c,control=91,value=0)),(0,0,mido.Message('control_change',channel=c,control=93,value=0))]
@@ -259,7 +282,10 @@ def render(name,notes,total,s,lays,loop=True):
   ir/=np.sqrt((ir**2).sum(0));w=np.stack([fftconvolve(wet[:,c],ir[:,c])[:n] for c in (0,1)],1)
   mix=dry+w*rv*1.05
   mix=sosfilt(butter(2,30,'high',fs=SR,output='sos'),mix,axis=0)
-  hi=sosfilt(butter(1,7500,'high',fs=SR,output='sos'),mix,axis=0);mix=mix+hi*.22
+  # こもり（300Hz 前後）を 少し 引き、輪かく（2.5k〜）と 空気感（7k〜）を 足す。明るすぎる曲は 控えめに
+  mud=sosfilt(butter(1,[200,480],'band',fs=SR,output='sos'),mix,axis=0);pre=sosfilt(butter(1,2600,'high',fs=SR,output='sos'),mix,axis=0);hi=sosfilt(butter(1,7000,'high',fs=SR,output='sos'),mix,axis=0)
+  air=sosfilt(butter(4,[4000,9000],'band',fs=SR,output='sos'),mix,axis=0);e2=lambda y:10*np.log10((y**2).mean()+1e-12)
+  dull=float(np.clip((-15-(e2(air)-e2(mix)))/10,0,1));mix=mix-mud*(.12+.06*dull)+pre*(.13+.17*dull)+hi*(.62+.5*dull)
   # 音量を ならす（ゆっくりした コンプレッサー）
   e=np.sqrt(fftconvolve((mix**2).mean(1),np.ones(int(.12*SR))/int(.12*SR),mode='same').clip(1e-9));th=np.percentile(e,70);gn=np.where(e>th,(th/e)**.35,1.0);mix*=gn[:,None]
   if loop:
@@ -269,7 +295,7 @@ def render(name,notes,total,s,lays,loop=True):
   wavfile.write(f'{tmp}_m.wav',SR,(mix/np.abs(mix).max()*.9*32767).astype(np.int16))
   o=subprocess.run(['ffmpeg','-hide_banner','-i',f'{tmp}_m.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;lu=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',o)[-1]);gain=-17-lu
   os.makedirs(OUT,exist_ok=True)
-  subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',f'{tmp}_m.wav','-af',f'volume={gain:.2f}dB,alimiter=limit=0.8:level=false'+('' if loop else f',afade=t=out:st={L+1.6:.2f}:d=1.4'),'-c:a','aac','-b:a','112k','-movflags','+faststart',os.path.join(OUT,('' if loop else 'j_')+name+'.m4a')],check=True)
+  subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',f'{tmp}_m.wav','-af',f'volume={gain:.2f}dB,alimiter=limit={s.get("lim",.72)}:level=false'+('' if loop else f',afade=t=out:st={L+1.6:.2f}:d=1.4'),'-c:a','aac','-b:a','128k','-movflags','+faststart',os.path.join(OUT,('' if loop else 'j_')+name+'.m4a')],check=True)
   os.remove(f'{tmp}_m.wav')
   return round(L,5),round(gain,1)
 def one(name):

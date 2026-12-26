@@ -61,7 +61,7 @@ function buildKamoRuins(){const mp=newMap(),g=mp.g,F=G.flags;mp.area='カモガ�
   yhItems(mp,[['kra',-10.6,-20,0,'maxrevive',1],['krb',10.6,-30,0,'candy',1]]);
   [[-8.4,-9.6,['壁に 絵が きざまれている……','「三柱の 神、空より 降りたちて、海と 森と 空を 分かつ」']],[8.4,-15.4,['壁に 絵が きざまれている……','「笛の 調べは 神の 言葉。清き 心の 音に、神は こたう」']],[-8.4,-28.4,['壁に 絵が きざまれている……','「にごりし 心の 音は、神を くるわせ、天地を ゆるがす」']]].forEach(([x,z,l])=>{const b=new THREE.Group();b.add(spStele({w:2.0,h:1.9,d:0.3,c:0x5c7f8c,lines:4}));mk(new THREE.TorusGeometry(0.24,0.03,6,20),glow,0,1.42,0.19,b,false);b.position.set(x,0,z);g.add(b);mp.blocks.push([x-1.1,x+1.1,z-0.3,z+0.3]);mp.inter.push({x,z:z+0.9,fz:z,r:1.3,act:()=>say(l)});});
   mp.triggers.push({r:[-2.2,2.2,0.2,1.2],go:()=>goMap('kamoSea','ruins')});mp.spawns={south:[0,-1.6,Math.PI]};mp.camOff=[0,10,11];mp.song='kamogawa';
-  if(!F.sazanami){mp.song='shadow';fsMon(mp,'sazanami',2.1,0,0.7,-36,0).then(q=>{mp.saza=q;});
+  if(!F.sazanami){mp.song='ruins';fsMon(mp,'sazanami',2.1,0,0.7,-36,0).then(q=>{mp.saza=q;});
     if(!trainerDone('kr_ueno')){const ue=kfCast(mp,'ueno',0,-30.2,Math.PI),a=kfCast(mp,'kuro_m',-3.4,-31.0,Math.PI),b=kfCast(mp,'kuro_f',3.4,-31.0,Math.PI);mp.ru={ue,a,b};fsMachine(mp,-2.2,-31.4);fsMachine(mp,2.2,-31.4);
       if(!F.ruinsSeen)mp.onEnter=()=>fsRuinEnter(mp);kfZone(mp,[-13,13,-29,-22.6],()=>!trainerDone('kr_ueno'),()=>fsRuins(mp));}
     else kfZone(mp,[-7,7,-31.5,-26.6],()=>!G.flags.sazanami,()=>fsSazanami(mp));}

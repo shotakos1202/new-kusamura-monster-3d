@@ -17,7 +17,7 @@ const M={};for(const k of Object.keys(BUILD)){try{const mp0=G.map;G.mode='trans'
 out.push('曲ごとの マップ：'+JSON.stringify(M));
 await goMap('village','start',true);showField(true);G.mode='field';await until(()=>BGM.cur&&BGM.cur.n==='village',5000);ok('むらの曲',BGM.cur&&BGM.cur.n==='village');await wt(1500);
 const W=window.beginBattleSuspend,LM=window.loadModels;
-for(const [n,tr,op] of [['battle',null,{}],['trainer',{cls:'ジムトレーナー'}],['leader',{cls:'ジムリーダー'}],['rival',{cls:'ライバル'}],['legend',null,{god:true}]]){
+for(const [n,tr,op] of [['battle',null,{}],['trainer',{cls:'ジムトレーナー'}],['leader',{cls:'ジムリーダー'}],['rival',{cls:'ライバル'}],['kuro',{cls:'黒服の'}],['kuro',{cls:'下っ端の'}],['kanbu',TRAINERS.t54_morita],['kiyoshi',TRAINERS.t55_kiyoshi],['kamen',TRAINERS.r7_kamen],['final',TRAINERS.lgF],['legend',null,{god:true}]]){
   window.beginBattleSuspend=()=>{};window.setBattleVenue=()=>{};window.showField=()=>{};window.loadModels=()=>{throw 0;};
   const src=startBattle.toString();const m=src.match(/bgm\((opt\.god.*?)\);sfx/);const opt=op||{};bgm(eval(m[1]));await until(()=>BGM.cur&&BGM.cur.n===n,6000);ok('バトルの曲 '+n,BGM.cur&&BGM.cur.n===n);}
 bgm('village');await until(()=>BGM.cur&&BGM.cur.n==='village',5000);ok('もどると つづきから',BGM.cur.off>1,BGM.cur.off.toFixed(2));

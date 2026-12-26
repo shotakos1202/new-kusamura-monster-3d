@@ -229,6 +229,135 @@ song('ending','ただいまの 空',104,4,
  'D6:1.5 C#6:.5 B5:1 G5|C#6:1.5 B5:.5 A5:1 E5|A5:1 C#6 F#6:1.5 E6:.5|D6:3 F#6:1|G6:1.5 F#6:.5 E6:1 B5|E6:1 F#6 G6 E6|F#6:1.5 E6:.5 D6:1 A5|B5:1 D6 E6:.5 C#6 A5:1',
  [('piano','mel',84,-.05,'1',0),('flute','mel',62,.2,'12',0),('violins','mel',90,-.2,'234',0),('trumpet','mel',58,.12,'4',0),('horn','cnt',72,.3,'234',0),('strings','pad',62,0,'1234',0),('piano','arp8',52,-.3,'1234',0),('harp','arp16',46,-.45,'34',0),('harp','arp8',44,.4,'12',0),('choir','pad',48,0,'34',0),('fretless','bass:x.....x.x...x...',84,0,'1234',0),('glock','mel',30,.5,'4',12),('timpani','timp',58,0,'34',0),('kit','dr:soft',58,0,'2',0),('kit','dr:pop',62,0,'34',0)],form='A1 A2 B3 A4 B3 A4 A2 A1',rev=.32)
 
+# ---------- 2026-12-27 に 足した 曲：敵・塔・遺跡・リーグ・はざま ----------
+# 場面 C＝3つめの 旋律（省ける）。form の 数字のあとに +2 などと 書くと 移調。リフは riff:／rbass:（根音からの 半音・16分）
+def retro(ch,m):
+  # さかさ読み：小節も 音も うしろから
+  return '|'.join(' '.join(b.split()[::-1]) for b in ch.split('|')[::-1]),'|'.join(' '.join(f'{k}:{d}' for k,d in _full(b)[::-1]) for b in m.split('|')[::-1])
+def _full(b):
+  o=[];d='1'
+  for k in b.split():
+    if ':' in k:k,d=k.split(':')
+    o.append((k,d))
+  return o
+
+song('kuro','しのびよる 黒服',138,4,
+ 'Cm|Cm|Db|Cm|Cm|Cm|Ab|G7',
+ 'C5:.5 R Eb5 D5 C5:1 R:.5 G4|C5:.5 R Eb5 F5 F#5:1 G5|Ab5:1.5 G5:.5 F5:1 Db5|Eb5:.5 D5 C5 B4 C5:2|C5:.5 R Eb5 D5 C5:1 R:.5 G5|C6:.5 B5 Bb5 A5 G5:1 Eb5|F5:.5 Ab5 C6 Eb6 D6:1 C6|B5:1 Ab5:.5 F5 D5:1 B4',
+ 'Fm|Cm|Db|Ab|Fm|Cm|D7|G7',
+ 'C6:1.5 Ab5:.5 F5:1 Ab5|G5:1.5 Eb5:.5 C5:2|F5:1 Ab5 Db6:1.5 C6:.5|C6:1 Eb6 Ab5:2|Ab5:.5 C6 F6 Eb6 C6:1 Ab5|G5:.5 C6 Eb6 D6 C6:1 G5|F#5:1 A5 C6 Eb6|D6:1.5 B5:.5 G5:1 F5',
+ [('bari','mel',84,-.1,'124',-12),('mute','mel',72,.15,'245',0),('violins','mel',84,-.2,'346',0),('trombone','har',58,.3,'346',-12),('pizz','riff:0,_,0,_,3,_,0,_,6,_,5,_,3,_,1,_',64,.35,'012456',0),('bassoon','riff:0,_,0,_,3,_,0,_,6,_,5,_,3,_,1,_',50,-.35,'0125',-12),('clav','stab:....x..x....x...',46,-.4,'1246',0),('brass','stab:x.....x.........',56,.25,'0346',0),('trem','pad',46,0,'0356',0),('strings','ost',44,.2,'346',0),('acbass','rbass:0,.,_,0,_,.,0,.,_,.,3,.,0,.,1,.',92,0,'0125',0),('fbass','rbass:0,.,0,0,_,0,0,.,6,.,5,.,3,.,1,.',92,0,'346',0),('timpani','timp',58,0,'0346',0),('kit','dr:sneak',76,0,'0125',0),('kit','dr:drive',84,0,'346',0)],
+ C=('Cm|Cm|Cm|Cm|Db|Db|G7|G7','C5:.5 R Eb5 R F#5 R G5 R|F#5:.5 R Eb5 R C5:2|C5:.5 R Eb5 R G5 R Bb5 R|A5:.5 R F#5 R Eb5:2|Ab5:.5 R F5 R Db5 R F5 R|Ab5:1 B5 Db6:2|D6:.5 B5 Ab5 F5 D5 F5 Ab5 B5|D6:1 F6 B5:2'),
+ form='V0 A1 A2 B3 C5 A4 B6',rev=.18)
+
+song('kanbu','幹部の 牙',150,4,
+ 'Gm|Gm|Eb|F|Gm|Gm|Ab|D7',
+ 'G5:1.5 D5:.5 G5 A5 Bb5:1|A5:.5 Bb5 A5 F#5 G5:2|G5:1 Bb5 Eb6:1.5 D6:.5|C6:1.5 A5:.5 F5:2|G5:.5 A5 Bb5 D6 G6:1 F6|D6:.5 C6 Bb5 A5 Bb5:1 G5|C6:1 Eb6 Ab6:1.5 G6:.5|F#6:1.5 Eb6:.5 D6:1 A5',
+ 'Eb|F|Dm|Gm|Cm|Ab|A7|D7',
+ 'Bb5:1 Eb6 G6:1.5 F6:.5|C6:1 F6 A6:1.5 G6:.5|F6:1.5 E6:.5 D6:1 A5|Bb5:1 D6 G5:2|Eb6:.5 D6 C6 D6 Eb6:1 G6|C6:.5 Bb5 Ab5 Bb5 C6:1 Eb6|C#6:1 E6 G6 E6|F#6:2 D6:1 C6',
+ [('trumpet','mel',84,-.05,'124',-12),('trombone','mel',74,.2,'124',-24),('violins','mel',88,-.2,'3456',0),('horn','cnt',80,.3,'3456',0),('brass','stab:x..x..x.....x.x.',58,.25,'0246',0),('od','riff:0,0,.,0,3,.,0,.,5,.,3,.,1,.,0,.',62,-.4,'012346',-12),('dist','power',38,.4,'346',-12),('strings','ost',52,.2,'0346',0),('choir','pad',50,0,'56',0),('organ','stab:x...........x...',34,-.3,'346',0),('pick','rbass:0,0,.,0,3,.,0,.,5,.,3,.,1,.,0,.',94,0,'012346',0),('contrabass','bass:x.......x.......',88,0,'5',0),('taiko','taiko',80,0,'0256',0),('timpani','timp',66,0,'0456',0),('kit','dr:heavy',86,0,'012346',0),('kit','dr:half',80,0,'5',0)],
+ C=('Gm|Ab|Gm|Ab|Cm|Eb|A7|D7','D6:3 Bb5:1|C6:3 Ab5:1|D6:2 G6|Ab6:1.5 G6:.5 Eb6:2|G6:1.5 F6:.5 Eb6:1 C6|Bb5:1.5 C6:.5 D6:1 Eb6|E6:1 C#6 A5 C#6|D6:1 F#6 A6:2'),
+ form='V0 A1 A2 B3 C5 A4 B6',rev=.18)
+
+song('kiyoshi','黒き 翼の 王',164,4,
+ 'Bm|G|A|F#m|Bm|G|Em|F#7',
+ 'F#6:1.5 E6:.5 D6:1 C#6|D6:1.5 C#6:.5 B5:1 G5|C#6:1.5 B5:.5 A5:1 E5|A5:1 C#6 F#5:2|B5:.5 C#6 D6 F#6 B6:1 A6|G6:1.5 F#6:.5 D6:1 B5|E6:.5 F#6 G6 E6 B5:1 E6|C#6:1 E6 A#5:2',
+ 'G|A|F#m|Bm|Em|A|D|F#7',
+ 'B5:1 D6 G6:1.5 F#6:.5|E6:1.5 C#6:.5 A5:1 C#6|F#6:1 A6 C#6:2|D6:1.5 C#6:.5 B5:1 F#5|G5:.5 B5 E6 G6 F#6:1 E6|C#6:1.5 D6:.5 E6:1 A6|F#6:1.5 E6:.5 D6:1 A5|A#5:1 C#6 F#6:2',
+ [('violins','mel',92,-.2,'12346',0),('trumpet','mel',70,.1,'346',-12),('choir','mel',62,0,'46',-12),('piano','mel',86,-.05,'5',0),('violinsolo','mel',72,.2,'67',0),('cello','cnt',74,.25,'57',0),('horn','cnt',82,.3,'2346',0),('piano','arp16',54,-.35,'12346',0),('piano','arp8',56,-.2,'57',-12),('strings','ost',56,.2,'01234',0),('strings','pad',56,0,'567',0),('organ','pad',36,0,'0346',0),('trombone','stab:x..x..x...x.x...',60,.3,'0346',-12),('dist','power',42,-.4,'012346',-12),('od','power',32,.4,'346',0),('pick','bass:x.xxx.xxx.xxx.xx',94,0,'012346',0),('contrabass','bass:x.......x.......',80,0,'57',0),('timpani','timp',72,0,'03467',0),('tubular','bell',46,-.3,'0346',0),('kit','dr:blast',86,0,'0346',0),('kit','dr:heavy',86,0,'12',0)],
+ C=('G|D/F#|Em|Bm|G|A|F#7sus|F#7','D5:1 G5 B5:1.5 A5:.5|F#5:3 D5:1|G5:1 F#5:.5 E5 B5:2|D5:3 F#5:1|B5:1 D6 G6:1.5 F#6:.5|E6:3 C#6:1|B5:1.5 C#6:.5 E6:2|C#6:2 A#5:1 C#6'),
+ form='V0 A1 A2 B3 C5 C7 A4 B6',rev=.24)
+
+song('kamen','仮面の 奥の ひとみ',156,4,
+ 'Fm|Db|Eb|C7|Fm|Db|Bbm|C7',
+ 'C5:.5 F5 G5 Ab5 C6:1 Ab5|F5:.5 Ab5 Bb5 Ab5 F5:2|G5:.5 Bb5 Eb6 D6 Bb5:1 G5|E5:1 G5 C6:2|C5:.5 F5 G5 Ab5 C6:1 F6|Eb6:.5 Db6 C6 Db6 Ab5:2|Db6:.5 C6 Bb5 F5 Bb5:1 Db6|C6:1.5 Bb5:.5 G5:1 E5',
+ 'Ab|Eb/G|Fm|Db|Ab|Eb|Db|C7',
+ 'Eb5:.5 Ab5 Bb5 C6 Eb6:1.5 C6:.5|Bb5:1.5 Ab5:.5 G5:1 Eb5|F5:.5 G5 Ab5 C6 F6:1.5 Eb6:.5|Db6:1.5 C6:.5 Ab5:2|Eb5:.5 Ab5 Bb5 C6 Eb6:1 Ab6|G6:1.5 F6:.5 Eb6:1 Bb5|F6:1 Eb6:.5 Db6 C6:1 Ab5|G5:1 C6 E6:2',
+ [('fiddle','mel',84,.12,'14',0),('violins','mel',90,-.2,'2346',0),('trumpet','mel',68,.1,'46',0),('english','mel',84,-.1,'5',0),('horn','cnt',82,.3,'346',0),('nylon','strum',62,-.4,'1246',0),('harpsi','arp16',50,.4,'0124',0),('harp','arp8',62,.35,'5',0),('strings','ost',56,.2,'012346',0),('trem','pad',46,0,'05',0),('strings','pad',52,0,'36',0),('brass','stab:x..x..x..x..x.x.',56,.25,'0346',0),('fbass','rbass:0,.,_,0,_,0,0,.,0,.,_,0,_,0,7,.',94,0,'012346',0),('contrabass','bass:x.......x.......',80,0,'5',0),('timpani','timp',68,0,'0456',0),('kit','dr:drive',84,0,'012346',0),('kit','dr:mist',46,0,'5',0)],
+ C=('Fm|Fm|Gb|Gb|Fm|Fm|Gb|C7','C6:3 Ab5:1|F5:4|Db6:3 Bb5:1|Gb5:4|C6:1.5 Db6:.5 C6:1 Ab5|F5:1 Ab5 C6 F6|Eb6:1.5 Db6:.5 Bb5:2|C6:1 E6 G6:2'),
+ form='V0 A1 A2 B3 C5 A4 B6',rev=.2)
+
+_TW=('Em|Em|F|F|Em|Em|Bb|B7',
+ 'B4:1.5 E5:.5 G5:1 F#5|E5:3 R:1|A5:1.5 G5:.5 F5:1 C5|C5:3 R:1|B4:1 E5 G5 B5|A#5:1 B5:2 G5:1|D6:1.5 C6:.5 Bb5:1 F5|D#5:1 F#5 A5:2',
+ 'Am|Em|F|C|Am|Em|F#m7b5|B7',
+ 'C6:2 B5:1 A5|B5:2 G5:1 E5|A5:1.5 C6:.5 F6:1 E6|E6:1 D6 C6:2|C6:1 E6 A6:1.5 G6:.5|G6:1.5 F#6:.5 E6:2|E6:1 C6 A5 F#5|B5:1 A5 F#5 D#5')
+song('tower','ブラックタワー',112,4,*_TW,
+ [('square','mel',52,-.1,'14',0),('mute','mel',72,.15,'24',0),('violins','mel',78,-.2,'35',0),('horn','cnt',62,.3,'35',0),('synbass2','rbass:0,0,_,0,0,_,0,_,0,0,_,0,1,_,0,_',90,0,'12345',0),('marimba','riff:0,_,7,_,6,_,7,_,0,_,7,_,10,_,6,_',60,.4,'1245',0),('ostmute','ostmute',52,-.4,'2345',0),('atmos','arp8',46,-.35,'135',0),('metalpad','pad',44,0,'1245',0),('trem','pad',46,.1,'35',0),('tubular','bell',50,-.3,'1235',0),('trombone','stab:x.......x.......',54,.3,'45',-12),('kit','dr:indus',74,0,'12345',0)],form='A1 A2 B3 A4 B5',rev=.28)
+song('tower2','ブラックタワー 最上階',124,4,*_TW,
+ [('violins','mel',86,-.2,'2356',0),('trumpet','mel',70,.12,'146',0),('choir','mel',58,0,'56',-12),('horn','cnt',76,.3,'2356',0),('synbass2','rbass:0,0,_,0,0,_,0,_,0,0,_,0,1,_,0,_',92,0,'123456',0),('contrabass','bass:x...x...x...x...',80,.1,'356',0),('marimba','riff:0,_,7,_,6,_,7,_,0,_,7,_,10,_,6,_',56,.4,'126',0),('strings','ost',58,.2,'123456',0),('od','power',38,-.4,'456',-12),('organ','pad',36,0,'356',0),('trem','pad',44,.1,'14',0),('tubular','bell',52,-.3,'123456',0),('trombone','stab:x..x....x..x..x.',58,.3,'2456',-12),('taiko','taiko',78,0,'456',0),('timpani','timp',64,0,'356',0),('kit','dr:indus',80,0,'123456',0)],form='A1+2 A2+2 B3+2 A4+2 B5+2 A6+2',rev=.28)
+
+song('ruins','ねむれる 神殿',66,4,
+ 'Dm|Bb/D|Gm/D|Dm|F|C|Bb|A7sus A7',
+ 'A5:2 F5:1 D5|D5:1 F5 Bb5:2|D6:1.5 C6:.5 Bb5:1 G5|A5:3 R:1|C6:1.5 D6:.5 F6:1 C6|E6:1 D6 C6 G5|D6:1 C6:.5 Bb5 F5:2|E5:1 D5 C#5 E5',
+ 'Bbmaj7|C|Am7|Dm|Gm7|Bb|A7sus|A7',
+ 'F6:2 D6:1 A5|E6:2 C6:1 G5|C6:1 E6 G6:1.5 E6:.5|F6:1 E6 D6:2|Bb5:1 D6 F6 D6|D6:1.5 F6:.5 Bb6:2|A6:1.5 G6:.5 E6:1 D6|C#6:2 E6',
+ [('ooh','mel',84,0,'14',0),('glass','mel',50,.3,'124',0),('flute','mel',74,-.15,'34',0),('crystal','mel',40,.45,'2',0),('harp','arp8',62,.4,'1234',0),('celesta','arp16',34,-.45,'34',12),('halo','pad',48,0,'1234',0),('strings','pad',52,0,'34',0),('cello','cnt',56,.25,'34',-12),('contrabass','bass:x...............',82,0,'1234',0),('tubular','bell',46,-.3,'124',0),('kit','dr:mist',42,0,'234',0)],
+ C=('Dm|Dm|Eb|Eb|Dm|Dm|Gm|A7','D6:.5 A5 F5 A5 D6:2|R:4|Eb6:.5 Bb5 G5 Bb5 Eb6:2|R:4|F6:.5 D6 A5 D6 F6:2|E6:1 D6 A5:2|Bb5:1 D6 G6:2|E6:2 C#6'),
+ form='A1 C2 B3 A4',rev=.55)
+
+song('league','光の スタジアム',132,4,
+ 'Bb|Bb/D|Eb|F|Gm|Eb|C7|F7',
+ 'F5:.5 F5 Bb5 C6 D6:1 Bb5|F6:1.5 D6:.5 Bb5:2|G5:.5 Bb5 Eb6 D6 Eb6:1 G6|F6:1.5 Eb6:.5 C6:2|D6:1 Bb5:.5 D6 G6:1 F6|Eb6:1 G5:.5 Bb5 Eb6:2|E6:1 D6:.5 C6 Bb5:1 G5|A5:1 C6 Eb6 F6',
+ 'Eb|F|Dm|Gm|Eb|F|Bb|F7',
+ 'G6:1.5 F6:.5 Eb6:1 Bb5|A5:1 C6 F6:1.5 Eb6:.5|D6:1.5 C6:.5 A5:1 F5|G5:1 Bb5 D6:2|Eb6:.5 F6 G6 Eb6 Bb5:1 G6|A6:1.5 G6:.5 F6:1 C6|D6:1 F6 Bb6:1.5 F6:.5|Eb6:1 C6 A5 C6',
+ [('trumpet','mel',86,-.05,'1246',0),('violins','mel',86,-.2,'346',0),('flute','har',54,.2,'26',0),('horn','cnt',80,.3,'12346',0),('trombone','mel',72,.25,'5',-12),('trombone','stab:x...x..xx...x...',58,.3,'346',-12),('brass','stab:x.....x.x.....x.',48,-.25,'46',0),('strings','ost',46,.2,'35',0),('strings','pad',50,0,'12346',0),('piano','stab:x..x..x...x.x...',46,-.35,'346',0),('tuba','bass:x...x...x...x...',88,0,'125',0),('fbass','bass:x...x.x.x...x.x.',90,0,'346',0),('glock','mel',26,.5,'46',12),('timpani','timp',68,0,'13456',0),('kit','dr:parade',74,0,'125',0),('kit','dr:march',80,0,'346',0)],
+ C=('Gm|Gm|Eb|Eb|Cm|Cm|F7sus|F7','G5:.5 G5 Bb5 G5 D6:2|C6:.5 Bb5 A5 Bb5 G5:2|Bb5:.5 Bb5 Eb6 Bb5 G6:2|F6:.5 Eb6 D6 Eb6 Bb5:2|C6:.5 C6 Eb6 C6 G6:2|F6:.5 Eb6 D6 Eb6 C6:2|F6:1 Eb6 C6 Bb5|A5:1 C6 Eb6 F6'),
+ form='A1 A2 B3 C5 A4 B6',rev=.3)
+
+song('final','やくそくの 決勝',168,4,
+ 'C#m|A|E|B|C#m|A|F#m|G#7',
+ 'G#5:.5 C#6 D#6 E6 G#6:1 E6|C#6:1.5 B5:.5 A5:2|B5:.5 E6 F#6 G#6 B6:1 G#6|F#6:1.5 D#6:.5 B5:2|G#5:.5 C#6 D#6 E6 G#6:1 B6|A6:1 G#6:.5 F#6 E6:1 C#6|A5:.5 C#6 F#6 E6 C#6:1 A5|C6:1 D#6 F#6:2',
+ 'E|B/D#|C#m|A|E|G#7|C#m F#7|B',
+ 'B4:.5 E5 F#5 G#5 B5:1 G#5|F#5:.5 G#5 F#5 D#5 B4:2|C#5:.5 E5 G#5 C#6 B5:1 G#5|A5:.5 G#5 F#5 E5 C#5:2|B4:.5 E5 F#5 G#5 B5:1 E6|D#6:.5 C6 G#5 C6 D#5:2|E5:.5 G#5 C#6 B5 A#5:1 F#5|B5:2 A5:1 F#5',
+ [('violins','mel',92,-.2,'123456',0),('trumpet','mel',80,.05,'1346',0),('alto','mel',56,.25,'35',0),('choir','mel',60,0,'46',-12),('flute','mel',44,.2,'6',0),('horn','cnt',84,.3,'2456',0),('strings','ost',54,.2,'01246',0),('strings','pad',50,0,'356',0),('piano','stab:x..x..x.x..x..x.',58,-.35,'012356',0),('brass','stab:x..x..x...x.x...',50,.25,'046',0),('od','power',46,.4,'0123456',-12),('dist','power',30,-.4,'046',0),('pick','bass:x.xxx.xxx.xxx.xx',94,0,'0123456',0),('timpani','timp',70,0,'0456',0),('tamb','perc',42,.4,'356',0),('kit','dr:drive',88,0,'0123456',0)],
+ C=('A|B|G#m|C#m|A|B|E|G#7','E6:1.5 C#6:.5 A5:1 E6|F#6:1.5 D#6:.5 B5:1 F#6|G#6:1.5 F#6:.5 D#6:1 B5|E6:1 G#6 C#6:2|C#6:.5 E6 A6 G#6 E6:1 C#6|D#6:.5 F#6 B6 A6 F#6:1 D#6|G#6:1.5 F#6:.5 E6:1 B5|C6:1 D#6 G#6:2'),
+ form='V0 A1 A2 B3 C4 B5 A2 C6',rev=.22)
+
+_HZ=('Emaj7|F#/E|Emaj7|F#/E|C#m7|G#m|A|B7sus',
+ 'B5:1.5 G#5:.5 D#6:2|C#6:1 A#5 F#5:2|G#5:1 B5 D#6 G#6|F#6:1.5 C#6:.5 A#5:2|E6:1.5 D#6:.5 B5:1 G#5|D#6:3 B5:1|C#6:1 E6 A5:2|F#5:1 A5 B5 E6',
+ 'G|A/G|F#m|Bm|Em|A7|D|B7',
+ 'D6:1.5 B5:.5 G5:2|E6:1.5 C#6:.5 A5:2|C#6:1 A5 F#5 A5|D6:2 F#6|G6:1.5 F#6:.5 E6:1 B5|C#6:1 E6 G6:2|F#6:1.5 E6:.5 D6:1 A5|D#6:1 F#6 A6 F#6')
+song('hazama','はざまの 星空',76,4,*_HZ,
+ [('flute','mel',76,-.1,'13',0),('glass','mel',50,.2,'124',0),('crystal','mel',36,.35,'14',0),('celesta','mel',60,-.3,'2',0),('violins','mel',74,-.2,'34',0),('ooh','mel',48,.15,'24',-12),('echo','arp8',46,-.4,'1234',0),('harp','arp16',40,.45,'34',0),('sweep','pad',48,0,'1234',0),('strings','pad',48,0,'34',0),('cello','cnt',52,.25,'234',-12),('fretless','bass:x.......x.......',80,0,'1234',0),('tubular','bell',38,-.3,'134',0),('kit','dr:mist',42,0,'234',0)],rev=.5)
+song('hzVoid','なにも ない 果て',72,4,
+ 'Bm|G|A|F#m|Bm|G|Em|F#7',
+ 'F#5:1.5 E5:.5 D5:1 C#5|D5:1.5 C#5:.5 B4:1 G4|C#5:1.5 B4:.5 A4:1 E4|A4:1 C#5 F#4:2|B4:.5 C#5 D5 F#5 B5:1 A5|G5:1.5 F#5:.5 D5:1 B4|E5:.5 F#5 G5 E5 B4:1 E5|C#5:1 E5 A#4:2',
+ 'G|D/F#|Em|Bm|G|A|F#7sus|F#7',
+ 'D5:1 G5 B5:1.5 A5:.5|F#5:3 D5:1|G5:1 F#5:.5 E5 B5:2|D5:3 F#5:1|B5:1 D6 G6:1.5 F#6:.5|E6:3 C#6:1|B5:1.5 C#6:.5 E6:2|C#6:2 A#5:1 C#6',
+ [('piano','mel',84,-.05,'124',0),('violinsolo','mel',62,.2,'3',0),('glass','mel',38,.35,'4',0),('piano','arp8',48,-.2,'23',-12),('halo','pad',46,0,'1234',0),('strings','pad',46,0,'34',0),('cello','cnt',56,.25,'34',-12),('contrabass','bass:x...............',74,0,'234',0),('timpani','timp',34,0,'4',0)],rev=.5)
+song('void','さけめの 主',162,4,
+ 'Cm|F#m|Cm|F#m|Ab|E|Fm|G7',
+ 'C6:1.5 G5:.5 Eb5:1 G5|C#6:1.5 A5:.5 F#5:2|Eb6:1.5 C6:.5 G5:1 Eb6|F#6:1.5 C#6:.5 A5:2|C6:.5 Eb6 Ab6 G6 Eb6:1 C6|B5:.5 E6 G#6 F#6 E6:1 B5|Ab5:.5 C6 F6 Eb6 C6:1 Ab5|B5:1 D6 F6:2',
+ 'Cm|Eb|F#|A|Cm|Ab|Db|G7',
+ 'G6:2 Eb6:1 C6|Bb5:1 Eb6 G6:2|A#6:2 F#6:1 C#6|C#6:1 E6 A6:2|G6:1 Eb6 C6 G5|Ab5:1 C6 Eb6 Ab6|F6:1.5 Eb6:.5 Db6:1 Ab5|D6:1 F6 B5:2',
+ [('violins','mel',90,-.2,'12346',0),('choir','mel',90,0,'3456',-12),('trumpet','mel',70,.1,'246',-12),('horn','cnt',86,.3,'12346',0),('strings','ost',60,.2,'012346',0),('metalpad','pad',46,0,'05',0),('organ','pad',42,0,'346',0),('orchhit','stab:x.........x.....',44,.2,'0246',-12),('trombone','stab:x..x..x..x..x.x.',62,.3,'0346',-12),('dist','power',44,-.4,'012346',-12),('synbass','rbass:0,.,0,0,.,0,0,.,0,0,.,0,6,.,1,.',94,0,'0123456',0),('taiko','taiko',84,0,'0256',0),('timpani','timp',76,0,'0456',0),('tubular','bell',54,-.3,'05346',0),('kit','dr:blast',86,0,'012346',0)],
+ C=('Cm|Cm|F#m|F#m|Cm|Cm|Db|G7','C5:4|Eb5:2 G5|F#5:4|A5:2 C#6|C6:4|Eb6:2 G6|Ab6:2 F6:1 Db6|B5:1 D6 F6 G6'),
+ form='V0 A1 A2 B3 C5 A4 B6',rev=.3)
+# はざまの 中の 場所：もとの 町の 曲の 姿を 変えたもの
+_v=S['village'];_a=retro(*_v['A']);_b=retro(*_v['B'])
+song('hzVillage','さかさの とよっちょむら',84,4,*_a,*_b,
+ [('kalimba','mel',84,-.1,'13',0),('musicbox','mel',70,.2,'24',0),('glass','mel',40,.3,'34',0),('echo','arp8',44,-.4,'234',0),('halo','pad',46,0,'1234',0),('strings','pad',42,0,'34',0),('clarinet','cnt',50,-.3,'34',-12),('fretless','bass:x.......x.......',78,0,'1234',0),('kit','dr:mist',42,0,'234',0)],rev=.45)
+_h=S['hanasaki']
+song('hzWater','水の底の ハナサキ',96,3,*_h['A'],*_h['B'],
+ [('celesta','mel',78,-.1,'124',0),('ooh','mel',56,.15,'34',0),('vibes','har',42,.35,'24',0),('harp','waltz',62,.4,'1234',0),('atmos','arp8',40,-.4,'34',0),('halo','pad',48,0,'1234',0),('cello','cnt',52,.2,'34',-12),('fretless','bass:x...........',82,0,'1234',0)],rev=.5)
+song('hzNight','終わらない 夜',74,4,
+ 'Gm|Dm/F|Eb|Cm|Gm/Bb|Cm|Am7b5 D7|Gm',
+ 'D5:1 G5:.5 A5 Bb5:1 G5|A5:1.5 G5:.5 F5:1 D5|Eb5:1 G5:.5 Bb5 D6:1 Bb5|C6:1.5 Bb5:.5 G5:2|D5:1 G5:.5 Bb5 D6:1 G5|Eb5:1 G5 C6 Bb5|A5:.5 G5 Eb5 G5 F#5:1 A5|G5:3 R:1',
+ 'Eb|Gm/Bb|Cm|D7|Cm|Eb|Gm/D|D7',
+ 'Eb5:1 G5 C6:2|D6:1 Bb5 G5:2|C6:1 Bb5:.5 A5 Eb5:1 G5|F#5:3 R:1|Eb6:1 D6:.5 C6 G5:1 C6|Eb6:1.5 D6:.5 Bb5:2|Bb5:1 G5 D5 G5|A5:2 F#5',
+ [('musicbox','mel',84,-.05,'14',0),('piano','mel',74,-.1,'2',0),('english','mel',70,.15,'3',0),('violins','mel',56,-.2,'4',0),('piano','arp8',46,-.2,'234',-12),('trem','pad',36,.1,'134',0),('strings','pad',48,0,'234',0),('cello','cnt',58,.25,'34',-12),('contrabass','bass:x...............',74,0,'1234',0),('kit','dr:mist',36,0,'34',0)],rev=.45)
+
+# よく 聴く 曲に 3つめの 旋律を 足す
+def add(n,ch,m,form):S[n]['C']=(ch,m);S[n]['form']=form
+S['cave']['lim']=.5 # ビブラフォンの 出だしが とがるので おさえる
+add('battle','Dm|Dm|Am|Am|F|G|E7sus|E7','D6:.5 D6 F6 D6 A5:1 F5|E5:.5 F5 A5 D6 F6:2|C6:.5 C6 E6 C6 A5:1 E5|G5:.5 A5 C6 E6 A6:2|A6:1 G6:.5 F6 C6:1 F6|B6:1 A6:.5 G6 D6:1 G6|E6:.5 B5 A5 B5 E6:1 A6|G#6:1 E6 B5 G#5','V0 A1 A2 B3 C2 A4 B3 A4')
+add('trainer','Fm|Gm|Ab|Eb|Fm|Gm|Ab|G7','Ab5:1 C6 F6:1.5 Eb6:.5|D6:1.5 Bb5:.5 G5:2|C6:1 Eb6 Ab6:1.5 G6:.5|G6:1 Eb6 Bb5:2|F6:.5 Eb6 C6 Ab5 C6:1 F6|G6:.5 F6 D6 Bb5 D6:1 G6|Ab6:1 G6:.5 Eb6 C6:1 Eb6|D6:.5 B5 G5 B5 D6:1 F6','V0 A1 A2 B3 C2 A4 B3 A4')
+add('leader','Bm|E|A|D|Bm|G#m7b5|C#7sus|C#7','D6:1 F#6 B6:1.5 A6:.5|G#6:1.5 F#6:.5 E6:1 B5|C#6:1 E6 A6:1.5 G#6:.5|F#6:2 D6:1 A5|B5:.5 C#6 D6 F#6 B6:1 F#6|D6:.5 B5 G#5 B5 D6:1 F#6|F#6:1.5 G#6:.5 F#6:1 C#6|F6:1 G#6 C#6:2','V0 A1 A2 B3 C2 A4 B3 A4')
+add('rival','F#m|D|A|E|Bm|D|E7sus|E7','C#6:.5 A5 F#5 A5 C#6:1 F#6|E6:.5 D6 A5 D6 F#6:2|E6:.5 C#6 A5 C#6 E6:1 A6|G#6:1.5 F#6:.5 E6:2|F#6:.5 D6 B5 D6 F#6:1 B6|A6:1.5 F#6:.5 D6:1 F#6|E6:1 D6 B5 A5|G#5:.5 B5 E6 G#6 B6:1 G#6','V0 A1 A2 B3 C2 A4 B3 A4')
+add('route','Am|Em|F|C|Dm|G|Em A7|Dm7 G7','C5:1 E5 A5:1.5 B5:.5|B5:1 G5 E5:2|A5:1 C6 F5:1.5 G5:.5|G5:1 E5 C5:2|D5:.5 F5 A5 D6 C6:1 A5|B5:.5 D6 G5 B5 D6:2|E6:1 B5 C#6 A5|C6:1 A5 B5 D6','A1 A2 B3 C2 A4 B3 A4')
+add('routeSea','Em|Bm|C|G|Am|Bm|C|D7sus D7','E5:1 G5 B5:1.5 A5:.5|F#5:1.5 D5:.5 F#5:2|E5:1 G5 C6:1.5 B5:.5|D6:1.5 B5:.5 G5:2|A5:.75 C6 E6:1.5 C6:1|B5:.75 D6 F#6:1.5 D6:1|E6:1 D6 C6 G5|A5:1 G5 F#5 A5','A1 A2 B3 C2 A4 B3 A4')
+add('routeHero','Gm|Dm|Bb|F|Gm|Bb|C|A7','Bb5:1 D6 G6:1.5 F6:.5|F6:1 D6 A5:2|D6:1 F6 Bb5:1.5 C6:.5|C6:1.5 A5:.5 F5:2|G5:.5 A5 Bb5 D6 G6:1 F6|F6:.5 D6 Bb5 D6 F6:2|E6:.5 F6 G6 E6 C6:1 G5|A5:1 C#6 E6 A6','A1 A2 B3 C2 A4 B3 A4')
+
 # 短い 効果曲（くり返さない）：(楽器, 音量, [(音, 開始拍, 長さ)])
 J={
  'heal':(112,[('ep',80,'F5:0:.5 Bb5:.5:.5 D6:1:.5 F6:1.5:1.5'),('flute',74,'F5:0:.5 Bb5:.5:.5 D6:1:.5 F6:1.5:1.6'),('harp',72,'Bb4:0:1 D5:.25:1 F5:.5:1 Bb5:.75:1 D6:1.25:1 F6:1.5:2 Bb6:1.75:2'),('strings',60,'Bb4:0:3.2 D5:0:3.2 F5:0:3.2'),('glock',50,'Bb6:1.5:1 D7:1.75:1')]),
