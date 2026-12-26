@@ -9,7 +9,7 @@ window.addEventListener('error',ev=>errLog(ev.error||ev.message,'error'));window
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<div class="box" style="position:fixed;left:10%;right:10%;top:40%;padding:16px;z-index:99">3Dの読み込みに失敗しました。ページを再読み込みしてください。</div>');throw new Error('three');}
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;stage.appendChild(R.domElement);
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.debug.checkShaderErrors=new URLSearchParams(location.search).has('shaderlog');/* 材質の 準備の たびに GPUの 返事を 待たない（待つと 一瞬 止まる）。?shaderlog で 確認あり */stage.appendChild(R.domElement);
 const fieldScene=new THREE.Scene(),battleScene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(38,1,0.1,200),bcam=new THREE.PerspectiveCamera(40,1,0.1,200);
 let W=1,H=1,camK=1;

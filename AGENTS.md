@@ -65,3 +65,4 @@
 - 新章「三つ星の夜」：stNight（はじまり）・stFinal（夜明け）＝areas/star_movie.js。物語と はざまの塔は docs/areas.md の「新章」。変えたら `tools/check_hazama.py`。
 - 山頂：fmFather（父さんの最後）→［笛を 吹く］→ fmRescue（三神）。シナリオワープの「エンディング」で見られる。
 - 裏エンディング：areas/ura.js（図鑑 150体 → 長老 → 最初の 相棒と ユイラ → 動画 → ミナモリ。バトルなし）。151体目は 出会うまで 図鑑に 出さない ので、図鑑の 数は `dexList()`・`dexCount()` を 使う。変えたら `tools/check_ura.py`。動画の 作り方は tools/ura/README.md。
+- 重さ（2026-12-27）：three.js r128 の InstancedMesh は、はじめから「画面の外でも 描く」設定。`game/js/cull.js` が 区画ごとの 正確な 範囲を 覚えて、うつらない 物を とばす（毎コマ 書きかわる 物は いつも 描く）。シェーダーで 1.2m より 大きく 動かす まとめ描きを 作る ときは `CULL.pad` に 注意。マップの 準備は 暗転中の `warmMap()`。くらべる ときは アドレスに `?nocull`。`inst`・`chunkInst` は 形を 共有する ので、わたした 形を あとから 書きかえない。
