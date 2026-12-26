@@ -29,6 +29,7 @@
 - 街・道路のお願いごと（サブミッション）：しくみは `game/js/quests.js`、中身は `game/js/areas/side.js`。`QUESTS.id` に題名・場所・段階ごとの「やること」・ごほうびを書き、`qOn('マップ',mp=>{…})` で人（`qNpc`）と物（`qThing`）を置く。受けられる人の頭に「！」、報告できる人に「？」が出て、メニューの「お願い帳」に自動で載る。足したら `tools/check_side.py`（届くか・最後まで進めるか・2回もらえないか）を通し、`story_plan.js` の「追加シナリオ」にも書く。
 - 建物・小物の見た目（2026-12-23 作り直し）：`game/js/props.js`＝部品を積み上げて1つの形にまとめる `PK`（`K.box / cyl / lathe / bar / rock / leaf / flower`。`k:'wood'|'stone'|'metal'|'plaster'|'tile'|'cloth'|'glow'…` で木目・石はだ・さびなどが自動でのる）。`objects.js`＝家・看板・街灯・ベンチ・花だん・柵・門、`setpieces.js`＝噴水・屋台・船・風車・石碑など、`rooms.js`＝部屋と家具、`dress.js`＝家のまわりの生活の道具・道のふち石・芝生のしげみ・がけの岩・ジムの柱を自動で足す（道・出入口・人・調べる物は `dressFree` でさける）。
 - 新しい物を作るときは、箱や丸をそのまま置かず `pkPut(親,'名前',K=>{…},x,y,z,向き)` で作りこむ（同じ名前の形は使い回し・1つの物＝1回の描画）。昔の書き方 `mk(BX(…),M(色))` も、マップに入るときに自動で角が落ちて質感がつく。動く部分だけ別の部品にし、`spTick(mp,f)` で動かす。
+- メニューのマップ（2026-12-26 作り直し）：`game/js/worldmap.js`。場所は `WMAP`（名前・位置0〜100・種類・アイコン）、道のつながりは `WLINK`、曲がり方は `WROAD`。名札の置き場所は自動。背景の絵 `game/map/land.webp` とアイコン `game/map/icons.webp` は `tools/worldmap/` で作る：`film_map.py icons／sprites 出力先`（3Dの家や木を撮る。先に build_game.py）→ `layout.py`（地形・森・山・道の設計図）→ `Q=1.2 land.py スプライト 出力.png` → `pack.py アイコン 出力.png`。位置を動かしたら worldmap.js と layout.py の両方をそろえて背景も作り直す。確認は `tools/check_menu.py`（名札の重なりも見る）。
 - バトルの背景（2026-12-23 作り直し）：`game/js/venues.js`。`BV.名前={bg,L,top,dirt,cloud,b(v){…}}` で1つの場所。`battleVenueFor` がマップ名と場所の名前から選ぶ（新しい町や道を作ったら、ここに足す）。まん中から8より内がわには背の高い物を置かない。確認は `python3 tools/check_venue.py`。
 
 ## 主人公の動き（hero.js）
