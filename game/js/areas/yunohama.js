@@ -78,7 +78,7 @@ function buildSea5(){const mp=newMap();mp.area='5ばんどうろ（うみ）';mp
 function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bounds=[-40,40,-82,0.6];mp.natureCap=34;groundPlane(mp,84,88,0,-40);const g=mp.g,F=G.flags;
   // 南は 海と 砂浜。東の 桟橋から 5ばんどうろ（うみ）へ
   mp.water.push({r:[-40,40,-4,0.6]});mk(BX(80,0.04,4.6),yhWaterM(),0,0.03,-1.7,g,false);{const sea=mk(new THREE.PlaneGeometry(200,60),yhWaterM(),0,0.02,28,g,false);sea.rotation.x=-Math.PI/2;}
-  thSand(mp,[-40,40,-8,-4]);  mp.water.push({r:[33.6,40,-11.8,-8]});mk(BX(6.4,0.04,3.8),yhWaterM(),36.8,0.03,-9.9,g,false);yhDeck(mp,[33.6,40,-14.2,-11.8]);
+  thSand(mp,[-40,40,-8,-4]);  mp.water.push({r:[33.6,40,-11.8,-8]},{r:[40,78,-17,0.6]});mp.sea=(X,Z)=>X>39.8&&Z>-16.9;mk(BX(6.4,0.04,3.8),yhWaterM(),36.8,0.03,-9.9,g,false);/* 船着き場の 東は 海（2026-12-26 土の 道と 水たまりに 見えていた） */mk(BX(38,0.04,17.6),yhWaterM(),59,0.045,-8.2,g,false);yhDeck(mp,[33.6,40,-14.2,-11.8]);
   // 道
   paveRect(mp,[-36,33.6,-16,-12]);paveRect(mp,[-2,2,-78,-16]);paveRect(mp,[-30,30,-48,-44]);paveRect(mp,[-8,8,-52,-40],'#c8bca8');
   const CT=townHouse(mp,{x:-14,z:-24,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('yunoC','door')});

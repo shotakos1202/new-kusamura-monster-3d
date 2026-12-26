@@ -25,17 +25,21 @@ function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-
 
 /* ---------- オオアミシティ ---------- */
 function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds=[-40,40,-100,0.6];mp.natureCap=30;groundPlane(mp,84,104,0,-50);const g=mp.g,F=G.flags;
-  paveRect(mp,[-2.4,2.4,-70,0.6]);paveRect(mp,[-38,40,-42,-38]);paveRect(mp,[-30,30,-66,-62]);
+  /* 街の 床：暗い 石板の 歩道と アスファルトの 車道（city.js） */cityGround(mp,{style:'dark',r:[[-36,36,-97.2,-2.4]],roads:[{r:[-2.4,2.4,-69.8,-2.4],d:'z',open:'-+'},{r:[-36,36,-42,-38],d:'x',open:'+'},{r:[-30,30,-66,-62],d:'x'}],treeStep:7.0,
+    parks:[{r:[-14.4,-4.8,-9.8,-4.4],t:[[-12.4,-7.1],[-7.0,-7.1]],f:[0xffffff,0xd84a8a]},{r:[4.8,14.4,-9.8,-4.4],t:[[12.4,-7.1],[7.0,-7.1]],f:[0xffffff,0xffd84a]},{r:[11.4,24.6,-79,-71.4],t:[[13.6,-75.2],[18,-75.2],[22.4,-75.2]],f:[0xb48cff,0xffffff]},{r:[-24.6,-11.4,-79,-71.4],t:[[-13.6,-75.2],[-18,-75.2],[-22.4,-75.2]],f:[0xb48cff,0xffffff]}],
+    trees:[[-9.6,-20.6],[9.8,-20.6],[22.6,-20],[-22.6,-20.4],[-24.4,-24.6],[24,-24],[-9.4,-56.6],[9.6,-56.8],[-26,-68.4],[26,-68.4],[-14,-94],[14,-94],[-21,-82.6],[21,-82.6],[-34.6,-46],[34.6,-46],[12.2,-31.6],[-12,-31.6],[24.2,-60],[34,-22.6],[-34,-22.6]],
+    props:[['busstop',-14.2,-43.0,0],['busstop',12.2,-67.0,0],['crack',6.0,-28.6,0],['crack',-26.6,-47.0,0],['cbin',5.0,-31.4,0],['cbin',-10.8,-48.2,0],['vend',-5.0,-47.0],['vend',-4.0,-47.0],['vend',22.6,-49.2],['cpost',-5.0,-29.2],['cphone',4.6,-24.6],['cphone',-24.0,-47.6],['adpil',4.6,-14.4],['adpil',-4.6,-14.4],['adpil',4.6,-55.2],['adpil',-4.6,-55.2],['cclock',5.2,-67.8],['cafe',11.0,-50.6,0.3],['cafe',12.8,-46.0,1.2],['cafe',-10.2,-28.4,2.0],['market',12.4,-34.2,0],['market',-13.4,-34.4,0],['market',13.4,-58.6,0],['clong',4.4,-18.6,Math.PI/2],['clong',-4.4,-24.4,Math.PI/2],['clong',4.4,-61.0+3.6,Math.PI/2],['clong',-19.8,-43.3+4.0-0.2+37.4*0,0],['clong',10,-37.1,0],['clong',21.4+2.2,-36.6,0],['clong',-8.2,-61.0,0],['clong',8.4,-61.0,0],['cplant',-20.2,-19.6],['cplant',-11.8,-19.6],['cplant',12.8,-20.2],['cplant',19.2,-20.2],['cplant',-23.4,-48.2],['cplant',-12.6,-48.2],['cring',9.6,-14.6],['cring',-9.6,-15.6],['cring',22.6,-14.0],['cring',-20.2,-13.2],['cring',9.6,-89.4],['cring',-9.8+0.0,-93.2],['bike',20.6,-46.4,0.2]]});
+  paveRect(mp,[36,40,-42,-38],'#8f9298');paveRect(mp,[-2.4,2.4,-2.4,0.6],'#8f9298');
   const CT=townHouse(mp,{x:-16,z:-24,w:8,d:6,h:3.6,roof:0xd84848,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('oamiC','door')});
   const SH=townHouse(mp,{x:16,z:-24,w:6,d:5,h:3.2,roof:0x3a8ad8,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('oamiS','door')});
   const GY=townHouse(mp,{x:-18,z:-54,w:11,d:9,h:5,roof:0xf0c830,wall:0xf8f4e8,face:'s',label:'オオアミジム',label2:'リーダー シラサト',go:()=>kfGym6()});
-  const H1=townHouse(mp,{x:18,z:-54,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('oamiH1','door')});
+  const H1=townHouse(mp,{x:18,z:-54,w:6,d:5,h:3.2,roof:0xe0913c,wall:0xf4ecd8,face:'s',go:()=>goMap('oamiH1','door')});
   const H2=townHouse(mp,{x:-30,z:-30,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'e',go:()=>goMap('oamiH2','door')});
-  const HW=townHouse(mp,{x:30,z:-30,w:6,d:5,h:3.2,roof:0x7a3a2a,wall:0xf0e6d0,face:'w',label:'わざの たつじん',label2:'忘れた技を 思い出す',go:()=>goMap('oamiW','door')});
-  paveRect(mp,[21,26.8,-31,-29],'#c8c4bc');paveRect(mp,[20,22,-38,-29]);
-  paveRect(mp,[-17,-15,-21,-16],'#c8c4bc');paveRect(mp,[15,17,-21.5,-16],'#c8c4bc');paveRect(mp,[-19,-17,-49.5,-42]);paveRect(mp,[17,19,-51.5,-42]);paveRect(mp,[-26.8,-21,-31,-29],'#c8c4bc');paveRect(mp,[-17,-15,-38,-16]);paveRect(mp,[15,17,-38,-16]);paveRect(mp,[-22,-20,-38,-29]);
+  const HW=townHouse(mp,{x:30,z:-30,w:6,d:5,h:3.2,roof:0xc8402e,wall:0xf4ece0,face:'w',label:'わざの たつじん',label2:'忘れた技を 思い出す',go:()=>goMap('oamiW','door')});
+  [[21,26.8,-31,-29],[21,23,-37.8,-31],[-17,-15,-20.9,-17],[15,17,-21.4,-17],[-35.6,-2.8,-17,-15],[2.8,26,-17,-15],[-19,-17,-49.4,-42.3],[17,19,-51.4,-42.3],[-26.8,-21,-31,-29],[-23,-21,-37.8,-31]].forEach(r=>cityPave(mp,r,'brick'));[[-9.4,-3.0,-49,-43],[3.0,9.4,-49,-43]].forEach(r=>cityPave(mp,r,'plaza'));
   // 大きな ビル
-  [[-31,-86,0xd8d0c4],[31,-86,0xc8d0d8],[32,-12,0xe0d8c8],[-33,-58,0xd0c8c0]].forEach(([x,z,wall])=>cityBuilding(mp,x,z,{wall,apron:1.2}));
+  [[-30,-86,0xd8d0c4,0],[30,-86,0xc8d0d8,2],[30.8,-12,0x8aa8a4,1],[-30.6,-54,0xd0c8c0,0],[-30.6,-10.4,0xc8d4dc,2],[30.4,-54,0x9aa0bc,1]].forEach(([x,z,wall,ty])=>cityBuilding(mp,x,z,{wall,ty,apron:1.2}));
+  /* 塔の わきの 駐車場と、とまっている 車 */{const A=cityLot(mp,[-35.6,-27.4,-74.6,-69.4],3),B=cityLot(mp,[27.4,35.6,-74.6,-69.4],3);cityCars(mp,[[...A(0),0,0x5a8ac8,0],[...A(2),Math.PI,0xf4f2ec,0],[...B(1),0,0xf4f2ec,2],[...B(2),0,0xd85a4a,0],[-29.4,-38.95,-Math.PI/2,0xf0c040,1],[12.2,-41.05,Math.PI/2,0xf4f2ec,2],[-1.35,-31.2,0,0x6ab098,0]]);}
   mp.paths.push([-4.6,4.6,-77.8,-69.9]);/* 参道（飾りは kfOami）：草や 花を 生やさない */
   // ブラックタワー（入口は 黒服が 見はっている）
   {const tw=new THREE.Group(),bm=M(0x18181e,{metalness:0.4,roughness:0.4}),gl=M(0x7a2a3a,{emissive:0x8a1a2a,emissiveIntensity:0.6});tw.position.set(0,0,-84);g.add(tw);
@@ -46,7 +50,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   stall(-8,-46,0xd84848,'',['たこ焼きの 屋台だ。','屋台の おじさん「ハイよ、焼きたて！ ……って、お金は いらないよ、見るだけ ならね！」']);
   stall(8,-46,0x3a8ad8,'',['お面の 屋台だ。','いろんな モンスターの お面が ならんでいる。','……黒い 仮面だけは、ひとつも 置いていない。']);
   stall(-8,-34,0x5ac04a,'',['やさいの 屋台だ。','6ばんどうろの 山で とれた やさいが ならんでいる。']);
-  {const st=mk(CY(0.6,0.8,2.2,6),M(0x9a958a),8,1.1,-34,g);mp.circles.push([8,-34,0.8]);mp.inter.push({x:8,z:-32.6,fz:-34,r:1.4,act:()=>say(['道しるべの 石だ。','「北 ブラックタワー（旧 星見の 丘）  東 8ばんどうろ・ぼうそうむら  南 7ばんどうろ・タカネシティ」','この 町は、むかしから 道が 集まる 町らしい。'])});}
+  {pkPut(g,'oaStone',K=>{K.box(1.50,0.16,1.50,0,0.08,0,{k:'stone',c:0x9a9890,b:0.03});K.box(1.14,0.22,1.14,0,0.27,0,{k:'stone',c:0xb0aca2,b:0.04});K.lathe([[0.62,0.36],[0.50,1.90],[0.56,1.94],[0.56,2.06],[0,2.42]],4,0,0,0,{k:'floor',c:0x8e949c,ry:Math.PI/4,b:0,j:0});for(let i=0;i<4;i++){K.push(0,1.32,0,i*Math.PI/2);K.push(0,0,0.415,0,-0.055);K.box(0.52,0.62,0.025,0,0,0,{k:'gold',c:0xc89a48,b:0.01});K.lathe([[0.10,0],[0.10,0.012]],3,0,0.16,0.016,{k:'paint',c:0x3a2c1a,rx:Math.PI/2,b:0});for(let j=0;j<3;j++)K.box(0.34-j*0.06,0.032,0.006,0,-0.02-j*0.09,0.016,{k:'paint',c:0x4a3820,b:0});K.pop();K.pop();}},8,0.02,-34);mp.circles.push([8,-34,0.8]);mp.inter.push({x:8,z:-32.6,fz:-34,r:1.4,act:()=>say(['道しるべの 石だ。','「北 ブラックタワー（旧 星見の 丘）  東 8ばんどうろ・ぼうそうむら  南 7ばんどうろ・タカネシティ」','この 町は、むかしから 道が 集まる 町らしい。'])});}
   // 東の 出口：8ばんどうろ（黒服が ふさいでいる。塔の 事件の あとで 通れる）
   entranceGate(mp,39.4,-40,-Math.PI/2,'8ばんどうろ','ぼうそうむら へ','オオアミシティ','');
   if(!F.towerDone){[[37.6,-41.2],[37.6,-38.8]].forEach(([x,z],i)=>{const b=addNPC(mp,{model:i?'kuro_f':'kuro_m',style:i?'bun':'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,dress:!!i},x,z,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));b.onTalk=async()=>{await say(['……ここは 通さない。','あの方の 命令だ。'],i?'黒服の 女':'黒服の 男');};});mp.blocks.push([38.4,40,-42,-38]);}
@@ -62,7 +66,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   mp.blocks.push([-41,-37.6,-101,1],[37.6,41,-101,-42],[37.6,41,-38,1],[-41,-2.4,0.2,1.2],[2.4,41,0.2,1.2],[-41,41,-101,-99.4]);
   [[-3.2,-12],[3.2,-12],[-3.2,-32],[3.2,-32],[-3.2,-50],[3.2,-50],[-3.2,-68],[3.2,-68],[-26,-44],[26,-44],[-26,-36],[26,-36]].forEach(([x,z])=>lampPost(mp,x,z));
   flowerBed(mp,[-12,-6,-12,-11],[0xd84a8a,0xffffff]);flowerBed(mp,[6,12,-12,-11],[0xffd84a,0xffffff]);
-  addGrass(mp,[-37,37,-98,-2],2500);
+  addGrass(mp,[-37.4,-36.1,-98,-2],160);addGrass(mp,[36.1,37.4,-98,-2],160);
   entranceGate(mp,0,-1.2,0,'オオアミシティ','道の 集まる 町','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route7','north')});
   mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,waza:HW.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};

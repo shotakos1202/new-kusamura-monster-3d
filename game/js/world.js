@@ -15,13 +15,14 @@ const rockMap=rockT;/* 部屋の 中で rockT という 名前を 使ってい�
 const sandC={};function sandMap(col,rx,ry){if(!sandC[col]){const c0=new THREE.Color(col),css=k=>'#'+c0.clone().multiplyScalar(k).getHexString();sandC[col]=tex(256,256,(g,w,h)=>{g.fillStyle=css(1);g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){g.globalAlpha=0.20;g.strokeStyle=y%32?css(1.10):css(0.86);g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+8+Math.sin(x/w*Math.PI*4+y*0.7)*5);g.stroke();}for(let i=0;i<1300;i++){g.globalAlpha=0.22;g.fillStyle=i%2?css(1.14):css(0.76);g.fillRect(rnd(0,w),rnd(0,h),rnd(1,2.4),rnd(1,2.4));}g.globalAlpha=1;});}
   const t=sandC[col].clone();t.needsUpdate=true;t.repeat.set(rx,ry);return t;}
 const cobM=lkFx(M(0xffffff,{roughness:0.95}),'blade'),cobCols=[0xbfb6a6,0xa9a294,0xcfc6b2,0x9a958a,0xb8ab92];
-function newMap(){return{g:new THREE.Group(),blocks:[],circles:[],triggers:[],npcs:[],tall:[],deep:[],paths:[],solids:[],water:[],ladders:[],lowPassages:[],subareas:[],bounds:[-20,20,-20,20],interior:false,inter:[],walk:[],trails:[]};}
+/* CITY_ON：都会の 街を 作っている あいだ 1（家・看板・門・街灯が 都会の 形に なる。city.js） */let CITY_ON=0;
+function newMap(){CITY_ON=0;return{g:new THREE.Group(),blocks:[],circles:[],triggers:[],npcs:[],tall:[],deep:[],paths:[],solids:[],water:[],ladders:[],lowPassages:[],subareas:[],bounds:[-20,20,-20,20],interior:false,inter:[],walk:[],trails:[]};}
 // マップの中の場所ごとの地名（町と道路が1枚につながっているとき）。zones がなければマップの地名
 function areaAt(mp,x,z){const zn=mp&&mp.zones&&mp.zones.find(q=>inR(q.r,x,z));return zn?zn.area:(mp&&mp.area)||'';}
 function inR(r,x,z,m){m=m||0;return x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m;}
 function inA(a,x,z,m){m=m||0;if(Array.isArray(a))return inR(a,x,z,m);if(a.e)return((x-a.e[0])/Math.max(0.1,a.e[2]+m))**2+((z-a.e[1])/Math.max(0.1,a.e[3]+m))**2<1;if(a.r)return inR(a.r,x,z,m);if(a.a){const dx=a.b[0]-a.a[0],dz=a.b[1]-a.a[1],L=dx*dx+dz*dz||1;let t=((x-a.a[0])*dx+(z-a.a[1])*dz)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(x-a.a[0]-dx*t,z-a.a[1]-dz*t)<a.w+m;}return false;}
 function shA(a,OZ){if(Array.isArray(a))return[a[0],a[1],a[2]+OZ,a[3]+OZ];if(a.e)return{e:[a.e[0],a.e[1]+OZ,a.e[2],a.e[3]]};if(a.r)return{r:shA(a.r,OZ)};return{a:[a.a[0],a.a[1]+OZ],b:[a.b[0],a.b[1]+OZ],w:a.w};}
-function groundPlane(mp,w,d,cx,cz){mp.grassR=[cx-w/2,cx+w/2,cz-d/2,cz+d/2];const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,d/4);const p=mk(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:t,flatShading:false,roughness:1}),cx,0,cz,mp.g,false);p.rotation.x=-Math.PI/2;}
+function groundPlane(mp,w,d,cx,cz){mp.gpR=[cx-w/2,cx+w/2,cz-d/2,cz+d/2];const t=grassClone();t.needsUpdate=true;t.repeat.set(w/4,d/4);const p=mk(new THREE.PlaneGeometry(w,d),M(0xffffff,{map:t,flatShading:false,roughness:1}),cx,0,cz,mp.g,false);p.rotation.x=-Math.PI/2;mp.gp=p;mp.grassR=mp.gpR;}
 function inst(par,geo,mat,pts,shadow){if(geo.type==='DodecahedronGeometry'&&typeof pkRockInst==='function')geo=pkRockInst(geo,mat);const ch={};pts.forEach(q=>{const k=Math.floor(q[0]/16)+','+Math.floor(q[2]/16);(ch[k]=ch[k]||[]).push(q);});
 Object.values(ch).forEach(list=>{let cx=0,cz=0;list.forEach(q=>{cx+=q[0];cz+=q[2];});cx/=list.length;cz/=list.length;const I=new THREE.InstancedMesh(geo,mat,list.length);/* 形は 区画で 共有（写しを 作らない）。画面の 外を とばす 範囲は cull.js が 区画ごとに 計算 */I.position.set(cx,0,cz);I.receiveShadow=true;I.castShadow=!!shadow;
 list.forEach((q,i)=>{d3.position.set(q[0]-cx,q[1],q[2]-cz);d3.rotation.set(rnd(-0.2,0.2),rnd(0,6.28),rnd(-0.2,0.2));d3.scale.set(q[4]||1,q[3],q[4]||1);d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,q[5]);});par.add(I);});}
@@ -143,14 +144,14 @@ function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wal
   const h=CITY_BLD[o.kind].h,w=o.w||h*0.605,wallM=M(o.wall,{roughness:0.75}),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=o.ry;mp.g.add(g);
   const tmp=new THREE.Group();mk(BX(w,h*0.94,w),wallM,0,h*0.47,0,tmp);mk(BX(w*1.06,0.25,w*1.06),cityBldMat.base,0,0.12,0,tmp);
   for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
-  if(!cityBldEnabled()&&typeof spHighrise==='function'){tmp.children.slice().forEach(c=>tmp.remove(c));const hh=h*(0.80+pkHash(x,z)*0.36);pkPut(tmp,'city'+Math.round(x)+'_'+Math.round(z)+'_'+o.wall,K=>spHighrise(K,w,hh,o.wall),0,0,0);(mp.tallB=mp.tallB||[]).push({g:tmp,h:hh,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}
+  if(!cityBldEnabled()&&typeof spHighrise==='function'){tmp.children.slice().forEach(c=>tmp.remove(c));const hh=h*(0.80+pkHash(x,z)*0.36);pkPut(tmp,'city'+Math.round(x)+'_'+Math.round(z)+'_'+o.wall+'_'+(o.ty==null?'':o.ty),K=>spHighrise(K,w,hh,o.wall,o.ty),0,0,0);(mp.tallB=mp.tallB||[]).push({g:tmp,h:hh,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}
   g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);if(o.ground!==false)cityBldGround(mp,x,z,w,o.ry,o.apron);
   cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
     try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));pkUpgrade(real);g.add(real);tmp.visible=false;(mp.tallB=mp.tallB||[]).push({g:real,h,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}catch(e){console.warn('ビル: 仮ビルのまま',e);}});
   return g;}
 // ビルのまわりの床：歩道（タイル）と縁石、正面（入口側）の石畳、入口わきの植え込み、角の街灯、裏の角の植木
 // ry は 0・±π/2・π（入口は ry=0 で南＝+z 向き）。ap：歩道の幅（既定1.8。せまい場所は小さく）
-function cityBldGround(mp,x,z,w,ry,ap){const g=mp.g,a=w/2+(ap==null?1.8:ap),c=Math.round(Math.cos(ry||0)),s=Math.round(Math.sin(ry||0));
+function cityBldGround(mp,x,z,w,ry,ap){if(mp.city){cityBldFoot(mp,x,z,w,ry,ap);return;}const g=mp.g,a=w/2+(ap==null?1.8:ap),c=Math.round(Math.cos(ry||0)),s=Math.round(Math.sin(ry||0));
   const P=(u,v)=>[x+u*c+v*s,z-u*s+v*c];/* 建物の向きでの (横,前) → 地図の (x,z) */
   const R=(u0,u1,v0,v1)=>{const p=P(u0,v0),q=P(u1,v1);return[Math.min(p[0],q[0]),Math.max(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[1],q[1])];};
   paveRect(mp,[x-a,x+a,z-a,z+a],'#cbc6bb');

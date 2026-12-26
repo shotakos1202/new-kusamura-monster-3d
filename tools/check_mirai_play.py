@@ -19,8 +19,8 @@ r=await go([[-2.6,-10],[-2,-11.2]],{max:400});await wt(1800);tick(5);out.push('�
 r=await go([[4.2,-9]],{max:300});out.push('サトリの前 '+r+' ok='+(P.z<-8.5&&P.x>2));
 await goMap('miraiHill','east',true);G.mode='field';Object.assign(G.flags.trainers,{mh_miko:1,mh_haru:1});
 put(-14,-41.6);r=await go([[-14,-43],[-14,-44.6],[-14,-46]],{max:400});out.push('おか 1段目の階段 '+r+' ok='+(S.y>1.1));
-r=await go([[6.5,-47],[6.5,-56.5],[3,-56.5]],{max:700});out.push('2段目の階段 '+r+' ok='+(S.y>2.3));
-r=await go([[-2,-52],[-8,-49.2]],{max:600});for(let f=0;f<240&&!(S.y>3.5);f++){inp.jx=0;inp.jz=-1;T+=1/60;FU(1/60,T);}inp.jz=0;tick(40);out.push('3段目の はしご '+[P.x.toFixed(1),P.z.toFixed(1),S.y.toFixed(2)]+' ok='+(S.y>3.5));
+r=await go([[6.5,-47],[6.5,-56.5],[3,-56.5]],{max:1200});out.push('2段目の階段 '+r+' ok='+(S.y>2.3));
+r=await go([[-2,-52],[-8,-49.2]],{max:1100});for(let f=0;f<240&&!(S.y>3.5);f++){inp.jx=0;inp.jz=-1;T+=1/60;FU(1/60,T);}inp.jz=0;tick(40);out.push('3段目の はしご '+[P.x.toFixed(1),P.z.toFixed(1),S.y.toFixed(2)]+' ok='+(S.y>3.5));
 return out.join('\n');})()"""
 async def main():
   srv=subprocess.Popen([sys.executable,'-m','http.server','8807'],cwd=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'dist','game'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)

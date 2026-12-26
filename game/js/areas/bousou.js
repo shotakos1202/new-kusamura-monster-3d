@@ -40,7 +40,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   [[-26,-8],[26,-40],[-28,-62],[28,-64],[-24,-38]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-37,-35.6,-73,-32],[-37,-35.6,-28,1],[35.6,37,-73,1],[-37,37,0.2,1.2],[-37,-2,-73,-71.4],[2,37,-73,-71.4]);
-  flowerBed(mp,[-4,4,-12,-11],[0xb06ad8,0xffffff]);makeFlowers(g,180,[-33,33,-69,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5));addGrass(mp,[-33,33,-69,-2],3500);
+  /* 門の 前の 道の 両わき（2026-12-26 道の まん中を ふさいでいた） */flowerBed(mp,[-6.2,-2.6,-12,-11],[0xb06ad8,0xffffff]);flowerBed(mp,[2.6,6.2,-12,-11],[0xb06ad8,0xffffff]);makeFlowers(g,180,[-33,33,-69,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5));addGrass(mp,[-33,33,-69,-2],3500);
   entranceGate(mp,-35.4,-30,-Math.PI/2,'8ばんどうろ','オオアミシティ へ','ぼうそうむら','りゅうの さと');entranceGate(mp,0,-70.6,0,'とがった いわの やま','','ぼうそうむら','');
   mp.triggers.push({r:[-36,-35.6,-32,-28],go:()=>goMap('route8','east')},{r:[-1.8,1.8,-72,-71.6],go:()=>goMap('crag','south')});
   mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};mp.camOff=[0,11,12];mp.song='bousou';return mp;}

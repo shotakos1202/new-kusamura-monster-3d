@@ -97,7 +97,9 @@ const inp={jx:0,jz:0,keys:new Set(),dash:false,crouch:false,jumpQ:0};
 function inputVec(){let x=inp.jx,z=inp.jz;const k=inp.keys;if(k.size){const kx=(k.has('r')?1:0)-(k.has('l')?1:0),kz=(k.has('d')?1:0)-(k.has('u')?1:0);if(kx||kz){const l=Math.hypot(kx,kz);x=kx/l;z=kz/l;}}return[x,z];}
 function turnTo(c,ang,dt,s){let d=ang-c.grp.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));c.grp.rotation.y+=d*Math.min(1,dt*(s||8));}
 let encDist=0;
-function groundAt(x,z){return Math.max(onPath(x,z)?0.08:0,solidTop(G.map,x,z));}
+/* 道の 高さ：丸石の 道 0.08、石畳 0.02、都会の 車道は 一段 低い（city.js） */
+function pathY(x,z){const m=G.map;if(!m)return 0;if(m.city){const y=cityY(m.city,x,z);if(y!=null)return y;}const P=m.paths,C=m.paveC;for(let i=0;i<P.length;i++)if(inR(P[i],x,z))return C&&C[i]?0.02:0.08;return 0;}
+function groundAt(x,z){const y=pathY(x,z),t=solidTop(G.map,x,z);return t>0?Math.max(y,t):y;}
 function isWater(x,z){return inWaterM(G.map,x,z)&&solidTop(G.map,x,z)<0.05;}
 function inLowPassage(x,z){return !!G.map?.lowPassages?.some(r=>inR(r,x,z));}
 function canStand(x,z,self,y,air){if(self===player&&(!inp.crouch||air)&&inLowPassage(x,z))return false;if(!walkable(x,z,self))return false;const g=groundAt(x,z);if(g>y+0.42)return false;if(!air&&isWater(x,z))return false;return true;}
