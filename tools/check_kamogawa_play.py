@@ -15,7 +15,7 @@ const tick=n=>{for(let f=0;f<n;f++){T+=1/60;FU(1/60,T);}};const wt=ms=>new Promi
 await goMap('oamiG','door',true);G.mode='field';Object.assign(G.flags.trainers,{og_raita:1,og_miku:1,og_gouki:1});
 await goMap('kamoG','door',true);G.mode='field';Object.assign(G.flags.trainers,{kg_umi:1,kg_kairi:1,kg_minato:1});
 const W=G.map.whirls[2];T=0;put(G.map.whirlX(W,0),W.z+0.3);tick(2);await wt(1800);tick(3);out.push('うずしおに ふれる → '+[P.x.toFixed(1),P.z.toFixed(1)]+' ok='+(P.z>3));
-await goMap('fuji1','south',true);G.mode='field';Object.assign(G.flags.trainers,{fj_ren:1,fj_aya:1});
+await goMap('fuji1','south',true);G.mode='field';Object.assign(G.flags.trainers,{fj_ren:1,fj_aya:1,fj_seiya:1,fj_miyabi:1,fj_masato:1});
 let r=await go([[-14,-20],[-14,-28],[-14,-50],[16,-50],[16,-54],[16,-62],[0,-63],[0,-70],[0,-89]],{max:3000});out.push('溶岩の 橋と 階段 '+r+' ok='+(P.z<-88&&S.y>1.1));
 return out.join('\n');})()"""
 async def main():

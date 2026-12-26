@@ -189,6 +189,12 @@ const TRAINERS={
     pre:['ここまで 登って くるとはな。'],win:'……山の 上は、やっぱり 甘くない。',after:['山頂には、三神の 祭だんが ある。']},
   fj_aya:{cls:'エリート',name:'アヤ',rate:56,team:[['kiraseki',59],['makyou',60],['soutenryuu',60]],look:{style:'bun',hair:0x6a2a4a,top:0x8a2a2a,topD:0x6a1a1a,dress:true,pants:0xffd2a8},
     pre:['火の 山の 力、思い知りなさい！'],win:'熱く なりすぎたわ……。',after:['溶岩の 川は、石の 橋を わたってね。']},
+  fj_seiya:{cls:'エリート',name:'セイヤ',rate:56,team:[['hyouteigin',59],['tsuraragi',59],['hyougaia',60]],look:{style:'spiky',hair:0x3a5a8a,top:0x8a2a2a,topD:0x6a1a1a,pants:0x2a2a3a},
+    pre:['足もとは 溶岩、頭の 上は 雪。この 山は、おもしろいだろ？','おれの 氷は、この 熱さでも とけないぜ！'],win:'……とけちまった。',after:['ドラゴンが こわいなら、氷の 仲間を つれて いけ。','山の 上では、きっと たよりに なる。']},
+  fj_miyabi:{cls:'エリート',name:'ミヤビ',rate:56,team:[['kagaribi',59],['hakamajishi',59],['kamikakushi',60]],look:{style:'bun',hair:0x3a2a2a,top:0x8a2a2a,topD:0x6a1a1a,dress:true,pants:0xffd2a8},
+    pre:['この 山はね、ひとりで 登る 人には きびしいの。','あなたと 仲間の きずな、見せて ちょうだい！'],win:'すてきな きずなね……。',after:['このあいだ、仮面を つけた 人が 登って いったの。','声を かけたら、少しだけ ふりむいて……なんだか、さびしそうだったわ。']},
+  fj_masato:{cls:'エリート',name:'マサト',rate:56,team:[['kokenonushi',60],['narukaminagi',60],['kokuyouou',60],['gankenou',61]],look:{style:'short',hair:0x1a1a1a,top:0x8a2a2a,topD:0x6a1a1a,pants:0x2a2a3a},
+    pre:['この 先は、さんちょうだ。','中途半端な 覚悟なら、ここで 止めて やる！'],win:'……その 覚悟、本物だな。',get after(){return G.flags.ending?['おまえなら やりとげると、おれは わかって いたぞ。','……いや、すまん。少し 心配だった。']:['さんちょうでは、つづけて 戦う ことに なるかも しれん。','薬は 足りて いるか？ 入口から 町へ もどって、ととのえて くるのも 手だぞ。'];}},
   fo_tatsuya:{cls:'ライバル',name:'タツヤ',rate:50,get team(){return [['tsubametto',11],['koroishi',11],[rivalStarter(),12]];},look:{model:'tatsuya',style:'spiky',hair:0xd86a2a,hair2:0xf08a3a,top:0x2a2a3a,topD:0x1a1a2a,pants:0x3a5ad0,boot:0xe8e8e8},
     pre:[],win:'……へえ。やるじゃん。',loss:'ふっ、まだまだ だな。',after:['……']},
   // 黒服の集団・タツヤ2回目（場面は js/areas/kurofuku.js）
