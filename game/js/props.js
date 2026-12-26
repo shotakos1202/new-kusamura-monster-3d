@@ -30,14 +30,16 @@ vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  return c;}
 `;
 const PK_BUMP=`{vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(pkHt)*r1+dFdy(pkHt)*r2);float fd=1.-smoothstep(7.,20.,length(vViewPosition));vec3 gg=gr*.028*fd/max(abs(dt),1e-9);gg*=min(1.,.30/max(length(gg),1e-5));normal=normalize(normal-gg);}`;
-function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;lkBioU(s);s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;
+function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'')+(m.noSee?'-ns':'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;lkBioU(s);s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;
   s.vertexShader=LK_VPARS+vp+s.vertexShader.replace('#include <project_vertex>',LK_VMAIN+vm);
-  s.fragmentShader=LK_FPARS+fp+PK_GLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nlkSee();\n'+call+`{float cl=texture2D(lkNoise,lkW.xz*.0075+vec2(lkTime*.0022,lkTime*.0011)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.80,.90),smoothstep(.52,.68,cl)*lkCloud);}`)
+  s.fragmentShader=LK_FPARS+fp+PK_GLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(m.noSee?'':'lkSee();\n')+call+`{float cl=texture2D(lkNoise,lkW.xz*.0075+vec2(lkTime*.0022,lkTime*.0011)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.80,.90),smoothstep(.52,.68,cl)*lkCloud);}`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pkRo;').replace('#include <metalnessmap_fragment>','float metalnessFactor=pkMe;')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+PK_BUMP).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=pkEm;');};return m;}
 /* まとめた 形 用の 材質（色は 頂点、材質の 番号と 木目の 向きは pkA） */
 const pkVP='attribute vec4 pkA;varying vec4 pkV;\n',pkVM='pkV=pkA;\n',pkCall='diffuseColor.rgb=pkSurf(int(floor(pkV.w+.001)),pkV.xyz,fract(pkV.w),diffuseColor.rgb);';
 const PROPM=pkShader(new THREE.MeshStandardMaterial({vertexColors:true}),'geo',pkVP,pkVM,'varying vec4 pkV;\n',pkCall);
+/* 街の人・トレーナー用：主人公が うしろに いても 透けない（のぞき穴は 建物・木・物だけ） */
+const PROPM_MOB=(()=>{const m=new THREE.MeshStandardMaterial({vertexColors:true});m.noSee=1;return pkShader(m,'geo',pkVP,pkVM,'varying vec4 pkV;\n',pkCall);})();
 const PROPSWAY=(()=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide});m.lkKey='sw';m.lkPrev=s=>{s.uniforms.gtime=gUni.time;s.vertexShader='uniform float gtime;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{vec3 o=(modelMatrix*vec4(transformed,1.)).xyz;float sw=sin(gtime*1.7+o.x*.9+o.z*.7)*.05+sin(gtime*3.1+o.x*2.)*.015;transformed.x+=sw*pkA.y;transformed.z+=sw*.6*pkA.y;}');};return pkShader(m,'sway',pkVP,pkVM,'varying vec4 pkV;\n',pkCall);})();
 
 /* ---------- 部品を 積み上げる ---------- */

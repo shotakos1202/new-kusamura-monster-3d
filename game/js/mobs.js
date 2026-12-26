@@ -115,9 +115,9 @@ function mobGeos(o){const key=JSON.stringify(o);let g=MOB_GEO.get(key);if(g){MOB
 function mobExpr(f){const k=f.cur+f.m;if(!f.g.fc[k]){const K=new PK(f.g.sd+8);mbExpr(K,f.o,f.cur,f.m);f.g.fc[k]=K.geo();}f.mesh.geometry=f.g.fc[k];f.eyes.visible=f.cur!=='joy'&&f.cur!=='shut';}
 const MOB_HEAD=0.90;/* 頭の 大きさ */
 function makeMob(o){const q=o.scale||1;o=Object.assign({skin:0xffcfa4,hair:0x4a2e1c,top:0x3a7ad0,topD:0x2a5ab0,pants:0x3b4058,boot:0x6b4422,wear:'shirt'},o);delete o.scale;
-  const g=mobGeos(o),grp=new THREE.Group(),inner=new THREE.Group(),piv=(x,y,z,p,geo)=>{const h=new THREE.Group();h.position.set(x,y,z);(p||inner).add(h);const m=new THREE.Mesh(geo,PROPM);m.castShadow=m.receiveShadow=true;h.add(m);return h;};grp.add(inner);
+  const g=mobGeos(o),grp=new THREE.Group(),inner=new THREE.Group(),piv=(x,y,z,p,geo)=>{const h=new THREE.Group();h.position.set(x,y,z);(p||inner).add(h);const m=new THREE.Mesh(geo,PROPM_MOB);m.castShadow=m.receiveShadow=true;h.add(m);return h;};grp.add(inner);
   const legL=piv(-0.1,0.5,0,null,g[0]),legR=piv(0.1,0.5,0,null,g[1]),body=piv(0,0,0,null,g[2]),armL=piv(-0.262,0.89,0,body,g[3]),armR=piv(0.262,0.89,0,body,g[4]),head=piv(0,0.945+0.255*MOB_HEAD,0,body,g[5]);head.scale.setScalar(MOB_HEAD);
-  const eyes=new THREE.Mesh(g[6],PROPM),mesh=new THREE.Mesh(g[6],PROPM);eyes.receiveShadow=mesh.receiveShadow=true;head.add(eyes,mesh);const face={mob:1,o,g,eyes,mesh,cur:'normal',m:0,bt:1+Math.random()*4,b:0};mobExpr(face);
+  const eyes=new THREE.Mesh(g[6],PROPM_MOB),mesh=new THREE.Mesh(g[6],PROPM_MOB);eyes.receiveShadow=mesh.receiveShadow=true;head.add(eyes,mesh);const face={mob:1,o,g,eyes,mesh,cur:'normal',m:0,bt:1+Math.random()*4,b:0};mobExpr(face);
   grp.scale.setScalar(q*1.45/(0.945+0.505*MOB_HEAD));return{grp,inner,rig:{legL,legR,armL,armR,body,head},st:{},talking:false,walking:false,mob:o,face};}
 
 /* ---------- look → 服・髪型・帽子・持ち物 ---------- */
