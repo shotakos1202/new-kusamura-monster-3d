@@ -71,12 +71,12 @@ function lkMask(mp){const old=LK.mask.value;if(old&&old!==LK_NONE)old.dispose();
   const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;LK.mask.value=t;LK.box.value.set(x0,z0,sx,sz);LK.on.value=1;}
 
 /* ---------- 空：地平線（霧の色）から 天頂への グラデーション、雲、太陽の にじみ ---------- */
-function makeSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{hor:{value:new THREE.Color(0x9fd8ff)},top:{value:new THREE.Color(0x4a9ee8)},cl:{value:1},t:LK.time,nz:LK.noise,sd:{value:new THREE.Vector3(0.45,0.8,0.36).normalize()}},
+function makeSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{dm:{value:1},hor:{value:new THREE.Color(0x9fd8ff)},top:{value:new THREE.Color(0x4a9ee8)},cl:{value:1},t:LK.time,nz:LK.noise,sd:{value:new THREE.Vector3(0.45,0.8,0.36).normalize()}},
   vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.);}',
-  fragmentShader:`varying vec3 d;uniform vec3 hor,top,sd;uniform float t,cl;uniform sampler2D nz;void main(){vec3 n=normalize(d);float y=max(n.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.75,y),.72));
+  fragmentShader:`varying vec3 d;uniform vec3 hor,top,sd;uniform float t,cl,dm;uniform sampler2D nz;void main(){vec3 n=normalize(d);float y=max(n.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.75,y),.72));
    float s=max(dot(n,sd),0.);c+=vec3(1.,.93,.78)*(pow(s,8.)*.12+pow(s,220.)*.9)*cl;
    vec2 u=n.xz/(n.y+.22);float a=texture2D(nz,u*.10+t*vec2(.0016,.0007)).r*.62+texture2D(nz,u*.27+t*.0022).g*.30+texture2D(nz,u*.7).b*.08;float k=smoothstep(.50,.66,a)*smoothstep(.02,.16,y)*cl;float sh=smoothstep(.50,.80,a);
-   c=mix(c,mix(vec3(1.),vec3(.80,.87,.95),sh*.7),k*.92);gl_FragColor=vec4(c,1.);}`});
+   c=mix(c,mix(vec3(1.),vec3(.80,.87,.95),sh*.7),k*.92);gl_FragColor=vec4(c*dm,1.);}`});
   const g=new THREE.Mesh(new THREE.SphereGeometry(50,32,20),m);g.frustumCulled=false;g.renderOrder=-1000;g.castShadow=g.receiveShadow=false;return g;}
 /* hex：地平線の 色。暗い場所（どうくつ・ジム）では 雲と 太陽を 出さない */
 function skySet(sky,hex){const u=sky.material.uniforms,h={};u.hor.value.set(hex);u.hor.value.getHSL(h);const bright=h.l>0.55;u.cl.value=bright?1:0;u.top.value.setHSL(h.h+(bright?0.022:0),Math.min(1,bright?Math.max(h.s*0.82,0.5):h.s),bright?h.l-0.25:h.l*0.45);}

@@ -61,7 +61,7 @@ const FX_RES={
   flying:(p,g)=>{for(let i=0;i<6;i++)sp({tex:'soft',color:0xf0f8ff,add:false,pos:p.clone(),vel:V(rnd(-2,2),rnd(0,1),rnd(-2,2)),life:0.7,s0:0.25,s1:0.8,op:0.35});},
   bug:(p,g)=>{},fighting:(p,g)=>{},normal:(p,g)=>{}};
 const _impact0=impact;
-impact=async function(dM,pos,col,pow,n,eff){try{if(eff!==0&&dM&&pos){const pw=Math.max(0.6,Math.min(2,pow||1)),g=V(pos.x,fxGroundY(dM),pos.z);
+impact=async function(dM,pos,col,pow,n,eff){if(col&&col.m)col=col.hex;try{if(eff!==0&&dM&&pos){const pw=Math.max(0.6,Math.min(2,pow||1)),g=V(pos.x,fxGroundY(dM),pos.z);
     sp({tex:'flare',color:0xffffff,pos:pos.clone(),life:0.16+0.05*pw,s0:0.6*pw,s1:1.6*pw,exact:1});fxShock(g,col||0xffffff,pw);const t=B.curMv&&B.curMv.t;if(t&&FX_RES[t])FX_RES[t](pos.clone(),g);}}catch(e){}
   return _impact0(dM,pos,col,pow,n,eff);};
 
@@ -83,7 +83,7 @@ BEV.tick=async(side,st)=>{const m=mOf(side);if(!m)return;const h=Math.max(0.8,mo
   if(st==='brn')await emit(0.45,60,()=>{const a=rnd(0,6.28),r=rnd(0.15,0.5);sp({tex:'glow',color:0xffa040,c1:0xff2000,pos:m.position.clone().add(V(Math.cos(a)*r,rnd(0,h*0.5),Math.sin(a)*r)),vel:V(0,rnd(1.4,2.4),0),life:0.4,s0:0.24,s1:0.03,round:1});});
   else if(st==='psn')await emit(0.45,30,()=>sp({tex:'ring',color:0xc070ff,pos:m.position.clone().add(V(rnd(-0.5,0.5),rnd(0.1,h*0.7),rnd(-0.5,0.5))),vel:V(0,0.7,0),life:0.5,s0:0.06,s1:0.18,op:0.9}));};
 // 能力が上がった・下がった（能力ごとの色の筋が上か下へ流れる）
-const ST_COL={atk:0xff6040,def:0x40a0ff,spd:0x60e060,acc:0xffe040,eva:0xd080ff};
+const ST_COL={atk:0xff6040,def:0x3878ff,spd:0x18dcd0,acc:0xffe040,eva:0xd080ff};
 BEV.stat=async(side,k,dv)=>{const m=mOf(side);if(!m)return;const col=ST_COL[k]||0xffffff,h=Math.max(0.8,monH(m)),up=dv>0,n=Math.abs(dv)>1?2:1;
   const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,h*1.3,24,1,true),fxBasic({color:col,transparent:true,opacity:0,blending:FX_ADD,depthWrite:false,side:THREE.DoubleSide}));ring.position.copy(m.position).add(V(0,h*0.65,0));battleScene.add(ring);
   const fl=emit(0.7*n,40,()=>{const a=rnd(0,6.28),y0=up?rnd(0,0.3):h*1.2;sp({tex:'spark',color:col,pos:m.position.clone().add(V(Math.cos(a)*0.65,y0,Math.sin(a)*0.65)),vel:V(0,up?rnd(2.5,4):-rnd(2.5,4),0),life:0.4,s0:0.16,s1:0.08,exact:1,round:1});});

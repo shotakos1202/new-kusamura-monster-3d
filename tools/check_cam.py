@@ -10,7 +10,8 @@ startBattle(newMon('namitama',19),false);
 for(let i=0;i<300;i++){await wait(100);if(B.on&&B.pm&&B.em&&$('cmd').style.display!=='none')break;}
 out.push('start w='+B.cam.w.toFixed(2)+' intro='+B.intro);
 SET.bspd=3;const keys=Object.keys(NFX).concat(['fire','water','leaf','rock','spark','glare','buff','sweet','sand','tackle','peck']);
-for(const k of keys){let err=null;const p=fxPlay(k,B.pm,B.em,0xffffff,1).catch(e=>{err=String(e).slice(0,120);});
+const by={};Object.values(MV).forEach(m=>{if(m&&m.fx)by[m.fx]=m;});/* 技の タイプも 入れて、本番と 同じ 描き方で 確かめる */
+for(const k of keys){let err=null;B.curMv=by[k]||null;const p=fxPlay(k,B.pm,B.em,0xffffff,1).catch(e=>{err=String(e).slice(0,120);});
  B.camLeak=null;const r=await Promise.race([p.then(()=>'done'),wait(15000).then(()=>'timeout')]);
  await wait(300);
  if(r!=='done'||err||B.camLeak||B.cam.w>0.02)out.push(k+' '+r+' leak='+B.camLeak+' w='+B.cam.w.toFixed(2)+(err?' ERR '+err:''));

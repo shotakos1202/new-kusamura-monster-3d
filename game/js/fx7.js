@@ -7,15 +7,15 @@ async function rise(c,col,o={}){const {aM,n}=c;const back=await tintSky(o.sky||0
   const mc=o.circle===false?null:magicCircle(aM.position.clone().add(V(0,0.08,0)),col,1.1);await Promise.all([orb,o.during?o.during(h):charge(aM.position.clone(),col,dur*0.85,1.5)]);flashMon(aM,col,0.5);if(mc)mc.stop();return back;}
 async function finish(back){await back(0.5);await camBack(0.4);}
 // 横から両者を映す
-function sideCam(c,dist,h,k,dur){const m=c.aM.position.clone().lerp(c.dM.position,k==null?0.5:k);return camGo(m.clone().addScaledVector(c.side,dist||5.5).add(V(0,h==null?2.2:h,0)),m.clone().add(V(0,0.6,0)),dur||0.4,false);}
+function sideCam(c,dist,h,k,dur){const m=c.aM.position.clone().lerp(c.dM.position,k==null?0.5:k);/* たて長の 画面：真横だと 2ひきとも 切れるので、ななめ うしろから */const as=bcam.aspect||1;if(as<0.95){const t=as<0.6?0.36:0.62,D=Math.max(6.4,(dist||5.5)+0.6);return camGo(m.clone().addScaledVector(c.n,-Math.cos(t)*D).addScaledVector(c.side,Math.sin(t)*D).add(V(0,Math.max(2.1,h==null?2.2:h),0)),m.clone().add(V(0,0.7,0)),dur||0.4,false);}return camGo(m.clone().addScaledVector(c.side,dist||5.5).add(V(0,h==null?2.2:h,0)),m.clone().add(V(0,0.6,0)),dur||0.4,false);}
 // 相手を正面寄りから映す
-function tgtCam(c,back,off,h,lookH,dur){const p=c.dM.position.clone();return camGo(p.clone().addScaledVector(c.n,-(back||4)).addScaledVector(c.side,off==null?2:off).add(V(0,h==null?1:h,0)),p.clone().add(V(0,lookH==null?0.8:lookH,0)),dur||0.4,false);}
+function tgtCam(c,back,off,h,lookH,dur){const p=c.dM.position.clone();if(lookH!=null)lookH=Math.min(lookH,Math.hypot(back||4,off==null?2:off)*.20+monH(c.dM)*.45);return camGo(p.clone().addScaledVector(c.n,-(back||4)).addScaledVector(c.side,off==null?2:off).add(V(0,h==null?1:h,0)),p.clone().add(V(0,lookH==null?0.8:lookH,0)),dur||0.4,false);}
 // 爆発（色2つ、広がる輪つき）
 function boom(pos,col,c1,n,pw){for(let i=0;i<(n||30);i++)sp({tex:'glow',color:i%3?col:0xffffff,c1:c1,pos:pos.clone(),vel:V(rnd(-1,1),rnd(-0.3,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(3,6)*(pw||1)),life:0.55,s0:0.45,s1:0.04,drag:3});for(let i=0;i<3;i++)setTimeout(()=>groundRing(pos,col,1.4+i*0.9,0.6),i*90);}
 // 煙のかさ
 function smoke(pos,col,n){for(let i=0;i<(n||14);i++)sp({tex:'soft',color:col||0x3a3030,add:false,pos:pos.clone().add(V(rnd(-0.5,0.5),rnd(0,0.6),rnd(-0.5,0.5))),vel:V(rnd(-1.2,1.2),rnd(1,2.5),rnd(-1.2,1.2)),life:1.2,s0:0.5,s1:1.6,op:0.6});}
 // 上向きの矢じるし（能力アップの印）
-async function statArrows(m,cols){const h=Math.max(1,monH(m));for(const col of cols){for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.28,3),fxBasic({color:col,transparent:true,blending:FX_ADD}));meshP(t,{pos:m.position.clone().add(V(rnd(-0.6,0.6),rnd(0.1,h*0.6),rnd(-0.6,0.6))),vel:V(0,2.4,0),life:0.6,s0:1,s1:0.6});}await wait(140);}}
+async function statArrows(m,cols){const h=Math.max(1,monH(m));for(const col of cols){if(typeof elSp==='function'&&ELT.ok&&!EL_OLD){for(let i=0;i<5;i++){const a=i*1.2566+rnd(-.2,.2);elSp({k:'arrow',p:col,pos:m.position.clone().add(V(Math.cos(a)*.62,h*rnd(.05,.35),Math.sin(a)*.62)),vel:V(0,rnd(1.5,2.1),0),life:.75,s0:.34,s1:.46,fw:.3,hold:.6});await wait(45);}elGround(m.position.clone(),'ring',col,.4,2.4,.55);await wait(150);continue;}for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.28,3),fxBasic({color:col,transparent:true,blending:FX_ADD}));meshP(t,{pos:m.position.clone().add(V(rnd(-0.6,0.6),rnd(0.1,h*0.6),rnd(-0.6,0.6))),vel:V(0,2.4,0),life:0.6,s0:1,s1:0.6});}await wait(140);}}
 // 地面から生える円すい（木・岩・氷の柱）を順番に
 async function spikeRing(cen,n,r,make,h,col){const ms=[];for(let i=0;i<n;i++){const a=i/n*6.28+rnd(-0.15,0.15);const m=make();m.position.copy(cen).add(V(Math.cos(a)*r,-h,Math.sin(a)*r));battleScene.add(m);ms.push(m);tween(0.22,k=>m.position.y=cen.y-h+ezo(k)*h*1.05);if(col)debris(m.position.clone().add(V(0,h,0)),col,2,0.06);await wait(35);}return ms;}
 async function sinkAll(ms,h){await tween(0.35,k=>ms.forEach(m=>m.position.y-=h*0.06));ms.forEach(m=>battleScene.remove(m));}
@@ -277,7 +277,7 @@ NFX.x_kokoro=async c=>{const {aM,n}=c;const back=await tintSky(0x0a0604,0.5,0.4)
 
 /* ---------- どく ---------- */
 // どくのたいほう：毒の沼から毒の大玉がふくれあがり、撃ちこんで毒の雲が広がる
-NFX.x_taihou=async c=>{const {a,aM,dM,d,n}=c;const back=await tintSky(0x12041a,0.5,0.3);const h=Math.max(1,monH(aM)),a0=angOf(n);const sw=new THREE.Mesh(new THREE.CircleGeometry(1.4,32),fxBasic({color:0x6a2090,transparent:true,opacity:0.7,depthWrite:false}));sw.rotation.x=-Math.PI/2;sw.position.copy(aM.position).add(V(0,0.12,0));battleScene.add(sw);
+NFX.x_taihou=async c=>{const {a,aM,dM,d,n}=c;const back=await tintSky(0x12041a,0.5,0.3);const h=Math.max(1,monH(aM)),a0=angOf(n);const sw=kPoolMesh(1.4,'poison',0.75);sw.rotation.x=-Math.PI/2;sw.position.copy(aM.position).add(V(0,0.12,0));battleScene.add(sw);
   const b=sludgeMesh(0.2);b.position.copy(a).addScaledVector(n,0.8).add(V(0,0.5,0));b.scale.setScalar(0.1);battleScene.add(b);const orb=camOrbit(aM.position.clone(),3+h*0.4,0.4,a0+1.1,a0+0.2,1.3,b.position.clone());
   await Promise.all([orb,bubbleUp(aM.position.clone(),0xc080ff,1.2,1.3),tween(1.3,k=>{b.scale.setScalar(0.1+ezo(k)*2);b.scale.y*=1+Math.sin(k*30)*0.05;if(Math.random()<0.3)meshP(sludgeMesh(0.05),{pos:aM.position.clone().add(V(rnd(-1,1),0.2,rnd(-1,1))),vel:b.position.clone().sub(aM.position).multiplyScalar(1.4),life:0.6,s0:1,s1:0.3});})]);
   battleScene.remove(b);sideCam(c,6,2,0.5,0.3);await shot(c,{mesh:sludgeMesh(0.42),col:0xb060e0,size:0.42,dur:0.5,arc:1,tcol:0x8a40b0,tl:0.4});tgtCam(c,5,2.2,1.4,0.8,0.2);scrFlash(0.6,100);splash(d.clone(),0x8a40b0,30,4);
@@ -285,7 +285,7 @@ NFX.x_taihou=async c=>{const {a,aM,dM,d,n}=c;const back=await tintSky(0x12041a,0
   await tween(0.4,k=>sw.material.opacity=0.7*(1-k));battleScene.remove(sw);await finish(back);};
 // どくのぬま：毒の沼が広がり、毒の噴水がいくつもわき上がる
 NFX.x_numa=async c=>{const {dM,d,n}=c;const back=await rise(c,0xb060e0,{sky:0x12041a,op:0.5,dur:0.6});const p=dM.position.clone();tgtCam(c,5,2.6,2,0.6,0.35);
-  const m=new THREE.Mesh(new THREE.CircleGeometry(2,40),fxBasic({color:0x5a1880,transparent:true,opacity:0.8,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(p).add(V(0,0.12,0));m.scale.setScalar(0.01);battleScene.add(m);
+  const m=kPoolMesh(2.2,'poison',0.8);m.rotation.x=-Math.PI/2;m.position.copy(p).add(V(0,0.12,0));m.scale.setScalar(0.01);battleScene.add(m);
   await Promise.all([tween(0.5,k=>m.scale.setScalar(Math.max(0.01,ezo(k)))),bubbleUp(p.clone(),0xc080ff,1.6,0.8)]);
   for(let i=0;i<6;i++){const a=i/6*6.28;const q=p.clone().add(V(Math.cos(a)*1.3,0.1,Math.sin(a)*1.3));emit(0.35,40,()=>meshP(sludgeMesh(rnd(0.04,0.08)),{pos:q.clone(),vel:V(rnd(-0.5,0.5),rnd(4,6),rnd(-0.5,0.5)),life:0.7,s0:1,s1:0.4,g:-9}));battleImpactSound(0.5);await wait(110);}
   await wait(200);emit(0.5,80,()=>meshP(sludgeMesh(rnd(0.05,0.1)),{pos:p.clone().add(V(rnd(-0.3,0.3),0.1,rnd(-0.3,0.3))),vel:V(rnd(-1,1),rnd(5,7),rnd(-1,1)),life:0.8,s0:1,s1:0.4,g:-9}));pillar(p.clone(),0xb060e0,4,0.6,0.7);scrFlash(0.5,90);
