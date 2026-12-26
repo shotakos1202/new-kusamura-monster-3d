@@ -34,9 +34,9 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   const SH=townHouse(mp,{x:16,z:-24,w:6,d:5,h:3.2,roof:0x3a8ad8,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('oamiS','door')});
   const GY=townHouse(mp,{x:-18,z:-54,w:11,d:9,h:5,roof:0xf0c830,wall:0xf8f4e8,face:'s',label:'オオアミジム',label2:'リーダー シラサト',go:()=>kfGym6()});
   const H1=townHouse(mp,{x:18,z:-54,w:6,d:5,h:3.2,roof:0xe0913c,wall:0xf4ecd8,face:'s',go:()=>goMap('oamiH1','door')});
-  const H2=townHouse(mp,{x:-30,z:-30,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'e',go:()=>goMap('oamiH2','door')});
-  const HW=townHouse(mp,{x:30,z:-30,w:6,d:5,h:3.2,roof:0xc8402e,wall:0xf4ece0,face:'w',label:'わざの たつじん',label2:'忘れた技を 思い出す',go:()=>goMap('oamiW','door')});
-  [[21,26.8,-31,-29],[21,23,-37.8,-31],[-17,-15,-20.9,-17],[15,17,-21.4,-17],[-35.6,-2.8,-17,-15],[2.8,26,-17,-15],[-19,-17,-49.4,-42.3],[17,19,-51.4,-42.3],[-26.8,-21,-31,-29],[-23,-21,-37.8,-31]].forEach(r=>cityPave(mp,r,'brick'));[[-9.4,-3.0,-49,-43],[3.0,9.4,-49,-43]].forEach(r=>cityPave(mp,r,'plaza'));
+  const H2=townHouse(mp,{x:-30,z:-30,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'s',go:()=>goMap('oamiH2','door')});
+  const HW=townHouse(mp,{x:30,z:-30,w:6,d:5,h:3.2,roof:0xc8402e,wall:0xf4ece0,face:'s',label:'わざの たつじん',label2:'忘れた技を 思い出す',go:()=>goMap('oamiW','door')});
+  [[29,31,-27.4,-17],[-17,-15,-20.9,-17],[15,17,-21.4,-17],[-35.6,-2.8,-17,-15],[2.8,26,-17,-15],[-19,-17,-49.4,-42.3],[17,19,-51.4,-42.3],[-31,-29,-27.4,-17]].forEach(r=>cityPave(mp,r,'brick'));[[-9.4,-3.0,-49,-43],[3.0,9.4,-49,-43]].forEach(r=>cityPave(mp,r,'plaza'));
   // 大きな ビル
   [[-30,-86,0xd8d0c4,0],[30,-86,0xc8d0d8,2],[30.8,-12,0x8aa8a4,1],[-30.6,-54,0xd0c8c0,0],[-30.6,-10.4,0xc8d4dc,2],[30.4,-54,0x9aa0bc,1]].forEach(([x,z,wall,ty])=>cityBuilding(mp,x,z,{wall,ty,apron:1.2}));
   /* 塔の わきの 駐車場と、とまっている 車 */{const A=cityLot(mp,[-35.6,-27.4,-74.6,-69.4],3),B=cityLot(mp,[27.4,35.6,-74.6,-69.4],3);cityCars(mp,[[...A(0),0,0x5a8ac8,0],[...A(2),Math.PI,0xf4f2ec,0],[...B(1),0,0xf4f2ec,2],[...B(2),0,0xd85a4a,0],[-29.4,-38.95,-Math.PI/2,0xf0c040,1],[12.2,-41.05,Math.PI/2,0xf4f2ec,2],[-1.35,-31.2,0,0x6ab098,0]]);}

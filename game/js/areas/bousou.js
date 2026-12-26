@@ -26,9 +26,9 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   mp.trails.push(C(-36,-30,0,-30,1.4),C(0,-30,0,-72,1.4),C(0,-30,0,-6,1.2));addTrails(mp);
   const CT=townHouse(mp,{x:-16,z:-16,w:8,d:6,h:3.6,roof:0x8a3a5a,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('bousouC','door')});
   const SH=townHouse(mp,{x:14,z:-16,w:6,d:5,h:3.2,roof:0x5a7a3a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('bousouS','door')});
-  const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5a2a6a,wall:0xf0e8f4,face:'w',label:'ぼうそうむらジム',label2:'リーダー マツナガ',go:()=>goMap('bousouG','door')});
-  const H1=townHouse(mp,{x:-16,z:-50,w:6,d:5,h:3.2,roof:0x6a4a2a,wall:0xf4ecd8,face:'e',go:()=>goMap('bousouH','door')});
-  paveRect(mp,[-17,-15,-13,-8],'#c8c4bc');paveRect(mp,[13,15,-13.5,-8],'#c8c4bc');paveRect(mp,[1.4,8.5,-51,-49],'#c8c4bc');paveRect(mp,[-12.5,-1.4,-51,-49],'#c8c4bc');paveRect(mp,[-17,15,-9,-7],'#c8c4bc');
+  const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5a2a6a,wall:0xf0e8f4,face:'s',label:'ぼうそうむらジム',label2:'リーダー マツナガ',go:()=>goMap('bousouG','door')});
+  const H1=townHouse(mp,{x:-16,z:-50,w:6,d:5,h:3.2,roof:0x6a4a2a,wall:0xf4ecd8,face:'s',go:()=>goMap('bousouH','door')});
+  paveRect(mp,[-17,-15,-13,-8],'#c8c4bc');paveRect(mp,[13,15,-13.5,-8],'#c8c4bc');/* ジムと 民家は 南向き（2026-12-27 本人「正面を 向かせて」）：戸口から 南へ 出て、まん中の 道へ */paveRect(mp,[13,15,-45.4,-42],'#c8c4bc');paveRect(mp,[1.4,15,-42,-40],'#c8c4bc');paveRect(mp,[-17,-15,-47.4,-42],'#c8c4bc');paveRect(mp,[-17,-1.4,-42,-40],'#c8c4bc');paveRect(mp,[-17,15,-9,-7],'#c8c4bc');
   // りゅうの 像
   {const st=new THREE.Group();spDragon(st);st.position.set(-8,0,-30);g.add(st);mp.blocks.push([-9.6,-6.4,-31.6,-28.4]);
     mp.inter.push({x:-8,z:-27.6,fz:-28.4,r:1.4,act:()=>say(['りゅうの 像だ。','「この 地を まもる りゅうへ」と ほられている。'])});}

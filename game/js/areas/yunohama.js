@@ -85,9 +85,9 @@ function buildYunohama(){const mp=newMap();mp.area='ユノハマシティ';mp.bo
   const SH=townHouse(mp,{x:12,z:-24,w:6,d:5,h:3.2,roof:0x3a8ad8,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('yunoS','door')});
   const GY=townHouse(mp,{x:-16,z:-62,w:11,d:9,h:5,roof:0xe86a2a,wall:0xfff0e0,face:'s',model:'gym_fire',label:'ユノハマジム',label2:'リーダー ヒバナ',go:()=>goMap('yunoG','door')});
   const ON=townHouse(mp,{x:16,z:-62,w:12,d:8,h:4,roof:0x5a3a2a,wall:0xf4e8d0,face:'s',label:'ユノハマおんせん',label2:'どなたでも どうぞ',go:()=>goMap('yunoOnsen','door')});
-  const H1=townHouse(mp,{x:-26,z:-34,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'e',go:()=>goMap('yunoH1','door')});
-  const H2=townHouse(mp,{x:26,z:-34,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'w',go:()=>goMap('yunoH2','door')});
-  paveRect(mp,[-15,-13,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[-17,-15,-57.5,-48]);paveRect(mp,[15,17,-58,-48]);paveRect(mp,[-23,-12,-35,-33],'#c8c4bc');paveRect(mp,[12,23,-35,-33],'#c8c4bc');paveRect(mp,[-14,-12,-44,-16]);paveRect(mp,[12,14,-44,-16]);
+  const H1=townHouse(mp,{x:-26,z:-34,w:6,d:5,h:3.2,roof:0x8a5a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('yunoH1','door')});
+  const H2=townHouse(mp,{x:26,z:-34,w:6,d:5,h:3.2,roof:0x3a6a5a,wall:0xf4f0e6,face:'s',go:()=>goMap('yunoH2','door')});
+  paveRect(mp,[-15,-13,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[-17,-15,-57.5,-48]);paveRect(mp,[15,17,-58,-48]);paveRect(mp,[-27,-25,-31.4,-28],'#c8c4bc');paveRect(mp,[-25,-14,-30,-28],'#c8c4bc');paveRect(mp,[25,27,-31.4,-28],'#c8c4bc');paveRect(mp,[14,25,-30,-28],'#c8c4bc');paveRect(mp,[-14,-12,-44,-16]);paveRect(mp,[12,14,-44,-16]);
   // 町の まん中の 足湯と、湯けむりの 出る 穴
   const yuM=M(0x8ad8d0,{transparent:true,opacity:0.85,roughness:0.1,flatShading:false,emissive:0x2a8a80,emissiveIntensity:0.3});
   {thFootbath(g,0,-46);const ft=new THREE.Group();mk(BX(5.3,0.05,3.3),yuM,0,0.40,0,ft,false);ft.position.set(0,0,-46);g.add(ft);mp.blocks.push([-3.9,3.9,-48.1,-43.9]);

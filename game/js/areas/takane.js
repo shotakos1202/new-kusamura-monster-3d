@@ -88,8 +88,8 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   const SH=townHouse(mp,{x:12,z:-24.2,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});
   const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5ab0e0,wall:0xf4fbff,face:'s',label:'タカネジム',label2:'リーダー フウカ',go:()=>goMap('takaneG','door')});
   const H1=townHouse(mp,{x:-14,z:-50,w:6,d:5,h:3.2,roof:0xb84a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('takaneH1','door')});
-  const H2=townHouse(mp,{x:-14.2,z:-72,w:6,d:5,h:3.2,roof:0x6a6a8a,wall:0xf0f0f4,face:'e',go:()=>goMap('takaneH2','door')});
-  paveRect(mp,[-13,-11,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[13,15,-45,-38]);paveRect(mp,[-15,-13,-47.5,-38]);paveRect(mp,[-10.5,-2,-73,-71],'#c8c4bc');paveRect(mp,[-13,-11,-34,-16]);paveRect(mp,[11,13,-34,-16]);
+  const H2=townHouse(mp,{x:-14.2,z:-72,w:6,d:5,h:3.2,roof:0x6a6a8a,wall:0xf0f0f4,face:'s',go:()=>goMap('takaneH2','door')});
+  paveRect(mp,[-13,-11,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[13,15,-45,-38]);paveRect(mp,[-15,-13,-47.5,-38]);paveRect(mp,[-15.2,-13.2,-69.4,-64],'#c8c4bc');paveRect(mp,[-13,-11,-34,-16]);paveRect(mp,[11,13,-34,-16]);
   tkWindmill(mp,-26,-14,0.3);tkWindmill(mp,26,-12,-0.3);tkWindmill(mp,28,-72,-0.6);tkWindmill(mp,-28,-60,0.5);
   // 展望台：がけの ふちから 下の 町が 見える
   {fenceLine(mp,22,-40,32,-40,0);fenceLine(mp,22,-40,22,-44,0);finishFences(mp,M(0xa07650));}
