@@ -615,7 +615,8 @@
     "40": "kirisaku",
     "45": "kyukoka",
     "52": "yaminohado",
-    "60": "daichi"
+    "60": "daichi",
+    "66": "kemononoou"
    },
    "desc": "耳の 輪の 模様で 音を 操る。 大声は 岩をも 揺らす。",
    "habitat": {
@@ -745,7 +746,8 @@
     "39": "kamae",
     "44": "yoroikudaki",
     "50": "daichi",
-    "58": "oogoe"
+    "58": "oogoe",
+    "64": "kemononoou"
    },
    "desc": "山の モフタヌたちを 束ねる 親分。 太鼓腹を 叩くと やまびこが 返って くる。",
    "habitat": {
@@ -818,7 +820,8 @@
     "55": "gamanoabura",
     "58": "kirisaku",
     "60": "jihibiki",
-    "63": "dosukoi"
+    "63": "dosukoi",
+    "68": "kemononoou"
    },
    "desc": "9本の しっぽに 福を ためこむ 白い きつね。なでると その日は いいことが 起きると 言われ、旅人に 大切にされる。",
    "habitat": {
@@ -864,7 +867,8 @@
     "56": "jihibiki",
     "60": "dosukoi",
     "64": "oogoe",
-    "68": "daichi"
+    "68": "daichi",
+    "72": "kemononoou"
    },
    "desc": "一日の ほとんどを 寝転んで 過ごす。 起こすと ものすごい 力で 押しつぶして くる。",
    "habitat": {
@@ -918,7 +922,8 @@
     "56": "oogoe",
     "60": "psychokinesis",
     "64": "dosukoi",
-    "68": "daichi"
+    "68": "daichi",
+    "72": "kemononoou"
    },
    "desc": "何でも 知っている 白い 獣。 迷った 旅人の 前に 現れ 道を 教える。",
    "habitat": {

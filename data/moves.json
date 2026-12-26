@@ -420,12 +420,21 @@
 },
 "soranoou": {
 "n": "そらのおう",
-"t": "normal",
+"t": "flying",
 "p": 120,
 "acc": 90,
 "recharge": true,
 "d": "つぎの ターン うごけない",
 "fx": "x_skyking"
+},
+"kemononoou": {
+"n": "けもののおう",
+"t": "normal",
+"p": 120,
+"acc": 90,
+"recharge": true,
+"d": "つぎの ターン うごけない",
+"fx": "x_beastking"
 },
 "morinoibuki": {
 "n": "もりの いぶき",
