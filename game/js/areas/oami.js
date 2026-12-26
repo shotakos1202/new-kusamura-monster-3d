@@ -72,7 +72,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,waza:HW.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};
   mp.camOff=[0,11,12];mp.song='oami';kfOami(mp);return mp;}
 
-function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。','あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。']});}
+function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。'].concat(kfWhen('あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。','黒い 塔から 人が いなく なって、町の みんなも ほっと してるよ。'))});}
 function buildOamiShop(){return buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:['大きな 町だから、品ぞろえも 自慢なの！']});}
 function buildOamiH1(){return buildSimpleHouse({back:'oami',sp:'h1',area:'オオアミシティ',wall:0xf6ead0,rug:0x8a5a3a,kitchen:true,people:[
   {look:{style:'bun',hair:0xdddddd,top:0x8a5ad0,topD:0x6a3ab0,dress:true,pants:0xffd2a8},talk:async()=>{const N='おばあさん',F=G.flags;
@@ -82,8 +82,8 @@ function buildOamiH1(){return buildSimpleHouse({back:'oami',sp:'h1',area:'オオ
     await say(['まあ！ バッジが '+n+'つも！ がんばったのねえ。','これ、ごほうびよ。'],N);F.oaBadge=1;await hmGive('ballultra',3);}},
   {look:{style:'spiky',hair:0x2a1a12,top:0xf0c830,topD:0xd0a810,scale:0.78},lines:['シラサトさん、ときどき ぼくと 遊んで くれるんだ！']}]});}
 function buildOamiH2(){return buildSimpleHouse({back:'oami',sp:'h2',area:'オオアミシティ',wall:0xeef0f6,rug:0x3a6a5a,people:[
-  {look:{style:'short',hair:0x3a2a1a,top:0x3a6a5a,topD:0x2a4a3a,pants:0x3b3b5c},lines:['塔が 建つ 前、あそこは 星見の 丘 だったんだ。','黒い 服の 人たちは、夜に なると 塔へ 何かを 運んでいるよ。']},
-  {look:{style:'bun',hair:0x8a4a2a,top:0xf0a040,topD:0xd08020,dress:true,pants:0xffd2a8},lines:['東の ぼうそうむらへ 行く 道も、ふさがれちゃって 困ってるの。']}]});}
+  {look:{style:'short',hair:0x3a2a1a,top:0x3a6a5a,topD:0x2a4a3a,pants:0x3b3b5c},lines:['塔が 建つ 前、あそこは 星見の 丘 だったんだ。'].concat(kfWhen('黒い 服の 人たちは、夜に なると 塔へ 何かを 運んでいるよ。','黒い 服の 人たちが いなくなって、夜が 静かに なったよ。','いつか また、あそこで みんなで 星を 見たいなあ。'))},
+  {look:{style:'bun',hair:0x8a4a2a,top:0xf0a040,topD:0xd08020,dress:true,pants:0xffd2a8},lines:kfWhen(['東の ぼうそうむらへ 行く 道も、ふさがれちゃって 困ってるの。'],['東の ぼうそうむらへ 行く 道、やっと 通れるように なったの！'])}]});}
 
 /* ---------- わざの たつじんの 家：忘れた技を 思い出す（menu.js の pRecall） ---------- */
 function buildOamiWaza(){const mp=hmRoom({wall:0xefe2c4,back:'oami',sp:'waza',area:'オオアミシティ'});

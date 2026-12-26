@@ -1,6 +1,6 @@
 // story
 /* ---------- story events ---------- */
-async function momTalk(){const mom=G.map.mom;if(G.flags.villageAttack&&!G.flags.momRaid){G.flags.momRaid=1;mom.style='face';setFace(mom,'sad');await say(['……あなたが 無事で、本当に よかった。','おじいちゃんのこと……お願いね。','でも、約束して。あなたまで いなくならないで。'],'ママ');mom.style='glance';return;}if(!G.party){await say(['おじいちゃんが呼んでたわよ。','隣の緑の屋根の家ね。'],'ママ');return;}
+async function momTalk(){const mom=G.map.mom;if(G.flags.gameClear&&!G.flags.momTold)return fsMomTalk(G.map);if(G.flags.villageAttack&&!G.flags.momRaid){G.flags.momRaid=1;mom.style='face';setFace(mom,'sad');await say(['……あなたが 無事で、本当に よかった。','おじいちゃんのこと……お願いね。','でも、約束して。あなたまで いなくならないで。'],'ママ');mom.style='glance';return;}if(!G.party){await say(['おじいちゃんが呼んでたわよ。','隣の緑の屋根の家ね。'],'ママ');return;}
 G.lastHeal={map:'home',spawn:'mom'};if(G.team.some(m=>m.hp<stat(m).hp||m.st)){mom.style='face';await say(['あら、おかえり。','……まあ、疲れてるみたいね。','少し休んでいきなさい。'],'ママ');await healAll({map:'home',spawn:'mom'});await say(['モンスターたちは元気になった！','行ってらっしゃい。無理はしないでね。'],'ママ');mom.style='glance';}
 else if(G.flags.ending){await say(['家族 みんなで ごはんを 食べるのって、やっぱり いいわね。','……でも、あなたは まだ 旅を 続けるんでしょう？ ふふ、行ってらっしゃい！'],'ママ');if(G.flags.gameClear)await say(['そういえば、ハナサキの イワイさんから 手紙が 来てたわよ。','「また 勝負しに 来い」ですって。ほかの ジムリーダーさんたちも、待ってるみたい。'],'ママ');}else await say(['あら、'+mName(G.party)+'と仲良くなったのね。','父さんと兄ちゃんも、昔はそうやって旅に出たのよ……。','気をつけて行ってらっしゃい！'],'ママ');}
 async function elderTalk(){if(G.flags.ending)return urElder();if(!G.party){await say(['好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');return;}

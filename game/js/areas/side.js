@@ -141,10 +141,10 @@ qOn('miraiHill',mp=>{const id='mh_star',N='天文学者 ステラ';qNpc(mp,sL('l
 /* ===== 第3・4章 ===== */
 QUESTS.v_fence={t:'村の 柵を なおそう',a:'とよっちょむら',w:'大工の ゲンさん',ch:3,ready:()=>!!G.flags.villageAttack,st:['村に ちらばった 材木を 4つ 集める。（{b}／4）','ゲンさんに 渡す。'],rw:{superpotion:5,money:2000}};
 qOn('village',mp=>{const id='v_fence',N='大工の ゲンさん';qNpc(mp,sL('gramp',{band:true,top:0xc87a3a,topD:0xa05a2a}),12.4,9,Math.PI,async()=>{const s=qS(id);
-  if(!s){await qAsk(id,N,['黒服の やつら、好き放題 こわして いきやがって……','柵を なおしたいんだが、材木が 村じゅうに ちらばっちまった。','すまねえ、集めて きてくれねえか。長老さまが 帰って くる 前に、元どおりに したいんだ。'],['おう、ありがとよ！ 4つ あれば 足りる！']);return;}
+  if(!s){await qAsk(id,N,['黒服の やつら、好き放題 こわして いきやがって……','柵を なおしたいんだが、材木が 村じゅうに ちらばっちまった。',G.flags.ending?'すまねえ、集めて きてくれねえか。早く 元どおりに したいんだ。':'すまねえ、集めて きてくれねえか。長老さまが 帰って くる 前に、元どおりに したいんだ。'],['おう、ありがとよ！ 4つ あれば 足りる！']);return;}
   if(s===1){await say(['あと '+(4-qBits(id))+'つだ。村の はしっこまで とばされてる かもな。'],N);return;}
-  if(s===2){await say(['よっしゃ！ これだけ ありゃ、前より がんじょうに できるぞ！'],N);kfHold();await fade(1);for(let i=0;i<3;i++){sfx('bump');await wait(350);}await fade(0);await say(['トンテンカン……','柵は、みごとに 元どおりに なった！']);await say(['おまえの 父ちゃんも、若い ころ よく 手伝って くれたっけなあ。','無口だが、人の ために うごく、いい 男だった。……どこで 何を しているんだか。'],N);await qEnd(id);kfEnd();return;}
-  await say(['村の ことは まかせとけ。おまえは、長老さまを たのんだぞ。'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack);
+  if(s===2){await say(['よっしゃ！ これだけ ありゃ、前より がんじょうに できるぞ！'],N);kfHold();await fade(1);for(let i=0;i<3;i++){sfx('bump');await wait(350);}await fade(0);await say(['トンテンカン……','柵は、みごとに 元どおりに なった！']);await say(['おまえの 父ちゃんも、若い ころ よく 手伝って くれたっけなあ。','無口だが、人の ために うごく、いい 男だった。……'+(G.flags.ending?'むかしの 話だがな。':'どこで 何を しているんだか。')],N);await qEnd(id);kfEnd();return;}
+  await say(G.flags.faSorry?['コニシの やつ、あいかわらず 無口だが……手つきは、むかしの ままだ。','村の ことは、おれたちに まかせとけ！']:G.flags.ending?['長老さまも 無事で、本当に よかった。村の ことは まかせとけ！']:['村の ことは まかせとけ。おまえは、長老さまを たのんだぞ。'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack);
   sPick(mp,id,[[-15,13],[20.4,10],[-14,-4],[-3,12.4]],sPlank,['材木を 拾った！'],['材木が そろった！ ゲンさんに 渡そう。']);});
 
 // にげる モフタヌ：しゃがんで 近づかないと にげる（3回 にげたら つかれて 止まる）

@@ -102,7 +102,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   else mp.triggers.push({r:[-1.8,1.8,-80,-79.6],go:()=>goMap('route7','south')});
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0xf0a030,topD:0xd08020,cap:0xf0d040,pants:0x3a3a4a},3.6,-76.4,Math.PI,open7?['フウカさんたちが がけくずれを かたづけて くれたんだ！','この 先の 7ばんどうろを ぬけると オオアミシティだよ。']:['この 先は オオアミシティへ 続く 道 なんだけど……','がけくずれで 今は 通れないんだ。ごめんね！'],null);
   addNPC(mp,{style:'bun',hair:0x78c8f0,top:0xf4f4f4,topD:0xd4d4d4,dress:true,pants:0xffd2a8},-4.4,-30,Math.PI/2,['タカネシティは 風の 町。いつも 風が ふいているの。','風車が 回っているのは、そのおかげよ。']);
-  addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a5a8a,topD:0x3a3a6a,beard:true,pants:0x4a4a3a},6,-62,0,['さいきん 空を 黒い 影が 飛ぶのを よく 見るんじゃ……','何か 悪い ことの 前ぶれで なければ よいが。']);
+  addNPC(mp,{style:'short',hair:0xdddddd,top:0x5a5a8a,topD:0x3a3a6a,beard:true,pants:0x4a4a3a},6,-62,0,kfWhen(['さいきん 空を 黒い 影が 飛ぶのを よく 見るんじゃ……','何か 悪い ことの 前ぶれで なければ よいが。'],['あの 黒い 影は、北の 空へ 飛んで いった きりじゃ。','……風が、まだ ざわついて おる。'],['このごろ、空を きれいな 鳥が 飛ぶんじゃ。羽が 夕日みたいに 光ってのう。','いい 風が ふく 前ぶれじゃな。']));
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x40a070,topD:0x208050,pants:0x303030},4.4,-44,Math.PI/2,['ジムリーダーの フウカさんは、ひこうタイプの 使い手だよ。','いわや でんきの 技が よく効くって うわさだ！','ジムの 中は、風が ふいて 体が 流されるんだって。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x78c8f0,topD:0x58a8d0,pants:0x3b3b5c,scale:0.8},-6,-8,0,['ひびきの どうくつを ぬけて きたの？ すごいね！']);
   yhSign(mp,-4,-8.4,0,'タカネシティ','風の 町',['看板に書いてある。','「タカネシティ」 山の 上の 風の 町']);
@@ -130,7 +130,7 @@ function buildTakaneH1(){return buildSimpleHouse({back:'takane',sp:'h1',area:'�
     await say(['おお、'+mName(ps)+'か！ いい つばさじゃ。','風車の 上に ひっかかっていた ものじゃ。持っていけ。'],N);F.tkFly=1;await hmGive('candy',1);}},
   {look:{style:'bun',hair:0x8a4a2a,top:0xf0d040,topD:0xd0b020,dress:true,pants:0xffd2a8},lines:['うちの 人、風車の 話に なると 止まらないのよ。']}]});}
 function buildTakaneH2(){return buildSimpleHouse({back:'takane',sp:'h2',area:'タカネシティ',wall:0xeef0f6,rug:0x6a6a8a,people:[
-  {look:{style:'short',hair:0x2a2a2a,top:0x3a3a48,topD:0x2a2a38,pants:0x2a2a30},lines:['オオアミシティは、黒い 塔の ある 大きな 町だよ。','あそこの 塔、さいきん あやしい 人たちが 出入りしてるって うわさだ。']},
+  {look:{style:'short',hair:0x2a2a2a,top:0x3a3a48,topD:0x2a2a38,pants:0x2a2a30},lines:kfWhen(['オオアミシティは、黒い 塔の ある 大きな 町だよ。','あそこの 塔、さいきん あやしい 人たちが 出入りしてるって うわさだ。'],['オオアミシティの 黒い 塔、もぬけの からに なったそうだよ。','あやしい 人たちは、どこへ 行ったんだろうね。'],['オオアミシティの 黒い 塔には、もう だれも いないよ。','星見の 丘に もどそうって 話が 出てるんだって。'])},
   {look:{style:'spiky',hair:0x2a1a12,top:0x78c8f0,topD:0x58a8d0,scale:0.78},lines:['がけくずれ、早く なおると いいなあ。']}]});}
 
 /* ---------- タカネジム：風の 床で 体が 流される。流れに 乗って 奥の フウカの 台へ ---------- */
