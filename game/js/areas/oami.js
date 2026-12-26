@@ -119,7 +119,7 @@ function buildOamiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   mp.solids.push({r:[-3,3,-13,-10],top:0.5});mk(BX(6,0.5,3),M(0x5a5a6a),0,0.25,-11.5,g);
   const statue=(x)=>{spGymStatue(mp,x,9.6,0x5a5a6a,'gem',0xffe040);base.push([x-0.55,x+0.55,9.05,10.15]);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.oami?['オオアミジム','リーダー シラサト','勝った トレーナー： きみの 名前が 刻まれている！']:['オオアミジム','リーダー シラサト','ふつうの 力と ひらめきの トレーナー'])});
-  const guide=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ オオアミジムへ！','ここは でんきと ノーマルの ジム。いわの 技が よく効くよ！','赤い スイッチを ふむと、黄色と 青の ゲートが 入れかわるんだ。']);
+  const guide=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,gymGuide('og_shirasato',['ようこそ オオアミジムへ！','ここは でんきと ノーマルの ジム。いわの 技が よく効くよ！','赤い スイッチを ふむと、黄色と 青の ゲートが 入れかわるんだ。']));
   addTrainer(mp,'og_raita',3.6,-1.4,-Math.PI/2,3.5);addTrainer(mp,'og_miku',-2.2,1.6,Math.PI,3);addTrainer(mp,'og_gouki',5,-7.6,-Math.PI/2,4);
   const sh=addTrainer(mp,'og_shirasato',0,-11.8,0,0);sh.grp.position.y=0.5;sh.trainer.sight=0;
   yhItems(mp,[['ogi',6,-2.6,0,'hyperpotion',1]]);

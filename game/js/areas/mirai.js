@@ -133,7 +133,7 @@ function buildMiraiGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym'
   mp.solids.push({r:[1.6,6.6,-13,-9.6],top:0.5});mk(BX(5,0.5,3.4),M(0x5a4a8a),4.1,0.25,-11.3,g);
   const statue=(x)=>{spGymStatue(mp,x,9.6,0x6a5aa0,'gem',0xc0a0ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.mirai?['ミライジム','リーダー サトリ','勝った トレーナー： きみの 名前が 刻まれている！']:['ミライジム','リーダー サトリ','未来を 見通す 心の トレーナー'])});
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ミライジムへ！','ここは エスパータイプの ジム。でんきや ひこうの 技が よく効くよ！','光る パネルに 乗ると、ワープ するんだ。']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,gymGuide('mg_satori',['ようこそ ミライジムへ！','ここは エスパータイプの ジム。でんきや ひこうの 技が よく効くよ！','光る パネルに 乗ると、ワープ するんだ。']));
   addTrainer(mp,'mg_nana',-5.4,-1.6,Math.PI/2,4);addTrainer(mp,'mg_rui',5.2,1.4,-Math.PI/2,4);addTrainer(mp,'mg_ren',-5,-10.6,Math.PI/2,4.5);
   const st=addTrainer(mp,'mg_satori',4.2,-11.6,0,0);st.grp.position.y=0.5;st.trainer.sight=0;
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('mirai','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';

@@ -136,7 +136,7 @@ function buildStadiumIn(){const mp=newMap(),g=mp.g,F=G.flags;mp.area='チャン�
   addNPC(mp,{style:'bun',hair:0x2a1a14,top:0xf0a020,topD:0xd08000,dress:true,pants:0xffd2a8},5.6,5.0,-Math.PI/2,['リーグの 途中では、センターは 使えないの。','ここで じゅうぶん 準備して 行きましょ！']);
   mp.triggers.push({r:[-1.2,1.2,8.7,9.6],go:()=>goMap('stadium','front')});mp.spawns={door:[0,7.8,Math.PI],nurse:[-5.4,-1.4,Math.PI],desk:[0,-5.6,Math.PI]};mp.camOff=[0,9.5,9.5];mp.song='center';return mp;}
 async function egDesk(){const F=G.flags,N='うけつけ',n=Object.keys(F.badges||{}).length;if(n<8){await say(['チャンピオンリーグの 受付です。','出場には、ジムバッジが 8つ いります。','今は '+n+'つですね。がんばって ください！'],N);return;}
-  await say(['チャンピオンリーグへ ようこそ！','ジムバッジ 8つ、たしかに 確認しました。','4人の リーグせんしに 勝ちぬき、決勝で 勝つと チャンピオンです。','途中で センターは 使えません。勝った あとに、道具で 準備して ください。'],N);
+  await say(['チャンピオンリーグへ ようこそ！','ジムバッジ 8つ、たしかに 確認しました。','4人の リーグせんしに 勝ちぬき、決勝で 勝つと チャンピオンです。','相手は Lv72〜82。手ごわいと 感じたら、各地の ジムリーダーとの 再戦で きたえるのが おすすめです。','途中で センターは 使えません。勝った あとに、道具で 準備して ください。'],N);
   if(await choose(['挑戦する！','やめておく'])!==0){await say(['準備が できたら、また どうぞ。'],N);return;}F.trainers=F.trainers||{};['lg1','lg2','lg3','lg4','lgF'].forEach(k=>delete F.trainers[k]);F.lgTeams=egRoll();G.lastHeal={map:'stadiumIn',spawn:'nurse'};await say(['それでは、まいります！ ごうんを 祈ります！'],N);await goMap('lg1','door');}
 /* リーグの 手持ち：15タイプから 6つ、進化しない モンスター（伝説・幻は のぞく）を 1体ずつ */
 const EG_NG=/^(null|hisui.*|shounon|uppy|minezou|sazanami|voidrem|rinshion|reiou|yuira|minamori|koume|kotarou|sasuke)$/,EG_LV=[[72,74],[73,75],[75,77],[77,79]];

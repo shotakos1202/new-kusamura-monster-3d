@@ -70,7 +70,7 @@ function buildBousouGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym
   {const b=new THREE.Group();thBell(b);b.position.set(0,0,5.4);g.add(b);mp.blocks.push([-1,1,5.1,5.7]);
     mp.inter.push({x:0,z:6.6,fz:5.7,r:1.3,act:async()=>{if(mp.gateOpen){await say(['りゅうの 鐘だ。']);return;}sfx('reveal');await say(['ゴーーン……']);mp.input=[];for(const i of mp.order){const e=mp.statues[i].em;e.emissiveIntensity=1;sfx('sel');await wait(700);e.emissiveIntensity=0;await wait(250);}await say(['像の 目が 順番に 光った……']);}});}
   mp.solids.push({r:[-3,3,-13,-10],top:0.5});mk(BX(6,0.5,3),M(0x5a3a6a),0,0.25,-11.5,g);
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ぼうそうむら ジムへ！','リーダーの マツナガさんは ドラゴンタイプの 使い手。','鐘を 鳴らすと、りゅうの 像の 目が 順番に 光る。同じ 順番で 像に ふれるんだ！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,gymGuide('bg_matsunaga',['ようこそ ぼうそうむら ジムへ！','リーダーの マツナガさんは ドラゴンタイプの 使い手。','鐘を 鳴らすと、りゅうの 像の 目が 順番に 光る。同じ 順番で 像に ふれるんだ！']));
   addTrainer(mp,'bg_homura',-2.6,8,Math.PI/2,3);addTrainer(mp,'bg_konoha',2.4,-2,Math.PI,3);addTrainer(mp,'bg_raizou',-4,-8.4,Math.PI/2,4);
   const ms=addTrainer(mp,'bg_matsunaga',0,-11.8,0,0);ms.grp.position.y=0.5;ms.trainer.sight=0;
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(['ぼうそうむらジム','リーダー マツナガ'])});

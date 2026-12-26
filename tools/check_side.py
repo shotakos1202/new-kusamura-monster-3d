@@ -27,12 +27,12 @@ for(const m of Object.keys(QMAP)){for(const st of [0,1,2,99]){reset({villageAtta
     if(q.it&&q.it.r){ok(near(q.it.x,q.it.z,1.6),m+' 物に 届く ('+q.it.x.toFixed(1)+','+q.it.z.toFixed(1)+')');ok(!old.some(i=>i.r&&Math.hypot(i.x-q.it.x,i.z-q.it.z)<0.9),m+' 物が ほかと 重ならない ('+q.it.x.toFixed(1)+','+q.it.z.toFixed(1)+')');}});}}
 // 通し：マップを 回りながら、しるしの ある 人と、見えている 物を ぜんぶ 調べる
 const wild={r2_hive:1,r5_wild:1};
-for(const id of Q0){const early=QUESTS[id].end;reset(early?{villageAttack:id==='s_flyer'?0:1,towerDone:0}:{});G.flags.q={};G.flags.qm={5:1,10:1,15:1,20:1,25:1,30:1};const maps=Object.keys(QMAP);let steps=0;
+for(const id of Q0){const early=QUESTS[id].end;reset(early?{villageAttack:id==='s_flyer'?0:1,towerDone:0}:{});G.flags.q={};G.flags.qm={5:1,10:1,15:1,20:1,25:1,30:1,33:1};const maps=Object.keys(QMAP);let steps=0;
   if(id==='note')G.flags.q={};
   for(let round=0;round<14&&!qDone(id);round++){for(const m of maps){if(qDone(id))break;const others={};const mp=go(m);const act0=JSON.stringify(qF(id)||0);
       // このお願いごとの ものだけを 動かすため、ほかは 解決ずみに しておく
       Q0.forEach(k=>{if(k!==id)G.flags.q[k]={s:99,b:0,n:0};});qRefresh();
-      for(const q of mp.qx.slice()){if(qDone(id))break;const k=q.k;if(q.c&&mp.npcs.includes(q.c)&&(k==='!'||k==='?'||(id==='m_cargo'||id==='f_lost'||id==='v_hide')&&!k)){P.x=pos(q.c).x+1;P.z=pos(q.c).z+1;const p=q.c.onTalk();await Promise.race([p,new Promise(r=>ST(r,4000))]);steps++;}
+      for(const q of mp.qx.slice()){if(qDone(id))break;const k=q.k;if(q.c&&mp.npcs.includes(q.c)&&(k==='!'||k==='?'||(id==='m_cargo'||id==='f_lost'||id==='v_hide'||id==='r5_compass')&&!k)){P.x=pos(q.c).x+1;P.z=pos(q.c).z+1;const p=q.c.onTalk();await Promise.race([p,new Promise(r=>ST(r,4000))]);steps++;}
         else if(q.it&&q.it.r){P.x=q.it.x;P.z=q.it.z+0.8;await Promise.race([q.it.act(),new Promise(r=>ST(r,4000))]);steps++;}}
       if(mp.qRacing&&!qDone(id)){const N=[[0,-31],[6,-38],[0,-47],[0,-56],[-7,-63],[0,-72],[0,-84]];G.mode='field';for(const [x,z] of N){P.x=x;P.z=z;mp.qx.slice().forEach(q=>q.tick&&q.tick(1,0.1));}for(let i=0;i<60&&!qDone(id);i++)await new Promise(r=>ST(r,20));}
       if(id==='f_lost'&&qS(id)===2&&m==='forest'){const kid=mp.qx.find(q=>q.c&&q.c.ghost);const sis=mp.qx.find(q=>q.c&&!q.c.ghost&&Math.abs(q.c.z0+12)<4&&q.c.x0>0);P.x=sis.c.x0;P.z=sis.c.z0+1.5;kid.c.grp.position.x=P.x+1;kid.c.grp.position.z=P.z;kfTick(mp);for(let i=0;i<60&&!qDone(id);i++)await new Promise(r=>ST(r,10));}
@@ -42,7 +42,7 @@ for(const id of Q0){const early=QUESTS[id].end;reset(early?{villageAttack:id==='
   ok(qDone(id),id+' 最後まで 進める（'+steps+'手、段階'+qS(id)+'）');if(qDone(id)){ok(Object.entries(QUESTS[id].rw).every(([k,n])=>k==='money'?G.money===n:G.bag[k]===n),id+' ごほうび '+JSON.stringify(G.bag)+G.money);
     const b=JSON.stringify([G.bag,G.money]);for(const m of maps){const mp=go(m);for(const q of mp.qx.slice()){if(q.c&&mp.npcs.includes(q.c)&&!mp.qRacing&&!/黒服/.test('')){wrong=true;await Promise.race([q.c.onTalk(),new Promise(r=>ST(r,1500))]);wrong=false;}}}ok(JSON.stringify([G.bag,G.money])===b,id+' 2回 もらえない');}}
 // 負けたとき
-for(const [id,m] of [['m_cargo','mirai'],['r7_ken','route7'],['o_quit','oami'],['cr_boss','crag'],['r3_nushi','seseragi'],['h_honey','hanasaki']]){reset({});Q0.forEach(k=>{(G.flags.q=G.flags.q||{})[k]={s:k===id?(id==='m_cargo'||id==='h_honey'?2:1):99,b:0,n:0};});const s0=qS(id);WIN=false;const mp=go(m);for(const q of mp.qx.slice()){if(q.it&&q.it.r)await q.it.act();else if(q.c&&mp.npcs.includes(q.c)&&(q.k||id==='m_cargo'))await q.c.onTalk();G.mode='field';}ok(qS(id)===s0,id+' 負けても 段階は そのまま');WIN=true;}
+for(const [id,m] of [['m_cargo','mirai'],['r5_compass','route5'],['r7_ken','route7'],['o_quit','oami'],['cr_boss','crag'],['r3_nushi','seseragi'],['h_honey','hanasaki']]){reset({});Q0.forEach(k=>{(G.flags.q=G.flags.q||{})[k]={s:k===id?(id==='m_cargo'||id==='h_honey'||id==='r5_compass'?2:1):99,b:0,n:0};});const s0=qS(id);WIN=false;const mp=go(m);for(const q of mp.qx.slice()){if(q.it&&q.it.r)await q.it.act();else if(q.c&&mp.npcs.includes(q.c)&&(q.k||id==='m_cargo'||id==='r5_compass'))await q.c.onTalk();G.mode='field';}ok(qS(id)===s0,id+' 負けても 段階は そのまま');WIN=true;}
 // 開始直後は 受けられない
 reset({badges:{},villageAttack:0,towerDone:0,minezouSeen:0,trainers:{}});G.flags.trainers={};G.flags.q={};const early=Q0.filter(qReady);out.push('OK  最初から 受けられる：'+early.join(' '));
 // 節目の ごほうび

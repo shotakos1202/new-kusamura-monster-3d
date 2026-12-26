@@ -65,7 +65,7 @@ function buildKamoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   mp.solids.push({r:[-3,3,-14,-11],top:0.5});mk(BX(6,0.5,3),M(0x1a4a7a),0,0.25,-12.5,g);
   const statue=(x)=>{spGymStatue(mp,x,9.6,0x1a4a7a,'water',0x5ab0ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.kamogawa?['カモガワジム','リーダー わかしお','勝った トレーナー： きみの 名前が 刻まれている！']:['カモガワジム','リーダー わかしお','海の 神に 仕える トレーナー'])});
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ カモガワジムへ！','リーダーの わかしおさんは みずと ドラゴンの 使い手。','うずしおは 左右に 動いている。のまれないように 通りぬけよう！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,gymGuide('kg_wakashio',['ようこそ カモガワジムへ！','リーダーの わかしおさんは みずと ドラゴンの 使い手。','うずしおは 左右に 動いている。のまれないように 通りぬけよう！']));
   addTrainer(mp,'kg_umi',-5.6,3.2,Math.PI/2,3.5);addTrainer(mp,'kg_kairi',5.6,-1.2,-Math.PI/2,3.5);addTrainer(mp,'kg_minato',-5.6,-5.8,Math.PI/2,3.5);
   const wk=addTrainer(mp,'kg_wakashio',0,-12.6,0,0);wk.grp.position.y=0.5;wk.trainer.sight=0;
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('kamoSea','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';return mp;}

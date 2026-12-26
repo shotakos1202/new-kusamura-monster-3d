@@ -147,6 +147,38 @@ qOn('village',mp=>{const id='v_fence',N='大工の ゲンさん';qNpc(mp,sL('gra
   await say(['村の ことは まかせとけ。おまえは、長老さまを たのんだぞ。'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack);
   sPick(mp,id,[[-15,13],[20.4,10],[-14,-4],[-3,12.4]],sPlank,['材木を 拾った！'],['材木が そろった！ ゲンさんに 渡そう。']);});
 
+// にげる モフタヌ：しゃがんで 近づかないと にげる（3回 にげたら つかれて 止まる）
+QUESTS.v_mofu={t:'こわがりの モフタヌ',a:'とよっちょむら',w:'村の子 ハルト',ch:3,ready:()=>!!G.flags.villageAttack,st:['村の どこかに いる モフタヌに、しゃがんで そっと 近づく。','ハルトに 報告する。'],rw:{superpotion:4,candy:1}};
+qOn('village',mp=>{const id='v_mofu',N='村の子 ハルト',S=[[-13.6,10.6],[18.6,11.6],[-16,-6],[8.6,14.2]];qNpc(mp,sL('boy',{hair:0x6a4a2a,top:0x5a9a5a,topD:0x3a7a3a}),-3.6,9.6,Math.PI/2,async()=>{const s=qS(id);
+  if(!s){await qAsk(id,N,['ぼくの モフタヌが、黒服の 人たちに おどろいて にげちゃったんだ……。','村の 中に いるのは わかってる。でも、足音が するだけで、にげちゃうの。','お願い、つかまえて きて！'],['しゃがんで、そーっと 近づいてね。','モフタヌは、こわかった だけなんだ。おこらないで あげて。']);return;}
+  if(s===1){await say(['走ったら だめだよ。しゃがんで、そーっとね。','家の うらとか、せまい 所が 好きなんだ。'],N);return;}
+  if(s===2){await say(['モフタヌ！ ……ごめんね。あのとき、ぼくが さきに にげちゃったから……。'],N);await say(['モフタヌは、ハルトの 足に そっと 顔を すりよせた。']);await say(['ぼく、決めた。つぎは ぜったい、モフタヌの 前に 立つ。','おにいちゃんが、あの こわい 人の 前に 立ったみたいに！'],N);await qEnd(id);return;}
+  await say(['モフタヌと とっくん してるんだ！ もう にげないよ。……たぶん！'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack);
+  S.forEach(([x,z],i)=>qThing(mp,x,z,{col:0xffd0a0,m:g=>{loadModel('mofutanu').then(()=>{const m=makeMon('mofutanu');const bb=new THREE.Box3().setFromObject(m),v=new THREE.Vector3();bb.getSize(v);const k=0.75/Math.max(0.1,v.y||1);if(isFinite(k))m.scale.setScalar(k);g.add(m);(mp.mons=mp.mons||[]).push(m);}).catch(()=>null);},show:()=>qS(id)===1&&(qF(id).n||0)===i,act:async()=>{const o=qF(id);if(!inp.crouch&&i<S.length-1){sfx('run');await say(['ビクッ！','モフタヌは、足音に おどろいて にげて しまった！',i===0?'（しゃがんで 近づけば、だいじょうぶ かも……）':'（まだ、村の どこかに いる はずだ。）']);o.n=i+1;qRefresh();return;}
+    await say([inp.crouch?'そーっと 手を さしだすと、モフタヌは ふるえながら においを かいだ。':'モフタヌは、もう にげなかった。つかれて しまった ようだ。','「……だいじょうぶ。もう、こわい 人は いないよ」']);sfx('get');await say(['モフタヌは、きみの うでの 中で 小さく 鳴いた。','ハルトの ところへ つれて いこう。']);qGo(id,2);}}));});
+
+// 長老の 家の やぶれた 写真（3か所。長老が 何かを 知っている ことを、それとなく）
+QUESTS.v_photo={t:'やぶれた 写真',a:'とよっちょむら',w:'となりの ウメばあさん',ch:3,ready:()=>!!G.flags.villageAttack&&!G.flags.ending,st:['やぶれた 写真の かけらを さがす。長老の 家と、家の まわり。（{b}／3）','長老の 家の ウメばあさんに 渡す。'],rw:{hyperpotion:1,money:2500}};
+{const id='v_photo',N='ウメばあさん',P=['写真の かけらを 見つけた。わかい ころの 長老が、わらって いる。','写真の かけらを 見つけた。小さな 男の子が ふたり、うつって いる。','写真の かけらを 見つけた。……父さんの 手だ。男の子たちの かたに おかれて いる。'],one=(mp,x,z,i)=>qThing(mp,x,z,{m:sPaper,show:()=>qS(id)===1&&!qHas(id,i),act:async()=>{sfx('get');const n=qBit(id,i);await say([P[i],n>=3?'かけらが そろった！ ウメばあさんに 渡そう。':'（'+n+'／3）']);if(n>=3)qGo(id,2);}});
+qOn('elder',mp=>{qNpc(mp,sL('gran'),-2.7,1.5,Math.PI/2,async()=>{const s=qS(id);
+  if(!s){await qAsk(id,N,['長老さんの 部屋を かたづけて おったらね、からっぽの 写真立てが 出てきたんだよ。','中の 写真は、黒服の れんちゅうが やぶいて すてて しまった ようでねえ……。','長老さんが 毎ばん ながめて いた 写真なんだ。さがして くれないかい？'],['この 部屋に ひとつ、あとは 風で 外へ とんだかも しれないねえ。']);return;}
+  if(s===1){await say(['あと '+(3-qBits(id))+'まいだよ。','この 部屋と、この 家の うら、それに おまえさんの 家の あたりも 見て おくれ。'],N);return;}
+  if(s===2){await say(['ああ、これだ、これだ。のりで はって あげようね……。'],N);await say(['写真には、長老と 父さん、小さな 兄さんと きみが うつっている。','うらに、長老の 字が ある。','「この子たちに、重い ものを 背負わせとうない」']);setFace(player,'sad');await say(['（重い もの……？ おじいちゃん、なにを 知って いるの？）']);setFace(player,'normal');await say(['長老さんは、むかしから ひとりで かかえこむ 人だからねえ。','帰って きたら、ゆっくり 話を 聞いて おあげ。'],N);await qEnd(id);return;}
+  await say(['写真は、長老さんの つくえに かざって おいたよ。','はやく、いつもの ように ながめて ほしいねえ。'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack&&(!G.flags.ending||qS(id)>0&&!qDone(id)));one(mp,3.4,2.2,0);});
+qOn('village',mp=>{one(mp,9.6,-5.2,1);one(mp,-10.6,2.6,2);});}
+
+QUESTS.r5_compass={t:'うばわれた 羅針盤',a:'5ばんどうろ',w:'船乗りの ハヤセ',ch:3,ready:()=>!!G.flags.villageAttack,st:['5ばんどうろに のこった 足あとを たどる。（{b}／3）','東の 高台に いる 黒服から、羅針盤を とりもどす。','船着き場の ハヤセに 渡す。'],rw:{hyperpotion:2,ballplus:3,money:2000}};
+qOn('route5',mp=>{const id='r5_compass',N='船乗りの ハヤセ';qNpc(mp,sL('man',{band:true,hair:0x2a3a5a,top:0xf4f4f4,topD:0xc8d0e0,pants:0x2a4a7a}),-25.4,-82.6,Math.PI/2,async()=>{const s=qS(id);
+    if(!s){await qAsk(id,N,['くそっ、やられた！ 船の 羅針盤を、黒服の やつらに もって いかれた！','おやじの かたみなんだ。あれは ただの 羅針盤じゃない。','針が、北じゃなくて「海の 神」の いる ほうを さすって 言われてる。'],['足あとが、東の ほうへ つづいてる。たのむ、追いかけて くれ！']);return;}
+    if(s===1){await say(['足あとは、この 道ぞいに のこってる はずだ。あと '+(3-qBits(id))+'つ さがして くれ！'],N);return;}
+    if(s===2){await say(['東の 高台か！ 階段から のぼれるぞ。気を つけてな！'],N);return;}
+    if(s===3){await say(['おお……！ まちがいない、おやじの 羅針盤だ！'],N);await say(['針は、くるくると まわって……やがて、東の 海の 底を さして とまった。']);await say(['なんだ、こりゃ。こんな うごき、はじめて 見たぜ。','……あんた、海の 神さまに 気に いられたのかもな！'],N);await qEnd(id);return;}
+    await say(['羅針盤は、今日も 東の 海の 底を さしてる。','いつか、あんたの 行き先に なるのかもな。'],N);},qMk(id,()=>qS(id)===3),()=>!!G.flags.villageAttack);
+  sPick(mp,id,[[-17,-79],[7,-60],[-10,-46]],sPaper,i=>[['ぬれた 足あとが、東へ つづいている。大きいのと 小さいの、ふたり分だ。'],['黒い 布きれが、えだに ひっかかっている。','そばに、メモが 落ちている。「しるしを たどれ。海の 神は 東」'],['足あとが、ここで まがっている。','東の 高台の ほうへ むかった ようだ。']][i],['足あとの 行き先が わかった！ 東の 高台へ 行こう。']);
+  const on=()=>qS(id)===2,a=qNpc(mp,kfLook('kuro_m'),21.4,-42.6,0.3,()=>go(),null,on),b=qNpc(mp,kfLook('kuro_f'),23.8,-43.2,0,()=>go(),null,on);
+  async function go(){kfHold();[a,b].forEach(c=>kfFaceTo(c,player));if(!trainerDone('sq_comp1')){await kfAlert(a);await kfSay(a,'surprise',['なっ、ここまで 追って きたのか！？'],'黒服の 男');setFace(player,'angry');}
+    if(!trainerDone('sq_comp1')&&!await kfBattle(a,'sq_comp1'))return;if(!await kfBattle(b,'sq_comp2'))return;await kfSay(b,'sad',['……もう いいわ。どうせ、わたしたちには 使えないもの。','三つの 神の 居場所なら、あの方は とっくに ごぞんじ なのよ。'],'黒服の 女');await kfSay(a,'normal',['むかし、三神に 会った ことが あるって うわさだ。……にらまれて、すぐ 口を とじたけどな。'],'黒服の 男');setFace(player,'surprise');await say(['（「あの方」は、神に 会った ことが ある……？）']);setFace(player,'normal');a.gone=b.gone=true;await Promise.all([kfRun(mp,a,[[22,-36],[14,-36]],6),wait(200).then(()=>kfRun(mp,b,[[22,-36],[14,-36]],6))]);sfx('get');await say(['古い 羅針盤を とりもどした！','船着き場の ハヤセに 渡そう。']);qGo(id,3);kfEnd();}});
+
 QUESTS.r5_wild={t:'おべんとうを まもれ',a:'5ばんどうろ',w:'ピクニックの ツムギ',ch:4,wild:['5ばんどうろ',4],st:['5ばんどうろの 草むらで、野生の モンスターに 4回 勝つか 捕まえる。（{n}／4）','ツムギに 報告する。'],rw:{hyperpotion:2,ballplus:3}};
 qOn('route5',mp=>{const id='r5_wild',N='ピクニックの ツムギ';qNpc(mp,sL('girl',{scale:0.9,hair:0xe0b060}),10,-9,Math.PI,async()=>{const s=qS(id);
   if(!s){await qAsk(id,N,['おべんとうを ひろげたら、モンスターたちが 大さわぎ なの！','おなかが すいて いる だけだと 思うけど、近づけなくて……','すこし 相手を して、落ちつかせて くれない？'],['ありがとう！ その あいだに、みんなの 分の おにぎりを にぎるね！']);return;}

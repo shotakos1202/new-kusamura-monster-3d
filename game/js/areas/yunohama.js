@@ -165,7 +165,7 @@ function buildYunoGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym';
   mp.solids.push({r:[-3,3,-14,-11],top:0.5});mk(BX(6,0.5,3),M(0x8a3a1a),0,0.25,-12.5,g);
   const statue=(x)=>{spGymStatue(mp,x,9.6,0x8a3a1a,'fire',0xff8a2a);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.yunohama?['ユノハマジム','リーダー ヒバナ','勝った トレーナー： きみの 名前が 刻まれている！']:['ユノハマジム','リーダー ヒバナ','燃える 心の トレーナー'])});
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,['ようこそ ユノハマジムへ！','ここは ほのおタイプの ジム。みずや いわの 技が よく効くよ！','火の柱は 出たり 消えたり する。消えた すきに 通りぬけよう！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.4,8.6,-Math.PI/2,gymGuide('yg_hibana',['ようこそ ユノハマジムへ！','ここは ほのおタイプの ジム。みずや いわの 技が よく効くよ！','火の柱は 出たり 消えたり する。消えた すきに 通りぬけよう！']));
   addTrainer(mp,'yg_yui',-5.6,3.5,Math.PI/2,4);addTrainer(mp,'yg_tsubasa',5.6,-6.5,-Math.PI/2,4);
   const hb=addTrainer(mp,'yg_hibana',0,-12.6,0,0);hb.grp.position.y=0.5;hb.trainer.sight=0;
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('yunohama','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';return mp;}

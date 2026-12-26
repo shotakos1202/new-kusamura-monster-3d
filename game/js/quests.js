@@ -15,7 +15,7 @@ function qCount(){return Object.keys(QUESTS).filter(qDone).length;}
 function qPrize(rw){return Object.entries(rw||{}).map(([k,n])=>k==='money'?n.toLocaleString()+'円':ITEMS[k].n+(n>1?'×'+n:'')).join('・ ');}
 async function qPay(rw){for(const [k,n] of Object.entries(rw||{})){sfx('get');if(k==='money'){G.money+=n;await say([n.toLocaleString()+'円を もらった！']);}else{G.bag[k]=(G.bag[k]||0)+n;await say([ITEMS[k].n+'を '+n+'個 もらった！']);}}updHud();}
 // たくさん 解決した ときの ごほうび
-const Q_MILE=[[5,{superpotion:3}],[10,{candy:1,ballplus:5}],[15,{candy:2}],[20,{maxrevive:1,ballultra:5}],[25,{candy:3}],[30,{candy:3,rareCard:1}]];
+const Q_MILE=[[5,{superpotion:3}],[10,{candy:1,ballplus:5}],[15,{candy:2}],[20,{maxrevive:1,ballultra:5}],[25,{candy:3}],[30,{candy:3,rareCard:1}],[33,{candy:3,maxrevive:2}]];
 async function qEnd(id){const o=qF(id);if(!o||o.s>=99)return;o.s=99;qRefresh();sfx('badge');await say(['お願いごと「'+QUESTS[id].t+'」を 解決した！']);await qPay(QUESTS[id].rw);
   const n=qCount();for(const [k,rw] of Q_MILE){const F=G.flags;F.qm=F.qm||{};if(n>=k&&!F.qm[k]){F.qm[k]=1;await say(['解決した お願いごとが '+k+'件に なった！','お願い帳の すみから、ごほうびの 引きかえ券が 出てきた！']);await qPay(rw);}}qRefresh();}
 /* 受ける：話を 聞いて「引き受ける／あとで」。引き受けたら true */

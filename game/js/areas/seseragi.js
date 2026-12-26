@@ -166,7 +166,7 @@ function buildSesGym(){const mp=newMap();mp.interior=true;mp.noJump='プール�
   // 入口の像・案内人
   const statue=(x)=>{spGymStatue(mp,x,9.6,0xb8c4cc,'water',0x5ab0ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.seseragi?['セセラギジム','リーダー シズク','勝った トレーナー： きみの 名前が 刻まれている！']:['セセラギジム','リーダー シズク','水の ように しなやかな 心の トレーナー'])});
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.2,8.6,-Math.PI/2,['よう、挑戦者！ ここは セセラギジムだ。','島の 赤い ハンドルを 回すと、水の 高さが 変わる。','水が 低いと 石の 道、高いと いかだが 道に なるぞ！','それと、プールサイドでは ジャンプ禁止だ！ 決まりは 守れよ！','リーダーの シズクさんは みずタイプ。くさや でんきの 技が よく効く！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},4.2,8.6,-Math.PI/2,gymGuide('sg_shizuku',['よう、挑戦者！ ここは セセラギジムだ。','島の 赤い ハンドルを 回すと、水の 高さが 変わる。','水が 低いと 石の 道、高いと いかだが 道に なるぞ！','それと、プールサイドでは ジャンプ禁止だ！ 決まりは 守れよ！','リーダーの シズクさんは みずタイプ。くさや でんきの 技が よく効く！']));
   addTrainer(mp,'sg_yuki',5.6,0,-Math.PI/2,4.5);addTrainer(mp,'sg_kai',-5.6,-6.4,0.435,5);
   const sz=addTrainer(mp,'sg_shizuku',0,-11,0,0);sz.grp.position.y=0.6;sz.trainer.sight=0;
   mp.triggers.push({r:[-1,1,10.8,12],go:()=>goMap('seseragi','gym')});mp.spawns={door:[0,9.9,Math.PI]};mp.camOff=[0,10,10];mp.song='gym';

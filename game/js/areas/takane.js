@@ -149,7 +149,7 @@ function buildTakaneGym(){const mp=newMap();mp.interior=true;mp.battleVenue='gym
   mp.solids.push({r:[-3,3,-15,-13],top:0.5});mk(BX(6,0.5,2),M(0x5a8ab0),0,0.25,-14,g);
   const statue=(x)=>{spGymStatue(mp,x,9.6,0x5a8ab0,'wind',0xf0f8ff);};statue(-2.2);statue(2.2);
   mp.inter.push({x:2.2,z:10.5,fz:9.6,r:1,act:()=>say(F.badges&&F.badges.takane?['タカネジム','リーダー フウカ','勝った トレーナー： きみの 名前が 刻まれている！']:['タカネジム','リーダー フウカ','風と ともに 生きる トレーナー'])});
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},5.4,8.6,-Math.PI/2,['ようこそ タカネジムへ！','ここは ひこうタイプの ジム。いわや でんきの 技が よく効くよ！','風の 床に 乗ると、矢印の 向きへ 流される。うまく すき間を ねらおう！']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0xf0f0f0,topD:0xd0d0d0,pants:0x3b3b5c},5.4,8.6,-Math.PI/2,gymGuide('tg_fuuka',['ようこそ タカネジムへ！','ここは ひこうタイプの ジム。いわや でんきの 技が よく効くよ！','風の 床に 乗ると、矢印の 向きへ 流される。うまく すき間を ねらおう！']));
   addTrainer(mp,'tg_kaito',-6,0.8,0,4);addTrainer(mp,'tg_aoi',6,-6,Math.PI,4);addTrainer(mp,'tg_haruto',-6,-13.4,-Math.PI/2,3);
   const fu=addTrainer(mp,'tg_fuuka',0,-14.2,0,0);fu.grp.position.y=0.5;fu.trainer.sight=0;
   mp.windAt=(x,z)=>mp.winds.find(w=>inR(w.r,x,z));
