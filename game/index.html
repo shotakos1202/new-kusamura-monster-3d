@@ -93,6 +93,7 @@ html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:'M
 #ebox .nmrow,#pbox .nmrow{font-size:13px;gap:4px;white-space:nowrap}
 #ebox .nmrow>span:first-child,#pbox .nmrow>span:first-child{overflow:hidden;text-overflow:ellipsis}
 /* 野生バトル：捕まえたことのあるモンスターの名前の前に小さなボール */
+#eG{position:absolute;left:8px;top:calc(100% + 4px);white-space:nowrap;font-size:12px;font-weight:800;line-height:1;padding:4px 9px;border-radius:9px;color:#fff;background:rgba(60,68,96,.88);box-shadow:0 2px 6px rgba(0,0,0,.35)}#eG:empty{display:none}#eG.rare{background:#ffd23e;color:#3a2400;font-size:13px}#eG.join{background:#1f9d5c}#eG.new{background:#c4570c}#eG.wait{background:#3c6fd0}#eG.beat{background:#b8323e}
 .cgt{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:linear-gradient(#e03030 0 44%,#222 44% 56%,#f4f4f4 56%);border:1px solid #111;box-sizing:border-box;margin-right:4px;vertical-align:-1px;flex:none}
 /* 状態異常・こんらんの印は名前と別にして、名前が長くても隠れないように */
 #ebox,#pbox{width:max-content!important;min-width:min(48vw,200px);max-width:calc(100vw - 20px);box-sizing:border-box}
@@ -202,7 +203,7 @@ body{text-wrap:pretty}
 <div id="levelUpLayer" hidden role="dialog" aria-modal="true" aria-labelledby="levelUpTitle"><div id="levelUpCard"></div></div>
 <div id="bui">
  <div id="evoTag" aria-live="polite" hidden></div>
- <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div></div>
+ <div id="ebox" class="box"><div class="nmrow"><span id="eN"></span><span id="eS" class="stw"></span><span id="eL"></span></div><div class="bar"><i id="eH"></i></div><span id="eG"></span></div>
  <div id="pbox" class="box"><div class="nmrow"><span id="pN"></span><span id="pS" class="stw"></span><span class="lvhp"><span id="pL"></span><span class="hpn" id="pHn"></span></span></div><div class="bar"><i id="pH"></i></div><div class="bar xbar"><i id="pX"></i></div></div>
  <div id="learnInfo" class="box learn-card" aria-live="polite" hidden></div>
  <div id="bmsg" class="box"><span id="bSpeaker"></span><span id="bmT"></span></div>

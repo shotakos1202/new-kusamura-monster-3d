@@ -86,6 +86,8 @@ async def run(p,W,H):
     await pg.wait_for_timeout(300)
     if await E("getComputedStyle(document.getElementById('cmd')).display!=='none'"):break
   await chk('バトル：コマンド',300)
+  await E("window._e0=B.e;B.e=newMon('yuira',82);updB()");await chk('バトル：捕まえよう',200)
+  await E("B.boss=true;updB()");await chk('バトル：倒せば 仲間',200);await E("B.boss=false;B.e=_e0;G.dex.caught.koroishi=1;updB()");await chk('バトル：捕獲ずみ',200)
   await E("B.e.st='frz';B.es.conf=2;B.p.st='par';B.ps.conf=2;updB()");await chk('バトル：こおり・こんらん',300)
   await E("menu.close(0)");await chk('バトル：技',600)
   await pg.locator('#moves button',has_text='戻る').wait_for()  # 技の一覧が開いてから閉じる（コマンドの誤反応よけで少し遅れて開くため）

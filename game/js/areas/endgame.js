@@ -189,7 +189,7 @@ function buildIsle(key){const o=EG_ISLE[key],mp=newMap(),g=mp.g,F=G.flags;mp.are
   /* 島の 木 */if(key==='isleC'){for(let i=0;i<7;i++){const a=i/7*6.283+0.7,x=Math.cos(a)*RX*0.8,z=cz+Math.sin(a)*RZ*0.8;if(Math.abs(x)<4)continue;const p=new THREE.Group();mk(CY(0.13,0.22,3.4,7),trunkM,0,1.7,0,p);palmTop(p,0,3.4,0,2.0);p.position.set(x,0,z);g.add(p);mp.circles.push([x,z,0.5]);}}else{const tp=[];for(let i=0;i<30;i++){const a=i/30*6.283,q=0.70+((i*7)%5)*0.035,x=Math.cos(a)*RX*q,z=cz+Math.sin(a)*RZ*q;if(Math.abs(x)<3.6&&z>0)continue;if(mp.tall.some(t=>inA(t,x,z,1)))continue;tp.push([x,z]);}egTrees(mp,tp);}
   addTall(mp,null,18);egPetals(mp,o.pet,110,o.up);
   mp.spawns={boat:[0,11.2,Math.PI]};mp.camOff=[0,11,12];mp.song=o.song;return mp;}
-async function egSemi(mp,key){const o=EG_ISLE[key],F=G.flags;kfHold();G.shakeT=0.8;sfx('reveal');await say(o.say,'');if(await choose(['勝負する！','今は やめておく'])!==0){kfEnd();return;}const r=await startBattle(newMon(o.id,70),false,null,{bgm:'legend'});
+async function egSemi(mp,key){const o=EG_ISLE[key],F=G.flags;kfHold();G.shakeT=0.8;sfx('reveal');await say(o.say,'');await say(goalSay(o.id));if(await choose(['勝負する！','今は やめておく'])!==0){kfEnd();return;}const r=await startBattle(newMon(o.id,70),false,null,{bgm:'legend'});
   if(r==='catch'){F[o.id+'Got']=1;kfHold();if(mp.semi)fsGone(mp,mp.semi);mp.circles=mp.circles.filter(q=>!(q[0]===0&&q[1]===-18.2));mp.inter=mp.inter.filter(q=>!(q.x===0&&q.z===-16.2));await say([o.mn+'は、きみと いっしょに 行くことを 選んだ。']);kfEnd();}
   else if(r==='win'){kfHold();if(mp.semi)fsGone(mp,mp.semi);mp.circles=mp.circles.filter(q=>!(q[0]===0&&q[1]===-18.2));mp.inter=mp.inter.filter(q=>!(q.x===0&&q.z===-16.2));await say([o.mn+'は、島の 奥へ 姿を 消した……。','また 島に 来れば、会えるかも しれない。']);kfEnd();}}
 /* セセラギビーチの 船頭（クリアの あと） */

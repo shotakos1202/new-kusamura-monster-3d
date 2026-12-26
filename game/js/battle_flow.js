@@ -119,6 +119,7 @@ if(introTrainer){
   await tween(1.1,k=>{B.intro=1-k;});
   $('ebox').style.visibility='visible';
   if(B.god||B.boss)await bmsg(opt.intro||(mName(enemy)+'が あらわれた！'),1800);else await bmsg(opt&&opt.wild?opt.wild:(deep?'背の高い草むらから…… ':'')+'あ！ 野生の '+mName(enemy)+'が飛び出してきた！',1600);
+  if(B.boss)await bmsg('倒せば 仲間に なる。ボールは いらない！',1500);else if(!B.god&&RARE_ID.test(enemy.id))await bmsg('弱らせて、ボールで 捕まえよう！（倒しても また 会える）',1800);
 }
 await bmsg('行けっ！ '+mName(G.party)+'！',700);B.pm=await sendOut(G.party,PPOS,Math.atan2(EPOS.x-PPOS.x,EPOS.z-PPOS.z)-0.25);$('pbox').style.visibility='visible';updB();
 let result=null;

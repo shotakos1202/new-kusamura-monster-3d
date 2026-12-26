@@ -161,6 +161,9 @@
 
 - オオアミシティ：わざの たつじんの 家（oamiW、東の 赤い屋根）。たつじん ゲンサイが 忘れた技を 思い出させる（`menu.js` の pRecall。はじめの1回は ただ、つぎから 5,000円）
 
+## バトルの 印（倒す・捕まえる）
+- 敵の 名前の 下の 印は battle.js の `battleGoal`。捕まえると 仲間に なる 特別な モンスターを ふやしたら `RARE_ID` に 足し、戦う 前に `goalSay(id)` を 出す。
+
 ## 新章「三つ星の夜」と はざまの塔（2026-12-25）
 - `game/js/areas/hazama.js`：hazama（つなぎの 島）・hz1〜hz4。進みは `F.starNight` → `F.hzN`（0〜4）→ `F.hzDone`。浮き島は `hzIsle`、橋は `hzBridge`（`tog` で 出したり 消したり）、門は `hzGate`、主の 場面は `hzLord`、最後は `hzFinal`。
 - なぞ：hz1＝鐘（`hzBell`・`hzFlip`）、hz2＝海流（`hzCurrent`・`hzValve`。`mp.rev`）、hz3＝灯の 順（`hzLight`・`HZ_LAMP`）、hz4＝近づくと 出る 石（`hzPath`）。
