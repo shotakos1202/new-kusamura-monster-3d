@@ -142,7 +142,7 @@ el.innerHTML=dnavH()+'<canvas class="view" id="mView"></canvas><div class="row">
 '<div class="msub" style="margin-top:8px">けいけんち　次のレベルまで '+(m.lv>=100?0:Math.max(0,Math.ceil(hi-m.exp)))+'</div><div class="mbar"><i style="width:'+(er*100)+'%;background:#5ac8fa"></i></div>'+
 '<div class="msub" style="margin:6px 0 10px">'+esc(ev)+'</div><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>わざ</b>'+(canSort?'<span class="msub">長押しで並べ替え</span>':'')+'</div>'+
 m.moves.map(k=>{const v=MV[k];return v?'<button class="mv" data-nav data-mv="'+k+'"><div class="row" style="margin:0;justify-content:space-between"><span><b>'+esc(v.n)+'</b> '+tpH(v.t)+'</span><span class="msub">'+(v.p?'威力 '+v.p:'変化')+'</span></div><div class="msub mvd" style="margin-top:4px;text-align:left;line-height:1.5">'+esc(mvDesc(v))+(v.d?'<br>'+esc(v.d):'')+'</div></button>':'';}).join('')+
-(M0.ds?'<div class="note" style="margin-top:8px">'+esc(M0.ds)+'</div>':'')+
+(dexDesc(M0.id)?'<div class="note" style="margin-top:8px">'+esc(dexDesc(M0.id))+'</div>':'')+
 '<div class="row" style="margin-top:10px'+(MENU.caughtView?';display:none':'')+'"><button class="btn" id="mPot" data-nav>道具を使う</button>'+(G.team.indexOf(m)>0&&!MENU.caughtView?'<button class="btn g" id="mTop" data-nav>先頭にする</button>':'')+'</div>'+(MENU.caughtView?'<button class="btn" id="mCaughtOk" data-nav style="width:100%;margin-top:12px">とじる</button>':'');
 el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const d=b.querySelector('.mvd');d.style.display=d.style.display==='none'?'block':'none';});
 if(canSort)dragSort(el.querySelectorAll('[data-mv]'),(a,b)=>{const t=m.moves.splice(a,1)[0];m.moves.splice(b,0,t);m.lastMv=0;render();});
@@ -166,7 +166,7 @@ function habText(id){const h=MON[id].hab||{};const ks=Object.keys(h);return ks.l
 function pDexD(el){dexDetail(el,MENU.detail.id,true);}
 function dexDetail(el,id,nav){const M0=MON[id],c=G.dex.caught[id];
 el.innerHTML=(nav?dnavH():'')+'<canvas class="view" id="dView"></canvas><div class="row"><span class="msub">No.'+String(M0.dex).padStart(3,'0')+'</span><span style="font-size:18px;font-weight:bold">'+esc(M0.n)+'</span>'+tpH(M0.t)+tpH(M0.t2)+'</div>'+
-(c?'<div class="note">'+esc(M0.ds||'説明はまだない。')+'</div>':'<div class="note">捕まえると、くわしい説明がわかる。</div>')+'<div class="msub" style="margin-top:10px">すんでいる場所</div><div style="margin:4px 0 10px">'+esc(habText(id))+'</div>'+
+(c?'<div class="note">'+esc(dexDesc(M0.id)||'説明はまだない。')+'</div>':'<div class="note">捕まえると、くわしい説明がわかる。</div>')+'<div class="msub" style="margin-top:10px">すんでいる場所</div><div style="margin:4px 0 10px">'+esc(habText(id))+'</div>'+
 (M0.evo&&MON[M0.evo.to]&&c?'<div class="msub">進化：Lv'+M0.evo.lv+'で '+(G.dex.seen[M0.evo.to]?esc(MON[M0.evo.to].n):'？？？')+'</div>':'');
 if(nav)dnavBind(el);viewStart($('dView'),id,!c);}
 // バッグ
