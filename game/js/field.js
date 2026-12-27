@@ -19,7 +19,7 @@ function dropReward(tier,random=Math.random){
   const keys=['money','copperShard','silverShard','goldShard','copperNugget','silverNugget','goldNugget','maxrevive','candy','rareCard'];
   let v=random()*weights.reduce((a,b)=>a+b,0),i=0;
   for(;i<weights.length-1;i++){if(v<weights[i])break;v-=weights[i];}
-  return {kind:keys[i],n:i===0?(1+Math.floor(random()*5))*50*(tier+1):1};
+  return {kind:keys[i],n:i===0?(1+Math.floor(random()*5))*100*(tier+1)/* 村 100〜500円 … クリア後 600〜3,000円 */:1};
 }
 function dropRegion(mp,name,area){
   if(mp.interior)return null;
