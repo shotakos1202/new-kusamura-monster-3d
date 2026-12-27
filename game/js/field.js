@@ -5,14 +5,16 @@ const BUILD={suiA:buildSuiA,suiB:buildSuiB,suiC:buildSuiC,home:buildHome,elder:b
 
 // 光る落とし物：屋外エリアごとに0〜2個。進行順で抽選内容が変わる。
 const DROP_AREAS=['とよっちょむら','1ばんどうろ','ハナサキタウン','2ばんどうろ','まよいの もり','3ばんどうろ','セセラギシティ','セセラギビーチ','セセラギかいがん','4ばんどうろ','ミライポート','ミライの おか','5ばんどうろ','5ばんどうろ（うみ）','ユノハマシティ','6ばんどうろ','ひびきの どうくつ','タカネシティ','7ばんどうろ','オオアミシティ','8ばんどうろ','ぼうそうむら','とがった いわの やま','カモガワシティ','マウントフジ'];
-function dropTier(area){const i=DROP_AREAS.indexOf(area);return i<1?0:i<3?1:i<8?2:i<15?3:4;}
+/* 段：0〜4＝進む順、5＝クリア後（9〜11ばんどうろ・スタジアム・3つの 島・クリア後の 水路） */
+function dropTier(area){const a=area||'';if(/^(9|10|11)ばんどうろ|^チャンピオンスタジアム|(おきの しま|かくれす|にしの しま)$/.test(a))return 5;if(/水路$/.test(a))return G.flags.gameClear?5:3;let i=DROP_AREAS.indexOf(a);/* 「ひびきの どうくつ おく」などは、名前の はじめで 見る */if(i<0)i=DROP_AREAS.reduce((b,n,k)=>a.startsWith(n+' ')&&(b<0||n.length>DROP_AREAS[b].length)?k:b,-1);return i<1?0:i<3?1:i<8?2:i<15?3:4;}
 function dropReward(tier,random=Math.random){
   const weights=[
     [45,35,15,3,1,0,0,0,1,0],
     [38,30,16,7,4,2,0,0,2.8,.2],
     [32,23,18,10,6,4,2,1,3.5,.5],
     [26,18,17,13,8,6,4,2,5,1],
-    [20,14,15,15,10,8,6,4,6,2]
+    [20,14,15,15,10,8,6,4,6,2],
+    [15,7,12,16,13,11,8,6,8,4]
   ][tier];
   const keys=['money','copperShard','silverShard','goldShard','copperNugget','silverNugget','goldNugget','maxrevive','candy','rareCard'];
   let v=random()*weights.reduce((a,b)=>a+b,0),i=0;
@@ -31,6 +33,16 @@ function dropPositionOK(mp,x,z,region){
   if(mp.lowPassages.some(r=>inR(r,x,z,1))||mp.deep.some(d=>inA(d.a,x,z,.7))||mp.tall.some(r=>inA(r,x,z,.4)))return false;
   return true;
 }
+/* 石畳や 道が ない 所（どうくつ・山・ビーチ・島）：主人公の いる 所と 乗り場から、歩いて 行ける 場所だけを しらべて 置く */
+const DROP_OPEN=/^(beach|cove|sea5|cave|crag|fuji[12]|kamoRuins|isle[ABC]|sui[ABC])$/;
+function dropCells(mp){if(mp.dropC)return mp.dropC;const S=0.6,seen=new Set(),Q=[],out=[],p=player.grp.position,add=(x,z,y)=>{const i=Math.round(x/S),j=Math.round(z/S),k=i*4096+j;if(seen.has(k))return;const X=i*S,Z=j*S;seen.add(k);if(!canStand(X,Z,player,y==null?1e3:y,false))return;const g=groundAt(X,Z);if(y!=null&&Math.abs(g-y)>0.42)return;Q.push([X,Z,g]);};
+  [[p.x,p.z],...(mp.docks||[]).map(d=>d.land)].forEach(([x,z])=>{for(const [a,b] of [[0,0],[S,0],[-S,0],[0,S],[0,-S]])add(x+a,z+b,null);});
+  for(let h=0;h<Q.length&&h<30000;h++){const [x,z,y]=Q[h];out.push(Q[h]);add(x+S,z,y);add(x-S,z,y);add(x,z+S,y);add(x,z-S,y);}
+  return mp.dropC=out;}
+function dropOpenOK(mp,x,z,y,region){if(!inR(region,x,z,-.6)||!walkable(x,z,player)||mp.blocks.some(r=>inR(r,x,z,.55))||mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+.55)||inWaterM(mp,x,z,.4)&&solidTop(mp,x,z)<.05)return false;
+  for(let i=0;i<8;i++){const a=i*.7854,X=x+Math.cos(a)*.55,Z=z+Math.sin(a)*.55;if(Math.abs(groundAt(X,Z)-y)>.12||isWater(X,Z))return false;}
+  if((mp.noDrop||[]).some(a=>inA(a,x,z,.6))||(mp.docks||[]).some(d=>Math.hypot(x-d.land[0],z-d.land[1])<1.5)||mp.ladders.some(l=>inR(l.r,x,z,.8))||(mp.bouncers||[]).some(b=>Math.hypot(x-b.c[0],z-b.c[1])<b.c[2]+.8))return false;
+  return !(mp.triggers.some(t=>inR(t.r,x,z,1.4))||mp.npcs.some(c=>Math.hypot(x-c.grp.position.x,z-c.grp.position.z)<1.8)||mp.inter.some(o=>Math.hypot(x-o.x,z-o.z)<1.7)||mp.lowPassages.some(r=>inR(r,x,z,1))||mp.deep.some(d=>inA(d.a,x,z,.5))||mp.tall.some(r=>inA(r,x,z,.3)));}
 function clearFieldDrops(mp){
   for(const d of mp.drops||[]){mp.g.remove(d.sprite);d.sprite.material.dispose();mp.inter=mp.inter.filter(o=>o!==d.inter);}
   mp.drops=[];
@@ -39,7 +51,7 @@ let dropTexture=null;
 function getDropTexture(){
   if(dropTexture)return dropTexture;
   const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
-  const glow=g.createRadialGradient(32,32,1,32,32,30);glow.addColorStop(0,'rgba(255,255,225,1)');glow.addColorStop(.25,'rgba(255,233,145,.8)');glow.addColorStop(1,'rgba(255,220,100,0)');g.fillStyle=glow;g.fillRect(0,0,64,64);
+  const glow=g.createRadialGradient(32,32,1,32,32,30);glow.addColorStop(0,'rgba(255,250,215,1)');glow.addColorStop(.22,'rgba(255,196,50,.95)');glow.addColorStop(.6,'rgba(255,140,10,.42)');glow.addColorStop(1,'rgba(255,130,0,0)');/* 白い 砂の 上でも 見える 金色 */g.fillStyle=glow;g.fillRect(0,0,64,64);
   g.fillStyle='#fffbe5';g.beginPath();g.moveTo(32,3);g.lineTo(36,27);g.lineTo(61,32);g.lineTo(36,37);g.lineTo(32,61);g.lineTo(27,37);g.lineTo(3,32);g.lineTo(27,27);g.closePath();g.fill();
   dropTexture=new THREE.CanvasTexture(c);return dropTexture;
 }
@@ -58,19 +70,24 @@ function showFieldDrops(mp,records){
 function dropArea(){return G.mapName==='village'?(player.grp.position.z<-15.2?'1ばんどうろ':'とよっちょむら'):areaName();}
 function refreshFieldDrops(area,restore=false){
   const mp=G.map;if(!mp)return;const region=dropRegion(mp,G.mapName,area),key=G.mapName+':'+area;
-  clearFieldDrops(mp);if(!region){G.fieldDrops=null;return;}
+  clearFieldDrops(mp);if(!region){G.fieldDrops=null;return;}/* 建物に 入っても dropMem は のこす */
+  const open=DROP_OPEN.test(G.mapName),okAt=(x,z)=>open?dropOpenOK(mp,x,z,groundAt(x,z),region):dropPositionOK(mp,x,z,region),keep=()=>{if(!G.dropMem||G.dropMem.map!==G.mapName)G.dropMem={map:G.mapName,a:{}};G.dropMem.a[area]=G.fieldDrops.records;};
+  /* 同じ マップに いる あいだ（建物の 出入り・となりの 道との 行き来）は 置き直さない。べつの マップへ 行くと 新しくなる */
+  const mem=!restore&&G.dropMem&&G.dropMem.map===G.mapName&&G.dropMem.a[area];if(mem){G.fieldDrops={key,records:mem};showFieldDrops(mp,mem.filter(r=>okAt(r.x,r.z)));return;}
   if(restore&&G.fieldDrops?.key===key&&Array.isArray(G.fieldDrops.records)){
     const records=G.fieldDrops.records.filter(r=>Number.isFinite(r.x)&&Number.isFinite(r.z)&&(r.kind==='money'||ITEMS[r.kind])&&Number.isFinite(r.n)&&r.n>0).slice(0,2);
-    G.fieldDrops={key,records};showFieldDrops(mp,records.filter(r=>dropPositionOK(mp,r.x,r.z,region)));return;
+    G.fieldDrops={key,records};keep();showFieldDrops(mp,records.filter(r=>okAt(r.x,r.z)));return;
   }
   const records=[],count=Number(Math.random()<.60)+Number(Math.random()<.30);
   const nearRoad=(x,z)=>{for(let i=0;i<12;i++){const a=i*Math.PI/6;let ok=true;for(let j=1;j<=10;j++){const px=x+Math.cos(a)*j*.5,pz=z+Math.sin(a)*j*.5;if(!inR(region,px,pz)||!walkable(px,pz,player)||blockedPt(mp,px,pz,.35)){ok=false;break;}if(onRoad(mp,px,pz,.15))return true;}if(!ok)continue;}return onRoad(mp,x,z,.15);};
-  for(let n=0;n<count;n++)for(let attempt=0;attempt<100;attempt++){
+  const inRg=()=>dropCells(mp).filter(c=>inR(region,c[0],c[1]));let cells=open&&count?inRg():null;if(cells&&!cells.length){mp.dropC=null;cells=inRg();}/* はしごや 扉の 先へ 進んだ とき：いまの 場所から しらべ直す */
+  if(cells)for(let n=0;n<count&&cells.length;n++)for(let attempt=0;attempt<160;attempt++){const [x,z,y]=cells[Math.random()*cells.length|0];if(!dropOpenOK(mp,x,z,y,region)||records.some(r=>Math.hypot(r.x-x,r.z-z)<4))continue;records.push({x,z,...dropReward(dropTier(area))});break;}
+  else for(let n=0;n<count;n++)for(let attempt=0;attempt<100;attempt++){
     const x=rnd(region[0]+1,region[1]-1),z=rnd(region[2]+1,region[3]-1);
     if(!dropPositionOK(mp,x,z,region)||!nearRoad(x,z)||records.some(r=>Math.hypot(r.x-x,r.z-z)<5))continue;
     records.push({x,z,...dropReward(dropTier(area))});break;
   }
-  G.fieldDrops={key,records};showFieldDrops(mp,records);
+  G.fieldDrops={key,records};keep();showFieldDrops(mp,records);
 }
 function tickFieldDrops(mp,t){for(const d of mp.drops||[]){const k=Math.pow(Math.max(0,Math.sin(t*2.8+d.phase)),6);d.sprite.material.opacity=.25+.75*k;d.sprite.scale.setScalar(.28+.5*k);}}
 

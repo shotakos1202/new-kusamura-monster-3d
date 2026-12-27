@@ -30,7 +30,7 @@ function buildBeach(){const mp=newMap();mp.area='セセラギビーチ';mp.deepA
   const foamM=M(0xffffff,{transparent:true,opacity:0.7,flatShading:false});const foam=[0,1].map(i=>mk(BX(96,0.03,0.5),foamM,0,0.06,-60.6-i*1.4,g,false));
   // 砂の道（潮が引いたときだけ）と 沖の小島
   const BAR=[19,25,-79.5,-60],barSol={r:BAR,top:0.12};const bar=mk(BX(6,0.3,19.5),M(0xe2cc96),22,-0.05,-69.75,g);
-  const ISL=[15,31,-93,-79];mp.solids.push({r:ISL,top:0.5},{r:[21,25,-95.6,-93],top:0.5});
+  const ISL=[15,31,-93,-79];mp.noDrop=[{r:BAR},{r:ISL},{r:[15,31,-97,-79]}];/* 潮が 満ちると 行けない 所には 落とし物を 置かない */mp.solids.push({r:ISL,top:0.5},{r:[21,25,-95.6,-93],top:0.5});
   {const rk=M(0x8a8478),moss=M(0x5a8a5a,{flatShading:false});mk(BX(16,1.2,14),rk,23,-0.1,-86,g);mk(BX(16.2,0.06,14.2),M(0xb8a878),23,0.52,-86,g,false);mk(BX(4,1.2,2.6),rk,23,-0.1,-94.3,g);
     for(let i=0;i<14;i++){const a=i/14*6.28;const r=mk(new THREE.DodecahedronGeometry(rnd(0.6,1.2),0),rk,23+Math.cos(a)*8.6,0.4,-86+Math.sin(a)*7.6,g);r.scale.y=0.6;}
     // 小島の北の崖と、岩のすき間（ひみつの いりえへ）
