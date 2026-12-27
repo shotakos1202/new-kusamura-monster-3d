@@ -51,8 +51,8 @@ let dropTexture=null;
 function getDropTexture(){
   if(dropTexture)return dropTexture;
   const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
-  const glow=g.createRadialGradient(32,32,1,32,32,30);glow.addColorStop(0,'rgba(255,250,215,1)');glow.addColorStop(.22,'rgba(255,196,50,.95)');glow.addColorStop(.6,'rgba(255,140,10,.42)');glow.addColorStop(1,'rgba(255,130,0,0)');/* 白い 砂の 上でも 見える 金色 */g.fillStyle=glow;g.fillRect(0,0,64,64);
-  g.fillStyle='#fffbe5';g.beginPath();g.moveTo(32,3);g.lineTo(36,27);g.lineTo(61,32);g.lineTo(36,37);g.lineTo(32,61);g.lineTo(27,37);g.lineTo(3,32);g.lineTo(27,27);g.closePath();g.fill();
+  const glow=g.createRadialGradient(32,32,1,32,32,30);glow.addColorStop(0,'rgba(255,250,215,1)');glow.addColorStop(.25,'rgba(240,150,10,.95)');glow.addColorStop(.6,'rgba(205,95,0,.55)');glow.addColorStop(1,'rgba(190,80,0,0)');/* 白い 砂の 上でも 見える 金色 */g.fillStyle=glow;g.fillRect(0,0,64,64);
+  g.fillStyle='#fffbe5';g.beginPath();g.moveTo(32,3);g.lineTo(36,27);g.lineTo(61,32);g.lineTo(36,37);g.lineTo(32,61);g.lineTo(27,37);g.lineTo(3,32);g.lineTo(27,27);g.closePath();g.lineWidth=5;g.lineJoin='round';g.strokeStyle='rgba(190,92,0,.95)';g.stroke();g.fill();
   dropTexture=new THREE.CanvasTexture(c);return dropTexture;
 }
 function showFieldDrops(mp,records){
