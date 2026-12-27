@@ -167,7 +167,7 @@ qOn('elder',mp=>{qNpc(mp,sL('gran'),-2.7,1.5,Math.PI/2,async()=>{const s=qS(id);
   await say(['写真は、長老さんの つくえに かざって おいたよ。','はやく、いつもの ように ながめて ほしいねえ。'],N);},qMk(id,()=>qS(id)===2),()=>!!G.flags.villageAttack&&(!G.flags.ending||qS(id)>0&&!qDone(id)));one(mp,3.4,2.2,0);});
 qOn('village',mp=>{one(mp,9.6,-5.2,1);one(mp,-10.6,2.6,2);});}
 
-QUESTS.r5_compass={t:'うばわれた 羅針盤',a:'5ばんどうろ',w:'船乗りの ハヤセ',ch:3,ready:()=>!!G.flags.villageAttack,st:['5ばんどうろに のこった 足あとを たどる。（{b}／3）','東の 高台に いる 黒服から、羅針盤を とりもどす。','船着き場の ハヤセに 渡す。'],rw:{hyperpotion:2,ballplus:3,money:2000}};
+QUESTS.r5_compass={t:'うばわれた 羅針盤',a:'5ばんどうろ',w:'船乗りの ハヤセ',ch:3,ready:()=>!!G.flags.villageAttack,st:['5ばんどうろに のこった 足あとを たどる。（{b}／3）','東の 高台に いる 黒服から、羅針盤を とりもどす。','ボート乗り場の ハヤセに 渡す。'],rw:{hyperpotion:2,ballplus:3,money:2000}};
 qOn('route5',mp=>{const id='r5_compass',N='船乗りの ハヤセ';qNpc(mp,sL('man',{band:true,hair:0x2a3a5a,top:0xf4f4f4,topD:0xc8d0e0,pants:0x2a4a7a}),-25.4,-82.6,Math.PI/2,async()=>{const s=qS(id);
     if(!s){await qAsk(id,N,['くそっ、やられた！ 船の 羅針盤を、黒服の やつらに もって いかれた！','おやじの かたみなんだ。あれは ただの 羅針盤じゃない。','針が、北じゃなくて「海の 神」の いる ほうを さすって 言われてる。'],['足あとが、東の ほうへ つづいてる。たのむ、追いかけて くれ！']);return;}
     if(s===1){await say(['足あとは、この 道ぞいに のこってる はずだ。あと '+(3-qBits(id))+'つ さがして くれ！'],N);return;}
@@ -177,7 +177,7 @@ qOn('route5',mp=>{const id='r5_compass',N='船乗りの ハヤセ';qNpc(mp,sL('m
   sPick(mp,id,[[-17,-79],[7,-60],[-10,-46]],sPaper,i=>[['ぬれた 足あとが、東へ つづいている。大きいのと 小さいの、ふたり分だ。'],['黒い 布きれが、えだに ひっかかっている。','そばに、メモが 落ちている。「しるしを たどれ。海の 神は 東」'],['足あとが、ここで まがっている。','東の 高台の ほうへ むかった ようだ。']][i],['足あとの 行き先が わかった！ 東の 高台へ 行こう。']);
   const on=()=>qS(id)===2,a=qNpc(mp,kfLook('kuro_m'),21.4,-42.6,0.3,()=>go(),null,on),b=qNpc(mp,kfLook('kuro_f'),23.8,-43.2,0,()=>go(),null,on);
   async function go(){kfHold();[a,b].forEach(c=>kfFaceTo(c,player));if(!trainerDone('sq_comp1')){await kfAlert(a);await kfSay(a,'surprise',['なっ、ここまで 追って きたのか！？'],'黒服の 男');setFace(player,'angry');}
-    if(!trainerDone('sq_comp1')&&!await kfBattle(a,'sq_comp1'))return;if(!await kfBattle(b,'sq_comp2'))return;await kfSay(b,'sad',['……もう いいわ。どうせ、わたしたちには 使えないもの。','三つの 神の 居場所なら、あの方は とっくに ごぞんじ なのよ。'],'黒服の 女');await kfSay(a,'normal',['むかし、三神に 会った ことが あるって うわさだ。……にらまれて、すぐ 口を とじたけどな。'],'黒服の 男');setFace(player,'surprise');await say(['（「あの方」は、神に 会った ことが ある……？）']);setFace(player,'normal');a.gone=b.gone=true;await Promise.all([kfRun(mp,a,[[22,-36],[14,-36]],6),wait(200).then(()=>kfRun(mp,b,[[22,-36],[14,-36]],6))]);sfx('get');await say(['古い 羅針盤を とりもどした！','船着き場の ハヤセに 渡そう。']);qGo(id,3);kfEnd();}});
+    if(!trainerDone('sq_comp1')&&!await kfBattle(a,'sq_comp1'))return;if(!await kfBattle(b,'sq_comp2'))return;await kfSay(b,'sad',['……もう いいわ。どうせ、わたしたちには 使えないもの。','三つの 神の 居場所なら、あの方は とっくに ごぞんじ なのよ。'],'黒服の 女');await kfSay(a,'normal',['むかし、三神に 会った ことが あるって うわさだ。……にらまれて、すぐ 口を とじたけどな。'],'黒服の 男');setFace(player,'surprise');await say(['（「あの方」は、神に 会った ことが ある……？）']);setFace(player,'normal');a.gone=b.gone=true;await Promise.all([kfRun(mp,a,[[22,-36],[14,-36]],6),wait(200).then(()=>kfRun(mp,b,[[22,-36],[14,-36]],6))]);sfx('get');await say(['古い 羅針盤を とりもどした！','ボート乗り場の ハヤセに 渡そう。']);qGo(id,3);kfEnd();}});
 
 QUESTS.r5_wild={t:'おべんとうを まもれ',a:'5ばんどうろ',w:'ピクニックの ツムギ',ch:4,wild:['5ばんどうろ',4],st:['5ばんどうろの 草むらで、野生の モンスターに 4回 勝つか 捕まえる。（{n}／4）','ツムギに 報告する。'],rw:{hyperpotion:2,ballplus:3}};
 qOn('route5',mp=>{const id='r5_wild',N='ピクニックの ツムギ';qNpc(mp,sL('girl',{scale:0.9,hair:0xe0b060}),10,-9,Math.PI,async()=>{const s=qS(id);

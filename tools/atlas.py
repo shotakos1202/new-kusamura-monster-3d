@@ -19,7 +19,7 @@ async def main():
       pg=await b.new_page(service_workers='block',viewport={'width':W,'height':H});pg.set_default_timeout(120000);pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
       await pg.route('**/three.min.js',lambda r:r.fulfill(body=TH,content_type='application/javascript'));await pg.route('**/GLTFLoader.js',lambda r:r.fulfill(body=GL,content_type='application/javascript'));await pg.route('**/*google*/**',lambda r:r.abort())
       await pg.goto(f'http://localhost:{port}/index.html',wait_until='domcontentloaded');await pg.wait_for_timeout(2500);ks=await pg.evaluate(INIT)
-      if todo is None:todo=[k for k in ks if k in('village','hanasaki','forest','seseragi','beach','cove','mirai','miraiHill','route5','sea5','yunohama','route6','cave','takane','route7','oami','route8','bousou','crag','kamogawa','kamoSea','kamoRuins','fuji1','fuji2','towerRoof','route9','route10','route11','stadium','isleA','isleB','isleC')]
+      if todo is None:todo=[k for k in ks if k in('village','hanasaki','forest','seseragi','beach','cove','mirai','miraiHill','route5','sea5','yunohama','route6','cave','takane','route7','oami','route8','bousou','crag','kamogawa','kamoSea','kamoRuins','fuji1','fuji2','towerRoof','route9','route10','route11','stadium','suiA','suiB','suiC','isleA','isleB','isleC')]
       first=False
       for _ in range(3):
         if not todo:break

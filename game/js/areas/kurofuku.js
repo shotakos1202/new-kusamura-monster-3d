@@ -89,7 +89,7 @@ async function kfRaid(mp){const F=G.flags,{ki,el,a,b,kd,os,g3}=mp.raid,N='なぞ
   const mom=addNPC(G.map,{style:'bun',hair:0x6b3e22,top:0xe86a8a,topD:0xc85070,dress:true,apron:0xffffff,pants:0xffd2a8,boot:0x8a5a32},-6.6,3,Math.PI/2,null,null);mom.talking=true;await say(['……！ けがは ない！？'],'ママ');await walkTo(mom,-1.3,5.0,4.6);lookAt(player,mom);
   await say(['よかった……本当に よかった……','村の みんなも、ちょっと すりむいた くらいで 済んだわ。','あら……？ 足もとに 何か 落ちてる。'],'ママ');F.oldMap=1;sfx('get');await say(['なぞの 地図を 拾った！','ひとつの 町に しるしが ついている……','「アジト：オオアミシティ」と 書いてある！','……わなかも しれない。でも、行くしか ない！']);setFace(player,'angry');
   await say(['……止めても、行くのよね。','その 顔、お父さんに そっくり。','でも、約束して。必ず 帰ってくるのよ。'],'ママ');F.momRaid=1;await fade(1);kfHeal();await wait(500);
-  const o=F.raidFrom||{map:'route5',x:-6,z:-78};delete F.raidFrom;await goMap(BUILD[o.map]?o.map:'route5',null,true);player.grp.position.set(o.x,0,o.z);camT.copy(player.grp.position);kfHold();await fade(0);await say(['ママに モンスターを 休ませて もらって、元の 道へ もどった。','（オオアミシティ……。まずは 船で ユノハマシティへ 渡ろう！）'].slice(0,G.visited['ユノハマシティ']?1:2));if(G.visited['ユノハマシティ'])await say(['（目指すは、オオアミシティの アジトだ！）']);kfEnd();}
+  const o=F.raidFrom||{map:'route5',x:-6,z:-78};delete F.raidFrom;await goMap(BUILD[o.map]?o.map:'route5',null,true);player.grp.position.set(o.x,0,o.z);camT.copy(player.grp.position);kfHold();await fade(0);await say(['ママに モンスターを 休ませて もらって、元の 道へ もどった。',boatHas()?'（オオアミシティ……。まずは ボートで 海を こいで、ユノハマシティへ 渡ろう！）':'（オオアミシティ……。まずは 海を 渡らないと。ミライポートの どうぐやに、ボートが あったはず！）'].slice(0,G.visited['ユノハマシティ']?1:2));if(G.visited['ユノハマシティ'])await say(['（目指すは、オオアミシティの アジトだ！）']);kfEnd();}
 
 /* ---------- ユノハマシティ：コダマ戦／ミネゾーウ出現・ヒバナの昔話／タツヤ戦2 ---------- */
 // 北の 山道が 通れるか（昔話の 場面で ヒバナが 岩を ふきとばす。先に 通った セーブは そのまま 通れる）

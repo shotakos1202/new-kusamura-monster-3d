@@ -30,7 +30,7 @@ function addPaths(mp,rects){const dirt=lkFx(M(0x8f7a5c,{flatShading:false,roughn
 const I=new THREE.InstancedMesh(BX(1,1,1),cobM,cob.length);I.frustumCulled=false;I.receiveShadow=I.castShadow=true;cob.forEach(([x,z],i)=>{const h=rnd(0.08,0.14);d3.position.set(x,h/2,z);d3.rotation.set(rnd(-0.04,0.04),rnd(-0.2,0.2),rnd(-0.04,0.04));d3.scale.set(rnd(0.38,0.44),h,rnd(0.38,0.44));d3.updateMatrix();I.setMatrixAt(i,d3.matrix);I.setColorAt(i,cc.set(cobCols[i%5]).convertSRGBToLinear());});mp.g.add(I);}
 function onPath(x,z){return G.map&&G.map.paths.some(r=>inR(r,x,z));}
 function solidTop(mp,x,z){let g=0;for(const q of mp.solids)if(q.top>g&&(q.c?Math.hypot(x-q.c[0],z-q.c[1])<q.c[2]:inR(q.r,x,z)))g=q.top;return g;}
-function inWaterM(mp,x,z,m){m=m||0;return mp.water.some(w=>w.e?(((x-w.e[0])/(w.e[2]+m))**2+((z-w.e[1])/(w.e[3]+m))**2<1):inR(w.r,x,z,m));}
+function inWaterM(mp,x,z,m){m=m||0;return mp.water.some(w=>w.a?inA(w,x,z,m):w.e?(((x-w.e[0])/(w.e[2]+m))**2+((z-w.e[1])/(w.e[3]+m))**2<1):inR(w.r,x,z,m));}
 function blockedPt(mp,x,z,m){return mp.blocks.some(r=>inR(r,x,z,m))||mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+m)||solidTop(mp,x,z)>0.05||inWaterM(mp,x,z,m);}
 function onTrail(mp,x,z,m){return mp.trails.some(t=>inA(t,x,z,m||0));}
 // 道の上かどうか（道には草むらを生やさない・エンカウントしない）

@@ -39,7 +39,7 @@ function folSync(){
     folPlace();
   });
 }
-function folUpdate(dt,t){folSync();const g=FOL.g;if(!g)return;const p=player.grp.position,s=player.st;
+function folUpdate(dt,t){folSync();const g=FOL.g;if(!g)return;/* ボートの 上では ボールの 中（せまいので） */const bt=!!(player.st.boat||player.st.hop);if(bt){g.visible=false;FOL.bt=1;return;}if(FOL.bt){FOL.bt=0;g.visible=true;FOL.last=null;}const p=player.grp.position,s=player.st;
 if(FOL.map!==G.map){FOL.map=G.map;folPlace();}
 const py=s.y!=null?s.y:groundAt(p.x,p.z);
 // 大きく瞬間移動したら（ワープ・ドア）すぐ後ろに置き直す

@@ -1,4 +1,4 @@
-"""5ばんどうろ（うみ）の桟橋と ユノハマジムの火の柱を、実際のゲームの動きで確認。
+"""ユノハマジムの火の柱を、実際のゲームの動きで確認。
 three.js は本物（/tmp/th に r128 を置く。check_hero.py と同じ）。使い方: python3 tools/build_game.py && python3 tools/check_forest_play.py"""
 import asyncio,sys,subprocess,time
 from playwright.async_api import async_playwright
@@ -13,7 +13,7 @@ async function go(path,opt){opt=opt||{};let i=0;for(let f=0;f<(opt.max||60*40)&&
 const near=(x,z,y)=>Math.hypot(P.x-x,P.z-z)<1.3&&Math.abs(S.y-y)<1.1;
 const tick=n=>{for(let f=0;f<n;f++){T+=1/60;FU(1/60,T);}};const wt=ms=>new Promise(r=>setTimeout(r,ms));
 await goMap('sea5','east',true);G.mode='field';Object.assign(G.flags.trainers,{s5_kana:1,s5_jin:1});
-let r=await go([[52,-17],[26,-17],[0,-17],[-30,-17],[-60,-17]],{max:3000});out.push('島を わたる '+r+' ok='+(P.x<-55));
+let r;/* 海を わたる 確認は check_boat_play.py（かんいボート） */
 await goMap('yunoG','door',true);G.mode='field';Object.assign(G.flags.trainers,{yg_yui:1,yg_tsubasa:1});
 const J=G.map.jets[3];let t0=0;for(;t0<6;t0+=0.02)if(G.map.jetOn(J,t0))break;T=t0;put(J.x,J.z+0.1);tick(2);await wt(1800);tick(3);out.push('火の柱に 当たる → '+[P.x.toFixed(1),P.z.toFixed(1)]+' ok='+(P.z>8));
 return out.join('\n');})()"""

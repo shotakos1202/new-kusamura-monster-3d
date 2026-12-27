@@ -3,25 +3,26 @@
 function buildRoute7(){const mp=newMap();mp.area='7ばんどうろ';mp.bounds=[-30,30,-96,0.6];mp.natureCap=30;groundPlane(mp,64,100,0,-48);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   mp.water.push({e:[0,-46,18,8]});{const lk=mk(CY(1,1,0.04,32),yhWaterM(),0,0.03,-46,g,false);lk.scale.set(18,1,8);}
+  /* 湖の 西の 川：かんいボートで「かすみ水路」へ */mp.water.push({r:[-30,-15,-48.4,-43.6]});mk(BX(31,0.04,4.8),yhWaterM(),-30.5,0.035,-46,g,false);mp.sea=(X,Z)=>X<-29.4&&Math.abs(Z+46)<3.4;mp.boat=[{e:[0,-46,18,8]},[-31,-14,-48.4,-43.6]];mp.boatArea='かすみ水路';boatDock(mp,{x:-7,z:-38.0,d:'n',len:2.0,sign:['ボート乗り場','西：かすみ水路',-10.2,-36.6],lines:['看板に書いてある。','「湖の ボート乗り場」 西の 川は「かすみ水路」へ 続いています。','霧が 深いので ご注意を。かんいボートは、ミライポートの どうぐやへ。']});
   yhDeck(mp,[-1.4,1.4,-55,-37]);
   mp.trails.push(C(0,0.6,0,-37,1.35),C(0,-55,0,-96,1.35));addTrails(mp);
   // がけくずれの あと（よけられた 岩）
   const rk=M(0x8a7e6a);[[-4,-6,1.3],[4.2,-8,1.1],[-5,-10,0.9],[5,-4,1.4],[-3.6,-3,0.8]].forEach(([x,z,r])=>{const s=mk(new THREE.DodecahedronGeometry(r,0),rk,x,r*0.6,z,g);s.rotation.set(rnd(0,3),rnd(0,3),0);mp.circles.push([x,z,r*0.9]);});
   mp.tall.push(E(-18,-18,7,5),E(18,-16,6,5),E(-22,-70,6,5),E(20,-72,6,5),E(-6,-84,4,3),E(22,-40,4,6));
   addTrainer(mp,'r7_ryuji',-10,-22,Math.PI/2,5);addTrainer(mp,'r7_sayaka',12,-28,-Math.PI/2,5);addTrainer(mp,'r7_genji',-14,-64,Math.PI/2,5);addTrainer(mp,'r7_yuzu',12,-60,-Math.PI/2,4);
-  addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5ac04a,topD:0x3aa02a,pants:0x6a5a3a,cap:0xf0e0b0},-20,-46,Math.PI/2,['湖の 向こうに 見える 黒い 塔、ブラックタワーって いうんだ。','ある日 とつぜん 建ったらしいよ。']);
+  addNPC(mp,{style:'short',hair:0x5a3a1e,top:0x5ac04a,topD:0x3aa02a,pants:0x6a5a3a,cap:0xf0e0b0},-19.6,-40.6,Math.PI/2,['湖の 向こうに 見える 黒い 塔、ブラックタワーって いうんだ。','ある日 とつぜん 建ったらしいよ。']);
   yhSign(mp,3.4,-14,0,'7ばんどうろ','↑オオアミシティ',['看板に書いてある。','「7ばんどうろ」 ↑オオアミシティ','↓タカネシティ']);
-  yhItems(mp,[['r7a',-27,-46,0,'hyperpotion',2],['r7b',27,-86,0,'ballultra',2],['r7c',-26,-90,0,'revive',2]]);
+  yhItems(mp,[['r7a',-26.4,-39,0,'hyperpotion',2],['r7b',27,-86,0,'ballultra',2],['r7c',-26,-90,0,'revive',2]]);
   // 遠くの 黒い 塔（目じるし）
   {const t=mk(BX(8,40,8),M(0x1a1a22),0,20,-150,g,false);}
   const tp=[];for(let z=-1;z>-96;z-=2.3){tp.push([-28.4+rnd(-0.3,0.3),z]);tp.push([28.4+rnd(-0.3,0.3),z]);}for(let x=-27;x<=27;x+=2.4)if(Math.abs(x)>4.4){tp.push([x,-0.6]);tp.push([x,-95.2]);}
   [[-24,-30],[24,-26],[-10,-78],[10,-88],[26,-56]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.tall.some(a=>inA(a,x,z,0.5))&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.8)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
-  mp.blocks.push([-31,-28.6,-97,1],[28.6,31,-97,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,-2,-97,-95.6],[2,31,-97,-95.6]);
+  mp.blocks.push([-31,-28.6,-97,-48.8],[-31,-28.6,-43.2,1],[28.6,31,-97,1],[-31,-2,0.2,1.2],[2,31,0.2,1.2],[-31,-2,-97,-95.6],[2,31,-97,-95.6]);
   addTall(mp,null,18);makeFlowers(g,200,[-27,27,-94,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));addGrass(mp,[-28,28,-95,-1],5500);
   entranceGate(mp,0,-1.2,0,'7ばんどうろ','','タカネシティ','');entranceGate(mp,0,-94.6,0,'オオアミシティ','この先','7ばんどうろ','');
-  mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('takane','north')},{r:[-1.8,1.8,-96,-95.6],go:()=>goMap('oami','south')});
-  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0]};mp.camOff=[0,11,12];mp.song='routeHero';kfRoute7(mp);return mp;}
+  mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('takane','north')},{r:[-1.8,1.8,-96,-95.6],go:()=>goMap('oami','south')},{r:[-30,-29.2,-48.6,-43.4],go:()=>goMap('suiB','south')});
+  mp.spawns={south:[0,-2.4,Math.PI],north:[0,-93.4,0],sui:[-26.6,-46,Math.PI/2]};mp.camOff=[0,11,12];mp.song='routeHero';kfRoute7(mp);return mp;}
 
 /* ---------- オオアミシティ ---------- */
 function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds=[-40,40,-100,0.6];mp.natureCap=30;groundPlane(mp,84,104,0,-50);const g=mp.g,F=G.flags;

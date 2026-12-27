@@ -15,8 +15,8 @@ function reach(mp,sp){G.map=mp;const npcs0=mp.npcs;mp.npcs=[];/* モックでは
   const ok=(x,z)=>wk(x,z)&&!isWater(x,z);
   const clearLine=(x0,z0,x1,z1)=>{const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/0.1);for(let i=1;i<=n;i++){if(!wk(x0+(x1-x0)*i/n,z0+(z1-z0)*i/n))return false;}return true;};
   const D=[];for(let a=0;a<16;a++)D.push([Math.cos(a/16*6.283),Math.sin(a/16*6.283)]);
-  push(sp[0],sp[1],groundAt(sp[0],sp[1]));let guard=0;
-  while(Q.length&&guard++<1500000){const [x,z,y]=Q.shift();let edge=false;
+  /* かんいボート：水の 上は 高さ -5 と して 記録。乗りおりは 乗り場だけ */push(sp[0],sp[1],boatWet(sp[0],sp[1])?-5:groundAt(sp[0],sp[1]));let guard=0;
+  while(Q.length&&guard++<1500000){const [x,z,y]=Q.shift();let edge=false;if(y===-5){for(let i=0;i<16;i+=2){const nx=x+D[i][0]*S,nz=z+D[i][1]*S;if(wk(nx,nz)&&boatWet(nx,nz))push(nx,nz,-5);}for(const q of mp.docks||[])if(Math.hypot(x-q.wet[0],z-q.wet[1])<1.2)push(q.land[0],q.land[1],groundAt(q.land[0],q.land[1]));continue;}for(const q of mp.docks||[])if(Math.hypot(x-q.land[0],z-q.land[1])<0.8)push(q.wet[0],q.wet[1],-5);
     for(let i=0;i<16;i+=2){const nx=x+D[i][0]*S,nz=z+D[i][1]*S;if(!ok(nx,nz)||!clearLine(x,z,nx,nz)){edge=true;continue;}const g=groundAt(nx,nz);if(g<=y+0.42)push(nx,nz,g);if(Math.abs(g-y)>0.4)edge=true;}
     const bo=(mp.bouncers||[]).find(b=>Math.hypot(x-b.c[0],z-b.c[1])<b.c[2]&&Math.abs(y-b.top)<0.1);
     if((edge||bo)&&!mp.noJump){const rise=bo?3.6:1.2,dist=bo?[1,2,3,3.6]:[0.8,1.5,2.1];
@@ -36,11 +36,13 @@ const ALLB={hanasaki:1,seseragi:1,mirai:1,yunohama:1,takane:1,oami:1,bousou:1,ka
 // クリア前：入口は 閉じている
 Object.assign(G.flags,{towerDone:1,badges:Object.assign({},ALLB),caveWall:1,r7done:1});const opened=k=>{G.mapName=k;return BUILD[k]().triggers.some(t=>/o\.map/.test(String(t.go)));};
 for(const k of ['seseragi','takane','crag'])ok(!opened(k),k+' クリア前は 通れない');
-G.mapName='beach';const bn=BUILD.beach().npcs.length;ok(!BUILD.beach().npcs.some(n=>n.x0===10.6&&n.z0===-57),'クリア前は 船頭が いない');
+const gate=k=>{G.mapName=k;const mp=BUILD[k]();G.map=mp;const st=reach(mp,mp.spawns.south),t=mp.triggers.find(t=>/o\.isle/.test(String(t.go)));return [inside(st,t.r),st.length];};
+for(const k of ['suiA','suiB','suiC']){const [a,n]=gate(k);ok(!a&&n>400,k+' クリア前は 島へ 行けない '+n);}
 G.flags.gameClear=1;for(const k of ['seseragi','takane','crag'])ok(opened(k),k+' クリア後は 開く');
 chk('seseragi','r9',2500);chk('takane','r11',2500);chk('crag','south',2500);
 {G.mapName='beach';const mp=BUILD.beach();ok(!!mp.spawns.boat,'船頭が いる');G.map=mp;const st=reach(mp,mp.spawns.boat);ok(st.length>3000,'ビーチの 船着き場から 歩ける '+st.length);ok(near(st,10.6,-57.0,null,1.6),'船頭に 話しかけられる');}
 chk('route9','east',2500);chk('route10','south',2500);chk('route11','west',2500);chk('stadium','south',2500);chk('stadiumIn','door',300);
+for(const k of ['suiA','suiB','suiC']){ok(gate(k)[0],k+' クリア後は 島へ 行ける');chk(k,'south',500);}
 for(const k of ['isleA','isleB','isleC']){const [m,st]=chk(k,'boat',1500);ok(near(st,0,-16.2,null,1.6),k+' 祭だんに 上がれる');}
 ok(['9ばんどうろ','10ばんどうろ','11ばんどうろ','セセラギおきの しま','こうげんの かくれす','とよっちょ にしの しま'].every(a=>wildTable(a).length>=5),'野生の 表');
 // リーグの 手持ち

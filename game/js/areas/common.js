@@ -11,11 +11,11 @@ function buildCenterFor(o){const mp=newMap();interiorRoom(mp,o.wall||0xf0f6ff);c
   {rmPut(mp,'sofaC',K=>RK.sofa(K,2.4,0x5a9ad8),-3.4,1.2,Math.PI/2);hmPlant(mp,-4.1,-1.6,0x5a86a8);hmPlant(mp,4.1,3.0,0x5a86a8);hmRug(mp,0,1.2,1.5,0x5a9ad8);mp.blocks.push([-4.6,-2.9,-0.1,2.5]);}
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x4a9a5a,topD:0x2a7a3a,pants:0x3b3b5c},2.6,1.6,Math.PI/2,o.lines||['メニューの マップで、いままで 行った 場所が 見られるよ。']);
   mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap(o.back,o.sp)});mp.spawns={door:[0,2.9,Math.PI],nurse:[0,-0.8,Math.PI]};mp.camOff=[0,8,8];mp.song='center';return mp;}
-function buildShopFor(o){const mp=newMap();interiorRoom(mp,o.wall||0xeefaf6);const g=mp.g;mp.area=o.area;
+function buildShopFor(o){const mp=newMap();interiorRoom(mp,o.wall||0xeefaf6);const g=mp.g;mp.area=o.area;mp.shopIn=o.back;
   rmCounter(mp,-2.2,-2.2,3.4,0x3ab0a0,1);mp.blocks.push([-4.4,-0.3,-4.3,-1.7]);
   rmGoods(mp,1.2,-3.7,0);rmGoods(mp,3.4,-3.7,1);hmPlant(mp,4.1,3.0,0x3a8a7a);hmRug(mp,1.2,0.9,1.5,0x3ab0a0);pkPut(g,'p_crates',PROP.crates.f,-3.7,0,1.6,0.2);mp.blocks.push([-4.4,-3.0,1.1,2.1]);pkPut(g,'p_veg',PROP.veg.f,-3.7,0,2.8,0.1);mp.blocks.push([-4.4,-3.1,2.4,3.2]);
   const clerk=addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x3ab0a0,topD:0x2a9080,apron:0xffffff,pants:0x3b3b5c},-2.2,-3.1,0,null,(c,dt)=>turnTo(c,0,dt,3));
-  clerk.onTalk=async()=>{await say(['いらっしゃいませ！ なにを お探しですか？'],'どうぐやの 店員');openShop('town');};
+  clerk.onTalk=async()=>{if(o.talk&&await o.talk())return;await say(['いらっしゃいませ！ なにを お探しですか？'],'どうぐやの 店員');openShop('town');};
   mp.inter.push({x:-2.2,z:-1.2,fz:-1.7,r:1.2,act:()=>clerk.onTalk()});
   addNPC(mp,{style:'bun',hair:0x8a4a2a,top:0x5ab0ff,topD:0x3a90df,dress:true,pants:0xffd2a8},2.4,0.6,-Math.PI/2,o.lines2||['バッジが 増えると、ここの 品ぞろえも 増えるわ。']);
   mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap(o.back,o.sp)});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='shop';return mp;}

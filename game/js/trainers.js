@@ -74,7 +74,7 @@ const TRAINERS={
   mg_satori:{cls:'ジムリーダー',name:'サトリ',rate:110,team:[['yumemi',24],['powan',25],['lunapowan',27]],look:{model:'satori',style:'bun',hair:0x8a6ae0,hair2:0xa88af0,top:0x3a2a6a,topD:0x2a1a4a,dress:true,pants:0xffd2a8,boot:0x1c1820},
     pre:['……きみが 来ることは、ずっと 前から 見えていたわ。','わたしは ミライジムの リーダー サトリ。心の 力、見せて！'],win:'……この 未来は、見えなかった。',
     after:['未来は 決まっているようで、決まっていないの。','あなたの 選ぶ 道が、未来を 作るのよ。'],
-    onWin:async()=>{const N='ジムリーダーの サトリ';G.flags.badges=G.flags.badges||{};G.flags.badges.mirai=1;await say(['見事だったわ。この ミライバッジを 受け取って。'],N);sfx('badge');await say(['ミライバッジを 手に入れた！']);
+    onWin:async()=>{const N='ジムリーダーの サトリ';G.flags.badges=G.flags.badges||{};G.flags.badges.mirai=1;await say(['見事だったわ。この ミライバッジを 受け取って。'],N);sfx('badge');await say(['ミライバッジを 手に入れた！']);await say(['……見えるわ。あなたは、これから 海を こえて いく。','5ばんどうろの 海を わたるなら、町の どうぐやで「かんいボート」を 買うと いいわ。','ミライバッジを 持つ 人にだけ、売って くれるの。'],N);
       G.bag.hyperpotion=(G.bag.hyperpotion||0)+2;await say(['それと、これも。']);sfx('get');await say(['すげーくすりを 2個 もらった！']);await say(['……近いうちに、あなたの 大切な 場所で 何かが 起きる。','気を つけて。'],N);}},
   mh_miko:{cls:'エスパー',name:'ミコ',rate:34,team:[['powan',20],['yumemi',21]],look:{style:'bun',hair:0x3a2a4a,top:0x8a5ad0,topD:0x6a3ab0,dress:true,pants:0xffd2a8},
     pre:['あなたが 来ることは、わかっていたわ……'],win:'……そこまでは 見えなかった。',after:['石の 輪の 石は、順番が 大事なの。']},
@@ -269,10 +269,10 @@ function exclaim(c){const cv=document.createElement('canvas');cv.width=cv.height
 // 視線のチェック（フィールドの毎フレーム）
 function trainerSight(){if(G.mode!=='field'||dlg.open||!G.map||!G.team.some(m=>m.hp>0))return;const p=player.grp.position;
   for(const c of G.map.npcs){const T=c.trainer;if(!T||trainerDone(T.id)||c.trBusy)continue;const dx=p.x-c.grp.position.x,dz=p.z-c.grp.position.z;const fx=Math.sin(c.trRy),fz=Math.cos(c.trRy);
-    const along=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);if(along>0.3&&along<T.sight*(inp.crouch?0.55:1)&&side<0.9&&Math.abs((player.st.y||0)-(c.grp.position.y||0))<1){c.trBusy=true;trainerSpot(c);return;}}}
+    const along=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);if(along>0.3&&along<T.sight*(inp.crouch?0.55:1)&&side<(T.wide||0.9)&&Math.abs((player.st.y||0)-(c.grp.position.y||0))<1){c.trBusy=true;trainerSpot(c);return;}}}
 async function trainerSpot(c){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;const ex=exclaim(c);sfx('enc');await wait(700);c.grp.remove(ex);
-  const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);if(d>1.3){c.trWalking=true;const k=(d-1.1)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
-  lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;}
+  const p=player.grp.position,d=Math.hypot(p.x-c.grp.position.x,p.z-c.grp.position.z);const gp=c.boatRide?2.5:1.1;if(d>gp+0.2){c.trWalking=true;const k=(d-gp)/d;await walkTo(c,c.grp.position.x+(p.x-c.grp.position.x)*k,c.grp.position.z+(p.z-c.grp.position.z)*k,3.2);c.trWalking=false;}
+  lookAt(player,c);c.talking=true;await trainerBattle(c);c.talking=false;c.trBusy=false;if(c.home&&c.grp.parent&&Math.hypot(c.grp.position.x-c.home[0],c.grp.position.z-c.home[1])>0.3){c.trWalking=true;walkTo(c,c.home[0],c.home[1],2.6).then(()=>{c.trWalking=false;});}}
 async function trainerBattle(c){const T=c.trainer;G.mode='trans';
   const team=T.team.map(([id,lv,mdl])=>newMon(id,lv,mdl));const who=trWho(T);const res=await startBattle(team[0],false,{id:T.id,who,cls:T.cls,name:T.name,look:T.look,bgm:T.bgm,pre:T.pre,team,i:0,win:T.win,loss:T.loss,prize:Math.max(...T.team.map(x=>x[1]))*T.rate});
   if(res==='win'&&T.onWin){G.mode='trans';c.talking=true;lookAt(player,c);await T.onWin(c);c.talking=false;G.mode='field';}return res;}

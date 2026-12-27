@@ -52,7 +52,7 @@ function saveGame(kind){if(!G.team.length||G.mode==='title')return false;if(G.de
 async function loadGame(s){s=s||readSave();if(!s)return false;
   G.playerName=normalizePlayerName(s.playerName);
   battleSuspendCheckpoint=null;G.team=s.team.map(unpackMon).filter(Boolean);G.learnQ=(s.learnQ||[]).filter(q=>G.team[q.index]&&MV[q.id]).map(q=>({m:G.team[q.index],id:q.id,learned:!!q.learned}));G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);G.bagOrder=(s.bagOrder||[]).slice();bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
-  G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();
+  G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();if(boatFix())setTimeout(()=>toast('「かんいボート」が バッグに 入った！ 海は ボートで わたれる',3200),1800);
   const pos=s.pos||{map:'village',x:0,z:0,r:0};G.fieldDrops=s.fieldDrops||null;G.restoringDrops=true;try{await goMap(BUILD[pos.map]?pos.map:'village','title',true);}finally{G.restoringDrops=false;}
   if(BUILD[pos.map]){player.grp.position.set(pos.x,0,pos.z);player.grp.rotation.y=pos.r||0;player.st.y=null;camT.copy(player.grp.position);}
   G.area=areaName();refreshFieldDrops(dropArea(),true);return true;}

@@ -19,6 +19,7 @@ const ITEMS={
   goldNugget:{n:'金の塊',tab:'treasure',price:20000,sellOnly:true,d:'売ると10000円になる 金の塊。'},
   rareCard:{n:'レアなくさモンカード',tab:'treasure',price:50000,sellOnly:true,d:'めったに見つからないカード。売ると25000円になる。'},
   hzCrown:{n:'はざまの かんむり',tab:'key',price:0,d:'はざまの塔 100階を 登りきった あかし。もっていると、もらえる 経験値が 1.5倍に なる。',key:1},
+  boat:{n:'かんいボート',tab:'key',price:8000,one:1,only:'mirai',d:'折りたたみの ゴムボート。ボートの 乗り場から、海や 水路を こいで 進める。',key:1},
   pocketbox:{n:'どこでもボックス',tab:'key',price:0,d:'どこにいても、ボックスのモンスターを出し入れできる。',key:1},
 };
 const ITEM_ORDER=Object.keys(ITEMS);

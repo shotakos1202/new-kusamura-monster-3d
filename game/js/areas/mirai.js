@@ -107,7 +107,13 @@ async function miraiMasked(mp){const mm=mp.masked,N='？？？';G.mode='trans';i
   await say(['……今の 黒い服の 人、なんだったんだろう。','仮面を つけていた……']);G.mode='field';}
 
 function buildMiraiCenter(){return buildCenterFor({key:'miraiC',area:'ミライポート',back:'mirai',sp:'center',lines:['西の ミライの おかには、エスパータイプが すんでいるんだ。','エスパーには、でんきや ひこうの 技が よく効くよ。']});}
-function buildMiraiShop(){return buildShopFor({area:'ミライポート',back:'mirai',sp:'shop',wall:0xf2eefa,lines2:['エスパーの ジムに 挑むなら、くすりを 多めに 買っておこう。']});}
+/* どうぐや：ジムに 勝つと「かんいボート」が 買える。お金が 足りないときも、つまない ように ゆずってくれる */
+function buildMiraiShop(){const B=!!(G.flags.badges&&G.flags.badges.mirai),N='どうぐやの 店員',P=ITEMS.boat.price;const mp=buildShopFor({area:'ミライポート',back:'mirai',sp:'shop',wall:0xf2eefa,lines2:B?(boatHas()?['かんいボート、すてき！ 水の 上は 風が 気持ちいい でしょう？','海だけじゃ なくて、湖や 入り江からも 出られるのよ。']:['かんいボートが あれば、5ばんどうろの 海を こいで わたれるのよ。']):['エスパーの ジムに 挑むなら、くすりを 多めに 買っておこう。','あの だいだい色の ボート？ ジムの バッジを 持った 人にだけ 売って くれるんですって。'],
+    talk:async()=>{if(!B||boatHas())return false;await say(['いらっしゃいませ！ おや、それは ミライバッジ！','それなら「かんいボート」を お売り できますよ。5ばんどうろの 海を、自分で こいで わたれます。','お値段は '+P.toLocaleString()+'円です。'],N);
+      if(G.money>=P){const c=await choose(['ボートを 買う','ほかの 物を 見る']);if(c!==0)return false;G.money-=P;}
+      else{await say(['……おや、おかねが 少し 足りない ようですね。','サトリさんに 勝った お祝いです。いま お持ちの ぶん だけで、おゆずり しましょう！'],N);const c=await choose(['ゆずって もらう（'+G.money.toLocaleString()+'円）','ほかの 物を 見る']);if(c!==0)return false;G.money=0;}
+      G.bag.boat=1;sfx('get');updHud();await say(['かんいボートを 手に入れた！']);await say(['乗り場は、だいだい色の 浮き輪が 目じるしです。','板の 先で A ボタンを おすと、乗ったり おりたり できますよ。','5ばんどうろの ほかにも、湖や 入り江に 乗り場が あるそうです。どうぞ、よい 船旅を！'],N);if(mp.boatShow)mp.boatShow.visible=false;return true;}});
+  /* 店の 品物：かべに 立てかけた ボート */if(!boatHas()){const b=new THREE.Group();boatMesh(b,0xf07a26,0x2f4a7a,true);b.position.set(3.5,1.18,1.5);b.rotation.set(-1.32,-Math.PI/2,0,'YXZ');mp.g.add(b);mp.boatShow=b;mp.blocks.push([3.0,4.6,0.7,2.3]);mp.inter.push({x:3.1,z:1.5,fz:1.5,r:1.2,act:()=>say(['だいだい色の ゴムボートが 立てかけて ある。',B?'「かんいボート 特別な お客さま 専用」と 書いてある。':'「かんいボート ミライバッジを お持ちの 方に」と 書いてある。'])});}return mp;}
 /* ---------- 民家1：占いの家（エスパーの モンスターを 見せると ごほうび） ---------- */
 function buildMiraiH1(){return buildSimpleHouse({back:'mirai',sp:'h1',area:'ミライポート',wall:0xf0eafa,rug:0x7a5ab0,people:[
   {look:{style:'bun',hair:0x6a4a9a,top:0x5a3a8a,topD:0x3a2a6a,dress:true,pants:0xffd2a8},talk:async()=>{const N='占い師の おばば';const F=G.flags;
