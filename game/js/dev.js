@@ -153,7 +153,7 @@ Object.keys(F).forEach(k=>{if(!['elderMet','starter','rival','badges','tr'].incl
 G.flags=f;G.team=[];G.box=[];if(s.lv){const m=newMon(devEvo(st,s.lv),s.lv);m.fr=90;G.team.push(m);
   if(s.lv>=9)G.team.push(newMon(devEvo('piyotto',s.lv-1),s.lv-1));if(s.lv>=12)G.team.push(newMon(devEvo('koroishi',s.lv-1),s.lv-1));if(s.add)G.team.push(newMon(...s.add));(s.more||[]).forEach(q=>G.team.push(newMon(...q)));G.team.forEach(x=>dexCaught(x.id));}
 if(s.dexall)DEX.forEach(id=>id!=='minamori'&&dexCaught(id));G.bag=Object.assign({},G.bag||{});if(s.lv){G.bag.ball=Math.max(G.bag.ball||0,10);G.bag.potion=Math.max(G.bag.potion||0,5);}
-if((s.f.badges||[]).includes('mirai'))G.bag.boat=1;G.lastHeal=s.heal||{map:'home',spawn:'mom'};G.devScene=true;showField(true);updHud();toast('シナリオワープ：'+s.n,1800);
+if((s.f.badges||[]).includes('mirai'))G.bag.boat=1;if(s.bag)Object.assign(G.bag,s.bag);if(s.vis)s.vis.forEach(k=>G.visited[k]=1);G.lastHeal=s.heal||{map:'home',spawn:'mom'};G.devScene=true;showField(true);updHud();toast('シナリオワープ：'+s.n,1800);
 // goMap が画面を明るくしてから場面のイベント（長老の出迎えなど）を始める
 await goMap(s.map[0],s.map[1]);updHud();}
 // ストーリー管理ツールの「ここから遊ぶ」：index.html?scn=番号&s=相棒 で、タイトルが出たらその場面へワープする
@@ -172,7 +172,7 @@ if(a==='lvsame'){DEV.foeLv=G.team[0]?G.team[0].lv:10;}
 if(a==='fight'){devBattle(foe);return;}
 if(a==='enc')DEV.noEnc=!DEV.noEnc;
 if(a==='fol')FOL.on=!FOL.on;
-if(a==='items'){ITEM_ORDER.forEach(k=>{if(!ITEMS[k].key)G.bag[k]=99;});G.bag.pocketbox=1;toast('道具を全部99個にしました（どこでもボックス付き）');}
+if(a==='items'){ITEM_ORDER.forEach(k=>{if(!ITEMS[k].key)G.bag[k]=99;});G.bag.pocketbox=1;G.bag.jetpack=1;toast('道具を全部99個にしました（どこでもボックス付き）');}
 if(a==='money'){G.money+=10000;toast('おかねを増やしました');}
 if(a==='dexall'){DEX.forEach(id=>id!=='minamori'&&dexCaught(id));toast('図鑑を150体 うめました');}
 if(a==='heal'){G.team.forEach(x=>{x.hp=stat(x).hp;x.st=null;});toast('全員回復しました');}

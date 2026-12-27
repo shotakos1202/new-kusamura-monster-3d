@@ -81,7 +81,7 @@ leg='<div class="mapL">'+[['e3b457',1,'町'],['4f94dc',0,'道路（番号）'],[
 fly=G.flags.sazanami?(f=>'<button class="btn" id="mapFly" data-nav style="width:100%;margin:0 0 10px"'+(f==='ok'?'':' disabled')+'>'+(/^fuji/.test(G.mapName)?'カモガワシティへ もどる':'マウントフジへ 飛ぶ')+'</button>'+(f==='ok'?'':'<div class="msub" style="margin:-4px 0 10px">'+f+'</div>'))(fjCanFly()):'',info='<div class="mcard" id="mapInfo">'+wmHint+'</div>';
 el.innerHTML=W?'<div class="split mapS"><div class="l">'+box+(fold()?leg:'')+'</div><div class="r">'+top+info+fly+(fold()?'':leg)+'</div></div>':top+box+leg+fly+info;
 {const fb=$('mapFly');if(fb)fb.onclick=()=>{sfx('sel');menuClose();fjFly();};}
-const show=i=>{$('mapInfo').innerHTML=S.vis(i)?mapInfoH(WMAP[i][0]):wmUnk;};if(S.sel>=0)show(S.sel);
+const show=i=>{$('mapInfo').innerHTML=S.vis(i)?mapInfoH(WMAP[i][0]):wmUnk;const j=$('mapJet');if(j)j.onclick=()=>{const a=j.dataset.a;sfx('sel');menuClose();jetFly(a);};navInit();};if(S.sel>=0)show(S.sel);
 const pick=i=>{const o=S.sel;S.sel=MENU.mapSel=i;[o,i].forEach(j=>{const n=j>=0&&$('wmN'+j);if(n)n.innerHTML=S.node(j);});show(i);sfx('sel');if(!wide()){const r=$('mapInfo').getBoundingClientRect(),b=el.getBoundingClientRect();if(r.top>b.bottom-90)el.scrollTop+=r.top-b.bottom+Math.min(r.height,180)+12;}};
 wmGest($('mapBox'),S,pick);el.querySelector('.map').addEventListener('click',e=>{const g=e.target.closest('[data-w]');if(g&&!S.moved)pick(+g.dataset.w);});}
 // 拡大・移動：虫めがねの ボタン、2本指、ホイール。拡大中は 1本指で 動かす
@@ -97,7 +97,7 @@ const up=e=>{P.delete(e.pointerId);const a=[...P.values()];g=a.length===1?{x:a[0
 const TOWN_GYM={'ハナサキタウン':['hanasaki','イワイ','rock'],'セセラギシティ':['seseragi','シズク','water'],'ミライポート':['mirai','サトリ','psychic'],'ユノハマシティ':['yunohama','ヒバナ','fire'],'タカネシティ':['takane','フウカ','flying'],'オオアミシティ':['oami','シラサト','elec','normal'],'ぼうそうむら':['bousou','マツナガ','dragon'],'カモガワシティ':['kamogawa','わかしお','water','dragon']};
 const TOWN_FAC={'とよっちょむら':'じぶんの家（ママが 回復してくれる）','オオアミシティ':'かいふくセンター・どうぐや・わざの たつじんの 家','チャンピオンスタジアム':'かいふくセンター・どうぐや・リーグ 受付'};
 function mapInfoH(a){const G0=TOWN_GYM[a],tb=wildTable(a),i=WMAP.findIndex(w=>w[0]===a),sec=(c,ic,t,b)=>'<div class="msec '+c+'"><div class="mst">'+WM_SVG[ic]+t+'</div>'+b+'</div>',chips=L=>'<div class="mcs">'+L.map(x=>'<span>'+x+'</span>').join('')+'</div>',at=id=>wmBase(QUESTS[id].a)===a;
-let h='<div class="mch">'+(i>=0?wmBadge(i):'')+'<b>'+esc(a)+'</b>'+(tb.length?'<span class="mlv">Lv'+Math.min(...tb.map(e=>e.lo))+'〜'+Math.max(...tb.map(e=>e.hi))+'</span>':'')+'</div><div class="mcb">';
+let h='<div class="mch">'+(i>=0?wmBadge(i):'')+'<b>'+esc(a)+'</b>'+(tb.length?'<span class="mlv">Lv'+Math.min(...tb.map(e=>e.lo))+'〜'+Math.max(...tb.map(e=>e.hi))+'</span>':'')+'</div><div class="mcb">'+jetBtnH(a);
 if(TOWNS[a])h+=sec('f','house','施設',chips((TOWN_FAC[a]||'かいふくセンター・どうぐや').split('・').map(esc)));
 if(G0){const won=(G.flags.badges||{})[G0[0]];h+=sec('g','badge','ジム','<div class="mgy">リーダー <b>'+G0[1]+'</b> '+G0.slice(2).map(tpH).join('')+(won?'<span class="won">✓ バッジ 入手ずみ</span>':'<span class="yet">まだ 勝っていない</span>')+'</div>');}
 if(tb.length){const nm=tb.filter(e=>G.dex.seen[e.id]).map(e=>esc(mName(e)));h+=sec('w','paw','野生の モンスター',chips(nm.length?nm.concat(nm.length<tb.length?['ほか']:[]):['？？？']));}

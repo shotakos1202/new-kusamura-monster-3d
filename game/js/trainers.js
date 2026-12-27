@@ -173,7 +173,7 @@ const TRAINERS={
     pre:['ほう……おまえが あいつの まごか。','わしは マツナガ。この 村で りゅうと ともに 生きてきた。','りゅうの 力を、受けとめて みせい！'],win:'……見事じゃ。りゅうも おまえを みとめたようじゃ。',
     get after(){return G.flags.ending?['じいさんも おまえの 父も、無事に 帰ったそうじゃな。','……よう やった。あいつに、また 茶でも 飲もうと 伝えて くれ。']:['じいさんを たのんだぞ。'];},
     onWin:async()=>{const N='ジムリーダーの マツナガ';G.flags.badges=G.flags.badges||{};G.flags.badges.bousou=1;G.flags.matsunagaTold=1;await say(['この リュウバッジを 持っていけ。'],N);sfx('badge');await say(['リュウバッジを 手に入れた！']);
-      await say(['三神の 言い伝えを 知っておるか。','空の 神、森の 神、そして 海の 神……。','海の 神は、海の 底の 町 カモガワシティの 遺跡に ねむると いう。','ミライポートから カモガワシティへ フェリーが 出ておる。船長には わしから 話して おこう。'],N);}},
+      await say(['三神の 言い伝えを 知っておるか。','空の 神、森の 神、そして 海の 神……。','海の 神は、海の 底の 町 カモガワシティの 遺跡に ねむると いう。','ミライポートから カモガワシティへ フェリーが 出ておる。船長には わしから 話して おこう。'].concat(jetHas()?[]:['ミライポートまでは、ジェットパックが べんりじゃ。','オオアミシティの どうぐやで 売っておるぞ。']),N);}},
   kg_umi:{cls:'ジムトレーナー',name:'ウミ',rate:50,team:[['daiogani',53],['tobiuon',54]],look:{style:'bun',hair:0x2a4a8a,top:0x2a8ab0,topD:0x1a6a90,dress:true,pants:0xf4f4f4},
     pre:['うずしおに のまれないでね！'],win:'あわあわ……。',after:['うずしおは 動いているの。すきまを ねらって！']},
   kg_kairi:{cls:'ジムトレーナー',name:'カイリ',rate:50,team:[['rakkoole',53],['umidory',54]],look:{style:'spiky',hair:0x2a4a8a,top:0x2a8ab0,topD:0x1a6a90,pants:0xf4f4f4},

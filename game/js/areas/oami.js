@@ -74,7 +74,9 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   mp.camOff=[0,11,12];mp.song='oami';kfOami(mp);return mp;}
 
 function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。'].concat(kfWhen('あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。','黒い 塔から 人が いなく なって、町の みんなも ほっと してるよ。'))});}
-function buildOamiShop(){return buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:['大きな 町だから、品ぞろえも 自慢なの！']});}
+function buildOamiShop(){const mp=buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:jetHas()?['ジェットパックの 乗り心地は どう？','ねんりょうは、どの 町の どうぐやでも 買えるように なったわよ。']:['大きな 町だから、品ぞろえも 自慢なの！','いちばんの 自慢は、あの ジェットパックよ。行ったことの ある 町へ、ひとっとび！']});
+  /* 店の じまん：台に かざった ジェットパック */pkPut(mp.g,'jetStand',K=>{K.box(1.0,0.10,0.9,0,0.05,0,{k:'wood',c:0x7a5232,b:0.02});K.box(0.84,0.42,0.74,0,0.31,0,{k:'paint',c:0x2f4a7a,b:0.03,j:0});K.box(0.92,0.06,0.82,0,0.55,0,{k:'paint',c:0xe8eef6,b:0.02,j:0});K.bar([0,0.55,-0.06],[0,1.05,-0.06],0.03,8,{k:'metal',c:0x8a94a2});},3.5,0,1.5);const j=jetMesh(mp.g);j.position.set(3.5,0.86,1.5);j.rotation.y=Math.PI;j.scale.setScalar(1.05);mp.blocks.push([2.95,4.05,1.0,2.0]);
+  mp.inter.push({x:3.5,z:2.5,fz:1.5,r:1.2,act:()=>say(jetHas()?['かざり用の ジェットパックだ。きみの ものと 同じ 形。']:['ぴかぴかの ジェットパックが かざって ある。','「ジェットパック '+ITEMS.jetpack.price.toLocaleString()+'円　行ったことの ある 町へ ひとっとび！」'])});return mp;}
 function buildOamiH1(){return buildSimpleHouse({back:'oami',sp:'h1',area:'オオアミシティ',wall:0xf6ead0,rug:0x8a5a3a,kitchen:true,people:[
   {look:{style:'bun',hair:0xdddddd,top:0x8a5ad0,topD:0x6a3ab0,dress:true,pants:0xffd2a8},talk:async()=>{const N='おばあさん',F=G.flags;
     if(F.oaBadge){await say(['バッジ、ぴかぴか ねえ。大事に するのよ。'],N);return;}

@@ -180,15 +180,17 @@ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{MENU.bagTab=b.dataset.
 if(keys.length>1)dragSort(el.querySelectorAll('[data-k]'),(a,b)=>{const ks=keys.slice(),t=ks.splice(a,1)[0];ks.splice(b,0,t);bagSetOrder(ks);render();});
 const use=(k,reveal)=>{const it=ITEMS[k],u=$('bagUse');let h=W?'<div class="row" style="margin:0 0 4px;justify-content:space-between"><b style="font-size:18px">'+it.n+'</b><span>'+(it.key?'':'×'+(G.bag[k]||0))+'</span></div><div class="note" style="margin-bottom:10px">'+esc(it.d)+'</div>':'';
 if(k==='pocketbox')h+='<button class="btn" id="bagBox" data-nav style="width:100%">ボックスを ひらく</button>';
+else if(k==='jetpack')h+='<button class="btn" id="bagJet" data-nav style="width:100%">マップを ひらく</button><div class="msub" style="margin-top:6px">行きたい 町を えらぶ。ねんりょう：のこり '+(G.bag.fuel||0)+'</div>';
+else if(k==='fuel')h+='<div class="msub">マップで 町を えらんで 飛ぶ ときに、1つ 使う。</div>';
 else if(it.ball)h+='<div class="msub">バトル中に、野生のモンスターに 投げて使う。</div>';
 else if(it.sellOnly)h+='<div class="note">お店で '+Math.floor(it.price/2).toLocaleString()+' 円で 売れる。</div>';
 else if(it.key)h+='<div class="msub">大事なもの。</div>';
 else h+='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace(' cur"','"').replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
-u.innerHTML=h;if($('bagBox'))$('bagBox').onclick=()=>{if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}sfx('sel');MENU.pick=null;menuGo('box');};
+u.innerHTML=h;if($('bagJet'))$('bagJet').onclick=()=>{sfx('sel');bagJetGo();};if($('bagBox'))$('bagBox').onclick=()=>{if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}sfx('sel');MENU.pick=null;menuGo('box');};
 u.querySelectorAll('[data-i]').forEach(c=>c.onclick=async()=>{const i=+c.dataset.i,m=G.team[i],candy=ITEMS[k].candy,before=candy?stat(m):null,r=applyItem(k,m);if(r){sfx(candy?'lvl':'heal');if(candy)await showLevelUp(m,before,stat(m));toast(r,1600);updHud();const sc=$('mnuB'),top=sc.scrollTop;render();sc.scrollTop=top;menuHealFx(i);setTimeout(menuLearnQ,600);}});navInit();if(!W&&reveal)u.scrollIntoView({behavior:'smooth',block:'start'});};
 el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,it=ITEMS[k];sfx('sel');
 if(W){MENU.bagSel=k;el.querySelectorAll('[data-k]').forEach(c=>c.classList.toggle('cur',c===b));use(k,true);return;}
-if(k==='pocketbox'){if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}MENU.pick=null;menuGo('box');return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}if(it.key)return;MENU.bagSel=k;use(k,true);});
+if(k==='pocketbox'){if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}MENU.pick=null;menuGo('box');return;}if(k==='jetpack'){bagJetGo();return;}if(it.ball){toast('バトル中に投げて使います',1500);return;}if(it.key)return;MENU.bagSel=k;use(k,true);});
 if(MENU.bagSel)use(MENU.bagSel,false);else if(W)$('bagUse').innerHTML='<div class="rhint">道具を タップすると<br>ここに くわしく出ます</div>';}
 
 const BOX_PER=30;
@@ -225,7 +227,8 @@ if($('bxInfo'))$('bxInfo').onclick=()=>{MENU.detail=P.where==='t'?G.team[P.i]:G.
 if($('bxCan'))$('bxCan').onclick=()=>{MENU.pick=null;MENU.swapMode=false;render();};}
 function openBox(){menuOpenAt('box',{boxPage:0,boxQ:'',swapMode:false,atPC:true,pick:null});}
 // ショップ
-/* only：その町の どうぐやで、その町の ジムに 勝ったあとだけ。one：1つ 持てば 終わり（売れない） */function shopItems(){return ITEM_ORDER.filter(k=>(!ITEMS[k].only||(G.map&&G.map.shopIn===ITEMS[k].only&&G.flags.badges&&G.flags.badges[ITEMS[k].only]))&&(!ITEMS[k].one||!(G.bag[k]>0))&&ITEMS[k].price>0&&!ITEMS[k].sellOnly&&(ITEMS[k].badge||0)<=badgeCount());}
+function bagJetGo(){MENU.pick=null;MENU.mapSel=null;menuGo('map');toast('行きたい 町を タップしよう',1800);}
+/* only：その町の どうぐやで、その町の ジムに 勝ったあとだけ。one：1つ 持てば 終わり（売れない） */function shopItems(){return ITEM_ORDER.filter(k=>(!ITEMS[k].only||(G.map&&G.map.shopIn===ITEMS[k].only&&G.flags.badges&&G.flags.badges[ITEMS[k].only]))&&(!ITEMS[k].shop||(G.map&&G.map.shopIn===ITEMS[k].shop))&&(!ITEMS[k].need||G.bag[ITEMS[k].need]>0)&&(!ITEMS[k].one||!(G.bag[k]>0))&&ITEMS[k].price>0&&!ITEMS[k].sellOnly&&(ITEMS[k].badge||0)<=badgeCount());}
 function pShop(el){MENU.shopTab=MENU.shopTab||'buy';const buy=MENU.shopTab==='buy';const keys=buy?shopItems():ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].price>0&&!ITEMS[k].one);const P=MENU.pick;
 const W=wide();const shL='<div class="row" style="justify-content:space-between"><span>おかね</span><b id="shMoney">'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px"><button data-nav data-st="buy" class="'+(buy?'on':'')+'">買う</button><button data-nav data-st="sell" class="'+(buy?'':'on')+'">売る</button></div>'+
 (keys.length?keys.map(k=>{const pr=buy?ITEMS[k].price:Math.floor(ITEMS[k].price/2);return '<button class="card'+(P&&P.k===k?' cur':'')+'" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+pr.toLocaleString()+' 円</span></span><span class="msub">'+esc(ITEMS[k].d)+' <span style="white-space:nowrap">（もっている数 '+(G.bag[k]||0)+'）</span></span></span></button>';}).join(''):'<div class="note">'+(buy?'売っている物がない。':'売れる物をもっていない。')+'</div>');el.innerHTML=W?'<div class="split"><div class="l">'+shL+'</div><div class="r" id="shAct"><div class="rhint">'+(buy?'買う':'売る')+'物を タップすると<br>ここで 数を えらべます</div></div></div>':shL+'<div id="shAct" style="position:sticky;bottom:0"></div>';
@@ -235,7 +238,7 @@ if(P&&keys.includes(P.k)){const k=P.k,pr=buy?ITEMS[k].price:Math.floor(ITEMS[k].
 $('shAct').innerHTML='<div class="note" style="'+(W?'':'margin-top:10px;box-shadow:0 -8px 20px rgba(8,12,28,.7);')+'background:#1c2a52;border:1px solid #6f95dd"><div class="row" style="margin:0 0 8px"><b>'+ITEMS[k].n+'</b></div><div class="row" style="margin:0;justify-content:space-between"><span class="row" style="margin:0"><button class="btn g" id="shM10" data-nav>-10</button><button class="btn g" id="shM" data-nav>−</button><b style="min-width:2.5em;text-align:center;font-size:18px">'+P.n+'</b><button class="btn g" id="shP" data-nav>＋</button><button class="btn g" id="shP10" data-nav>+10</button></span><b>'+(pr*P.n).toLocaleString()+' 円</b></div>'+
 '<div class="row" style="margin:10px 0 0"><button class="btn" id="shGo" data-nav style="flex:1"'+(P.n<1?' disabled':'')+'>'+(buy?'買う':'売る')+'</button><button class="btn g" id="shCan" data-nav>やめる</button></div>'+(buy&&max<1?'<div class="msub" style="margin-top:6px">'+(G.money<pr?'おかねが たりない。':'これ以上もてない。')+'</div>':'')+'</div>';
 const set=n=>{P.n=Math.max(1,Math.min(max,n));sfx('sel');render();};$('shM').onclick=()=>set(P.n-1);$('shP').onclick=()=>set(P.n+1);$('shM10').onclick=()=>set(P.n-10);$('shP10').onclick=()=>set(P.n===1?10:P.n+10);$('shCan').onclick=()=>{MENU.pick=null;render();};
-$('shGo').onclick=()=>{if(P.n<1)return;if(buy){G.money-=pr*P.n;G.bag[k]=(G.bag[k]||0)+P.n;toast(ITEMS[k].n+'を '+P.n+'こ 買った！',1500);}else{G.money+=pr*P.n;G.bag[k]-=P.n;toast(ITEMS[k].n+'を '+P.n+'こ 売った！',1500);}sfx('ok');MENU.pick=null;updHud();render();};
+$('shGo').onclick=()=>{if(P.n<1)return;if(buy){G.money-=pr*P.n;G.bag[k]=(G.bag[k]||0)+P.n;if(k==='jetpack')toast('ジェットパックを 買った！ ねんりょうも 買っておこう',2600);else toast(ITEMS[k].n+'を '+P.n+'こ 買った！',1500);}else{G.money+=pr*P.n;G.bag[k]-=P.n;toast(ITEMS[k].n+'を '+P.n+'こ 売った！',1500);}sfx('ok');MENU.pick=null;updHud();render();};
 {const c=el.querySelector('.card.cur'),a=$('shAct');if(!W&&c){const over=c.getBoundingClientRect().bottom-a.getBoundingClientRect().top+8;if(over>0)el.scrollTop+=over;}}}}
 function openShop(id){menuOpenAt('shop',{shop:id||'town',shopTab:'buy',pick:null});}
 // わざの たつじん（オオアミシティ）：忘れた技・覚えなかった技を 思い出す。進化する前に 覚えた技も ふくむ

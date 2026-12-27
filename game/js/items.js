@@ -1,5 +1,5 @@
 // items: 道具の一覧と効果（フィールドとバトルで共通）
-// tab：heal（回復）／ball（ボール）／key（大事なもの）。price は買値（売値は半分）。badge は店に並ぶバッジ数
+// tab：heal（回復）／ball（ボール）／key（大事なもの）。price は買値（売値は半分）。badge は店に並ぶバッジ数。shop：その町の店だけ（バッジは いらない）、need：その道具を 持っていると 並ぶ
 const ITEMS={
   potion:{n:'くすり',tab:'heal',price:300,badge:0,d:'モンスター1体の HP を 20 回復する。',heal:20},
   superpotion:{n:'いいくすり',tab:'heal',price:700,badge:2,d:'モンスター1体の HP を 60 回復する。',heal:60},
@@ -20,6 +20,8 @@ const ITEMS={
   rareCard:{n:'レアなくさモンカード',tab:'treasure',price:50000,sellOnly:true,d:'めったに見つからないカード。売ると25000円になる。'},
   hzCrown:{n:'はざまの かんむり',tab:'key',price:0,d:'はざまの塔 100階を 登りきった あかし。もっていると、もらえる 経験値が 1.5倍に なる。',key:1},
   boat:{n:'かんいボート',tab:'key',price:8000,one:1,only:'mirai',d:'折りたたみの ゴムボート。ボートの 乗り場から、海や 水路を こいで 進める。',key:1},
+  jetpack:{n:'ジェットパック',tab:'key',price:50000,one:1,shop:'oami',d:'背中に つける 小さな ロケット。マップで 行ったことの ある 町を えらぶと、飛んで いける。',key:1},
+  fuel:{n:'ジェットねんりょう',tab:'key',price:800,need:'jetpack',d:'ジェットパックで 1回 飛べる ねんりょう。'},
   pocketbox:{n:'どこでもボックス',tab:'key',price:0,d:'どこにいても、ボックスのモンスターを出し入れできる。',key:1},
 };
 const ITEM_ORDER=Object.keys(ITEMS);

@@ -89,7 +89,7 @@ G.camAt=null;G.camZoom=1;G.camZ=1;kfDark(0);G.building=name;const mp=BUILD[name]
 fieldScene.background=new THREE.Color(mp.sky!=null?mp.sky:mp.interior?0x1a1410:0x9fd8ff);fieldScene.fog=mp.fog?new THREE.Fog(mp.fog[0],mp.fog[1],mp.fog[2]):mp.interior?null:new THREE.Fog(0x9fd8ff,28,60);/* カメラを引く画面（スマホ縦など）では、そのぶん霧も奥へ */if(fieldScene.fog){const fo=(camK-1)*Math.hypot(mp.camOff[1],mp.camOff[2]);fieldScene.fog.near+=fo;fieldScene.fog.far+=fo;}hemi.intensity=mp.light?mp.light[0]:mp.interior?0.55:0.7;sun.color.set(mp.sunC||0xfff4e0);sun.intensity=mp.light?mp.light[1]:mp.interior?0.6:1.25;birds.forEach(b=>b.g.visible=!mp.interior&&!mp.noBirds);lookMap(mp);
 G.lastTrig=mp.triggers.map(tr=>inR(tr.r,sp[0],sp[1]));if(!G.restoringDrops&&G.mode!=='title')refreshFieldDrops(dropArea());camT.copy(player.grp.position);bgm(mp.song);updHud();
 /* 木の モデルが 読めて いれば 先に 植えて、暗転の あいだに ぜんぶの 準備を すませる（cull.js） */if(!mp.interior&&typeof natureTreePromises!=='undefined'&&natureTreePromises.size)await Promise.race([Promise.all([...natureTreePromises.values()]),new Promise(r=>setTimeout(r,500))]);sunFollow(camT);warmMap();
-if(!noFade){await fade(0);}G.mode='field';if(mp.onEnter)await mp.onEnter();}
+if(!noFade){await fade(0);}G.mode='field';if(mp.onEnter&&!G.jetIn)await mp.onEnter();}
 const camT=new THREE.Vector3();
 function walkable(x,z,self,air){const mp=G.map;if(!(mp.areas||[mp.bounds]).some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3])||(mp.walk.length&&!mp.walk.some(w=>inA(w,x,z))))return mp.triggers.some(tr=>inR(tr.r,x,z));if(mp.blocks.some(r=>inR(r,x,z,0.3)))return false;if(mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.1))return false;
 if(mp.npcs.some(c=>c!==self&&!c.ghost&&Math.hypot(x-c.grp.position.x,z-c.grp.position.z)<0.7))return false;if(self!==player&&Math.hypot(x-player.grp.position.x,z-player.grp.position.z)<0.7)return false;return true;}
@@ -124,7 +124,7 @@ if(inp.jumpQ>0){inp.jumpQ-=dt;if((grounded||s.climb)&&canMove){if(inp.crouch){in
 let ix=0,iz=0;const au=s.auto;if(au){au.t+=dt;const dx=au.x-p.x,dz=au.z-p.z,dd=Math.hypot(dx,dz);if(dd<0.12||au.t>5){s.auto=null;au.res();}else{ix=dx/dd*au.s;iz=dz/dd*au.s;}}else if(canMove){[ix,iz]=inputVec();}
 const mag=Math.min(1,Math.hypot(ix,iz));const ox=p.x,oz=p.z;
 if(lad&&!au){const dot=ix*lad.dir[0]+iz*lad.dir[1];if(!s.climb&&grounded&&dot>0.5&&s.y<lad.top-0.3){s.climb=true;if(lad.dir[0]===0)p.x=(lad.r[0]+lad.r[1])/2;else p.z=(lad.r[2]+lad.r[3])/2;}}else s.climb=false;
-if(s.boat)boatStep(dt,t,c,ix,iz,mag,au);else if(s.hop){animRig(c,dt,t,0,true,false,false);if(c.hero)heroAnim(c,dt,t,0,true,false,false);}else if(s.climb){const dot=ix*lad.dir[0]+iz*lad.dir[1];s.vy=0;s.v=[0,0];s.y+=dot*2.3*dt;turnTo(c,Math.atan2(lad.dir[0],lad.dir[1]),dt,14);
+if(s.jet)jetStep(dt,t,c);else if(s.boat)boatStep(dt,t,c,ix,iz,mag,au);else if(s.hop){animRig(c,dt,t,0,true,false,false);if(c.hero)heroAnim(c,dt,t,0,true,false,false);}else if(s.climb){const dot=ix*lad.dir[0]+iz*lad.dir[1];s.vy=0;s.v=[0,0];s.y+=dot*2.3*dt;turnTo(c,Math.atan2(lad.dir[0],lad.dir[1]),dt,14);
 if(s.y>=lad.top){s.y=lad.top;s.climb=false;p.x+=lad.dir[0]*1.0;p.z+=lad.dir[1]*1.0;}else if(dot<0&&s.y<=groundAt(p.x,p.z)){s.y=groundAt(p.x,p.z);s.climb=false;}
 s.cph=(s.cph||0)+Math.abs(dot)*dt*8;if(c.hero)heroClimb(c,dt,s.cph);else{animRig(c,dt,t,0,false,false,false);climbPose(c,s.cph);}c.inner.scale.set(1,1,1);}
 else{const air=!grounded,cr=inp.crouch&&!au;const bs=au?3.4:(cr?1.5:(inp.dash?6.2:3.4)),sp=bs*mag,tx=mag>0?ix/Math.hypot(ix,iz)*sp:0,tz=mag>0?iz/Math.hypot(ix,iz)*sp:0;
@@ -140,7 +140,7 @@ const spd=Math.hypot(s.v[0],s.v[1]);if(mag>0.05){s.faceT=null;turnTo(c,Math.atan
 if(c.hero)heroAnim(c,dt,t,spd,!onG,cr,inp.dash&&!au);else animRig(c,dt,t,spd,!onG,cr,inp.dash&&!au);
 if(G.mode==='field'&&!dlg.open&&onG&&G.party){const moved=Math.hypot(p.x-ox,p.z-oz);const deep=G.map.deep.some(d=>inA(d.a,p.x,p.z)&&Math.abs(s.y-d.y)<0.35);const tall=!onRoad(G.map,p.x,p.z,0.1)&&(deep||(s.y<0.3&&G.map.tall.some(r=>inA(r,p.x,p.z))));
 if(tall&&moved>0){encDist+=moved;if(encDist>0.55){encDist=0;const rate=(deep?0.16:0.13)*(inp.crouch?0.5:1);if(Math.random()<rate)wildEncounter(deep);}}else if(moved>0&&G.map.waterEnc){const w=G.map.waterEnc.find(q=>inR(q.r,p.x,p.z));if(w){encDist+=moved;if(encDist>0.55){encDist=0;if(Math.random()<w.rate*(inp.crouch?0.5:1))waterEncounter(w);}}}}}
-p.y=s.y;
+p.y=s.y;if(JET.pf.length)jetSmokeTick(dt);
 G.map.npcs.forEach(n=>npcUpdate(n,dt,t));tickFieldDrops(G.map,t);if(G.map.update)G.map.update(dt,t);if(G.map.ticks)G.map.ticks.forEach(f=>f(dt,t));
 if(G.mode==='field'&&!dlg.open){G.map.triggers.forEach((tr,i)=>{const now=inR(tr.r,p.x,p.z);if(now&&!G.lastTrig[i]){G.lastTrig[i]=true;tr.go();}else if(!now)G.lastTrig[i]=false;});}
 const ca=G.camAt,v=s.v,off=G.map.camFn&&!ca?G.map.camFn(p):G.map.camOff;/* camFn：場所で カメラの 引きが 変わる マップ（スタジアム） */camT.lerp(ca?new THREE.Vector3(ca[0],ca[1],ca[2]):new THREE.Vector3(p.x+v[0]*0.25,s.y*0.75,p.z+v[1]*0.25),Math.min(1,dt*(ca?2.6:4)));/* camAt：イベント中に 見せたい 場所、camZoom：寄り引き、shakeT：画面の ゆれ */G.camZ=(G.camZ||1)+((G.camZoom||1)-(G.camZ||1))*Math.min(1,dt*2.6);const cz=camK*G.camZ;

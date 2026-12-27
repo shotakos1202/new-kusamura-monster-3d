@@ -60,7 +60,7 @@ async def run(p,W,H):
   await E("document.getElementById('cont').click()");await chk('つづきから直後',2500)
   await E("document.getElementById('toast').style.display='none'")
   for n,js in [('メニュー',"__dbg.menuOpen()"),('手持ち',"__dbg.menuOpenAt('party')"),('ずかん',"__dbg.menuOpenAt('dex')"),('バッグ',"__dbg.menuOpenAt('bag')"),
-               ('マップ',"__dbg.menuOpenAt('map')"),('お願い帳',"(Object.keys(QUESTS).forEach((k,i)=>{G.flags.q=G.flags.q||{};G.flags.q[k]={s:i%3===0?99:i%3===1?1:2,b:255,n:1};}),__dbg.menuOpenAt('quest'))"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
+               ('マップ',"__dbg.menuOpenAt('map')"),('マップ（ジェットパック）',"(G.bag.jetpack=1,G.bag.fuel=3,WMAP.forEach(w=>G.visited[w[0]]=1),__dbg.menuOpenAt('map',{mapSel:WMAP.findIndex(w=>w[0]==='オオアミシティ')}))"),('マップ（ねんりょうなし）',"(G.bag.fuel=0,__dbg.menuOpenAt('map',{mapSel:WMAP.findIndex(w=>w[0]==='チャンピオンスタジアム')}))"),('バッグ（大事なもの）',"(G.bag.fuel=3,__dbg.menuOpenAt('bag',{bagTab:'key',bagSel:'jetpack'}))"),('お願い帳',"(Object.keys(QUESTS).forEach((k,i)=>{G.flags.q=G.flags.q||{};G.flags.q[k]={s:i%3===0?99:i%3===1?1:2,b:255,n:1};}),__dbg.menuOpenAt('quest'))"),('レポート',"__dbg.menuOpenAt('report')"),('せってい',"__dbg.menuOpenAt('settings')"),('バージョンアップ',"__dbg.menuOpenAt('ver')"),
                ('ボックス',"__dbg.openBox();setTimeout(()=>document.querySelector('#mnuB [data-w]').click(),50)"),('ショップ',"__dbg.openShop('town')"),('わざを 思い出す',"openRecall();document.querySelector('#mnuB [data-i]').click()"),('マップ：町の 説明',"G.visited['オオアミシティ']=1;__dbg.menuOpenAt('map');document.getElementById('mapInfo').innerHTML=mapInfoH('オオアミシティ')")]:
     await E("try{__dbg.menuClose()}catch(e){};__dbg.G.mode='field';"+js);await chk(n,700)
     if n=='バッグ':
