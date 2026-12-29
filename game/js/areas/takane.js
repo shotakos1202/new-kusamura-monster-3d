@@ -87,6 +87,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   const CT=townHouse(mp,{x:-12,z:-24,w:8,d:6,h:3.6,roof:0x4a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('takaneC','door')});
   const SH=townHouse(mp,{x:12,z:-24.2,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});
   const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5ab0e0,wall:0xf4fbff,face:'s',label:'タカネジム',label2:'リーダー フウカ',go:()=>goMap('takaneG','door')});
+  const TR=tradeHouse(mp,{x:-25,z:-44.6,roof:0x4a7a5a,wall:0xf4f0e6,go:()=>goMap('takaneT','door')});paveRect(mp,[-26,-24,-42,-38],'#c8c4bc');
   const H1=townHouse(mp,{x:-14,z:-50,w:6,d:5,h:3.2,roof:0xb84a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('takaneH1','door')});
   const H2=townHouse(mp,{x:-14.2,z:-72,w:6,d:5,h:3.2,roof:0x6a6a8a,wall:0xf0f0f4,face:'s',go:()=>goMap('takaneH2','door')});
   paveRect(mp,[-13,-11,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[13,15,-45,-38]);paveRect(mp,[-15,-13,-47.5,-38]);paveRect(mp,[-15.2,-13.2,-69.4,-64],'#c8c4bc');paveRect(mp,[-13,-11,-34,-16]);paveRect(mp,[11,13,-34,-16]);
@@ -116,7 +117,7 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   flowerBed(mp,[-8,-4,-46,-45],[0xffffff,0x78c8f0]);flowerBed(mp,[4,8,-30,-29],[0xffd84a,0xffffff]);
   addGrass(mp,[-31,31,-78,-2],3500);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('cave','north')});
-  mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,north:[0,-77.2,0],r11:[30.4,-62,-Math.PI/2]};
+  mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,north:[0,-77.2,0],r11:[30.4,-62,-Math.PI/2]};
   mp.update=(dt,t)=>{mp.mills.forEach((h,i)=>h.rotation.z+=dt*(1.2+i*0.15));mp.clouds.forEach(c=>{c.position.x+=dt*1.5;if(c.position.x>70)c.position.x=-70;});};
   mp.camOff=[0,11,12];mp.song='takane';return mp;}
 

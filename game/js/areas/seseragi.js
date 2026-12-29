@@ -52,7 +52,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   const SH=townHouse(mp,{x:8.5,z:-72,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('sesS','door')});
   const GY=townHouse(mp,{x:0,z:-119,w:11,d:9,h:4.6,roof:0x2a6ab0,wall:0xe0ecf4,face:'s',model:'gym_water',label:'セセラギジム',label2:'リーダー シズク',go:()=>goMap('sesG','door')});
   const H1=townHouse(mp,{x:-23,z:-86.5,w:5,d:4,h:2.8,roof:0x5a8ad0,wall:0xf4f0e6,face:'s',go:()=>goMap('sesCanal','door')});
-  const H2=townHouse(mp,{x:-16,z:-110,w:6,d:5,h:3,roof:0xd08a3a,wall:0xfff4e0,face:'s',go:()=>goMap('sesTrade','door')});
+  const H2=townHouse(mp,{x:-16,z:-110,w:6,d:5,h:3,roof:0xd08a3a,wall:0xfff4e0,face:'s',label:'交換の家',label2:'モンスターを 交換',go:()=>goMap('sesTrade','door')});
   const H3=townHouse(mp,{x:15,z:-110,w:6,d:5,h:3,roof:0x7a6ab0,wall:0xf4ecf8,face:'s',go:()=>goMap('sesOld','door')});
   paveRect(mp,[-24,-22,-84.5,-67.6]);paveRect(mp,[-17,-15,-107.5,-102.6]);paveRect(mp,[14,16,-107.5,-102.6]);
   // 街のビル（低層5階・入れない背景の建物）。川の東岸と、町の北の奥に置いて「大きな町」に見せる（2026-12-07 試用）

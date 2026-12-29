@@ -36,7 +36,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
     quay:[[22,-142,22,-94],[21.5,-94,33.6,-94],[21.5,-142,33.6,-142],[33.5,-94.5,33.5,-62],[33.5,-147.4,33.5,-141.5],[15.8,-62.1,33.6,-62.1]],quayGap:[[21,23,-132.4,-125.6]],
     parks:[{r:[-29.5,-25.8,-99.4,-90.6],t:[[-27.7,-97],[-27.7,-92.6]]},{r:[-29.5,-25.8,-112.4,-104.8],t:[[-27.7,-107.2]]},{r:[-10.2,-6.5,-99.4,-90.6],t:[[-8.4,-97],[-8.4,-92.8]]},{r:[-10.2,-6.5,-112.4,-104.8],t:[[-8.4,-108.6]]},{r:[-29.4,-17.2,-147,-144.4],t:[[-27.4,-145.7],[-19.4,-145.7]]}],
     trees:[[-20.4,-70.2],[-6.4,-69.6],[5.2,-69.4],[18.6,-69.6],[-20.2,-78.6],[-5.6,-78.8],[5.6,-79.4],[17.6,-80.6],[20.4,-91.4],[31.8,-91],[-15.8,-130.4],[-16.6,-143],[-6.6,-137.4],[-29,-134.6],[5.4,-139],[19.6,-142.6],[4.6,-111]],
-    props:[['busstop',-13,-89.0,0],['crack',4.6,-73.6,0],['cbin',5.0,-76.4,0],['vend',7.0,-76.4,0],['cpost',-6.2,-73.4,0],['cphone',-5.6,-75.8,0],['adpil',-4.2,-93.4,0],['adpil',4.4,-124.4,0],['cclock',-18,-92.0,0],['cafe',5.4,-93.6,0.4],['cafe',8.8,-96.4,1.1],['cafe',16.0,-94.6,2.2],['clong',15.6,-90.4,0],['clong',7.4,-90.2,0],['clong',-22.6,-90.9,0],['clong',-3.9,-100.6,Math.PI/2],['clong',-3.9,-106.6,Math.PI/2],['clong',4.0,-103,Math.PI/2],['clong',4.0,-107.4,Math.PI/2],['cplant',9.4,-98.4],['cplant',14.8,-98.4],['cplant',-14.8,-69.6],['cplant',13.6,-69.8],['cbin',-24.0,-102.4,Math.PI/2],['cring',-18,-131.6],['cring',14.4,-124.6],['cring',-4.6,-132.8,0,0.9],['crack',-5.0,-122.4,0],['vend',-7.4,-122.0],['vend',-8.5,-122.0],['cphone',19.4,-117.6-3.6],['cbin',11.4,-121.8,0],['crates',20.2,-126.0,0.2],['crates',20.0,-133.6,0.9],['crates',20.3,-111.4,0.4],['barrel',19.0,-111.0],['cpost',2.95,-122.0],['cplant',-24.8,-119.1+3.9+0.6],['clong',28.6,-89.6,0],['bike',18.4,-90.0,0.1]]});
+    props:[['busstop',-13,-89.0,0],['crack',4.6,-73.6,0],['cbin',5.0,-76.4,0],['vend',7.0,-76.4,0],['cpost',-6.2,-73.4,0],['cphone',-5.6,-75.8,0],['adpil',-4.2,-93.4,0],['adpil',4.4,-124.4,0],['cclock',-18,-92.0,0],['cafe',16.0,-94.6,2.2],['clong',15.6,-90.4,0],['clong',3.6,-90.2,0],['clong',-22.6,-90.9,0],['clong',-3.9,-100.6,Math.PI/2],['clong',-3.9,-106.6,Math.PI/2],['clong',4.0,-103,Math.PI/2],['clong',4.0,-107.4,Math.PI/2],['cplant',14.8,-98.4],['cplant',-14.8,-69.6],['cplant',13.6,-69.8],['cbin',-24.0,-102.4,Math.PI/2],['cring',-18,-131.6],['cring',14.4,-124.6],['cring',-4.6,-132.8,0,0.9],['crack',-5.0,-122.4,0],['vend',-7.4,-122.0],['vend',-8.5,-122.0],['cphone',19.4,-117.6-3.6],['cbin',11.4,-121.8,0],['crates',20.2,-126.0,0.2],['crates',20.0,-133.6,0.9],['crates',20.3,-111.4,0.4],['barrel',19.0,-111.0],['cpost',2.95,-122.0],['cplant',-24.8,-119.1+3.9+0.6],['clong',28.6,-89.6,0],['bike',18.4,-90.0,0.1]]});
   cityRing(mp,-18,-102,[[3.5,3.9,0x8f9aa8],[3.9,5.0,0xd8d0c0],[5.0,5.3,0xb8765a],[5.3,6.6,0xcfc6b4],[6.6,6.9,0x8f9aa8]]);
   entranceGate(mp,0,-62.4,0,'ミライポート','港の 町','4ばんどうろ','セセラギシティ へ');
   /* 街道との さかい：植えこみ */for(let x=-31.2;x<15;x+=3.0)if(Math.abs(x)>4.2)putProp(mp,'clong',x,-61.9,0,{free:1});mp.blocks.push([-35,-2,-62.6,-61.6],[2,16,-62.6,-61.6]);
@@ -47,6 +47,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   spCross(mp,-12,3.1,-70.9,0x3a8ad8);
   const SH=townHouse(mp,{x:11,z:-73.5,w:6,d:5,h:3.2,roof:0x8a5ad0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('miraiS','door')});
   const GY=townHouse(mp,{x:12,z:-104,w:11,d:9,h:5,roof:0x6a3ab0,wall:0xe8e0f4,face:'s',label:'ミライジム',label2:'リーダー サトリ',go:()=>goMap('miraiG','door')});
+  const TR=tradeHouse(mp,{x:6.3,z:-94.6,w:5.4,d:4.4,h:3,roof:0x4a9ad0,wall:0xf4fbff,go:()=>goMap('miraiT','door')});cityPave(mp,[5.3,7.3,-92.3,-88.3],'brick');
   const H1=townHouse(mp,{x:-11,z:-131,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf4f0e6,face:'s',go:()=>goMap('miraiH1','door')});
   const H2=townHouse(mp,{x:6.2,z:-131,w:6,d:5,h:3.2,roof:0xd08a3a,wall:0xfff4e0,face:'s',go:()=>goMap('miraiH2','door')});
 [[11,13,-99.4,-88.3],[-12,-10,-128.4,-120.3],[5.2,7.2,-128.4,-120.3],[-13,-11,-70.9,-68],[10,12,-70.9,-68]].forEach(r=>cityPave(mp,r,'brick'));
@@ -79,7 +80,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,pants:0x3b3b5c},-4.4,-128,Math.PI/2,['あの 高い 塔が ミライタワーさ。','この 町の シンボルなんだ。']);
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0xe86a8a,topD:0xc84a6a,dress:true,pants:0xffd2a8},-22.6,-98.2,Math.PI,['この 公園は、町の 人たちの お気に入りなの。']);
   addNPC(mp,{style:'short',hair:0xaaaaaa,top:0x6a5a3a,topD:0x4a3a2a,beard:true,pants:0x4a4a3a},-24.4,-110,Math.PI/2,['ベンチで ハトを ながめるのが、わしの 日課じゃ。','ハトに 近づくと、逃げてしまうがの。']);
-  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x5a8ad0,topD:0x3a6ab0,pants:0x3b3b5c},6.4,-92,0,['ジムの リーダー、サトリさんは 未来が 見えるらしいよ。','ジムの 中は、光る パネルで ワープするんだって。']);
+  addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x5a8ad0,topD:0x3a6ab0,pants:0x3b3b5c},9.6,-90.4,0,['ジムの リーダー、サトリさんは 未来が 見えるらしいよ。','ジムの 中は、光る パネルで ワープするんだって。']);
   addNPC(mp,{style:'bun',hair:0x3a2a1a,top:0x5ac0a0,topD:0x3aa080,dress:true,pants:0xffd2a8},18,-123.6,Math.PI,['フェリーが 動けば、海の 底の 町にも 行けるって ほんと？']);
   /* ---------- 木・草 ---------- */
   const tp=[];for(let z=-1;z>-62;z-=2.3)tp.push([-31.6+rnd(-0.3,0.3),z]);for(let z=-63;z>-150;z-=2.6){if(z<-98&&z>-106)continue;tp.push([-32+rnd(-0.3,0.3),z]);}
@@ -91,7 +92,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32.8,-30.2,-148,-63],420);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
+  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
   mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};

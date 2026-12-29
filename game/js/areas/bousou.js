@@ -27,6 +27,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   const CT=townHouse(mp,{x:-16,z:-16,w:8,d:6,h:3.6,roof:0x8a3a5a,wall:0xfff6ee,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('bousouC','door')});
   const SH=townHouse(mp,{x:14,z:-16,w:6,d:5,h:3.2,roof:0x5a7a3a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('bousouS','door')});
   const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5a2a6a,wall:0xf0e8f4,face:'s',label:'ぼうそうむらジム',label2:'リーダー マツナガ',go:()=>goMap('bousouG','door')});
+  const TR=tradeHouse(mp,{x:-16.5,z:-36,roof:0x7a5a2a,wall:0xf6eeda,go:()=>goMap('bousouT','door')});paveRect(mp,[-17.5,-15.5,-33.4,-31.2],'#c8c4bc');
   const H1=townHouse(mp,{x:-16,z:-50,w:6,d:5,h:3.2,roof:0x6a4a2a,wall:0xf4ecd8,face:'s',go:()=>goMap('bousouH','door')});
   paveRect(mp,[-17,-15,-13,-8],'#c8c4bc');paveRect(mp,[13,15,-13.5,-8],'#c8c4bc');/* ジムと 民家は 南向き（2026-12-27 本人「正面を 向かせて」）：戸口から 南へ 出て、まん中の 道へ */paveRect(mp,[13,15,-45.4,-42],'#c8c4bc');paveRect(mp,[1.4,15,-42,-40],'#c8c4bc');paveRect(mp,[-17,-15,-47.4,-42],'#c8c4bc');paveRect(mp,[-17,-1.4,-42,-40],'#c8c4bc');paveRect(mp,[-17,15,-9,-7],'#c8c4bc');
   // りゅうの 像
@@ -43,7 +44,7 @@ function buildBousou(){const mp=newMap();mp.area='ぼうそうむら';mp.bounds=
   /* 門の 前の 道の 両わき（2026-12-26 道の まん中を ふさいでいた） */flowerBed(mp,[-6.2,-2.6,-12,-11],[0xb06ad8,0xffffff]);flowerBed(mp,[2.6,6.2,-12,-11],[0xb06ad8,0xffffff]);makeFlowers(g,180,[-33,33,-69,-2],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5));addGrass(mp,[-33,33,-69,-2],3500);
   entranceGate(mp,-35.4,-30,-Math.PI/2,'8ばんどうろ','オオアミシティ へ','ぼうそうむら','りゅうの さと');entranceGate(mp,0,-70.6,0,'とがった いわの やま','','ぼうそうむら','');
   mp.triggers.push({r:[-36,-35.6,-32,-28],go:()=>goMap('route8','east')},{r:[-1.8,1.8,-72,-71.6],go:()=>goMap('crag','south')});
-  mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn};mp.camOff=[0,11,12];mp.song='bousou';return mp;}
+  mp.spawns={west:[-33.6,-30,Math.PI/2],north:[0,-69.4,0],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,trade:TR.spawn};mp.camOff=[0,11,12];mp.song='bousou';return mp;}
 function buildBousouCenter(){return buildCenterFor({key:'bousouC',area:'ぼうそうむら',back:'bousou',sp:'center',lines:['ドラゴンには ドラゴンの 技が よく効くんだ。こおりも いいぞ。']});}
 function buildBousouShop(){return buildShopFor({area:'ぼうそうむら',back:'bousou',sp:'shop',wall:0xf4f0ea,lines2:['とがった いわの やまへ 行くなら、げんきのつぶを 持っていきな。']});}
 function buildBousouHouse(){return buildSimpleHouse({back:'bousou',sp:'h1',area:'ぼうそうむら',wall:0xf6ead0,rug:0x5a2a6a,kitchen:true,people:[

@@ -39,7 +39,7 @@ function buildHanasaki(){const mp=newMap();mp.area='ハナサキタウン';mp.bo
   const GY=townHouse(mp,{x:10,z:-35.6,w:10,d:8,h:4.4,roof:0x7a6450,wall:0xd8cfc0,face:'s',model:'gym_grass',label:'ハナサキジム',label2:'リーダー イワイ',go:()=>goMap('hanasakiG','door')});
   {const rk=M(0x8d8578);[[3.8,-33,0.8],[16.2,-33,0.8],[3.7,-36.6,0.6],[16.3,-36.6,0.6]].forEach(([x,z,s])=>{const r=mk(new THREE.DodecahedronGeometry(s,0),rk,x,s*0.6,z,g);r.rotation.set(rnd(0,3),rnd(0,3),0);mp.circles.push([x,z,s*0.9]);});}
   const H=townHouse(mp,{x:-10,z:-34.1,w:6,d:5,h:3,roof:0x4a9a5a,wall:0xfff1dc,face:'s',go:()=>goMap('hanasakiH','door')});
-  const H1=townHouse(mp,{x:-18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xe09a3a,wall:0xfff4e0,face:'s',go:()=>goMap('hsLaugh','door')});
+  const H1=townHouse(mp,{x:-18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xe09a3a,wall:0xfff4e0,face:'s',label:'交換の家',label2:'モンスターを 交換',go:()=>goMap('hsLaugh','door')});
   const H2=townHouse(mp,{x:18.5,z:-11.6,w:5,d:4,h:2.8,roof:0xa05ab0,wall:0xf4ecf8,face:'s',label:'花屋の家',label2:'フラワーショップ',go:()=>goMap('hsFlower','door')});
   const H3=townHouse(mp,{x:-14.5,z:-21,w:6,d:5,h:3,roof:0x3a8a9a,wall:0xeef6f4,face:'s',go:()=>goMap('hsDex','door')});
   const H4=townHouse(mp,{x:14.5,z:-21,w:6,d:5,h:3,roof:0xc85a5a,wall:0xfbefe4,face:'s',go:()=>goMap('hsNap','door')});
