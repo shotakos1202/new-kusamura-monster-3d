@@ -235,6 +235,8 @@ const TRAINERS={
   of_bucho:{cls:'黒服の',name:'部長',rate:56,team:[['maobasa',47],['yoroiken',48]],look:kfLook('kuro_m'),pre:['新人！ 遠慮は いらん！'],win:'……採用！！',after:['……']},
   of_kodama:{cls:'副所長代理の',name:'コダマ',rate:54,team:[['maobasa',48],['tsuraragi',48]],look:kfLook('kodama'),pre:['しょ、所長代理の 命令だから！ おれ 悪くないからな！'],win:'まって？ おれ悪い？',after:['……']},
   of_osugi:{cls:'所長代理の',name:'オオスギ',rate:70,bgm:'kanbu',team:[['gamaiwa',49],['gansekidon',49],['magumajiro',50]],look:kfLook('osugi'),pre:['来い、ちっこいの！','下の 階の 連中の めしは、オレが 守る！'],win:'……くそっ。……くそおっ！',after:['……']},
+  tv_grunt:{cls:'黒服の',name:'女',rate:58,team:[['maobasa',52],['yoroiken',52]],look:kfLook('kuro_f'),pre:['生放送の じゃまは、させないわ！'],win:'テ、テレビの 前で……！',after:['……']},
+  tv_morita:{cls:'幹部の',name:'モリタ',rate:120,bgm:'kanbu',team:[['tsuraragi',53],['kiraseki',53],['gamaiwa',54],['gansekidon',54],['ganmogura',55]],look:kfLook('morita'),pre:['ぜ、全国の 前だろうと……！','岩は、くだけん！！'],win:'……くだけた、か。',after:['……']},
   of_re:{cls:'社長の',name:'オオスギ',rate:120,bgm:'kanbu',team:[['gamaiwa',69],['gansekidon',69],['maobasa',69],['tsuraragi',69],['yoroiken',70],['magumajiro',71]],look:kfLook('osugi'),pre:['床を よごしたら、そうじさせるからな！'],win:'だあーっ！ 負けた！',after:['……']},
   sh_kodama:{cls:'悪役の',name:'コダマ',rate:30,team:[['yamibasa',26],['koromagu',26]],look:kfLook('kodama'),pre:['お、おれは 悪の 手下、コダマさまだ！','……これ、台本 あるの？'],win:'まって？ おれ悪い？',loss:'え、勝っちゃった。……いいの？',after:['……']},
   sh_osugi:{cls:'悪の 幹部',name:'オオスギ',rate:46,bgm:'leader',team:[['ishigaeru',27],['goroiwa',27],['erimakiba',29]],look:kfLook('osugi'),pre:['ふはははは！ くさむら仮面よ！','この 町の 弁当は、ぜんぶ オレが いただいた！'],win:'ぐわああーっ！ お、おぼえて いやがれーっ！',loss:'ふはは……って、おい。ここは おまえが 勝つ とこだろ！',after:['……']},

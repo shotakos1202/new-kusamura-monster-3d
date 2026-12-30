@@ -41,7 +41,7 @@ function buildOf1(){const mp=ofRoom(0),g=mp.g,F=G.flags,after=ofOpen(),N='受付
     await kfSay(rc,'smile',['合格。……目が 死んで ないのが 気になるけど、すぐに 慣れるわ。','上の 階へは エレベーターで。2階の 事務室に 顔を 出しなさい。'],N);qGo('o_office',2);sfx('open');await say(['エレベーターの ランプが、緑に 変わった！']);kfEnd();};
   mp.inter.push({x:-1.6,z:-1.35,fz:-2.3,r:1.2,of:'recep',act:()=>rc.onTalk()});
   /* 朝礼 */const ld=ofStaff(mp,'kuro_m',3.4,0.6,Math.PI,['声が 小さい！ もう 一回！','「あの方の ために！」「あの方の ために！」','……で、あの方って、だれなんだろうな。おれも 会った こと ない。'],'朝礼の 黒服');[[2.4,2.3],[3.4,2.4],[4.4,2.3]].forEach(([x,z],i)=>ofStaff(mp,i===1?'kuro_f':'kuro_m',x,z,Math.PI,[['あ、あの方の ために……！','（塔の 本社と 連絡が つかないんだけど、いいのかな）'],['あの方の ために！','（……今日 給料日 なんだけど、ちゃんと 出るのかしら）'],['あの方の ために！！','おれ、声の 大きさだけは ほめられるんだ。']][i],['黒服の 男','黒服の 女','声の 大きい 黒服'][i]));void ld;
-  hmSofa(mp,-6.2,1.2,0x7a1424,Math.PI/2);kfDeco(mp,'plant',-7.2,3.6);kfDeco(mp,'plant',7.2,3.6);
+  hmSofa(mp,-6.2,1.2,Math.PI/2,0x9a2438);kfDeco(mp,'plant',-7.2,3.6);kfDeco(mp,'plant',7.2,3.6);
   /* 変装なしで 入った とき */if(!ofGo()&&ofS()<5)kfZone(mp,[-8,8,-1.4,2.8],()=>!ofGo()&&ofS()<5&&!mp.ofNo,()=>{mp.ofNo=1;return kfSay(rc,'angry',['ちょっと、そこの 子！ ここは 遊び場じゃ ないわよ！'],N).then(kfEnd);});return mp;}
 
 /* ---------- 2階：事務室（ハンコを 3つ） ---------- */
