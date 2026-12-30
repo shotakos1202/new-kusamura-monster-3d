@@ -74,6 +74,7 @@
   - 屋上：町の 景色は 展望台と 同じ `vwTown`（建物の 高さ17）。時間を 変えるのは 観覧車と 写真の ときだけ
 - **ビルの イベント（2026-12-30、確認 `tools/check_events.py`）**
   - `areas/show.js`：`dpHall`（5階 ミライホール）と お願いごと `m_show`。舞台の バトル背景は `venues.js` の `BV.stage`。ごほうびの マントは `HERO_CAPE.hero`
+  - `areas/office.js`（確認 `tools/check_office.py`）：オオアミシティの クロフク商事 `of1`〜`of4` と お願いごと `o_office`。変装は `G.capeT`（保存しない）と 頭に 付ける 制帽、見回りは `OF_GD`、見つかる 条件は `mp.ofSee`。解決＋クリアで `ofOpen()`＝ピカピカ そうじ社
   - `areas/tower_event.js`：お願いごと `m_light`（合図の 表は `LT_K`、読む `ltRead`・送る `ltSend`）と、`F.faSorry` の あとの「家族の 夜景」`fnMovie`（`F.famNight`）
 - 民家1：占いのおばあさん。エスパーのモンスターを連れていくと ウルトラボール×2（F.mpFortune）。民家2：船長
 - ジム3 サトリ（エスパー）：ワープパネルのジム。部屋A→B→E→Dでサトリ、Cは行き止まり

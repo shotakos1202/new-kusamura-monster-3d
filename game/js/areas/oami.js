@@ -72,7 +72,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   entranceGate(mp,0,-1.2,0,'オオアミシティ','道の 集まる 町','','');
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route7','north')});
   mp.spawns={south:[0,-2.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,waza:HW.spawn,trade:TR.spawn,east:[36,-40,-Math.PI/2],tower:[0,-73.4,0]};
-  mp.camOff=[0,11,12];mp.song='oami';kfOami(mp);return mp;}
+  mp.camOff=[0,11,12];mp.song='oami';ofExterior(mp);kfOami(mp);return mp;}
 
 function buildOamiCenter(){return buildCenterFor({key:'oamiC',area:'オオアミシティ',back:'oami',sp:'center',lines:['オオアミジムは でんきと ノーマル。いわの 技が 役に 立つよ。'].concat(kfWhen('あの 黒い 塔に のぼるなら、くすりを たくさん 持っていきな。','黒い 塔から 人が いなく なって、町の みんなも ほっと してるよ。'))});}
 function buildOamiShop(){const mp=buildShopFor({area:'オオアミシティ',back:'oami',sp:'shop',wall:0xf4f4ee,lines2:jetHas()?['ジェットパックの 乗り心地は どう？','ねんりょうは、どの 町の どうぐやでも 買えるように なったわよ。']:['大きな 町だから、品ぞろえも 自慢なの！','いちばんの 自慢は、あの ジェットパックよ。行ったことの ある 町へ、ひとっとび！']});

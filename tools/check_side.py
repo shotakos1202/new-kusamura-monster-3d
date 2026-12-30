@@ -27,7 +27,7 @@ for(const m of Object.keys(QMAP)){for(const st of [0,1,2,99]){reset({villageAtta
     if(q.it&&q.it.r){ok(near(q.it.x,q.it.z,1.6),m+' 物に 届く ('+q.it.x.toFixed(1)+','+q.it.z.toFixed(1)+')');ok(!old.some(i=>i.r&&Math.hypot(i.x-q.it.x,i.z-q.it.z)<0.9),m+' 物が ほかと 重ならない ('+q.it.x.toFixed(1)+','+q.it.z.toFixed(1)+')');}});}}
 // 通し：マップを 回りながら、しるしの ある 人と、見えている 物を ぜんぶ 調べる
 const wild={r2_hive:1,r5_wild:1};
-for(const id of Q0){const early=QUESTS[id].end;reset(early?{villageAttack:id==='s_flyer'?0:1,towerDone:0}:{});G.flags.q={};G.flags.qm={5:1,10:1,15:1,20:1,25:1,30:1,33:1};const maps=Object.keys(QMAP);let steps=0;
+const OWN=['m_show','m_light','o_office'];/* 専用の テスト（check_events.py・check_office.py）で 通しを 見る */for(const id of Q0){if(OWN.includes(id))continue;const early=QUESTS[id].end;reset(early?{villageAttack:id==='s_flyer'?0:1,towerDone:0}:{});G.flags.q={};G.flags.qm={5:1,10:1,15:1,20:1,25:1,30:1,33:1,36:1};const maps=Object.keys(QMAP);let steps=0;
   if(id==='note')G.flags.q={};
   for(let round=0;round<14&&!qDone(id);round++){for(const m of maps){if(qDone(id))break;const others={};const mp=go(m);const act0=JSON.stringify(qF(id)||0);
       // このお願いごとの ものだけを 動かすため、ほかは 解決ずみに しておく

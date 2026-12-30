@@ -232,6 +232,10 @@ const TRAINERS={
   // お願いごと（js/areas/side.js）
   sq_cargo1:{cls:'黒服の',name:'男',rate:50,team:[['yamibasa',25],['koishikuro',21]],look:kfLook('kuro_m'),pre:['見られたからには、ただじゃ おかねえ！'],win:'なっ……！',after:['……']},
   sq_cargo2:{cls:'黒服の',name:'女',rate:50,team:[['dokushima',17],['goroiwa',26]],look:kfLook('kuro_f'),pre:['じゃまを しないで！ 急ぎの 荷物なのよ！'],win:'うそでしょ……！',after:['……']},
+  of_bucho:{cls:'黒服の',name:'部長',rate:56,team:[['maobasa',47],['yoroiken',48]],look:kfLook('kuro_m'),pre:['新人！ 遠慮は いらん！'],win:'……採用！！',after:['……']},
+  of_kodama:{cls:'副所長代理の',name:'コダマ',rate:54,team:[['maobasa',48],['tsuraragi',48]],look:kfLook('kodama'),pre:['しょ、所長代理の 命令だから！ おれ 悪くないからな！'],win:'まって？ おれ悪い？',after:['……']},
+  of_osugi:{cls:'所長代理の',name:'オオスギ',rate:70,bgm:'kanbu',team:[['gamaiwa',49],['gansekidon',49],['magumajiro',50]],look:kfLook('osugi'),pre:['来い、ちっこいの！','下の 階の 連中の めしは、オレが 守る！'],win:'……くそっ。……くそおっ！',after:['……']},
+  of_re:{cls:'社長の',name:'オオスギ',rate:120,bgm:'kanbu',team:[['gamaiwa',69],['gansekidon',69],['maobasa',69],['tsuraragi',69],['yoroiken',70],['magumajiro',71]],look:kfLook('osugi'),pre:['床を よごしたら、そうじさせるからな！'],win:'だあーっ！ 負けた！',after:['……']},
   sh_kodama:{cls:'悪役の',name:'コダマ',rate:30,team:[['yamibasa',26],['koromagu',26]],look:kfLook('kodama'),pre:['お、おれは 悪の 手下、コダマさまだ！','……これ、台本 あるの？'],win:'まって？ おれ悪い？',loss:'え、勝っちゃった。……いいの？',after:['……']},
   sh_osugi:{cls:'悪の 幹部',name:'オオスギ',rate:46,bgm:'leader',team:[['ishigaeru',27],['goroiwa',27],['erimakiba',29]],look:kfLook('osugi'),pre:['ふはははは！ くさむら仮面よ！','この 町の 弁当は、ぜんぶ オレが いただいた！'],win:'ぐわああーっ！ お、おぼえて いやがれーっ！',loss:'ふはは……って、おい。ここは おまえが 勝つ とこだろ！',after:['……']},
   sq_ken1:{cls:'剣士',name:'ムサシロウ',rate:70,team:[['kamasamurai',42],['tsujikama',42]],look:{style:'short',hair:0x1a1a22,top:0x2a3a6a,topD:0x1a2a4a,band:true,pants:0x3a3a4a},pre:['一本目！ いざ、尋常に 勝負！'],win:'見事……！',after:['……']},
