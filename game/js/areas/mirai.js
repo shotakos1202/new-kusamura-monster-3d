@@ -56,8 +56,9 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   miraiTower(mp,-8,-144.4,6,26,0xd8dce4);miraiTower(mp,12,-145,5,20,0xe4ddd0);miraiTower(mp,27.4,-91,4.6,22,0xd0d8e8);
   // ミライタワー（町のシンボル。入れない）
   {const tw=new THREE.Group();tw.position.set(-22,0,-139);g.add(tw);const tm=M(0xe8eef4),rm=M(0x5a8ad0,{emissive:0x2a4a90,emissiveIntensity:0.4});
-    spMiraiTower(tw);mp.circles.push([-22,-139,4.4]);}
-  sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。展望台は ただいま 改装中。']);
+    spMiraiTower(tw);tw.rotation.y=Math.PI/2;/* 入口は 東（大通りの 側） */cityPave(mp,[-17.5,-12.6,-140.3,-137.7],'brick');mp.circles.push([-22,-139,4.4]);}
+  sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。'+(F.badges&&F.badges.mirai?'展望台、新しく なって 公開中！':'展望台は ただいま 改装中。')]);
+  mp.triggers.push({r:[-17.7,-16.7,-140.1,-137.9],go:async()=>{if(!(G.flags.badges&&G.flags.badges.mirai)){await say(['入口に はり紙が ある。','「展望台は ただいま 改装中。もうすぐ 完成です！」']);return;}goMap('miraiTw','door');}});
   // 港：フェリー乗り場（まだ動いていない）・船・桟橋
   {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:F.matsunagaTold?'カモガワシティ行き':'ただいま 運休中',go:async()=>{if(!G.flags.matsunagaTold){await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);return;}
       if(!await fsTatsuya3(G.map))return;await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0){kfEnd();return;}sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
@@ -77,7 +78,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   mp.triggers.push({r:[-1.8,1.8,-150,-149.6],go:()=>goMap('route5','south')});
   // 町の人
   addNPC(mp,{style:'short',hair:0xdddddd,top:0x3a6a9a,topD:0x2a4a7a,beard:true,pants:0x4a4a3a},4.2,-66.6,-Math.PI/2,['ミライポートは 船の 町。いろんな ところへ 船が 出る。','いつか 遠くの 島へも 行けるように なるじゃろう。']);
-  addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,pants:0x3b3b5c},-4.4,-128,Math.PI/2,['あの 高い 塔が ミライタワーさ。','この 町の シンボルなんだ。']);
+  addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x4ab0e0,topD:0x2a90c0,pants:0x3b3b5c},-4.4,-128,Math.PI/2,F.badges&&F.badges.mirai?['ミライタワーの 展望台、ついに 完成したんだ！','まる 一周、海も 山も 見わたせる。ぜったい のぼった ほうが いいよ！']:['あの 高い 塔が ミライタワーさ。','この 町の シンボルなんだ。']);
   addNPC(mp,{style:'bun',hair:0xd89a5a,top:0xe86a8a,topD:0xc84a6a,dress:true,pants:0xffd2a8},-22.6,-98.2,Math.PI,['この 公園は、町の 人たちの お気に入りなの。']);
   addNPC(mp,{style:'short',hair:0xaaaaaa,top:0x6a5a3a,topD:0x4a3a2a,beard:true,pants:0x4a4a3a},-24.4,-110,Math.PI/2,['ベンチで ハトを ながめるのが、わしの 日課じゃ。','ハトに 近づくと、逃げてしまうがの。']);
   addNPC(mp,{style:'short',hair:0x2a2a2a,top:0x5a8ad0,topD:0x3a6ab0,pants:0x3b3b5c},9.6,-90.4,0,['ジムの リーダー、サトリさんは 未来が 見えるらしいよ。','ジムの 中は、光る パネルで ワープするんだって。']);
@@ -92,7 +93,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32.8,-30.2,-148,-63],420);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
+  mp.spawns={tower:[-15.4,-139,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
   mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};

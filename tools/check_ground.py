@@ -25,7 +25,7 @@ async def main():
       pg=await b.new_page(service_workers='block',viewport={'width':g['W'],'height':g['H']});pg.set_default_timeout(120000);pg.on('pageerror',lambda e:print('ERR',str(e)[:200]))
       await pg.route('**/three.min.js',lambda r:r.fulfill(body=g['TH'],content_type='application/javascript'));await pg.route('**/GLTFLoader.js',lambda r:r.fulfill(body=g['GL'],content_type='application/javascript'));await pg.route('**/*google*/**',lambda r:r.abort())
       await pg.goto(f'http://localhost:{port}/index.html',wait_until='domcontentloaded');await pg.wait_for_timeout(2500);ks=await pg.evaluate(g['INIT']);await pg.evaluate(WRAP)
-      if todo is None:todo=list(ks)
+      if todo is None:todo=[k for k in ks if k!='miraiV']  # 展望台から 見下ろす 町は、まとめた 絵なので mirai で 見る
       first=False
       for m in todo[:12]:
         try:await pg.evaluate(g['LOAD'],m);L=await pg.evaluate(SCAN)
