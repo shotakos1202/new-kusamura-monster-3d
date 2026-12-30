@@ -173,7 +173,7 @@ async function fsMomTalk(mp){const F=G.flags,N='ママ',m=mp.mom,fa=mp.fsFa,p=pl
   if(fa){kfFaceTo(fa,m);await kfSay(fa,'sad',['……長い こと、待たせたな。'],'父さん');}await kfSay(m,'smile',['ほんとよ。三年ぶんの お皿洗い、よろしくね。'],N);if(fa){await kfSay(fa,'smile',['……ああ。よろこんで。'],'父さん');fa.kfRy=0.6;}await kfSay(m,'smile',['みんなを 連れて 帰って きて くれて、ありがとう。','さあ、今日も ごはん、作りすぎちゃった！'],N);F.momTold=1;m.style='glance';kfEnd();}
 // 家：父と 兄が いる
 function fsHome(mp){const F=G.flags;if(!F.ending||G.fsScene)return;const fa=mp.fsFa=kfCast(mp,'konishi',-1.7,1.5,0.6);fa.onTalk=()=>{kfFaceTo(fa,player);setFace(fa,'smile');return say(['……ありがとう。おまえの おかげだ。','これからは、家族で この 村を 守って いくよ。','旅先で だれかの 涙を 見たら、そっと 話を 聞いて あげなさい。……それだけで いいんだ。'],'父さん');};
-  const te=kfCast(mp,'terui',2.9,2.2,-0.8);te.onTalk=()=>fsBrother(te);}
+  const te=kfCast(mp,'terui',2.9,2.2,-0.8);te.onTalk=()=>fsBrother(te);fnHome(mp);}
 async function fsBrother(te){const N='兄さん',F=G.flags;kfHold();kfFaceTo(te,player);lookAt(player,te);if(!F.broWin){await kfSay(te,'smile',['おまえ、ほんとに 強く なったな。','……なあ。今度は 仮面なしで、勝負しようぜ！'],N);}else await kfSay(te,'smile',['おっ、また 勝負 するか？'],N);const c=await choose(['勝負する！','また 今度']);if(c!==0){await kfSay(te,'smile',['いつでも 待ってるよ。'],N);kfEnd();return;}
   await kfSay(te,'smile',['兄ちゃんの 本気、見せて やる！'],N);kfHeal();if(F.trainers)delete F.trainers.ed_terui;if(!await kfBattle(te,'ed_terui'))return;await kfSay(te,'smile',['……まいった！ もう かなわないな。'],N);if(!F.champion)await kfSay(te,'normal',['スタジアムを 目ざすなら、その前に ジムリーダーたちと もう一度 戦って こい。','イワイさんから 順番に まわれば、ちょうど いい 修行に なるぞ。'],N);
   if(!F.uppyGot){F.broWin=1;await kfSay(te,'normal',['……そうだ。ウッピーが、おまえと 行きたがって いるんだ。','「小さき 者よ、もう 小さくは ない」だってさ。'],N);F.uppyGot=1;await fsJoin('uppy',66);await kfSay(te,'smile',['大事に してやって くれよな。'],N);}kfEnd();}

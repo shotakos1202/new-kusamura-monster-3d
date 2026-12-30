@@ -232,6 +232,8 @@ const TRAINERS={
   // お願いごと（js/areas/side.js）
   sq_cargo1:{cls:'黒服の',name:'男',rate:50,team:[['yamibasa',25],['koishikuro',21]],look:kfLook('kuro_m'),pre:['見られたからには、ただじゃ おかねえ！'],win:'なっ……！',after:['……']},
   sq_cargo2:{cls:'黒服の',name:'女',rate:50,team:[['dokushima',17],['goroiwa',26]],look:kfLook('kuro_f'),pre:['じゃまを しないで！ 急ぎの 荷物なのよ！'],win:'うそでしょ……！',after:['……']},
+  sh_kodama:{cls:'悪役の',name:'コダマ',rate:30,team:[['yamibasa',26],['koromagu',26]],look:kfLook('kodama'),pre:['お、おれは 悪の 手下、コダマさまだ！','……これ、台本 あるの？'],win:'まって？ おれ悪い？',loss:'え、勝っちゃった。……いいの？',after:['……']},
+  sh_osugi:{cls:'悪の 幹部',name:'オオスギ',rate:46,bgm:'leader',team:[['ishigaeru',27],['goroiwa',27],['erimakiba',29]],look:kfLook('osugi'),pre:['ふはははは！ くさむら仮面よ！','この 町の 弁当は、ぜんぶ オレが いただいた！'],win:'ぐわああーっ！ お、おぼえて いやがれーっ！',loss:'ふはは……って、おい。ここは おまえが 勝つ とこだろ！',after:['……']},
   sq_ken1:{cls:'剣士',name:'ムサシロウ',rate:70,team:[['kamasamurai',42],['tsujikama',42]],look:{style:'short',hair:0x1a1a22,top:0x2a3a6a,topD:0x1a2a4a,band:true,pants:0x3a3a4a},pre:['一本目！ いざ、尋常に 勝負！'],win:'見事……！',after:['……']},
   sq_ken2:{cls:'剣士',name:'ムサシロウ',rate:90,bgm:'leader',team:[['mushakabuto',43],['tsurugidora',44]],look:{style:'short',hair:0x1a1a22,top:0x2a3a6a,topD:0x1a2a4a,band:true,pants:0x3a3a4a},pre:['二本目！ これが 拙者の 切り札！'],win:'……完敗で ござる。',after:['……']},
   sq_quit1:{cls:'黒服の',name:'男',rate:50,team:[['maobasa',48],['yoroiken',48]],look:kfLook('kuro_m'),pre:['裏切り者の 味方を する 気か！'],win:'ぐっ……！',after:['……']},
