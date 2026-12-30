@@ -49,7 +49,7 @@ const SCN={
  route5:[['wild',22],['stonep',15],['meadow',12],['boat',1],['picnic',1],['garden',1]],
  yunohama:[['toro',10],['shishi',4],['bamf',7],['lampion',4],['boat',1],['nets',1],['stonep',9],['wild',8],['hedge',2],['garden',1]],
  route6:[['stonep',18],['wild',18],['cairn',6],['meadow',6],['toro',3]],
- takane:[['flags',7],['pinwheel',10],['cairn',6],['hay',5],['garden',1],['stonep',10],['wild',10],['meadow',7],['hedge',2]],
+ takane:[['cairn',4],['hay',2],['garden',1],['wild',10],['meadow',9]],
  route7:[['wild',22],['stonep',18],['cairn',5],['log',6]],
  oami:[['market',6],['lampion',5],['vend',3],['cafe',3],['crates',6],['bike',4],['hedge',7],['barrel',5],['topiary',4],['meadow',6],['garden',1],['stonep',5]],
  route8:[['wild',18],['stonep',14],['boat',3],['nets',2],['dbone',2],['anchor',1],['meadow',5]],

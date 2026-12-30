@@ -15,10 +15,10 @@ const BIOME={
  miraiV: {edge:'none',g:[0.60,1.05,0.42,0.45],la:[0.62,1.00,0.36,0.4],lb:[0.45,0.95,0.50]},miraiTw:{edge:'none'},dpRoof:{edge:'none',g:[0.60,1.05,0.42,0.45],la:[0.62,1.00,0.36,0.4],lb:[0.45,0.95,0.50]},
  miraiHill:{edge:'hill',h:9,g:[0.52,0.95,0.62,0.55],la:[0.50,0.88,0.62,0.55],lb:[0.66,0.72,0.92]},
  route5: {edge:'hill',h:8,soft:1,g:[0.86,1.00,0.34,0.55],la:[0.92,0.98,0.26,0.55],lb:[1.22,0.86,0.22]},
- yunohama:{edge:'mount',h:15,pine:0.25,bamboo:0.35,g:[0.92,0.96,0.38,0.60],la:[1.75,0.52,0.16,0.88],lb:[1.62,0.95,0.20]},
+ yunohama:{edge:'mount',h:15,pine:0.25,bamboo:0.35,g:[1.12,0.88,0.36,0.72],la:[1.75,0.52,0.16,0.88],lb:[1.62,0.95,0.20]},
  route6: {edge:'mount',h:17,pine:0.6,soft:1,g:[0.80,0.92,0.46,0.65],la:[0.62,0.86,0.42,0.6],lb:[1.30,0.86,0.26]},
  cave:   {edge:'rock',h:4.2},
- takane: {edge:'mount',h:18,pine:0.75,g:[0.66,0.98,0.66,0.60],la:[0.44,0.86,0.62,0.6],lb:[0.60,0.95,0.50]},
+ takane: {edge:'drop',cut:1,h:26,north:'mount',south:'mount',br:1,cl:0xccd8ea,pine:0.8,g:[0.66,0.98,0.66,0.60],la:[0.44,0.86,0.62,0.6],lb:[0.60,0.95,0.50]},
  route7: {edge:'mount',h:12,soft:1,pine:0.3,g:[1.02,0.92,0.36,0.70],la:[1.35,0.82,0.22,0.75],lb:[1.60,0.62,0.18]},
  oami:   {edge:'hill',h:6,g:[0.78,0.98,0.46,0.5],la:[0.80,0.98,0.34,0.5],lb:[1.10,0.92,0.28]},
  route8: {edge:'hill',h:7,g:[1.12,1.00,0.42,0.70],la:[0.96,0.98,0.32,0.6],lb:[1.22,0.98,0.30]},
@@ -66,13 +66,15 @@ function bioWorld(mp){bioClear();if(mp.interior)return;const B0=bioOf(G.mapName)
   const wet=(X,Z)=>inWaterM(mp,X,Z,0.8)||(mp.sea&&mp.sea(X,Z));
   /* 出入口の 先は 道を のばして 低く あけておく */const gates=mp.triggers.map(t=>t.r).filter(r=>r[1]-r[0]<12&&r[3]-r[2]<12).map(r=>{const x=(r[0]+r[1])/2,z=(r[2]+r[3])/2,ds=[[x-x0,-1,0],[x1-x,1,0],[z-z0,0,-1],[z1-z,0,1]].sort((a,b)=>a[0]-b[0])[0];return ds[0]<4?{x,z,dx:ds[1],dz:ds[2]}:null;}).filter(Boolean);
   const gateK=(x,z)=>{let k=1;gates.forEach(q=>{const a=(x-q.x)*q.dx+(z-q.z)*q.dz,s=Math.abs((x-q.x)*q.dz)+Math.abs((z-q.z)*q.dx);if(a>-4)k=Math.min(k,Math.max(0,Math.min(1,(s-3.2)/6+Math.max(0,a-26)/20)));});return k;};
-  const typeAt=(X,Z)=>Z<=z0+0.6&&B0.north?B0.north:B0.edge;
+  const typeAt=(X,Z)=>Z<=z0+0.6&&B0.north?B0.north:Z>=z1-0.6&&B0.south?B0.south:B0.edge;/* br：がけの 外へ 出る 道は、尾根に して つなぐ */const bridge=(x,z)=>{let k=1;if(B0.br)gates.forEach(q=>{const a=(x-q.x)*q.dx+(z-q.z)*q.dz,s=Math.abs((x-q.x)*q.dz)+Math.abs((z-q.z)*q.dx);if(a>-3)k=Math.min(k,Math.max(0,Math.min(1,(s-3.6-bioN(x*0.2,z*0.2)*2)/5)));});return k;};
   const caveD=(x,z)=>{for(const m of[0,0.7,1.5,2.4,3.6,5.2,8])if(mp.walk.some(w=>inA(w,x,z,m)))return m;return 11;};
   const hAt=(x,z)=>{if(B0.edge==='rock'&&mp.walk.length){const d=Math.max(0,caveD(x,z)-0.7),n=bioN(x*0.16+3,z*0.16+7)*0.6+bioN(x*0.41,z*0.41)*0.4;let h=Math.min(1,d/1.7)*(B0.h||4)*(0.55+n*0.75);/* 歩ける 所の 手前（カメラがわ）の かべは 低く して、主人公を かくさない */if(d>0)for(const k of[1.5,3,4.5,6,7.5])if(mp.walk.some(w=>inA(w,x,z-k,0.3))){h=Math.min(h,0.25+k*0.5);break;}return[d<=0?-0.12:h,d,'rock'];}const [d,X,Z]=bioEdge(bs,x,z);if(d<=0)return[0,0,'in'];if(wet(X,Z))return[-1.6,d,'sea'];const ty=typeAt(X,Z),n=bioN(x*0.075+3,z*0.075+7)*0.65+bioN(x*0.19,z*0.19)*0.35,H=B0.h||7,gk=gateK(x,z);
     const south=z>z1-0.5?Math.max(0,1-(z-z1)/3):1,sk=z>z1?0.22:1;
-    if(ty==='drop'){const e=B0.cut?Math.max(0,d-0.1-n*5.4)*2.4:Math.max(0,d-0.6-n*5.2);return[Math.max(-H,-Math.pow(e,1.25)*1.15*(0.6+n*0.8))+(e<=0?(-0.03):0),d,ty];}
+    if(ty==='drop'){const e=B0.cut?Math.max(0,d-0.1-n*5.4)*2.4:Math.max(0,d-0.6-n*5.2);return[Math.max(-H,-Math.pow(e,1.25)*1.15*(0.6+n*0.8))*bridge(x,z)+(e<=0?(-0.03):0),d,ty];}
     if(ty==='rock'){const e=Math.min(1,d/2.2);return[(H*(0.75+n*0.5)*e)*(z>z1?0.4:1),d,ty];}
-    const e=Math.max(0,d-2.2),r=ty==='mount'?1-Math.exp(-e/13):1-Math.exp(-e/20);let h=H*r*(0.35+n*1.05);if(ty==='mount')h+=Math.max(0,n-0.5)*H*0.9*r;return[(h*sk)*gk-(d<2.2?0.03:0),d,ty];};
+    const e=Math.max(0,d-2.2),r=ty==='mount'?1-Math.exp(-e/13):1-Math.exp(-e/20);let h=H*r*(0.35+n*1.05);if(ty==='mount')h+=Math.max(0,n-0.5)*H*0.9*r;h=(h*sk)*gk;
+    /* 山の 左右の はしは、だんだん 雲海へ 下ろす（かべに ならない ように） */if(B0.br){const lx=Math.max(0,x-x1,x0-x),dz=Math.max(z0-z,z-z1);if(lx>0){const w=Math.max(Math.min(1,Math.max(0,(dz-lx*0.7)/9)),1-lx/3),q=Math.max(-H,-Math.pow(Math.max(0,lx-0.1-n*5.4)*2.4,1.25)*1.15*(0.6+n*0.8));h=h*w+q*(1-w)*bridge(x,z);}}
+    return[h-(d<2.2?0.03:0),d,ty];};
   /* 地形（2.6m の ます目） */
   {const st=B0.edge==='rock'?1.5:2.6,W=ty=>ty==='rock'?16:46,ex=W(B0.edge),X0=x0-ex,X1=x1+ex,Z0=z0-(B0.edge==='rock'?14:58),Z1=z1+(B0.edge==='rock'?12:24),nx=Math.ceil((X1-X0)/st),nz=Math.ceil((Z1-Z0)/st),P=[],Nn=[],C=[],U=[],Ix=[],D=[];
     const rock=B0.edge==='rock',bare=B0.bare,hs=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=X0+i*st,z=Z0+j*st,q=hAt(x,z);hs.push(q);P.push(x,q[0]-(q[1]<=0?0.06:0),z);}
@@ -82,7 +84,7 @@ function bioWorld(mp){bioClear();if(mp.interior)return;const B0=bioOf(G.mapName)
     /* 16ます ごとに 分けて、見えない 所を 描かない */const ch={};for(let q=0;q<Ix.length;q+=3){const v=Ix[q]*3,k=Math.floor(P[v]/34)+','+Math.floor(P[v+2]/34);(ch[k]=ch[k]||[]).push(Ix[q],Ix[q+1],Ix[q+2]);}
     Object.values(ch).forEach(L=>{const mp2=new Map(),p=[],n=[],c=[],u=[],id=L.map(k=>{let w=mp2.get(k);if(w==null){w=mp2.size;mp2.set(k,w);p.push(P[k*3],P[k*3+1],P[k*3+2]);n.push(Nn[k*3],Nn[k*3+1],Nn[k*3+2]);c.push(C[k*3],C[k*3+1],C[k*3+2]);u.push(U[k*2],U[k*2+1]);}return w;});const G0=new THREE.BufferGeometry();G0.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G0.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));G0.setAttribute('color',new THREE.Float32BufferAttribute(c,3));G0.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));G0.setIndex(id);const m=mk(G0,rock||bare?TERRA_R:TERRA_M,0,0,0,g,false);m.renderOrder=-6;});}
   /* 道の 続き */if(!B0.bare&&B0.edge!=='rock'){const t2={trails:gates.filter(q=>!wet(q.x,q.z)).map(q=>({a:[q.x-q.dx*0.5,q.z-q.dz*0.5],b:[q.x+q.dx*30,q.z+q.dz*30],w:1.5})),g};if(t2.trails.length)addTrails(t2);}
-  /* 雲海 */if(B0.edge==='drop'){const cm=CLOUD_M;cm.uniforms.c.value.set(B0.cl||0xffffff);cm.uniforms.f.value.set(mp.fog?mp.fog[0]:0x9fd8ff);[-7,-11].forEach((y,i)=>{const c=mk(new THREE.PlaneGeometry(420,420),cm,(x0+x1)/2+i*30,y,(z0+z1)/2-20,g,false);c.rotation.x=-Math.PI/2;c.renderOrder=-4+i*-1;c.receiveShadow=false;});}
+  /* 雲海 */if(B0.edge==='drop'){const cm=CLOUD_M;cm.uniforms.c.value.set(B0.cl||0xffffff);cm.uniforms.f.value.set(B0.br?B0.cl:mp.fog?mp.fog[0]:0x9fd8ff);[-7,-11].forEach((y,i)=>{const c=mk(new THREE.PlaneGeometry(420,420),cm,(x0+x1)/2+i*30,y,(z0+z1)/2-20,g,false);c.rotation.x=-Math.PI/2;c.renderOrder=-4+i*-1;c.receiveShadow=false;});}
   /* 外の 木・岩 */
   const T=TREE_KINDS.map(()=>({T:[],C:[]})),bam={T:[],C:[]},far=[],rk=[],lc=leafMs.map(m=>m.color.clone()),near=(x,z,m)=>mp.circles.some(([a,b,r])=>Math.abs(a-x)<m&&Math.abs(b-z)<m),st=3.1,rockE=B0.edge==='rock',cap=B0.edge==='drop'?120:330;let n=0;
   for(let j=0;z0-34+j*st<z1+9;j++)for(let i=0;x0-20+i*st<x1+20;i++){const x=x0-20+i*st+(rn()-0.5)*2.2,z=z0-34+j*st+(rn()-0.5)*2.2,h=hAt(x,z),d=h[1];if(d<1.3||h[2]==='sea'||h[2]==='in')continue;const gk=gateK(x,z),q=rn(),de=bioN(x*0.11+40,z*0.11);if(gk<0.35)continue;

@@ -73,26 +73,26 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   addTrainer(mp,'c_ganji',14,-44,Math.PI,4);addTrainer(mp,'c_hiro',-20,-64,0,4);addTrainer(mp,'c_nagi',-17.4,-61.4,Math.PI/2,3);addTrainer(mp,'c_kaname',22,-66,-Math.PI/2,4);
   yhItems(mp,[['c1a',-28,-24,0,'hyperpotion',1],['c1b',28,-28,0,'revive',1],['c2a',0,-66,0.3,'candy',1],['c2b',-26,-58,0,'hyperpotion',1],['c2d',16,-72,0,'ballultra',2],['c3a',28,-110,0,'maxrevive',1],['c3b',-28,-108,0,'ballultra',2]]);
   yhSign(mp,-4.2,-101.4,0,'↑ タカネシティ','出口',['看板に書いてある。','「↑ 出口 タカネシティ」']);
-  mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route6','cave')},{r:[-1.8,1.8,-114,-113.4],go:()=>goMap('takane','south')});
+  mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route6','cave')},{r:[-1.8,1.8,-114,-113.4],go:()=>twArrive('takane','south','tkArrive',tkArrive)});
   mp.spawns={south:[0,-1.8,Math.PI],north:[0,-111.6,0]};mp.camOff=[0,11,12];mp.song='cave';
   mp.update=(dt,t)=>{mp.t+=dt;mp.echo.forEach(e=>{const k=mp.t-e.at;e.m.emissiveIntensity=F.caveWall?0.8:k<mp.echoTime?Math.max(0.15,1-k/mp.echoTime)*(0.8+Math.sin(t*6)*0.2):0;});};
   shoCave(mp);kfCave(mp);return mp;}
 
 /* ---------- タカネシティ：山の上の 風の 町 ---------- */
 function tkWindmill(mp,x,z,ry){const w=spWindmill(mp,x,z,ry,7),hub=w.userData.hub;mp.circles.push([x,z,1.9]);(mp.mills=mp.mills||[]).push(hub);return w;}
-function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;mp.pine=0.4;groundPlane(mp,72,86,0,-40);mp.sky=0xa8d8ff;const g=mp.g,F=G.flags;
-  paveRect(mp,[-2,2,-76,0.6]);paveRect(mp,[-30,30,-38,-34]);paveRect(mp,[-30,30,-64,-60]);
+function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=[-34,34,-80,0.6];mp.natureCap=30;mp.pine=0.4;groundPlane(mp,68.4,81,0,-39.8);const g=mp.g,F=G.flags;
+  /* 床・風の 塔・旗・雲は takane_city.js の tkCity（2026-12-31 雲の 上の 風の 町）。道の 形は TK_PATH */CITY_ON='wind';mp.sky=0x9cc8ec;mp.fog=[0xa8cce8,34,92];mp.light=[0.62,1.12];mp.sunC=0xfff0d4;mp.dressK=['bushF','patch','rocks','bushF','patch','rocks','patch','bush','patch'];tkFloor(mp);
   const CT=townHouse(mp,{x:-12,z:-24,w:8,d:6,h:3.6,roof:0x4a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('takaneC','door')});
   const SH=townHouse(mp,{x:12,z:-24.2,w:6,d:5,h:3.2,roof:0x6ab06a,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('takaneS','door')});
   const GY=townHouse(mp,{x:14,z:-50,w:11,d:9,h:5,roof:0x5ab0e0,wall:0xf4fbff,face:'s',label:'タカネジム',label2:'リーダー フウカ',go:()=>goMap('takaneG','door')});
-  const TR=tradeHouse(mp,{x:-25,z:-44.6,roof:0x4a7a5a,wall:0xf4f0e6,go:()=>goMap('takaneT','door')});paveRect(mp,[-26,-24,-42,-38],'#c8c4bc');
+  const TR=tradeHouse(mp,{x:-25,z:-44.6,roof:0x4a7a5a,wall:0xf4f0e6,go:()=>goMap('takaneT','door')});
   const H1=townHouse(mp,{x:-14,z:-50,w:6,d:5,h:3.2,roof:0xb84a3a,wall:0xf4ecd8,face:'s',go:()=>goMap('takaneH1','door')});
   const H2=townHouse(mp,{x:-14.2,z:-72,w:6,d:5,h:3.2,roof:0x6a6a8a,wall:0xf0f0f4,face:'s',go:()=>goMap('takaneH2','door')});
-  paveRect(mp,[-13,-11,-21,-16],'#c8c4bc');paveRect(mp,[11,13,-21.5,-16],'#c8c4bc');paveRect(mp,[13,15,-45,-38]);paveRect(mp,[-15,-13,-47.5,-38]);paveRect(mp,[-15.2,-13.2,-69.4,-64],'#c8c4bc');paveRect(mp,[-13,-11,-34,-16]);paveRect(mp,[11,13,-34,-16]);
+  
   tkWindmill(mp,-26,-14,0.3);tkWindmill(mp,26,-12,-0.3);tkWindmill(mp,28,-72,-0.6);tkWindmill(mp,-28,-60,0.5);
   // 展望台：がけの ふちから 下の 町が 見える
   {fenceLine(mp,22,-40,32,-40,0);fenceLine(mp,22,-40,22,-44,0);finishFences(mp,M(0xa07650));}
-  mp.inter.push({x:28,z:-38.4,r:1.6,act:()=>say(['展望台から 下を ながめた……','はるか 下に、湯けむりの 上がる ユノハマシティが 見える。','その 向こうには 海が 広がっている。'])});
+  mp.inter.push({x:28,z:-38.4,r:1.6,act:()=>tkView(mp)});
   // 北の 出口：がけくずれで 通れない
   egGate(mp,{x:32.6,z:-62,ry:Math.PI/2,n:'11ばんどうろ',back:'タカネシティ',r:[33.6,34,-64,-60],map:'route11',sp:'west',gx:30.2,gz:-58.6,gry:0});
   entranceGate(mp,0,-78.4,0,'7ばんどうろ','オオアミシティ へ','タカネシティ','');
@@ -106,18 +106,16 @@ function buildTakane(){const mp=newMap();mp.area='タカネシティ';mp.bounds=
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0x78c8f0,topD:0x58a8d0,pants:0x3b3b5c,scale:0.8},-6,-8,0,['ひびきの どうくつを ぬけて きたの？ すごいね！']);
   yhSign(mp,-4,-8.4,0,'タカネシティ','風の 町',['看板に書いてある。','「タカネシティ」 山の 上の 風の 町']);
   yhItems(mp,[['tka',-31,-40,0,'hyperpotion',2],['tkb',31,-60,0,'ballultra',1]]);
-  // 雲（遠くを 流れる）
-  mp.clouds=[];for(let i=0;i<8;i++){const c=new THREE.Group();for(let k=0;k<3;k++)mk(SP(rnd(1.6,2.6),8,6),M(0xffffff,{transparent:true,opacity:0.8,flatShading:false}),k*2-2,0,rnd(-0.6,0.6),c,false);c.position.set(rnd(-60,60),rnd(14,20),rnd(-90,-10));g.add(c);mp.clouds.push(c);}
-  const tp=[];for(let z=-2;z>-80;z-=2.5){tp.push([-32.4+rnd(-0.3,0.3),z]);tp.push([32.4+rnd(-0.3,0.3),z]);}for(let x=-31;x<=31;x+=2.4)if(Math.abs(x)>4.4){tp.push([x,-0.4]);tp.push([x,-79.4]);}
+  const tp=[];for(let x=-31;x<=31;x+=2.4)if(Math.abs(x)>4.4){tp.push([x,-0.4]);tp.push([x,-79.4]);}
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))&&!mp.circles.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+0.8)).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
   mp.blocks.push([-35,-31.6,-81,1],[31.6,35,-81,-64],[31.6,35,-60,1],[-35,-1.8,0.2,1.2],[1.8,35,0.2,1.2],[-35,-1.8,-81,-79.6],[1.8,35,-81,-79.6]);
   [[-2.8,-12],[2.8,-12],[-2.8,-40],[2.8,-40],[-2.8,-66],[2.8,-66]].forEach(([x,z])=>lampPost(mp,x,z));
-  flowerBed(mp,[-8,-4,-46,-45],[0xffffff,0x78c8f0]);flowerBed(mp,[4,8,-30,-29],[0xffd84a,0xffffff]);
+  
   addGrass(mp,[-31,31,-78,-2],3500);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('cave','north')});
   mp.spawns={south:[0,-1.8,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,north:[0,-77.2,0],r11:[30.4,-62,-Math.PI/2]};
-  mp.update=(dt,t)=>{mp.mills.forEach((h,i)=>h.rotation.z+=dt*(1.2+i*0.15));mp.clouds.forEach(c=>{c.position.x+=dt*1.5;if(c.position.x>70)c.position.x=-70;});};
-  mp.camOff=[0,11,12];mp.song='takane';return mp;}
+  tkCity(mp);mp.update=(dt,t)=>{mp.mills.forEach((h,i)=>h.rotation.z+=dt*(1.2+i*0.15));twTick(mp);};
+  mp.camOff=[0,10.4,12.2];mp.song='takane';return mp;}
 
 function buildTakaneCenter(){return buildCenterFor({key:'takaneC',area:'タカネシティ',back:'takane',sp:'center',lines:['タカネジムは ひこうタイプ。いわや でんきの 技を 用意しよう。']});}
 function buildTakaneShop(){return buildShopFor({area:'タカネシティ',back:'takane',sp:'shop',wall:0xf4fbff,lines2:['山の 上は 風が 強いから、帽子が 飛ばされないように ね。']});}
