@@ -1,5 +1,14 @@
 // areas/mirai：4ばんどうろ（海の見える坂道）と ミライポート（ビル街の港町・ジム3 サトリ）、ミライの おか（寄り道）
 // 道と町は1枚のマップ。南端 z=0 がセセラギシティの北の門。z=-62 が町の門。東は海（港）。
+/* ミライタワーの 正面：広場・ならんだ 花だん・旗・大きな 看板の ついた 入口 */
+function twGate(mp){const g=mp.g,X=-22,on=!!(G.flags.badges&&G.flags.badges.mirai);cityPave(mp,[-29.4,-14.2,-134.0,-120.4],'plaza');cityPave(mp,[X-1.9,X+1.9,-134.9,-120.2],'brick');
+  pkPut(g,'twGate'+(on?1:0),K=>{/* 看板と ひさし */K.box(5.6,1.15,0.34,0,3.55,4.52,{k:'paint',c:0x1f4f8f,b:0.05});[4.17,2.93].forEach(y=>K.box(5.8,0.10,0.42,0,y,4.52,{k:'gold',c:0xe0b04a,b:0.02}));K.box(5.0,0.14,1.5,0,2.80,4.35,{k:'metal',c:0xe8ecf0,b:0.03});for(let i=0;i<9;i++)K.ball(0.055,-2.2+i*0.55,2.70,5.02,{k:'glow',c:on?0xffe6a0:0x8a8a80,lo:1});
+    [-1,1].forEach(s=>{K.lathe([[0.26,0],[0.26,0.18],[0.17,0.26],[0.16,2.70],[0.24,2.80]],12,s*2.25,0,4.90,{k:'metal',c:0xe8ecf0,b:0});K.box(0.03,1.7,0.03,s*1.25,1.35,4.10,{k:'glow',c:on?0xffe2a8:0x6a6a66,b:0});});
+    /* 開いた とびら と 中の 明かり */K.box(2.2,2.15,0.05,0,1.42,3.70,{k:on?'glow':'glass',c:on?0xffe9c0:0x3a4a5a,b:0});[-1,1].forEach(s=>K.box(0.08,2.2,0.12,s*1.12,1.42,3.76,{k:'metal',c:0x4a5a72,b:0.01}));if(!on){[-1,1].forEach(s=>K.bar([-s*1.0,0.6,3.86],[s*1.0,2.2,3.86],0.05,5,{k:'paint',c:0xf0c040}));}
+    K.box(2.4,0.10,0.9,0,0.30,4.55,{k:'stone',c:0xb8b4a8,b:0.02});K.box(2.4,0.04,3.4,0,0.02,6.6,{k:'cloth',c:0xb8323a,b:0.01,j:0});
+    /* 旗 */[-1,1].forEach(s=>[6.2,10.65,15.2].forEach((z,n)=>{K.lathe([[0.16,0],[0.16,0.10],[0.05,0.16],[0.045,3.5],[0.09,3.56],[0,3.66]],8,s*2.75,0,z,{k:'metal',c:0xe8ecf0,b:0});K.box(0.72,1.55,0.03,s*(2.75+0.42),2.55,z,{k:'cloth',c:n%2?0xe0b04a:0x2f6ab8,b:0});K.box(0.80,0.05,0.05,s*(2.75+0.42),3.36,z,{k:'metal',c:0xe8ecf0,b:0});K.lathe([[0.20,0],[0.20,0.01]],14,s*(2.75+0.42),2.6,z+0.02,{k:'paint',c:0xffffff,rx:Math.PI/2,b:0});}));},X,0,-139);
+  dpPlate(g,'ミライタワー　展望台',X,3.55,-134.29,5.2,0.86,{bg:'#1f4f8f',ln:'#1f4f8f'});[-1,1].forEach(s=>[[-132.3,-129.1],[-127.5,-124.4]].forEach(([a,b],n)=>flowerBed(mp,[X+s*3.0-0.6,X+s*3.0+0.6,a,b],n?[0xffd050,0xffffff]:[0xf47a90,0xffffff])));mp.circles.push([X-2.75,-123.8,0.3],[X+2.75,-123.8,0.3],[X-2.25,-134.1,0.3],[X+2.25,-134.1,0.3]);
+  if(on){const L=new THREE.PointLight(0xffe0a8,0.7,8,1.6);L.position.set(X,2.2,-133.4);g.add(L);}}
 function miraiTower(mp,x,z,w,h,col){const g=mp.g,t=new THREE.Group();t.position.set(x,0,z);g.add(t);const wall=M(col,{roughness:0.7});
   pkPut(t,'mtw'+w+'_'+h+'_'+col,K=>spHighrise(K,w,h,col),0,0,0);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);return t;}
 
@@ -36,7 +45,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
     quay:[[22,-142,22,-94],[21.5,-94,33.6,-94],[21.5,-142,33.6,-142],[33.5,-94.5,33.5,-62],[33.5,-147.4,33.5,-141.5],[15.8,-62.1,33.6,-62.1]],quayGap:[[21,23,-132.4,-125.6]],
     parks:[{r:[-29.5,-25.8,-99.4,-90.6],t:[[-27.7,-97],[-27.7,-92.6]]},{r:[-29.5,-25.8,-112.4,-104.8],t:[[-27.7,-107.2]]},{r:[-10.2,-6.5,-99.4,-90.6],t:[[-8.4,-97],[-8.4,-92.8]]},{r:[-10.2,-6.5,-112.4,-104.8],t:[[-8.4,-108.6]]},{r:[-29.4,-17.2,-147,-144.4],t:[[-27.4,-145.7],[-19.4,-145.7]]}],
     trees:[[-20.4,-70.2],[-6.4,-69.6],[5.2,-69.4],[18.6,-69.6],[-20.2,-78.6],[-5.6,-78.8],[5.6,-79.4],[17.6,-80.6],[20.4,-91.4],[31.8,-91],[-15.8,-130.4],[-16.6,-143],[-6.6,-137.4],[-29,-134.6],[5.4,-139],[19.6,-142.6],[4.6,-111]],
-    props:[['busstop',-13,-89.0,0],['crack',4.6,-73.6,0],['cbin',5.0,-76.4,0],['vend',7.0,-76.4,0],['cpost',-6.2,-73.4,0],['cphone',-5.6,-75.8,0],['adpil',-4.2,-93.4,0],['adpil',4.4,-124.4,0],['cclock',-18,-92.0,0],['cafe',16.0,-94.6,2.2],['clong',15.6,-90.4,0],['clong',3.6,-90.2,0],['clong',-22.6,-90.9,0],['clong',-3.9,-100.6,Math.PI/2],['clong',-3.9,-106.6,Math.PI/2],['clong',4.0,-103,Math.PI/2],['clong',4.0,-107.4,Math.PI/2],['cplant',14.8,-98.4],['cplant',-14.8,-69.6],['cplant',13.6,-69.8],['cbin',-24.0,-102.4,Math.PI/2],['cring',-18,-131.6],['cring',14.4,-124.6],['cring',-4.6,-132.8,0,0.9],['crack',-5.0,-122.4,0],['vend',-7.4,-122.0],['vend',-8.5,-122.0],['cphone',19.4,-117.6-3.6],['cbin',11.4,-121.8,0],['crates',20.2,-126.0,0.2],['crates',20.0,-133.6,0.9],['crates',20.3,-111.4,0.4],['barrel',19.0,-111.0],['cpost',2.95,-122.0],['cplant',-24.8,-119.1+3.9+0.6],['clong',28.6,-89.6,0],['bike',18.4,-90.0,0.1]]});
+    props:[['busstop',-13,-89.0,0],['crack',4.6,-73.6,0],['cbin',5.0,-76.4,0],['vend',7.0,-76.4,0],['cpost',-6.2,-73.4,0],['cphone',-5.6,-75.8,0],['adpil',-4.2,-93.4,0],['adpil',4.4,-124.4,0],['cclock',-18,-92.0,0],['cafe',16.0,-94.6,2.2],['clong',15.6,-90.4,0],['clong',3.6,-90.2,0],['clong',-22.6,-90.9,0],['clong',-3.9,-100.6,Math.PI/2],['clong',-3.9,-106.6,Math.PI/2],['clong',4.0,-103,Math.PI/2],['clong',4.0,-107.4,Math.PI/2],['cplant',14.8,-98.4],['cplant',-14.8,-69.6],['cplant',13.6,-69.8],['cbin',-24.0,-102.4,Math.PI/2],['cring',-28.0,-125.6],['cring',-15.6,-125.6],['cring',14.4,-124.6],['cring',-4.6,-132.8,0,0.9],['crack',-5.0,-122.4,0],['vend',-7.4,-122.0],['vend',-8.5,-122.0],['cphone',19.4,-117.6-3.6],['cbin',11.4,-121.8,0],['crates',20.2,-126.0,0.2],['crates',20.0,-133.6,0.9],['crates',20.3,-111.4,0.4],['barrel',19.0,-111.0],['cpost',2.95,-122.0],['clong',28.6,-89.6,0],['bike',18.4,-90.0,0.1]]});
   cityRing(mp,-18,-102,[[3.5,3.9,0x8f9aa8],[3.9,5.0,0xd8d0c0],[5.0,5.3,0xb8765a],[5.3,6.6,0xcfc6b4],[6.6,6.9,0x8f9aa8]]);
   entranceGate(mp,0,-62.4,0,'ミライポート','港の 町','4ばんどうろ','セセラギシティ へ');
   /* 街道との さかい：植えこみ */for(let x=-31.2;x<15;x+=3.0)if(Math.abs(x)>4.2)putProp(mp,'clong',x,-61.9,0,{free:1});mp.blocks.push([-35,-2,-62.6,-61.6],[2,16,-62.6,-61.6]);
@@ -52,14 +61,15 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   const H2=townHouse(mp,{x:6.2,z:-131,w:6,d:5,h:3.2,roof:0xd08a3a,wall:0xfff4e0,face:'s',go:()=>goMap('miraiH2','door')});
 [[11,13,-99.4,-88.3],[-12,-10,-128.4,-120.3],[5.2,7.2,-128.4,-120.3],[-13,-11,-70.9,-68],[10,12,-70.9,-68]].forEach(r=>cityPave(mp,r,'brick'));
   // ビル（入れない背景の建物）と高いビル
-  [[-24.8,-76,0xe9e2d0,0],[26,-75.4,0xd6dee6,2],[-24.6,-126.4,0x7f9ab4,1]].forEach(([x,z,wall,ty])=>cityBuilding(mp,x,z,{wall,ty,apron:1.2}));
+  [[-24.8,-76,0xe9e2d0,0],[26,-75.4,0xd6dee6,2]].forEach(([x,z,wall,ty])=>cityBuilding(mp,x,z,{wall,ty,apron:1.2}));
   dpExterior(mp);/* 南西の ビル＝ミライ デパート */
   miraiTower(mp,-8,-144.4,6,26,0xd8dce4);miraiTower(mp,12,-145,5,20,0xe4ddd0);miraiTower(mp,27.4,-91,4.6,22,0xd0d8e8);
-  // ミライタワー（町のシンボル。入れない）
+  // ミライタワー（町の シンボル）。正面は 南＝画面の 手前。大通りから 広場を まっすぐ 進むと 入口（2026-12-30 オーナー「入り口が横からで分かりにくい」）
   {const tw=new THREE.Group();tw.position.set(-22,0,-139);g.add(tw);const tm=M(0xe8eef4),rm=M(0x5a8ad0,{emissive:0x2a4a90,emissiveIntensity:0.4});
-    spMiraiTower(tw);tw.rotation.y=Math.PI/2;/* 入口は 東（大通りの 側） */cityPave(mp,[-17.5,-12.6,-140.3,-137.7],'brick');mp.circles.push([-22,-139,4.4]);}
-  sign(-16.4,-134.6,0,'ミライタワー','町の シンボル',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。'+(F.badges&&F.badges.mirai?'展望台、新しく なって 公開中！':'展望台は ただいま 改装中。')]);
-  mp.triggers.push({r:[-17.7,-16.7,-140.1,-137.9],go:async()=>{if(!(G.flags.badges&&G.flags.badges.mirai)){await say(['入口に はり紙が ある。','「展望台は ただいま 改装中。もうすぐ 完成です！」']);return;}goMap('miraiTw','door');}});
+    spMiraiTower(tw);twGate(mp);mp.circles.push([-22,-139,4.4]);}
+  sign(-17.6,-132.6,0,'ミライタワー','展望台は こちら',['看板に書いてある。','「ミライタワー」','高さ 38メートルの、ミライポートの シンボル。'+(F.badges&&F.badges.mirai?'展望台、新しく なって 公開中！':'展望台は ただいま 改装中。')]);
+  sign(-4.6,-121.6,0,'← ミライタワー','この 道を 西へ',['看板に書いてある。','「← ミライタワー 展望台　この 道を 西へ まっすぐ」']);
+  mp.triggers.push({r:[-23.3,-20.7,-134.9,-133.7],go:async()=>{if(!(G.flags.badges&&G.flags.badges.mirai)){await say(['入口に はり紙が ある。','「展望台は ただいま 改装中。もうすぐ 完成です！」']);return;}goMap('miraiTw','door');}});
   // 港：フェリー乗り場（まだ動いていない）・船・桟橋
   {const ft=townHouse(mp,{x:14,z:-134,w:8,d:6,h:3.4,roof:0x2a6ab0,wall:0xeef4f8,face:'s',label:'フェリー乗り場',label2:F.matsunagaTold?'カモガワシティ行き':'ただいま 運休中',go:async()=>{if(!G.flags.matsunagaTold){await say(['フェリー乗り場の とびらには はり紙が ある。','「ただいま 運休中。再開まで しばらく お待ちください」']);return;}
       if(!await fsTatsuya3(G.map))return;await say(['船長「おお、マツナガから 話は 聞いとるぞ。','カモガワシティ行きの フェリー、乗っていくかい？」']);const i=await choose(['乗る','やめておく']);if(i!==0){kfEnd();return;}sfx('sel');goMap('kamogawa','dock');}});mp._ferry=ft.spawn;
@@ -94,7 +104,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32.8,-30.2,-148,-63],420);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={depart:[-24.8,-69.4,0],tower:[-15.4,-139,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
+  mp.spawns={depart:[-24.8,-69.4,0],tower:[-22,-131.6,0],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
   mp.update=(dt,t)=>{if(mp.dpTick)mp.dpTick(t);const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};
