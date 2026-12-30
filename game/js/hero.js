@@ -152,7 +152,7 @@ function heroPuff(c,n,s){const m=G.map;if(!m||m.interior||G.mode==='title')retur
 function heroPuffTick(dt){const F=HPUFF;if(!F.live)return;let on=0;for(let i=0;i<F.n;i++){const q=F.p[i];if(q.t<1){q.t+=dt/q.l;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-3*dt;q.vz*=1-3*dt;q.vy-=1.2*dt;on++;}const e=q.t<1?q.s*(q.t<0.25?0.4+2.4*q.t:1-heroSm((q.t-0.25)/0.75)):0;F.d.position.set(q.x||0,q.y||0,q.z||0);F.d.rotation.set(q.r||0,(q.r||0)+q.t*2,0);F.d.scale.setScalar(e);F.d.updateMatrix();F.m.setMatrixAt(i,F.d.matrix);}F.m.instanceMatrix.needsUpdate=true;F.live=on;}
 
 /* ---------- マント（リアルタイム物理） ---------- */
-function heroCape(c,dt,t,v){const H=c.hero,C=H.cape,R=H.rig;if(!C.on||dt<=0)return;const p=c.grp.position;
+function heroCape(c,dt,t,v){const H=c.hero,C=H.cape,R=H.rig;if(H.capeK!==(G.flags&&G.flags.cape||'red'))heroCapeColor(H);if(!C.on||dt<=0)return;const p=c.grp.position;
   // 体の速さ・加速度（世界）→ 上半身から見た向きへ。ゲームの重力は20なので、物理の9.81に合わせて縮める
   if(!C.prevP||p.distanceTo(C.prevP)>2.5){C.prevP=p.clone();C.velS.set(0,0,0);C.accS.set(0,0,0);C.ryPrev=c.grp.rotation.y;C.w=C.wS=0;C.sim.reset();C.acc=0;heroCapeApply(H);return;}
   const vel=C.tmp.copy(p).sub(C.prevP).divideScalar(dt);C.prevP.copy(p);const ks=Math.min(1,dt*20);
@@ -179,6 +179,9 @@ function heroCape(c,dt,t,v){const H=c.hero,C=H.cape,R=H.rig;if(!C.on||dt<=0)retu
   c.grp.updateMatrixWorld(true);put(R.elbowL,2);put(R.elbowR,3);put(R.elbowL,4,-0.27);put(R.elbowR,5,-0.27);put(R.kneeL,6);put(R.kneeR,7);put(R.armL,8,-0.2);put(R.armR,9,-0.2);put(R.armL,11,-0.06);put(R.armR,12,-0.06);
   C.acc+=Math.min(dt,0.1);let n=0;while(C.acc>=HERO.TICK&&n<3){C.sim.step(HERO.TICK,{acceleration:acc,airflow,colliders:col});C.acc-=HERO.TICK;n++;}if(n>=3)C.acc=0;
   heroCapeApply(H);}
+/* マントと えりまきの 色（デパートの 3階で 買う。G.flags.cape） */
+const HERO_CAPE={red:{n:'くれないの マント',c:null},blue:{n:'るりいろの マント',c:0x2a5cc8,p:6000},green:{n:'わかばの マント',c:0x2f9450,p:6000},purple:{n:'ふじいろの マント',c:0x7c4cb8,p:6000},orange:{n:'ゆうやけの マント',c:0xe8792a,p:6000},pink:{n:'さくらの マント',c:0xf08ab0,p:12000},white:{n:'ゆきしろの マント',c:0xe6ebf4,p:12000},black:{n:'よぞらの マント',c:0x232a48,p:12000},gold:{n:'おうごんの マント',c:0xe0a020,p:50000,m:0.55}};
+function heroCapeColor(H){const k=G.flags&&G.flags.cape||'red',o=HERO_CAPE[k]||HERO_CAPE.red;H.capeK=k;H.root.traverse(q=>{const m=q.isMesh&&q.material;if(!m||m.name!=='Crimson wool')return;if(!m.cap0)m.cap0=[m.color.clone(),m.metalness,m.roughness];if(o.c==null)m.color.copy(m.cap0[0]);else m.color.copy(lin(o.c));m.metalness=o.m||m.cap0[1];m.roughness=o.m?0.38:m.cap0[2];});}
 function heroCapeApply(H){const C=H.cape,P=C.sim.points,HIP=HERO.HIP,v=new THREE.Vector3();
   C.maps.forEach(({m,idx,toLocal})=>{const pos=m.geometry.attributes.position;for(let i=0;i<idx.length;i++){const g=P[idx[i]];v.set(g[0],g[2],-g[1]).applyMatrix4(toLocal);pos.setXYZ(i,v.x,v.y,v.z);}
     pos.needsUpdate=true;m.geometry.computeVertexNormals();});}

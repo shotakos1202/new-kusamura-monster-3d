@@ -226,7 +226,7 @@ async function evoAnim(p,to){
 // ふたが開くボール（上半分が後ろの蝶番で開く）。種類で見た目が変わる
 // ball：赤と白／ballplus：青に赤い帯2本／ballultra：黒と金。盛り上がった金の飾り・太い金の帯・宝石のボタンで立体的に
 function makeBall2(k){k=k||'ball';const g=new THREE.Group();const R=0.16;
-  const C={ball:{top:0xe03030,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballplus:{top:0x2f6fd8,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballultra:{top:0x1a1a22,bot:0xf2f0ea,band:0xd8a830,btn:0x6ae0ff,met:0.55}}[k]||{};
+  const C={ball:{top:0xe03030,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballplus:{top:0x2f6fd8,bot:0xf4f4f4,band:0x222222,btn:0xffffff,met:0},ballultra:{top:0x1a1a22,bot:0xf2f0ea,band:0xd8a830,btn:0x6ae0ff,met:0.55},startball:{top:0xf0a020,bot:0xfff4d8,band:0x5a3010,btn:0xffffff,met:0},aquaball:{top:0x28b0c8,bot:0xe8fbff,band:0x145a78,btn:0x9af0ff,met:0.15},friendball:{top:0xf07aa0,bot:0xfff0f4,band:0x9a3a5a,btn:0xffe0a0,met:0}}[k]||{};
   // ふたが開いたとき内側が透けないよう、殻は両面を描き、切り口に内側のふたをつける
   const topM=fxStd({color:C.top,roughness:k==='ballultra'?0.25:0.35,metalness:C.met,side:THREE.DoubleSide});const botM=fxStd({color:C.bot,roughness:0.35,side:THREE.DoubleSide});
   const inM=fxStd({color:0x2a2a32,roughness:0.6,side:THREE.DoubleSide});

@@ -2,7 +2,7 @@
 // スマホは1画面ずつ、横向き・Fold7を開いたときは「一覧＋詳細」の2列で表示する
 const MENU={open:false,page:'home',stack:[],sel:0,swapFrom:null,dexFilter:'all',dexType:'',dexQ:'',bagTab:'heal',detail:null,view:null};
 const BAG_TABS=[['heal','回復'],['ball','ボール'],['treasure','換金'],['key','大事なもの']];
-const SHOPS={hztower:{n:'コダマの 売店'},peddler:{n:'行商人の みせ'},town:{n:'どうぐや'}};
+const SHOPS={hztower:{n:'コダマの 売店'},peddler:{n:'行商人の みせ'},town:{n:'どうぐや'},dp1:{n:'デパート 1階',list:['potion','superpotion','hyperpotion','mint','revive','maxrevive','bento']},dp2:{n:'デパート 2階',list:['ball','ballplus','ballultra','startball','aquaball','friendball','incense','fuel']},dp3:{n:'デパート 3階',list:['cookie','macaron','cake']}};
 // ---------- 見た目 ----------
 function menuUI(){if($('mnu'))return;document.head.insertAdjacentHTML('beforeend',`<style>
 #mnuBtn{position:fixed;right:16px;bottom:140px;z-index:11;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(30,40,70,.75);color:#fff;font:inherit;font-size:22px;display:none;touch-action:none}
@@ -184,9 +184,10 @@ else if(k==='jetpack')h+='<button class="btn" id="bagJet" data-nav style="width:
 else if(k==='fuel')h+='<div class="msub">マップで 町を えらんで 飛ぶ ときに、1つ 使う。</div>';
 else if(it.ball)h+='<div class="msub">バトル中に、野生のモンスターに 投げて使う。</div>';
 else if(it.sellOnly)h+='<div class="note">お店で '+Math.floor(it.price/2).toLocaleString()+' 円で 売れる。</div>';
+else if(it.use)h+='<button class="btn" id="bagAll" data-nav style="width:100%">つかう</button>'+(k==='incense'&&G.flags.quiet>0?'<div class="msub" style="margin-top:6px">いま、かおりが のこって いる。</div>':'');
 else if(it.key)h+='<div class="msub">大事なもの。</div>';
 else h+='<div class="msub" style="margin:8px 0">'+it.n+'を だれに使う？</div>'+G.team.map((m,i)=>{const why=canUseOn(k,m);return partyCard(m,i).replace(' cur"','"').replace('<button class="card','<button'+(why?' disabled':'')+' class="card').replace('</span></button>',(why?'<span class="msub">（'+why+'）</span>':'')+'</span></button>');}).join('');
-u.innerHTML=h;if($('bagJet'))$('bagJet').onclick=()=>{sfx('sel');bagJetGo();};if($('bagBox'))$('bagBox').onclick=()=>{if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}sfx('sel');MENU.pick=null;menuGo('box');};
+u.innerHTML=h;if($('bagAll'))$('bagAll').onclick=()=>{const r=useItemAll(k);if(r.no){toast(r.no,1600);sfx('bump');return;}sfx(k==='incense'?'sel':'heal');toast(r.msg,2000);updHud();if(!(G.bag[k]>0))MENU.bagSel=null;render();};if($('bagJet'))$('bagJet').onclick=()=>{sfx('sel');bagJetGo();};if($('bagBox'))$('bagBox').onclick=()=>{if(G.mapName==='twFloor'){toast('塔の 中では ひらけない');return;}sfx('sel');MENU.pick=null;menuGo('box');};
 u.querySelectorAll('[data-i]').forEach(c=>c.onclick=async()=>{const i=+c.dataset.i,m=G.team[i],candy=ITEMS[k].candy,before=candy?stat(m):null,r=applyItem(k,m);if(r){sfx(candy?'lvl':'heal');if(candy)await showLevelUp(m,before,stat(m));toast(r,1600);updHud();const sc=$('mnuB'),top=sc.scrollTop;render();sc.scrollTop=top;menuHealFx(i);setTimeout(menuLearnQ,600);}});navInit();if(!W&&reveal)u.scrollIntoView({behavior:'smooth',block:'start'});};
 el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,it=ITEMS[k];sfx('sel');
 if(W){MENU.bagSel=k;el.querySelectorAll('[data-k]').forEach(c=>c.classList.toggle('cur',c===b));use(k,true);return;}
@@ -228,7 +229,7 @@ if($('bxCan'))$('bxCan').onclick=()=>{MENU.pick=null;MENU.swapMode=false;render(
 function openBox(){menuOpenAt('box',{boxPage:0,boxQ:'',swapMode:false,atPC:true,pick:null});}
 // ショップ
 function bagJetGo(){MENU.pick=null;MENU.mapSel=null;menuGo('map');toast('行きたい 町を タップしよう',1800);}
-/* only：その町の どうぐやで、その町の ジムに 勝ったあとだけ。one：1つ 持てば 終わり（売れない） */function shopItems(){return ITEM_ORDER.filter(k=>(!ITEMS[k].only||(G.map&&G.map.shopIn===ITEMS[k].only&&G.flags.badges&&G.flags.badges[ITEMS[k].only]))&&(!ITEMS[k].shop||(G.map&&G.map.shopIn===ITEMS[k].shop))&&(!ITEMS[k].need||G.bag[ITEMS[k].need]>0)&&(!ITEMS[k].one||!(G.bag[k]>0))&&ITEMS[k].price>0&&!ITEMS[k].sellOnly&&(ITEMS[k].badge||0)<=badgeCount());}
+/* only：その町の どうぐやで、その町の ジムに 勝ったあとだけ。one：1つ 持てば 終わり（売れない） */function shopItems(){const S=SHOPS[MENU.shop];/* デパート：町の 店より 1つ 早い バッジで 並ぶ */if(S&&S.list)return S.list.filter(k=>(!ITEMS[k].need||G.bag[ITEMS[k].need]>0)&&(ITEMS[k].badge||0)<=badgeCount()+1);return ITEM_ORDER.filter(k=>!ITEMS[k].dp&&(!ITEMS[k].only||(G.map&&G.map.shopIn===ITEMS[k].only&&G.flags.badges&&G.flags.badges[ITEMS[k].only]))&&(!ITEMS[k].shop||(G.map&&G.map.shopIn===ITEMS[k].shop))&&(!ITEMS[k].need||G.bag[ITEMS[k].need]>0)&&(!ITEMS[k].one||!(G.bag[k]>0))&&ITEMS[k].price>0&&!ITEMS[k].sellOnly&&(ITEMS[k].badge||0)<=badgeCount());}
 function pShop(el){MENU.shopTab=MENU.shopTab||'buy';const buy=MENU.shopTab==='buy';const keys=buy?shopItems():ITEM_ORDER.filter(k=>(G.bag[k]||0)>0&&ITEMS[k].price>0&&!ITEMS[k].one);const P=MENU.pick;
 const W=wide();const shL='<div class="row" style="justify-content:space-between"><span>おかね</span><b id="shMoney">'+G.money.toLocaleString()+' 円</b></div><div class="seg" style="margin-bottom:10px"><button data-nav data-st="buy" class="'+(buy?'on':'')+'">買う</button><button data-nav data-st="sell" class="'+(buy?'':'on')+'">売る</button></div>'+
 (keys.length?keys.map(k=>{const pr=buy?ITEMS[k].price:Math.floor(ITEMS[k].price/2);return '<button class="card'+(P&&P.k===k?' cur':'')+'" data-nav data-k="'+k+'"><span class="cm"><span class="n"><span>'+ITEMS[k].n+'</span><span>'+pr.toLocaleString()+' 円</span></span><span class="msub">'+esc(ITEMS[k].d)+' <span style="white-space:nowrap">（もっている数 '+(G.bag[k]||0)+'）</span></span></span></button>';}).join(''):'<div class="note">'+(buy?'売っている物がない。':'売れる物をもっていない。')+'</div>');el.innerHTML=W?'<div class="split"><div class="l">'+shL+'</div><div class="r" id="shAct"><div class="rhint">'+(buy?'買う':'売る')+'物を タップすると<br>ここで 数を えらべます</div></div></div>':shL+'<div id="shAct" style="position:sticky;bottom:0"></div>';

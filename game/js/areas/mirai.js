@@ -53,6 +53,7 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
 [[11,13,-99.4,-88.3],[-12,-10,-128.4,-120.3],[5.2,7.2,-128.4,-120.3],[-13,-11,-70.9,-68],[10,12,-70.9,-68]].forEach(r=>cityPave(mp,r,'brick'));
   // ビル（入れない背景の建物）と高いビル
   [[-24.8,-76,0xe9e2d0,0],[26,-75.4,0xd6dee6,2],[-24.6,-126.4,0x7f9ab4,1]].forEach(([x,z,wall,ty])=>cityBuilding(mp,x,z,{wall,ty,apron:1.2}));
+  dpExterior(mp);/* 南西の ビル＝ミライ デパート */
   miraiTower(mp,-8,-144.4,6,26,0xd8dce4);miraiTower(mp,12,-145,5,20,0xe4ddd0);miraiTower(mp,27.4,-91,4.6,22,0xd0d8e8);
   // ミライタワー（町のシンボル。入れない）
   {const tw=new THREE.Group();tw.position.set(-22,0,-139);g.add(tw);const tm=M(0xe8eef4),rm=M(0x5a8ad0,{emissive:0x2a4a90,emissiveIntensity:0.4});
@@ -93,8 +94,8 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32.8,-30.2,-148,-63],420);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={tower:[-15.4,-139,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
-  mp.update=(dt,t)=>{const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
+  mp.spawns={depart:[-24.8,-69.4,0],tower:[-15.4,-139,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
+  mp.update=(dt,t)=>{if(mp.dpTick)mp.dpTick(t);const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};
   Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='4ばんどうろ'?'routeSea':'mirai';},configurable:true});

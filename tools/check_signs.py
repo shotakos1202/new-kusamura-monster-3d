@@ -43,7 +43,7 @@ async def main():
             elif s['n'][2]>0.35 and s['block']>=2:e.append(f"かくれる {s['block']}/5 "+'／'.join(s['who'])[:90])
             if s['p'][1]-s['h']/2<0.0 and s['n'][1]<0.9:e.append('地面に うまる')
             if any(OLD.search(t) for t in s['tx']):e.append('古い 書き方')
-            if m=='miraiV' and s['p'][1]<10:e=[]  # 展望台から 見下ろす 町の 看板は 読む物では ない（歩く 町は mirai で 見る）
+            if m in('miraiV','dpRoof') and s['p'][1]<10:e=[]  # 展望台から 見下ろす 町の 看板は 読む物では ない（歩く 町は mirai で 見る）
             if e:ng+=1
             print('NG ' if e else 'ok ',m,'|'.join(s['tx'])[:60],s['p'],'向き',s['n'],f"{s['w']}x{s['h']}",' ／ '.join(e),flush=True)
             if OUT and s['flat']:

@@ -133,7 +133,7 @@ function vwMerge(root,skip){root.updateMatrixWorld(true);const B=new Map(),rm=[]
 /* ---------- 展望台の 本体 ---------- */
 const VSCOPE=[{a:-0.36,L:[['マウントフジ','fuji',17,78],['沖の 小さな 島','isle',13,20]]},{a:0.62,L:[['港の 船','port',13,3],['ユノハマシティ','yuno',11,13]]},{a:1.32,L:[['岬の 灯台','light',11,5],['セセラギシティ','sese',17,3]]},{a:2.12,L:[['スタジアム','stad',13,30],['遠くの 黒い 塔','tower',17,78]]},{a:2.86,L:[['ミライの おか','oka',10,23],['西の 空','west',30,60]]}];
 const VBENCH=[0.14,1.72,-2.65],VLIFT=-Math.PI/2;
-function vwLabel(l,w,h,o){o=o||{};return tex(512,Math.round(512*h/w),(c,W0,H0)=>{c.fillStyle=o.bg||'#16305a';c.fillRect(0,0,W0,H0);c.strokeStyle=o.ln||'#7ad0f4';c.lineWidth=8;c.strokeRect(10,10,W0-20,H0-20);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';let s=H0*0.52;c.font='bold '+s+'px sans-serif';while(c.measureText(l).width>W0-60){s*=0.94;c.font='bold '+s+'px sans-serif';}c.fillText(l,W0/2,H0*0.54);},1,1);}
+function vwLabel(l,w,h,o){o=o||{};return tex(512,Math.round(512*h/w),(c,W0,H0)=>{c.fillStyle=o.bg||'#16305a';c.fillRect(0,0,W0,H0);c.strokeStyle=o.ln||'#7ad0f4';c.lineWidth=8;c.strokeRect(10,10,W0-20,H0-20);c.fillStyle=o.fg||'#fff';c.textAlign='center';c.textBaseline='middle';let s=H0*0.52;c.font='bold '+s+'px sans-serif';while(c.measureText(l).width>W0-60){s*=0.94;c.font='bold '+s+'px sans-serif';}c.fillText(l,W0/2,H0*0.54);},1,1);}
 function vwDeck(mp){const g=mp.g,P=(a,r,y)=>{const q=vPol(a,r);return[q[0],VY+(y||0),q[1]];},D=new THREE.Group();g.add(D);
   /* 床：石の 輪・じゅうたん・ガラスの 床 */const N=64,ring=(K,r0,r1,y,o,n)=>{n=n||N;const c=K.col(Object.assign({j:0},o));for(let i=0;i<n;i++){const a=i/n*6.28318,b=(i+1)/n*6.28318;K.face([P(a,r0,y),P(b,r0,y),P(b,r1,y),P(a,r1,y)],K.M,[VC[0],o.dn?99:-99,VC[1]],o.alt&&i%2?c.map(v=>v*o.alt):c,K.kw(o));}};
   const dk={k:'paint',c:0x33415c,j:0.02},lt={k:'paint',c:0xf2f5f8,j:0.01};
@@ -152,7 +152,7 @@ function vwDeck(mp){const g=mp.g,P=(a,r,y)=>{const q=vPol(a,r);return[q[0],VY+(y
   /* 窓の 光の すじ（うすく 斜めに） */{const m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.045,depthWrite:false,side:THREE.DoubleSide,fog:false});const L=[];for(let i=0;i<16;i++){const a=(i+0.68)/16*6.28318,b=a+0.05,c=a+0.075,d=a+0.092;const top=(t,u)=>P(t+u,8.28,5.2),bot=t=>P(t,7.56,0.1);if(Math.abs(Math.atan2(Math.sin(a-VLIFT),Math.cos(a-VLIFT)))<0.55)continue;L.push([bot(a),bot(b),top(b,0.13),top(a,0.13)],[bot(c),bot(d),top(d,0.13),top(c,0.13)]);}mp.vwGl=quad(L,m);}
   /* 名札 */const pl=(l,a,r,y,w,h,tilt,o)=>{const q=vPol(a,r),m=mk(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:vwLabel(l,w,h,o),toneMapped:false,fog:false}),q[0],VY+y,q[1],D,false);m.rotation.set(-(tilt||0),vOut(a)+Math.PI,0,'YXZ');m.userData.vwNo=1;m.receiveShadow=false;return m;};
   pl('エレベーター',VLIFT,7.02,3.42,2.0,0.42,0);[['マウントフジ','fuji'],['海','isle'],['港','port'],['灯台','light'],['セセラギシティ','sese'],['スタジアム','stad'],['オオアミシティ','tower'],['ミライの おか','oka']].forEach(([n,k])=>{const a=vAng(...VP[k]);pl(n,a,7.16,0.82,n.length>4?1.15:0.8,0.21,0.32);});
-  /* 主人公の 影（日かげなので うすい まる） */const bt=tex(64,64,(c,w,h)=>{const r=c.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(10,16,34,.55)');r.addColorStop(1,'rgba(10,16,34,0)');c.fillStyle=r;c.fillRect(0,0,w,h);},1,1);const bl=()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false,fog:false}));m.rotation.x=-Math.PI/2;m.userData.vwNo=1;D.add(m);return m;};mp.vwSh=[bl(),bl()];
+  mp.vwSh=[vwBlob(D),vwBlob(D)];
   const L=new THREE.PointLight(0xffe2b8,0,13,1.4);L.position.set(VC[0],VY+4.2,VC[1]);D.add(L);mp.vwL=L;}
 
 /* 時間の 色を 使う。k＝0〜1 で a から b へ */
@@ -167,26 +167,33 @@ function vwOn(mp){const sc=sun.shadow.camera;Object.assign(sc,{left:-78,right:78
 function vwOff(){const sc=sun.shadow.camera;Object.assign(sc,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sc.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}sun.shadow.normalBias=0.02;R.shadowMap.autoUpdate=true;if(hemi.userData.vw){hemi.color.setHex(hemi.userData.vw[0]);hemi.groundColor.setHex(hemi.userData.vw[1]);}cam.near=0.1;cam.far=200;cam.fov=38;cam.updateProjectionMatrix();vwMask(false);}
 function vwMask(on){let e=document.getElementById('vwMask');if(!on){if(e)e.remove();return;}if(e)return;e=document.createElement('div');e.id='vwMask';e.style.cssText='position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent 0,transparent min(36vw,36vh),rgba(4,8,18,.55) min(37vw,37vh),rgba(4,8,18,.985) min(39vw,39vh))';document.body.appendChild(e);}
 
-function buildMiraiV(){const F=G.flags,mp=buildMirai();const g=mp.g,N=['blocks','circles','triggers','npcs','walk','inter','solids','tall','deep','paths','ladders','water','zones'],T={};N.forEach(k=>{T[k]=mp[k];});
-  /* 町の 人は 絵として 残す。動く 物と 黒い 服の 男は かたづける */if(mp.masked)mp.masked.grp.visible=false;(mp.pigeons||[]).forEach(o=>g.remove(o.g));
-  const D={blocks:[],circles:[[VC[0],VC[1],VR[0]]],triggers:[],npcs:[],walk:[{e:[VC[0],VC[1],VR[1],VR[1]]}],inter:[],solids:[{r:[VC[0]-10,VC[0]+10,VC[1]-10,VC[1]+10],top:VY}],tall:[],deep:[],paths:[],ladders:[],water:[],zones:null};const swap=o=>N.forEach(k=>{mp[k]=o[k];});swap(D);
-  delete mp.song;const song0=()=>VW_T[mp.tod].bgm;Object.defineProperty(mp,'song',{get:song0,configurable:true});mp.area='ミライタワー';mp.interior=true;mp.noBirds=true;mp.bounds=[VC[0]-7.5,VC[0]+7.5,VC[1]-7.5,VC[1]+7.5];mp.noJump='展望台では、ジャンプは ひかえよう。';mp.waterEnc=null;mp.tallB=[];mp.camOff=[0,3,6];const cityY0=mp.city;mp.city=null;
-  mp.tod=F.vwSeen?(F.vwTod||0):1;const tpx=T.npcs.map(c=>c.grp);
-  mp.dressTown=f=>{/* 町の かざりつけ・足もとの 影は、町の データで */swap(T);const b=mp.bounds,a=mp.area;mp.bounds=[-34,34,-150,0.6];mp.area='ミライポート';mp.interior=false;mp.noBirds=false;mp.city=cityY0;try{f();}finally{T.npcs=T.npcs||[];swap(D);mp.bounds=b;mp.area=a;mp.interior=true;mp.noBirds=true;mp.city=null;mp.tallB=[];}
-    if(!mp.vwDone){mp.vwDone=1;const LT=[];LT.w=[];vwPlaces(g,LT);g.traverse(o=>{if(!o.isMesh)return;if(o.material===PROPM)o.material=VWPM();else if(o.material&&o.material.customProgramCacheKey&&o.material.customProgramCacheKey()==='lk-water')o.material=VW_SEA;});
-      const lp=[];const lg=PK_GEO.cityLamp;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&o.geometry===lg)lp.push(new THREE.Vector3(0.67,3.36,0).applyMatrix4(o.matrixWorld));});
-      const sk=new Set(tpx);[mp.vwMove,mp.vwLite].forEach(q=>q&&sk.add(q));vwMerge(g,sk);vwLights(mp,LT.w,lp);}
+/* 本物の 町（buildMirai）を 高い 所から 見おろす マップの 土台。展望台と デパートの 屋上で 使う。o＝{nav:歩く 所の データ, area, bounds, tod, song(tod), hide(mp)} */
+function vwTown(o){const mp=buildMirai(),g=mp.g,N=['blocks','circles','triggers','npcs','walk','inter','solids','tall','deep','paths','ladders','water','zones'],T={};N.forEach(k=>{T[k]=mp[k];});
+  /* 町の 人は 絵として 残す。動く 物と 黒い 服の 男は かたづける */if(mp.masked)mp.masked.grp.visible=false;(mp.pigeons||[]).forEach(q=>g.remove(q.g));if(o.hide)o.hide(mp);
+  const D=Object.assign({blocks:[],circles:[],triggers:[],npcs:[],walk:[],inter:[],solids:[],tall:[],deep:[],paths:[],ladders:[],water:[],zones:null},o.nav);const swap=q=>N.forEach(k=>{mp[k]=q[k];});swap(D);
+  delete mp.song;Object.defineProperty(mp,'song',{get:()=>o.song(mp.tod),configurable:true});mp.area=o.area;mp.interior=true;mp.noBirds=true;mp.bounds=o.bounds;mp.waterEnc=null;mp.tallB=[];const cityY0=mp.city;mp.city=null;
+  mp.tod=o.tod;const tpx=T.npcs.map(c=>c.grp);
+  mp.dressTown=f=>{/* 町の かざりつけ・足もとの 影は、町の データで */swap(T);const b=mp.bounds,a=mp.area;mp.bounds=[-34,34,-150,0.6];mp.area='ミライポート';mp.interior=false;mp.noBirds=false;mp.city=cityY0;try{f();}finally{swap(D);mp.bounds=b;mp.area=a;mp.interior=true;mp.noBirds=true;mp.city=null;mp.tallB=[];}
+    if(!mp.vwDone){mp.vwDone=1;const LT=[];LT.w=[];vwPlaces(g,LT);g.traverse(q=>{if(!q.isMesh)return;if(q.material===PROPM)q.material=VWPM();else if(q.material&&q.material.customProgramCacheKey&&q.material.customProgramCacheKey()==='lk-water')q.material=VW_SEA;});
+      const lp=[];const lg=PK_GEO.cityLamp;g.updateMatrixWorld(true);g.traverse(q=>{if(q.isMesh&&q.geometry===lg)lp.push(new THREE.Vector3(0.67,3.36,0).applyMatrix4(q.matrixWorld));});
+      const sk=new Set(tpx);[mp.vwMove,...(mp.vwSkip||[])].forEach(q=>q&&sk.add(q));mp.npcs.forEach(c=>sk.add(c.grp));vwMerge(g,sk);vwLights(mp,LT.w,lp);}
     vwOn(mp);};
-  vwDeck(mp);vwMoving(mp);vwWorld(g);const sky=vwSky();g.add(sky);sky.userData.vwNo=1;mp.vwSky=sky;
+  vwMoving(mp);vwWorld(g);const sky=vwSky();g.add(sky);sky.userData.vwNo=1;mp.vwSky=sky;mp.sunFix=vwSunFix;mp.leave=()=>{player.grp.visible=true;if(FOL.g)FOL.g.visible=true;vwOff();mp.vwSh=null;};return mp;}
+/* 足もとの 影（動く 人には 影の 地図が ないので、うすい まる） */
+const vwBlobT=(()=>{let t=null;return()=>t||(t=tex(64,64,(c,w,h)=>{const r=c.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(10,16,34,.55)');r.addColorStop(1,'rgba(10,16,34,0)');c.fillStyle=r;c.fillRect(0,0,w,h);},1,1));})();
+function vwBlob(par,x,y,z,s){const m=new THREE.Mesh(new THREE.PlaneGeometry(s||1.1,s||1.1),new THREE.MeshBasicMaterial({map:vwBlobT(),transparent:true,depthWrite:false,toneMapped:false,fog:false}));m.rotation.x=-Math.PI/2;m.position.set(x||0,y||0,z||0);m.userData.vwNo=1;m.castShadow=m.receiveShadow=false;par.add(m);return m;}
+function vwShTick(mp,y){const s=mp.vwSh,p=player.grp.position;if(!s)return;s[0].position.set(p.x,y,p.z);const f=FOL.g;s[1].visible=!!(f&&f.visible);if(f)s[1].position.set(f.position.x,y,f.position.z);s[0].visible=player.grp.visible;}
+
+function buildMiraiV(){const F=G.flags,mp=vwTown({area:'ミライタワー',tod:F.vwSeen?(F.vwTod||0):1,song:t=>VW_T[t].bgm,bounds:[VC[0]-7.5,VC[0]+7.5,VC[1]-7.5,VC[1]+7.5],nav:{circles:[[VC[0],VC[1],VR[0]]],walk:[{e:[VC[0],VC[1],VR[1],VR[1]]}],solids:[{r:[VC[0]-10,VC[0]+10,VC[1]-10,VC[1]+10],top:VY}]}});mp.noJump='展望台では、ジャンプは ひかえよう。';mp.camOff=[0,3,6];
+  vwDeck(mp);
   /* カメラ：主人公の うしろから 外を 向く。左右は 輪に そって まわる */
   mp.camRot=p=>vAng(p.x,p.z);
   mp.cam=(dt,p,t)=>{const a=vAng(p.x,p.z);if(mp.vwYaw==null)mp.vwYaw=a;let d=a-mp.vwYaw;d=Math.atan2(Math.sin(d),Math.cos(d));mp.vwYaw+=d*Math.min(1,dt*3.2);const y=mp.vwYaw,rp=Math.hypot(p.x-VC[0],p.z-VC[1]);mp.vwR=(mp.vwR==null?rp:mp.vwR+(rp-mp.vwR)*Math.min(1,dt*3));const pt=W/H<0.8,S=mp.vwS;let fov=pt?66:W/H>1.6?46:54;
     const br=mp.vwR-(pt?5.0:4.5),h=VY+(pt?3.6:3.3),C=[VC[0]+Math.cos(y)*br,h,VC[1]+Math.sin(y)*br],pi=pt?-0.30:-0.235,L=[C[0]+Math.cos(y)*50,h+Math.tan(pi)*50,C[2]+Math.sin(y)*50];
     mp.vwZ=(mp.vwZ||0)+((S?1:0)-(mp.vwZ||0))*Math.min(1,dt*2.4);if(S)mp.vwSl=S;const Q=mp.vwSl,z=Q?mp.vwZ*mp.vwZ*(3-2*mp.vwZ):0;if(z>0.001){const an=vAng(Q.x,Q.z),e=[VC[0]+Math.cos(an)*8.1,VY+1.55,VC[1]+Math.sin(an)*8.1],T2=[Q.x,Q.y,Q.z],dd=Math.hypot(T2[0]-e[0],T2[2]-e[2]);const l2=[e[0]+(T2[0]-e[0])/dd*50,e[1]+(T2[1]-e[1])/dd*50,e[2]+(T2[2]-e[2])/dd*50];for(let i=0;i<3;i++){C[i]+=(e[i]-C[i])*z;L[i]+=(l2[i]-L[i])*z;}fov=fov*Math.pow(Q.f/fov,z);}
     cam.position.set(C[0]+Math.sin(t*0.5)*0.012*(1-z),C[1]+Math.sin(t*0.7)*0.010*(1-z),C[2]);if(z>0.5){const w=(0.10+0.02*Math.sin(t*0.3))*(fov/54);L[0]+=Math.sin(t*0.42)*w*6;L[1]+=Math.sin(t*0.57)*w*4;}cam.up.set(0,1,0);cam.lookAt(L[0],L[1],L[2]);if(Math.abs(cam.fov-fov)>0.01){cam.fov=fov;cam.updateProjectionMatrix();}player.grp.visible=z<0.45;if(FOL.g)FOL.g.visible=z<0.45;};
-  mp.leave=()=>{player.grp.visible=true;if(FOL.g)FOL.g.visible=true;vwOff();mp.vwSh=null;};mp.sunFix=vwSunFix;
-  vwPeople(mp);const L0=vPol(VLIFT+0.62,6.0),E=vPol(VBENCH[1]-0.55,6.2);mp.spawns={lift:[L0[0],L0[1],vOut(VLIFT+0.62)],south:[E[0],E[1],vOut(VBENCH[1]-0.55)]};
-  mp.update=(dt,t)=>{vwMoveTick(mp,dt,t);const s=mp.vwSh,p=player.grp.position;if(s){s[0].position.set(p.x,VY+0.02,p.z);const f=FOL.g;s[1].visible=!!(f&&f.visible);if(f)s[1].position.set(f.position.x,VY+0.02,f.position.z);s[0].visible=player.grp.visible;}if(G.mode==='field')bgm(mp.song);};
+  vwPeople(mp);mp.npcs.forEach(c=>vwBlob(mp.g,c.x0,VY+0.02,c.z0));const L0=vPol(VLIFT+0.62,6.0),E=vPol(VBENCH[1]-0.55,6.2);mp.spawns={lift:[L0[0],L0[1],vOut(VLIFT+0.62)],south:[E[0],E[1],vOut(VBENCH[1]-0.55)]};
+  mp.update=(dt,t)=>{vwMoveTick(mp,dt,t);vwShTick(mp,VY+0.025);if(G.mode==='field')bgm(mp.song);};
   mp.onEnter=async()=>{if(!G.flags.vwSeen)await vwArrive(mp);};return mp;}
 
 /* ---------- 動く 物：フェリー・ヨット・カモメ・気球・灯台の 光・湯けむり ---------- */

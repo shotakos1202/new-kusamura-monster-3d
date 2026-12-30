@@ -59,5 +59,7 @@ const DEV_SCN=[
  {ch:'隠し要素',n:'ショウノーンの 謎（1段目：こだまの 水晶）',map:['cave','sho'],lv:39,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama'],tr:['fo_tatsuya','yh_kodama','yh_tatsuya','c_morita','c_osugi','c_kuro'],masked1:1,villageAttack:1,momRaid:1,minezouSeen:1,caveWall:1},heal:{map:'yunoC',spawn:'nurse'}},
  {n:'ショウノーンの 謎（2段目：ひかりの 道）',map:['caveSho','door'],lv:39,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama'],tr:['fo_tatsuya','yh_kodama','yh_tatsuya','c_morita','c_osugi','c_kuro'],masked1:1,villageAttack:1,momRaid:1,minezouSeen:1,caveWall:1,shoTone:1},heal:{map:'yunoC',spawn:'nurse'}},
  {ch:'ミライタワー',n:'展望台（はじめて 上る ところ）',map:['miraiTw','lift'],lv:27,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya']},heal:{map:'miraiC',spawn:'nurse'}},
- {n:'展望台（夕やけの 場面の あと）',map:['miraiV','lift'],lv:27,f:{elderMet:1,starter:1,rival:1,vwSeen:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya']},heal:{map:'miraiC',spawn:'nurse'}}
+ {n:'展望台（夕やけの 場面の あと）',map:['miraiV','lift'],lv:27,f:{elderMet:1,starter:1,rival:1,vwSeen:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya']},heal:{map:'miraiC',spawn:'nurse'}},
+ {ch:'ミライ デパート',n:'デパートの 前（1階から 4階・屋上へ）',map:['mirai','depart'],lv:27,f:{elderMet:1,starter:1,rival:1,vwSeen:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya']},heal:{map:'miraiC',spawn:'nurse'}},
+ {n:'屋上の ゆうえんち',map:['dpRoof','lift'],lv:27,f:{elderMet:1,starter:1,rival:1,vwSeen:1,badges:['hanasaki','seseragi','mirai'],tr:['fo_tatsuya']},heal:{map:'miraiC',spawn:'nurse'}}
 ];
