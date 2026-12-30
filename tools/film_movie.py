@@ -6,7 +6,8 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'yunoc':dict(map='yunohama',sp='boat',at=[38,-9.9],f={},go="await yhArrive(G.map);"),
+SC={'oamic':dict(map='oami',sp='south',at=[0,-2.4],f={},go="await oaArrive(G.map);"),
+ 'yunoc':dict(map='yunohama',sp='boat',at=[38,-9.9],f={},go="await yhArrive(G.map);"),
  'takanec':dict(map='takane',sp='south',at=[0,-1.8],f={},go="await tkArrive(G.map);"),
  'kamo':dict(map='kamoSea',sp='elev',at=[0,1.6],f={},go="await kmArrive(G.map);"),
  'kamowin':dict(map='kamoSea',sp='elev',at=[-24.1,-20],f={},go="window.choose=async()=>0;await kmWindow(G.map);"),

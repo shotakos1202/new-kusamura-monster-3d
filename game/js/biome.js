@@ -43,7 +43,7 @@ const bioOf=n=>BIOME[n]||BIOME._;
 function bioTint(b){const s=(u,v)=>v?u.value.set(...v):u.value.set(1,1,1,0);s(LKB.gt,b&&b.g);s(LKB.la,b&&b.la);LKB.lb.value.set(...((b&&b.lb)||[1,1,1]));LKB.soft.value=b&&b.soft?1:0;}
 /* 主人公の まわりの のぞき穴：カメラと 主人公の あいだに 来た 木・建物を すかす。イベントで カメラが よそを 見ている ときは 切る */
 function seeTick(){const p=player.grp.position,on=G.map&&!G.map.interior&&G.mode!=='title'&&G.mode!=='narr'&&!B.on&&!G.camAt&&!(typeof CINE!=='undefined'&&CINE.on)&&player.grp.visible;LKB.pl.value.set(p.x,p.y+0.8,p.z,on?1:0);
-  /* カメラが ビルの 中に 入る ときは、そのビルを かくす */if(G.map&&G.map.tallB){const c=cam.position;G.map.tallB.forEach(q=>{const h=on&&c.y<q.h+0.5&&inR(q.r,c.x,c.z,0.9);if(q.hid!==h){q.hid=h;q.g.visible=!h;}});}}
+  /* カメラが ビルの 中に 入る ときは、そのビルを かくす */if(G.map&&G.map.tallB){const c=cam.position,p=player.grp.position;G.map.tallB.forEach(q=>{let h=on&&c.y<q.h+6&&inR(q.r,c.x,c.z,0.9);/* 画面の 大きい スマホ：ビルの すぐ 手前に カメラが あって、主人公が ビルの うしろに いる とき */if(!h&&on&&c.z>q.r[3]&&c.z-q.r[3]<6.5&&p.z<q.r[2]+0.2){const f=(c.z-q.r[3])/(c.z-p.z),x=c.x+(p.x-c.x)*f;h=x>q.r[0]-0.6&&x<q.r[1]+0.6&&c.y+(p.y-c.y)*f<q.h+0.6;}if(q.hid!==h){q.hid=h;q.g.visible=!h;(q.fx||[]).forEach(m=>m.visible=!h);}});}}
 
 /* ---------- 外の 世界 ---------- */
 const bioN=(x,z)=>{const h=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);},i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return (h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;};

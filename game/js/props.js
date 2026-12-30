@@ -3,9 +3,9 @@
 // 部品ごとに 材質の 番号（PKM）を 持たせ、木目・石はだ・さび・しっくいの しみ・足もとの 土よごれ・上に つもる コケや 雪は シェーダーで のせる
 const PKM={paint:0,wood:1,stone:2,metal:3,plaster:4,tile:5,glass:6,cloth:7,glow:8,earth:9,leaf:10,board:11,brick:12,gold:13,map:14,floor:15};
 const PK_TOP={value:new THREE.Vector4(0.10,0.17,0.045,0.8)},PK_DIRT={value:new THREE.Vector4(0.13,0.10,0.055,0.75)};/* 上に つもる 物（コケ・雪）と、足もとの よごれ：色と 強さ（部屋の 中では 0） */
-const PK_NIGHT={value:0};
+const PK_NIGHT={value:0};/* 夜の 街（mp.night）：ビルや 家の ガラスに、ところどころ 部屋の 明かりが つく */
 const PK_RUST={value:1};/* さび・しっくいの しみの 強さ（0＝きれい）。都会 0、町 0.12、どうくつや 遺跡 1（2026-12-26 本人「ビルが 錆びてる みたい」） */
-const PK_GLSL=`uniform vec4 pkTop,pkDirt;uniform float pkRust;float pkHt=0.,pkRo=.85,pkMe=0.;vec3 pkEm=vec3(0.);
+const PK_GLSL=`uniform vec4 pkTop,pkDirt;uniform float pkRust,pkNight;float pkHt=0.,pkRo=.85,pkMe=0.;vec3 pkEm=vec3(0.);
 vec3 pkT(vec2 q){return texture2D(lkNoise,q).rgb;}
 vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  vec3 nn=abs(normalize(cross(dFdx(l),dFdy(l))+vec3(1e-6)));vec2 u=nn.y*1.03>nn.x&&nn.y*1.03>nn.z?l.xz:nn.x*1.06>nn.z?l.zy:l.xy;
@@ -15,7 +15,8 @@ vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  else if(k==3||k==13){vec3 a=pkT(u*.7+s*5.),b=pkT(u*3.9+s);c*=mix(.72,1.22,a.r*.5+b.g*.5);float ru=smoothstep(.62,.80,a.b*.65+b.r*.35)*(k==3?pkRust:0.);c=mix(c,vec3(.23,.085,.03)*mix(.7,1.3,b.b),ru*.75);pkHt=b.g*.25;pkRo=mix(k==13?.30:.42,.9,ru);pkMe=mix(.35,0.,ru);}
  else if(k==4){vec3 a=pkT(u*.23+s*3.),b=pkT(u*1.9),d=pkT(vec2(u.x*1.1+s,u.y*.10));c*=mix(.80,1.09,a.r*.55+b.g*.25+.2*d.r);c=mix(c,c*vec3(.70,.66,.58),smoothstep(.56,.74,d.g)*.42*mix(.15,1.,pkRust));c=mix(c,c*vec3(.72,.56,.44),smoothstep(.80,.83,a.b*.8+b.r*.2)*.6*pkRust);pkHt=b.g*.7+pkT(u*5.1).r*.4;pkRo=.95;}
  else if(k==5){vec3 a=pkT(u*.9+s*8.),b=pkT(u*4.3+s);c*=mix(.70,1.24,a.g*.5+b.r*.5);pkHt=b.r*.5;pkRo=.66+.2*b.g;}
- else if(k==6){vec3 v=normalize(cameraPosition-lkW);vec3 n=normalize(lkN);vec3 r=reflect(-v,n);float cl=pkT(r.xy*.23+lkW.xz*.02).r;float up=clamp(r.y*.7+.4,0.,1.);vec3 sk=mix(vec3(.30,.40,.42),vec3(.62,.82,1.),up)+smoothstep(.5,.66,cl)*.35;float fr=.32+.55*pow(1.-max(dot(n,v),0.),2.);c=mix(c*.55,sk,fr);pkEm=c*.16;pkRo=.18;pkMe=.0;}
+ else if(k==6){float gb=c.b;vec3 v=normalize(cameraPosition-lkW);vec3 n=normalize(lkN);vec3 r=reflect(-v,n);float cl=pkT(r.xy*.23+lkW.xz*.02).r;float up=clamp(r.y*.7+.4,0.,1.);vec3 sk=mix(vec3(.30,.40,.42),vec3(.62,.82,1.),up)+smoothstep(.5,.66,cl)*.35;float fr=.32+.55*pow(1.-max(dot(n,v),0.),2.);c=mix(c*.55,sk,fr);pkEm=c*.16;pkRo=.18;pkMe=.0;
+  if(pkNight>0.){c*=mix(1.,.22,pkNight);pkEm=c*.10;if(gb>.33&&gb<.60){float sq=floor(s*200.+.5)/200.;vec2 q=u/vec2(1.24,1.42)+sq*vec2(17.31,29.73)+.013;vec2 id=floor(q),fq=abs(fract(q)-.5);float h=fract(sin(dot(id,vec2(127.1,311.7))+sq*91.)*43758.5453),h2=fract(h*57.31);vec3 wc=mix(vec3(1.,.62,.26),h2>.80?vec3(.45,.75,1.):vec3(1.,.84,.55),step(.45,h2));float on=step(.40,h);pkEm+=wc*on*pkNight*(.34+.55*h2)*(1.-.35*smoothstep(.30,.5,max(fq.x,fq.y)))*(.75+.4*pkT(u*.9+s).r);}}}
  else if(k==7){vec2 w=u*62.;float t=sin(w.x)*sin(w.y);vec3 a=pkT(u*.55+s*3.);c*=mix(.84,1.10,a.r)*(1.+t*.05);pkHt=a.g*.5+t*.06;pkRo=1.;}
  else if(k==8){pkEm=c*(.85+.15*pkT(u*1.7).r);pkRo=.6;}
  else if(k==9){vec3 a=pkT(u*1.3+s),b=pkT(u*6.1);c*=mix(.52,1.4,a.r*.4+b.g*.6);pkHt=b.g*1.3+a.r;pkRo=1.;}
@@ -31,7 +32,7 @@ vec3 pkSurf(int k,vec3 l,float s,vec3 c){
  return c;}
 `;
 const PK_BUMP=`{vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(pkHt)*r1+dFdy(pkHt)*r2);float fd=1.-smoothstep(7.,20.,length(vViewPosition));vec3 gg=gr*.028*fd/max(abs(dt),1e-9);gg*=min(1.,.30/max(length(gg),1e-5));normal=normalize(normal-gg);}`;
-function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'')+(m.noSee?'-ns':'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;lkBioU(s);s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;s.uniforms.pkRust=PK_RUST;
+function pkShader(m,key,vp,vm,fp,call){const prev=m.lkPrev;m.extensions={derivatives:true};m.customProgramCacheKey=()=>'pk-'+key+(m.lkKey||'')+(m.noSee?'-ns':'');m.onBeforeCompile=(s,r)=>{if(prev)prev(s,r);s.uniforms.lkTime=LK.time;s.uniforms.lkNoise=LK.noise;s.uniforms.lkMask=LK.mask;s.uniforms.lkBox=LK.box;s.uniforms.lkOn=LK.on;s.uniforms.lkCloud=LK.cloud;lkBioU(s);s.uniforms.pkTop=PK_TOP;s.uniforms.pkDirt=PK_DIRT;s.uniforms.pkRust=PK_RUST;s.uniforms.pkNight=PK_NIGHT;
   s.vertexShader=LK_VPARS+vp+s.vertexShader.replace('#include <project_vertex>',LK_VMAIN+vm);
   s.fragmentShader=LK_FPARS+fp+PK_GLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(m.noSee?'':'lkSee();\n')+call+`{float cl=texture2D(lkNoise,lkW.xz*.0075+vec2(lkTime*.0022,lkTime*.0011)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.80,.90),smoothstep(.52,.68,cl)*lkCloud);}`)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pkRo;').replace('#include <metalnessmap_fragment>','float metalnessFactor=pkMe;')
@@ -113,7 +114,7 @@ function pkUpgrade(root,skip){const list=[];const walk=o=>{if(skip&&skip.has(o))
     if(ng){ng.type='PK';if(o.isInstancedMesh)ng.boundingSphere=g.boundingSphere;o.geometry=ng;}else if(!g.attributes||!g.attributes.pkA){if(!pkGeoAttr(g,g.type==='SphereGeometry'&&kind!=='wood'?(kind==='stone'?'paint':kind):kind,seed,ax))continue;}
     if(!m.pkOn){m.pkOn=kind;pkShader(m,'geo',pkVP,pkVM,'varying vec4 pkV;\n',pkCall);m.needsUpdate=true;}}}
 /* マップごとの コケ・雪・よごれの 色 */
-function pkMapLook(mp){const T=PK_TOP.value,D=PK_DIRT.value,n=G.mapName||'',a=mp.area||'';T.set(0.10,0.17,0.045,0.8);D.set(0.13,0.10,0.055,0.75);PK_RUST.value=mp.interior?0.10:TOWNS[a]||mp.zones?0.12:/^(cave|kamoRuins|bt|hz)/.test(n)?0.9:0.35;if(mp.city){PK_RUST.value=0;T.set(0,0,0,0);D.set(0.20,0.19,0.18,0.30);if(mp.city.moss)T.set(0.10,0.17,0.045,mp.city.moss);return;}if(n==='suiC'){T.set(0,0,0,0);D.set(0.09,0.06,0.055,0.7);return;}if(/^(hazama|hz[34]|tw)/.test(n)){T.set(0,0,0,0);D.set(0.10,0.09,0.14,0.35);return;}if(mp.interior){T.w=0;D.w=0;return;}
+function pkMapLook(mp){PK_NIGHT.value=mp.night||0;const T=PK_TOP.value,D=PK_DIRT.value,n=G.mapName||'',a=mp.area||'';T.set(0.10,0.17,0.045,0.8);D.set(0.13,0.10,0.055,0.75);PK_RUST.value=mp.interior?0.10:TOWNS[a]||mp.zones?0.12:/^(cave|kamoRuins|bt|hz)/.test(n)?0.9:0.35;if(mp.city){PK_RUST.value=0;T.set(0,0,0,0);D.set(0.20,0.19,0.18,0.30);if(mp.city.moss)T.set(0.10,0.17,0.045,mp.city.moss);return;}if(n==='suiC'){T.set(0,0,0,0);D.set(0.09,0.06,0.055,0.7);return;}if(/^(hazama|hz[34]|tw)/.test(n)){T.set(0,0,0,0);D.set(0.10,0.09,0.14,0.35);return;}if(mp.interior){T.w=0;D.w=0;return;}
   if(/kamoSea|kamoRuins/.test(n)){T.set(0.04,0.20,0.15,0.9);D.set(0.10,0.14,0.13,0.6);}else if(/fuji2/.test(n)||/さんちょう/.test(a)){T.set(0.78,0.84,0.92,2);D.set(0.72,0.78,0.86,0.7);}else if(/fuji1/.test(n)){T.set(0.10,0.085,0.08,0.7);D.set(0.07,0.05,0.045,0.8);}else if(/^cave$/.test(n)){T.set(0.05,0.09,0.09,0.5);D.set(0.05,0.045,0.06,0.6);}else if(/tower|Roof/.test(n)){T.w=0;D.w=0.3;}else if(/beach|cove|sea5/i.test(n)){T.set(0.10,0.17,0.045,0.35);D.set(0.42,0.33,0.19,0.8);}}
 /* まとめて 描く 岩（chunkInst）：12面体を ごつごつした 岩に */
 function pkRockInst(geo,mat){if(!mat.isMeshStandardMaterial||mat.transparent||mat.vertexColors||(!mat.pkOn&&Object.prototype.hasOwnProperty.call(mat,'customProgramCacheKey')))return geo;const r=(geo.parameters&&geo.parameters.radius)||1,K=new PK(Math.round(r*77)+31);K.rock(r*1.08,r*1.05,r*1.08,0,0,0,{k:'stone',c:0xffffff,j:0,ry:0,flat:false});const g=K.geo();if(g.deleteAttribute)g.deleteAttribute('color');if(!mat.pkOn){mat.pkOn='stone';pkShader(mat,'geo',pkVP,pkVM,'varying vec4 pkV;\n',pkCall);mat.needsUpdate=true;}return g;}

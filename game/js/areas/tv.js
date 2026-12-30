@@ -205,7 +205,7 @@ qOn('home',mp=>{tvMom(mp);});
 qOn('mirai',mp=>{const c=qNpc(mp,sL('girl',{hair:0x8a4a2a,top:0xf08ab0,topD:0xc8608a}),20.6,-69.0,0.4,async()=>{kfFaceTo(c,player);await say(['あーっ！ テレビに 出てた 人だ！！','サイン ちょうだい！ ……わあ、字が へた！ でも、うれしい！'],'女の子');},null,()=>!!G.flags.tvAir);});
 
 /* 外観：看板・大きな 画面・屋上の アンテナ */
-function tvExterior(mp){const q=(mp.tallB||[]).find(b=>Math.abs(b.r[0]+b.r[1]-TVB[0]*2)<1&&Math.abs(b.r[2]+b.r[3]-TVB[1]*2)<1),h=q?q.h:15,X=new THREE.Group(),Z=4.95;X.position.set(TVB[0],0,TVB[1]);mp.g.add(X);mp.tvX=X;
+function tvExterior(mp){const q=(mp.tallB||[]).find(b=>Math.abs(b.r[0]+b.r[1]-TVB[0]*2)<1&&Math.abs(b.r[2]+b.r[3]-TVB[1]*2)<1),h=q?q.h:15,X=new THREE.Group(),Z=4.95;X.position.set(TVB[0],0,TVB[1]);mp.g.add(X);if(q)(q.fx=q.fx||[]).push(X);mp.tvX=X;
   pkPut(X,'tvOut'+h.toFixed(1),K=>{K.box(6.6,1.25,0.70,0,3.95,Z+0.12,{k:'paint',c:0x2f6ad0,b:0.05});[3.28,4.62].forEach(y=>K.box(6.8,0.10,0.78,0,y,Z+0.12,{k:'metal',c:0xf4f8fc,b:0.02}));for(let i=0;i<5;i++)K.lathe([[0.17,0],[0.17,0.02]],16,-2.6+i*0.0,3.95,Z+0.48,{k:'paint',c:0xffffff,rx:Math.PI/2,b:0});
     /* 大画面の わく */K.box(5.0,3.0,0.30,0,h*0.62,Z+0.16,{k:'paint',c:0x14182a,b:0.05});K.box(5.2,0.10,0.36,0,h*0.62-1.55,Z+0.16,{k:'glow',c:0x6ad0ff,b:0});
     /* 屋上：電波塔と おわん形の アンテナ */const m={k:'metal',c:0xe0603a},w={k:'metal',c:0xf4f6fa};for(let j=0;j<5;j++){const r0=1.15-j*0.21,r1=1.15-(j+1)*0.21,y0=h+j*1.25,y1=y0+1.25,o=j%2?w:m;for(let i=0;i<4;i++){const a=i*1.5708+0.785,b=a+1.5708,p=(q,r,y)=>[Math.cos(q)*r,y,-1.2+Math.sin(q)*r];K.bar(p(a,r0,y0),p(a,r1,y1),0.08,5,o);K.bar(p(a,r0,y0),p(b,r1,y1),0.035,4,o);K.bar(p(a,r1,y1),p(b,r1,y1),0.04,4,o);}}K.bar([0,h+6.25,-1.2],[0,h+8.6,-1.2],0.05,6,w);K.ball(0.16,0,h+8.7,-1.2,{k:'glow',c:0xff4040});
