@@ -56,7 +56,7 @@ const SCN={
  bousou:[['dpost',9],['torch',9],['drum',3],['flags',4],['hay',4],['garden',2],['dbone',2],['stonep',9],['wild',9]],
  crag:[['dbone',5],['cairn',9],['stonep',18],['wild',10],['dpost',5],['torch',4]],
  cave:[['stal',26],['mush',30],['crys',9]],
- kamoSea:[['corals',26],['clam',8],['sealamp',14],['stonep',8],['anchor',2]],
+ kamoSea:[['clam',9]],
  kamoRuins:[['corals',5],['clam',3]],
  fuji1:[['obsid',22],['cairn',5],['dbone',2]],
  route9:[['meadow',26],['wild',14],['picnic',3],['lampion',5],['stonep',10],['garden',1],['bike',1]],

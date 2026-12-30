@@ -6,7 +6,9 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'star':dict(map='stadium',sp='front',at=[0,-34],f={'ending':1,'gameClear':1},go="await stNight(G.map);"),
+SC={'kamo':dict(map='kamoSea',sp='elev',at=[0,1.6],f={},go="await kmArrive(G.map);"),
+ 'kamowin':dict(map='kamoSea',sp='elev',at=[-24.1,-20],f={},go="window.choose=async()=>0;await kmWindow(G.map);"),
+ 'star':dict(map='stadium',sp='front',at=[0,-34],f={'ending':1,'gameClear':1},go="await stNight(G.map);"),
  'star2':dict(map='hz4',sp='heal',at=[0,-82],f={'champion':1,'starNight':1,'hzIn':1,'hzN':3,'hz4M':3,'hz4h':1,'trainers':{'hz4k':1}},go="const mp=G.map;for(let i=0;i<60&&!mp.lord;i++)await new Promise(r=>setTimeout(r,50));const A=['kiyoshi','terui','tatsuya','konishi'].map((m,i)=>kfCast(mp,m,[-2,2,4,-4][i],-81.4,Math.PI));await stFinal(mp,A);"),
  'end':dict(map='fuji2',sp='south',at=[0,-46.6],f={'ending':1,'trainers':{'fj_father':1}},go="window.__edAuto=6000;G.playerName=G.playerName||'たこちゃん';await loadModels(['hinokon','mizutama','happaru','koroishi','uppy','sazanami']);G.team=['hinokon','happaru','mizutama','koroishi','uppy','sazanami'].map(k=>newMon(k,68));G.playTime=93600;G.party=G.team[0];await edReturn();await edRoll();await goMap('home','mom',true);await edDinner(G.map);"),
  'sorry':dict(map='village',sp='title',at=[-7,4],f={'ending':1,'gameClear':1,'tatsuEnd':1,'villageAttack':1,'towerDone':1},go="await smSorry(G.map);"),
