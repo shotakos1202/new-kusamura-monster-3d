@@ -5,7 +5,7 @@ function urLine(id){const L=[];while(id&&MON[id]&&!L.includes(id)){L.push(id);id
 const urFull=()=>DEX.length>1&&DEX.every(id=>id===UR_ID||G.dex.caught[id]);
 function urNeed(){const s=G.flags.starter,L=MON[s]?urLine(s):['hinokon','mizutama','happaru'].flatMap(urLine);return {st:G.team.some(m=>L.includes(m.id)),yu:G.team.some(m=>m.id==='yuira'),n:MON[s]?MON[s].n:''};}
 const urMovie=()=>{bgm('');return playOpening('video/ura-ending.mp4','裏エンディング',true);};
-async function urElder(){const F=G.flags,E='長老',el=G.map&&G.map.elder;if(F.minamoriGot)return urAfter(el);if(!urFull())return fsElderLines();
+async function urElder(){const F=G.flags,E='長老',el=G.map&&G.map.elder;if(F.gameClear&&!G.bag.pocketbox){/* この しくみの 前に クリアした データ */kfHold();if(el)lookAt(player,el);await fsGiveBox(el);kfEnd();return;}if(F.minamoriGot)return urAfter(el);if(!urFull())return fsElderLines();
   if(!F.urTold){kfHold();if(el)lookAt(player,el);await kfSay(el,'surprise',['おお……！ その ずかんは……！','150体、すべて……。よくぞ、よくぞ やりとげた！'],E);if(!jingle('badge'))sfx('get');await say(['モンスターずかんが 完成した！']);
     await kfSay(el,'smile',['この 村から、これほどの 旅人が 出るとはのう。','わしは、うれしいぞ。……ほんとうに。'],E);await wait(500);
     await kfSay(el,'sad',['……ぜんぶ 話したと 言ったが、あれは うそじゃ。','ひとつだけ、まだ おまえに 話して おらん ことが ある。'],E);setFace(player,'surprise');

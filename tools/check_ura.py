@@ -11,7 +11,7 @@ const has=t=>__LOG.some(l=>l.includes(t)),clr=()=>__LOG.length=0;
 $('title').style.display='none';started=true;G.playerName='テスト';
 ok(DEX.length===151&&MON.minamori.dex===151,'図鑑の 表 '+DEX.length);const b=MON.minamori.b;ok(b.reduce((x,y)=>x+y,0)===456,'能力の 合計 456');
 ok(Object.values(MON).every(m=>m.ls.every(q=>MV[q[1]])),'技が すべて ある');
-await devWarp(50,'mizutama');ok(G.mapName==='elder','ワープ '+G.mapName);let d=dexCount();ok(d.c===150&&d.all===150,'出会うまで 150／150（'+d.c+'／'+d.all+'）');
+await devWarp(50,'mizutama');ok(G.mapName==='elder','ワープ '+G.mapName);/* 前に クリアした データ */delete G.bag.pocketbox;await elderTalk();ok(G.bag.pocketbox===1&&has('どこでもボックスを もらった')&&!G.flags.urTold&&G.mode==='field','長老から どこでもボックス');clr();let d=dexCount();ok(d.c===150&&d.all===150,'出会うまで 150／150（'+d.c+'／'+d.all+'）');
 /* 図鑑が 足りない とき */delete G.dex.caught.koroishi;await elderTalk();ok(!G.flags.urTold&&has('150体 すべて'),'149体では はじまらない');G.dex.caught.koroishi=1;clr();
 /* 1回目：ひみつ */await elderTalk();ok(G.flags.urTold&&has('図鑑')===false&&has('完成した')&&!mov,'1回目：お祝いと ひみつ');ok(G.mode==='field','1回目の あと 動ける');ok(has('ふたり おる')&&G.flags.urYu,'ユイラが 生まれた 夜の 話');const yd=dexDesc('yuira');clr();
 /* ユイラが いない */const T=G.team.slice();G.team=T.filter(m=>m.id!=='yuira');await elderTalk();ok(!mov&&has('ユイラ')&&!has('最初の 相棒'),'ユイラが いないと 教えて くれる');clr();
