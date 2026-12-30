@@ -53,7 +53,7 @@ const SCN={
  route7:[['wild',22],['stonep',18],['cairn',5],['log',6]],
  oami:[['market',6],['lampion',5],['vend',3],['cafe',3],['crates',6],['bike',4],['hedge',7],['barrel',5],['topiary',4],['meadow',6],['garden',1],['stonep',5]],
  route8:[['wild',18],['stonep',14],['boat',3],['nets',2],['dbone',2],['anchor',1],['meadow',5]],
- bousou:[['dpost',9],['torch',9],['drum',3],['flags',4],['hay',4],['garden',2],['dbone',2],['stonep',9],['wild',9]],
+ bousou:[['dpost',7],['drum',3],['dbone',1],['stonep',9],['wild',7]],
  crag:[['dbone',5],['cairn',9],['stonep',18],['wild',10],['dpost',5],['torch',4]],
  cave:[['stal',26],['mush',30],['crys',9]],
  kamoSea:[['clam',9]],
