@@ -16,6 +16,7 @@
 | assets/models/monsters/R2-rinshion.glb・R3-reiou.glb | リンシオンの 頭・たてがみ・足・しっぽ、レイオウの 頭巾と 仮面（2027-01-01 作り直し） | その 部分は Claude がコードで作ったもの（`tools/make_rare.py`）。のこりは もとの モデル（`tools/rare_base/`） |
 | assets/models/monsters/N43-kiyoshi-panther.glb・N40-armored-hound.glb・N16-dojo-lion.glb | ゲッカヒョウ・ヨロイケン・ハカマジシ（2027-01-01 作り直し） | Claude がコードで作ったもの（`tools/make_normals.py`。外の素材は使っていない） |
 | assets/models/monsters/N23-spored-button.glb・N24-spore-parasol.glb・N27-leaf-cocoon.glb | ポツダケ・パラソダケの 目・口・かさの 点、ハマキマユの 目（2027-01-01 直し） | その 部分は Claude がコードで作ったもの（`tools/make_normals.py`）。のこりは もとの モデル（`tools/rare_base/`） |
+| assets/models/monsters/085-umibouzu.glb | ウミボウズ（2027-01-01 作り直し） | Claude がコードで作ったもの（`tools/make_umibouzu.py`。外の素材は使っていない） |
 | game/fx/flame・boom・smoke・splash・bits.webp | 技の演出の絵（炎・爆発・煙・水しぶき・葉や雪の結晶などの小さな形） | Claude が計算で描いたもの（`tools/fxbake/`。外の素材は使っていない） |
 | assets/models/hero/kusamon2-hero-motion.glb | 主人公（動きの確認用デモ・マントの焼き込み変形つき。ゲームでは動きもマントもその場で計算し、デモの動きとマントの変形は使わない）。剣の柄は Quaternius（CC0）の素材をもとにしたもの | 本人提供 |
 | assets/models/hero/cape-physics.mjs・cape-input.json | 主人公のマントの物理と格子（game/js/cape_physics.js にそのまま入れ、同じ計算の高速版を追加） | 本人提供 |
