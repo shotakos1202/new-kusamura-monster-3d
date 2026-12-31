@@ -6,7 +6,8 @@
 import asyncio,subprocess,sys,time,os,json
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TD=os.environ.get('THREE_DIR','/tmp/kf')
-SC={'satoc':dict(map='village',sp='homeDoor',at=[-7,3],f={},go="await viArrive(G.map);"),
+SC={'miraic':dict(map='mirai',sp='south',at=[0,-64],f={},go="await mrArrive(G.map);"),
+ 'satoc':dict(map='village',sp='homeDoor',at=[-7,3],f={},go="await viArrive(G.map);"),
  'sesec':dict(map='seseragi',sp='south',at=[0,-62.6],f={},go="await seArrive(G.map);"),
  'hanac':dict(map='hanasaki',sp='south',at=[0,-0.4],f={},go="await hnArrive(G.map);"),
  'bousouc':dict(map='bousou',sp='west',at=[-33.6,-30],f={},go="await boArrive(G.map);"),

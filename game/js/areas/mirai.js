@@ -12,7 +12,7 @@ function twGate(mp){const g=mp.g,X=-22,on=!!(G.flags.badges&&G.flags.badges.mira
 function miraiTower(mp,x,z,w,h,col){const g=mp.g,t=new THREE.Group();t.position.set(x,0,z);g.add(t);const wall=M(col,{roughness:0.7});
   pkPut(t,'mtw'+w+'_'+h+'_'+col,K=>spHighrise(K,w,h,col),0,0,0);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);return t;}
 
-function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[-34,34,-150,0.6];mp.natureCap=36;groundPlane(mp,76,160,0,-75);const g=mp.g,F=G.flags;
+function buildMirai(view){const mp=newMap();mp.area='ミライポート';mp.bounds=[-34,34,-150,0.6];mp.natureCap=36;groundPlane(mp,76,160,0,-75);const g=mp.g,F=G.flags;
   const C=(ax,az,bx,bz,w)=>({a:[ax,az],b:[bx,bz],w}),E=(x,z,rx,rz)=>({e:[x,z,rx,rz]});
   const water=M(0x3a8ad8,{transparent:true,opacity:0.88,roughness:0.08,metalness:0.1,flatShading:false,emissive:0x0a3a80,emissiveIntensity:0.25});
   const rockM=M(0x8d8578),stoneM=M(0xb8b0a0),woodM=M(0x9a6e44),woodD=M(0x6b4422);
@@ -104,12 +104,12 @@ function buildMirai(){const mp=newMap();mp.area='ミライポート';mp.bounds=[
   makeFlowers(g,240,[-31,15,-60,-1],(x,z)=>!onRoad(mp,x,z,0.3)&&!blockedPt(mp,x,z,0.5)&&!mp.tall.some(a=>inA(a,x,z,0.3)));
   addGrass(mp,[-32,16,-61,0],6000);addGrass(mp,[-32.8,-30.2,-148,-63],420);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('seseragi','north')});
-  mp.spawns={depart:[-24.8,-69.4,0],tv:[26,-68.5,0],tower:[-22,-131.6,0],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
+  mp.spawns={depart:[-24.8,-69.4,0],tv:[26,-68.5,0],tower:[-22,-131.6,0],south:[0,-1.6,Math.PI],gate:[0,-58.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,h1:H1.spawn,h2:H2.spawn,trade:TR.spawn,hill:[-31.6,-102,Math.PI/2],north:[0,-147.6,0],ferry:mp._ferry};
   mp.update=(dt,t)=>{if(mp.dpTick)mp.dpTick(t);const p=player.grp.position;mp.pigeons.forEach(o=>{const d=Math.hypot(p.x-o.g.position.x,p.z-o.g.position.z);if(d<2.2&&o.fly<=0)o.fly=3.5;
       if(o.fly>0){o.fly-=dt;const k=o.fly>1.2?1:o.fly/1.2;o.g.position.y=Math.min(4,o.g.position.y+dt*3*k)*(o.fly<0.4?o.fly/0.4:1);o.g.position.x+=Math.sin(o.g.rotation.y)*dt*2*k;o.g.position.z+=Math.cos(o.g.rotation.y)*dt*2*k;if(o.fly<=0){o.g.position.set(o.x0,0,o.z0);}}
       else{o.g.position.y=0;o.g.rotation.y+=Math.sin(t*2+o.x0)*dt;}});if(G.mode==='field')bgm(mp.song);};
   Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='4ばんどうろ'?'routeSea':'mirai';},configurable:true});
-  mp.camOff=[0,11,12];return mp;}
+  mp.camOff=[0,11,12];/* モノレール・クジラ・クレーンなど（2026-12-31 未来の 港町）は mirai_city.js */mrCity(mp,view==='view');{const u=mp.update;mp.update=(dt,t)=>{u(dt,t);twTick(mp);mrGateEv(mp);};}return mp;}
 
 /* ---------- イベント：あせる仮面の男 ---------- */
 async function miraiMasked(mp){const mm=mp.masked,N='？？？';G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];mm.talking=true;bgm('shadow');

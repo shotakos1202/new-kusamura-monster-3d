@@ -84,4 +84,5 @@ const DEV_SCN=[
  {n:'ハナサキタウン 花の 町（はじめて 着く ムービー。北へ 進む）',map:['village','hanasakiSouth'],lv:9,f:{elderMet:1,starter:1,rival:1},heal:{map:'home',spawn:'mom'}},
  {n:'セセラギシティ 水の 都（はじめて 着く ムービー。北へ 進んで 町の 門を くぐる）',map:['seseragi','gate'],lv:16,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
  {n:'とよっちょむら ふるさとの 里山（はじめて 家の 外へ 出る ムービー。南へ 出る）',map:['home','door'],lv:5,f:{},heal:{map:'home',spawn:'mom'}},
+ {n:'ミライポート 未来の 港町（はじめて 着く ムービー。北へ 進んで 町の 門を くぐる）',map:['mirai','gate'],lv:22,f:{elderMet:1,starter:1,rival:1,masked1:1,badges:['hanasaki','seseragi'],tr:['fo_tatsuya','r4_emi','r4_shou']},heal:{map:'miraiC',spawn:'nurse'}},
 ];
