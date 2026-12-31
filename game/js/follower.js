@@ -13,7 +13,7 @@ function folShadowTex(){if(FOL_SHADOW)return FOL_SHADOW;const c=document.createE
 function folBuild(id){const m=makeMon(id),w=new THREE.Group();w.add(m);w.userData.mon=m;
 // 軽くするため：連れ歩きは影を落とさず（丸い影で代用）、影も受けない
 m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
-const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1),k=folHeight(id)/h;w.scale.setScalar(k);
+const bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const h=Math.max(0.2,sz.y||1),k=Math.min(folHeight(id)/h,2.1/Math.max(0.5,sz.x||1,sz.z||1));/* 低くて 長い・横に 広い 子が 大きくなりすぎない */w.scale.setScalar(k);
 const r=Math.max(0.25,Math.max(sz.x||1,sz.z||1)*k*0.55);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:folShadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(r*2/k,r*2/k,1);sh.position.y=0.02/k;sh.renderOrder=1;w.add(sh);return w;}
 function folPlace(){const p=player.grp.position,r=player.grp.rotation.y,y=player.st.y!=null?player.st.y:groundAt(p.x,p.z);FOL.g.position.set(p.x-Math.sin(r)*FOL_GAP,y,p.z-Math.cos(r)*FOL_GAP);FOL.g.rotation.y=r;FOL.trail=[[p.x,y,p.z]];FOL.last=[p.x,p.z];FOL.vx=FOL.vz=0;FOL.by=y;}
 function folTarget(){
