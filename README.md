@@ -9,7 +9,7 @@
 - `docs/new-monster-brief.md` … 追加モンスター51体のデザイン依頼（ChatGPT向け）
 - `docs/plan.md` … 開発の進め方
 - `assets/models/monsters/` … モンスターの3Dモデル（.glb、ずかん番号-名前）
-- `prototype/viewer.html` … モンスター管理ツール（3Dモデル・ずかん・一覧表・バランス）
+- `prototype/viewer.html` … モンスター管理ツール（3Dモデル・ずかん・一覧表・バランス）の もと。`tools/build_viewer.py` で 仕上げる
 - `maptool.html`（公開サイト）… マップ管理ツール（3D・真上の図・一覧・ワールドマップ）。`game/js/maptool.js` と `game/maptool.css`。`build_game.py` が index.html と同じスクリプトで組み立てるので、マップのコードを直せばそのまま反映される。確認は `python3 tools/check_maptool.py`
 - `data/monsters.json` … 151枠のモンスターデータ（前作95体＋新規51枠＋予備5）
 - `data/moves.json` … 技データ（前作から）
