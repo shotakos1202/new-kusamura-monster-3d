@@ -263,6 +263,7 @@
 - **オオアミシティ「夜の ネオンと 電気の 街」** `oami_city.js`：いつも 夜（`mp.night=1` で ガラスの 半分くらいに 明かりが つく）。ネオン管 `twTubes`・ネオン文字 `twNeon`・電気の 柱と アーク `oaCoil`＋`twBolts`・ぬれた 道の 映りこみ `twWet`・立体映像 `twHolo`・サーチライト `twBeams`・街路樹の 電飾。ブラックタワーは `F.towerDone` の 前が 赤、あとが 青と 金（星あかりの 塔）。家を 動かしたら `OA_BL`（屋上の わくの 表）も 直す
 - **ぼうそうむら「竜の 里」** `bousou_city.js`：うす紫の 朝もやの 谷。うろこ屋根で 棟が 1ぴきの 竜に なって いる 家 `boHouse`（`CITY_ON='dragon'`）、うろこの 石だたみ（`BO_PATH`）、竜の 炎の かがり火 `boTorch`、あばら骨の 門 `boRibs`、竜の 骨 `boBones`、卵の 巣 `boNest`、北に ねむる 竜の 岩山 `boSleeper`（近くで 調べられる）、空を まわる 竜と 地面の 影 `twDragons`、炎 `twFlames`
 - **ハナサキタウン「花の 町」** `hana_city.js`：花を ふせた 形の 屋根の 家 `hnHouse`（`CITY_ON='hana'`。ジムは もらった 外観モデルの まま）、花の 石だたみと 広場の 花びらの 絵（`HN_PATH`・`HN_PAT`）、花の 帯と 花畑 `twBlooms`（何千本でも 1回の 描画）、バラの 門 `hnArch`、大きな 花 `hnBig`、花の 木 `hnTree`、花時計 `hnClock`（スマホの 本当の 時こく）、すずらんの 街灯 `hnLamp`、ちょう `twFlies`、虹 `twRainbow`。2ばんどうろと 同じ マップなので、光・空気の 色は 変えて いない。バトル背景 hana は 町の 中だけ（2ばんどうろは 草原）
-- バトルの 背景も 街に 合わせた：`town_venues.js` の onsen・wind・neon・ryu・hana（`BV_TOWN`）
+- **セセラギシティ「水の 都」** `sese_city.js`：波の 形の 屋根の 家 `seHouse`（`CITY_ON='aqua'`。ジムは もらった 外観モデルの まま）、背の 高い ビルは ドームの 館 `seTower`（`mp.bldFn`）、青海波の 石だたみ `seFloor`（`SE_R`・`SE_PAT`。aqua の あいだ `cityPave`・`paveRect` は 絵を 描かず、道の 登録だけ する）、水の アーチ `seSpout`、大ふんすい、水道橋 `seAque`、ゴンドラ・白鳥・こい・すいれん・やなぎ。水の すじは `twJets`（1回の 描画）、波もん `twRip`、魚 `twFish`。3ばんどうろと 同じ マップなので、着いた ときの ムービーは 町の 門を くぐった とき（`seGateEv`）
+- バトルの 背景も 街に 合わせた：`town_venues.js` の onsen・wind・neon・ryu・hana・mizu（`BV_TOWN`）
 - エンディングの モリタと ウエノの 場面も 新しい ユノハマで 撮り直した。1場面だけ 入れかえる ときは `tools/film_roll_patch.py`
-- つぎの 案（未着手）：セセラギ（水の 都）・とよっちょむら（ふるさとの 里山）・ミライポート（未来の 港町）
+- つぎの 案（未着手）：とよっちょむら（ふるさとの 里山）・ミライポート（未来の 港町）

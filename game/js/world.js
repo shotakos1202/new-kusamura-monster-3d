@@ -144,7 +144,7 @@ function cityBuilding(mp,x,z,o){o=Object.assign({kind:'building_low_5F',ry:0,wal
   const h=CITY_BLD[o.kind].h,w=o.w||h*0.605,wallM=M(o.wall,{roughness:0.75}),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=o.ry;mp.g.add(g);
   const tmp=new THREE.Group();mk(BX(w,h*0.94,w),wallM,0,h*0.47,0,tmp);mk(BX(w*1.06,0.25,w*1.06),cityBldMat.base,0,0.12,0,tmp);
   for(let f=1;f<5;f++)[[0,w/2+0.02],[0,-w/2-0.02]].forEach(([px,pz])=>mk(BX(w*0.8,h*0.09,0.05),cityBldMat.glass,px,f*h*0.19+0.4,pz,tmp,false));
-  if(!cityBldEnabled()&&typeof spHighrise==='function'){tmp.children.slice().forEach(c=>tmp.remove(c));const hh=h*(0.80+pkHash(x,z)*0.36);pkPut(tmp,'city'+Math.round(x)+'_'+Math.round(z)+'_'+o.wall+'_'+(o.ty==null?'':o.ty),K=>spHighrise(K,w,hh,o.wall,o.ty),0,0,0);(mp.tallB=mp.tallB||[]).push({g:tmp,h:hh,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}
+  if(!cityBldEnabled()&&typeof spHighrise==='function'){tmp.children.slice().forEach(c=>tmp.remove(c));const hh=h*(0.80+pkHash(x,z)*0.36);pkPut(tmp,'city'+Math.round(x)+'_'+Math.round(z)+'_'+o.wall+'_'+(o.ty==null?'':o.ty)+(mp.bldFn?'f':''),K=>(mp.bldFn||spHighrise)(K,w,hh,o.wall,o.ty),0,0,0);(mp.tallB=mp.tallB||[]).push({g:tmp,h:hh,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}
   g.add(tmp);mp.blocks.push([x-w/2-0.2,x+w/2+0.2,z-w/2-0.2,z+w/2+0.2]);if(o.ground!==false)cityBldGround(mp,x,z,w,o.ry,o.apron);
   cityBldParts(o.kind).then(r=>{if(!r)return;let attached=false;for(let p=mp.g;p;p=p.parent)if(p===fieldScene){attached=true;break;}if(!attached)return;
     try{const real=new THREE.Group();r.parts.forEach(p=>mk(p.geo,p.role==='wall'?wallM:cityBldMat[p.role],0,0,0,real));pkUpgrade(real);g.add(real);tmp.visible=false;(mp.tallB=mp.tallB||[]).push({g:real,h,r:[x-w/2,x+w/2,z-w/2,z+w/2]});}catch(e){console.warn('ビル: 仮ビルのまま',e);}});

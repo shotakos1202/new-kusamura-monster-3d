@@ -34,10 +34,11 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   sign(3.4,-3.2,0,'3ばんどうろ','川ぞいの みち',['看板に書いてある。','「3ばんどうろ」 ↑セセラギシティ','↓まよいの もり']);
   sign(11.4,-44.5,0,'飛び石','東の岸へ',['看板に書いてある。','「飛び石を ジャンプで わたると、東の 岸へ 行けます」']);
   /* ---------- セセラギシティ ---------- */
-  /* 街の 床：川と 運河の 石畳の 町。緑は 石の ふちで かこんだ 花の 庭に まとめる（city.js） */cityGround(mp,{style:'sett',moss:0.35,curb:0xb8ae9a,r:[[-27.2,33.2,-130.2,-61]],water:[[14,20,-93,0.6],[-30,20,-98,-93]],quay:[[14,-93,14,-61],[20,-93,20,-61]],quayC:0xb0a690,bitt:false,signal:false,
+  /* 街の 床：川と 運河の 石畳の 町。緑は 石の ふちで かこんだ 花の 庭に まとめる（city.js） */mp.seWM=twWaterM({a:0x0a5a8a,b:0x28b0c8,g:0xb8f0f4,f:[0.03,0.16]});mp.bldFn=seTower;cityGround(mp,{style:'aqua',moss:0.35,curb:0xb8ae9a,r:[[-27.2,33.2,-130.2,-61]],water:[[14,20,-93,0.6],[-30,20,-98,-93]],quay:[[14,-93,14,-61],[20,-93,20,-61]],quayC:0xb0a690,bitt:false,signal:false,
     parks:[{r:[-15.6,-9.4,-90.4,-78.4],t:[[-13.6,-88.2],[-11.4,-84.2],[-13.6,-80.4]],f:[0x5ab0ff,0xffffff,0xb0d8ff]},{r:[9.4,12.6,-90.4,-77.4],t:[[11,-87.8],[11,-80]],f:[0x5ab0ff,0xffffff]},{r:[-11.6,-3.0,-112.8,-104.6],t:[[-9.6,-110.8],[-5.0,-106.8]],f:[0xffffff,0xffd447,0xff8aa8]},{r:[3.0,11.6,-112.8,-106.0],t:[[9.6,-110.8],[5.0,-108.2]],f:[0xffffff,0xb48cff,0xff8aa8]},{r:[-26.6,-24.8,-81.6,-69.0],t:[[-25.7,-79],[-25.7,-72]],f:[0xffffff,0x5ab0ff]},{r:[-12.6,-6.6,-129.8,-126.2],t:[[-9.6,-128]]},{r:[6.6,12.6,-129.8,-126.2],t:[[9.6,-128]]}],
-    trees:[[-20.6,-64],[-5.8,-63.6],[6.8,-63.6],[12.2,-64.6],[-4.6,-73.2],[3.8,-73.6],[-21,-90],[-24.6,-99.8+0.0],[11.2,-99.6],[-11.2,-99.8],[26,-97.6],[31.4,-97.6],[26,-107.4],[31.6,-107.4],[26.4,-121],[31.6,-121],[-25.6,-108.6],[-25.4,-117],[-6.4,-116.4],[-10.6,-122],[10.6,-122]],
+    trees:[[-20.6,-64],[-5.8,-63.6],[6.8,-63.6],[12.2,-64.6],[-4.6,-73.2],[3.8,-73.6],[31.4,-97.6],[26,-107.4],[31.6,-107.4],[26.4,-121],[31.6,-121],[-25.6,-108.6],[-25.4,-117],[-6.4,-116.4],[-10.6,-122],[10.6,-122]],
     props:[['cafe',4.6,-90.2,0.4],['cafe',-24.0+0.0,-104.6+0.0,1.2],['cafe',10.6,-104.4,0.9],['clong',-8.0,-64.2,0],['clong',3.9,-64.2,0],['clong',-10.8,-103.6,0],['cplant',-16.6,-68.6],['cplant',-9.6,-68.4+0.0],['cplant',-3.6,-114.0],['cplant',3.6,-114.0],['cring',26.8,-93.6],['cring',30.4,-113.6],['bike',-20.8,-70.6,0.3],['bike',6.2,-103.6,0.1],['bike',23.4,-95.0,1.4],['arch',-12.5,-91.4,0],['cbin',9.2,-92.0+0.4,0],['market',22.8,-105.0,0],['market',-7.0,-103.6+0.0,0],['cpost',12.0,-70.4],['topiary',-3.0,-115.6],['topiary',3.0,-115.6],['cring',23.0,-127.0],['clong',28.6,-128.9,0],['clong',-16.6,-129.0,0],['cplant',-21.4,-128.8],['clong',29.6,-88.4,0]]});
+  /* 水の 都（2026-12-31）：床の もよう・水・ゴンドラは sese_city.js の seCity */seFloor(mp);
   entranceGate(mp,0,-60.4,0,'セセラギシティ','水の 町','3ばんどうろ','まよいの もり へ');
   paveRect(mp,[-1.4,1.4,-92.6,-60.6]);paveRect(mp,[-24,12,-67.6,-65.4]);cityPave(mp,[-8,8,-88,-76],'plaza');cityRing(mp,0,-82,[[3.4,3.7,0x6a90b0],[3.7,4.7,0xd8d0c0],[4.7,5.0,0x6a90b0]]);paveRect(mp,[-24,26,-102.6,-100.4]);paveRect(mp,[-1.4,1.4,-114,-102.6]);paveRect(mp,[-19,-17,-92.6,-67.6]);paveRect(mp,[-19.4,-16.6,-100.4,-98.6]);
   // 運河の橋（まん中と西）
@@ -48,7 +49,6 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   spFountain(mp,0,-82);
   // 建物（入口はすべて南向き）
   const CT=townHouse(mp,{x:-12.5,z:-72,w:8,d:6,h:3.6,roof:0x3a8ad8,wall:0xf4f8ff,face:'s',label:'かいふくセンター',label2:'モンスターを 回復',go:()=>goMap('sesC','door')});
-  spCross(mp,-12.5,3.1,-68.9,0x3a8ad8);
   const SH=townHouse(mp,{x:8.5,z:-72,w:6,d:5,h:3.2,roof:0x3ab0a0,wall:0xf3efe6,face:'s',label:'どうぐや',label2:'ボール・くすり',go:()=>goMap('sesS','door')});
   const GY=townHouse(mp,{x:0,z:-119,w:11,d:9,h:4.6,roof:0x2a6ab0,wall:0xe0ecf4,face:'s',model:'gym_water',label:'セセラギジム',label2:'リーダー シズク',go:()=>goMap('sesG','door')});
   const H1=townHouse(mp,{x:-23,z:-86.5,w:5,d:4,h:2.8,roof:0x5a8ad0,wall:0xf4f0e6,face:'s',go:()=>goMap('sesCanal','door')});
@@ -86,7 +86,7 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   /* ---------- 落ちている どうぐ ---------- */
   [['r3a',25.5,-44,0,'superpotion',1],['r3b',-21,-28,0,'ball',3],['r3c',24,-8,0,'ballplus',2],['ssa',-27,-125,0,'potion',3],['ssb',26.5,-90,0,'revive',1]].forEach(([id,x,z,y,kind,n])=>{if(F.items[id])return;const b=makeBall();b.scale.setScalar(1.5);b.position.set(x,y+0.25,z);b.rotation.y=rnd(0,6);g.add(b);mp.inter.push({x,z,y,r:1.2,act:async()=>{if(F.items[id])return;F.items[id]=1;b.visible=false;sfx('get');G.bag[kind]=(G.bag[kind]||0)+n;updHud();await say([ITEMS[kind].n+'を '+n+'個 見つけた！']);}});});
   /* ---------- 木・花・草 ---------- */
-  const tp=[];for(let z=-1;z>-132;z-=2.3){if(z>-105||z<-98)tp.push([-28.6+rnd(-0.3,0.3),z]);tp.push([(z>-61?28.6:34.6)+rnd(-0.3,0.3),z]);}for(let x=-28;x<=34;x+=2.3){if(Math.abs(x)>4.2)tp.push([x,-131.8+rnd(-0.3,0.3)]);}
+  const tp=[];for(let z=-1;z>-132;z-=2.3){if(z>-105||z<-98)tp.push([-28.6+rnd(-0.3,0.3),z]);tp.push([(z>-61?28.6:34.6)+rnd(-0.3,0.3),z]);}
   for(let x=-28;x<=28;x+=2.4){if(Math.abs(x)>5&&!(x>13&&x<21))tp.push([x,-59+rnd(-0.4,0.4)]);}
   [[-24,-6],[-22,-20],[-25,-42],[-20,-52],[-9,-40],[6,-8],[8,-52],[25,-10],[27,-56],[-26,-76],[24,-70],[26,-84],[-26,-118],[24,-124],[-8,-126],[8,-126],[22,-116],[-24,-108],[10,-66],[-6,-58]].forEach(q=>tp.push(q));
   const ft=tp.filter(([x,z])=>!inClear(mp,x,z)&&!inWaterM(mp,x,z,1.2)&&!onRoad(mp,x,z,1)&&!mp.blocks.some(b=>inR(b,x,z,0.8))).map(([x,z])=>[x,z,rnd(0.85,1.15)]);addForest(mp,ft,false);ft.forEach(([x,z,sc])=>mp.circles.push([x,z,0.7*sc]));
@@ -98,10 +98,10 @@ function buildSeseragi(){const mp=newMap();mp.area='セセラギシティ';mp.bo
   addGrass(mp,[-28,34,-60.8,0],6400);
   // 出入口
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('forest','north')});
-  mp.spawns={north:[0,-129.6,0],beach:[-27.8,-101.5,Math.PI/2],r9:[-26.6,-124,Math.PI/2],south:[0,-1.6,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
+  mp.spawns={north:[0,-129.6,0],beach:[-27.8,-101.5,Math.PI/2],r9:[-26.6,-124,Math.PI/2],south:[0,-1.6,Math.PI],gate:[0,-57.4,Math.PI],center:CT.spawn,shop:SH.spawn,gym:GY.spawn,canal:H1.spawn,trade:H2.spawn,old:H3.spawn};
   mp.update=(dt,t)=>{flowT.forEach(f=>{const k=1+Math.sin(t*4)*0.15;f.scale.set(k,1/k,k);});if(ring.visible){ring.rotation.y=t*2;ring.position.y=0.42+Math.sin(t*3)*0.05;}if(G.mode==='field')bgm(mp.song);};
   Object.defineProperty(mp,'song',{get(){return areaAt(mp,player.grp.position.x,player.grp.position.z)==='3ばんどうろ'?'routeSea':'seseragi';},configurable:true});
-  mp.camOff=[0,11,12];return mp;}
+  mp.camOff=[0,11,12];seCity(mp);CITY_ON='';{const u=mp.update;mp.update=(dt,t)=>{u(dt,t);twTick(mp);seGateEv(mp);};}return mp;}
 
 /* ---------- かいふくセンター・どうぐや（ハナサキと同じつくり） ---------- */
 function buildSesCenter(){return buildCenterFor({key:'sesC',area:'セセラギシティ',back:'seseragi',sp:'center',lines:['メニューの マップで、いままで 行った 場所が 見られるよ。','西の セセラギビーチには、海の家や 釣り場が あるんだ。']});}
