@@ -83,4 +83,5 @@ const DEV_SCN=[
  {n:'ぼうそうむら 竜の 里（はじめて 着く ムービー。東へ 進む）',map:['route8','east'],lv:51,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki','seseragi','mirai','yunohama','takane','oami'],tr:['fo_tatsuya','yh_kodama','yh_tatsuya','c_morita','r7_kamen','oa_guard','t55_kiyoshi'],masked1:1,villageAttack:1,momRaid:1,minezouSeen:1,caveWall:1,r7done:1,towerK:1,towerDone:1},heal:{map:'bousouC',spawn:'nurse'}},
  {n:'ハナサキタウン 花の 町（はじめて 着く ムービー。北へ 進む）',map:['village','hanasakiSouth'],lv:9,f:{elderMet:1,starter:1,rival:1},heal:{map:'home',spawn:'mom'}},
  {n:'セセラギシティ 水の 都（はじめて 着く ムービー。北へ 進んで 町の 門を くぐる）',map:['seseragi','gate'],lv:16,f:{elderMet:1,starter:1,rival:1,badges:['hanasaki'],tr:['fo_tatsuya']},heal:{map:'sesC',spawn:'nurse'}},
+ {n:'とよっちょむら ふるさとの 里山（はじめて 家の 外へ 出る ムービー。南へ 出る）',map:['home','door'],lv:5,f:{},heal:{map:'home',spawn:'mom'}},
 ];

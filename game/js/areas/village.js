@@ -12,7 +12,7 @@ const steam=[0,1,2,3].map(i=>mk(SP(0.09,8,6),M(0xffffff,{transparent:true,opacit
 mp.update=(dt,t)=>{steam.forEach((m,i)=>{const k=(t*0.45+i*0.25)%1;m.position.set(0.55+Math.sin(t*2+i)*0.08,1.12+k*0.9,-3.62);m.scale.setScalar(0.6+k*1.6);m.material.opacity=0.45*(1-k);});};
 // パソコン（ボックス）
 rmPC(mp,3.7,1.3,-Math.PI/2);mp.blocks.push([3.25,4.6,0.6,2]);mp.inter.push({x:3.4,z:1.3,r:1.3,act:async()=>{sfx('sel');await say(['パソコンを つけた。','モンスターの ボックスに つなぎます……']);openBox();}});
-mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','homeDoor')});
+mp.triggers.push({r:[-1,1,3.55,5],go:viLeave});
 mp.spawns={start:[-2.4,-0.8,0],door:[0,2.9,Math.PI],mom:[0.35,-1.55,Math.PI*0.85]};mp.camOff=[0,8,8];mp.song='inside';fsHome(mp);return mp;}
 function buildElder(){const mp=newMap();interiorRoom(mp,0xe8dcc0);const g=mp.g;
 [-3.4,3.4].forEach(x=>{rmPut(mp,'shelfE'+x,K=>RK.shelf(K,2,2.6,true,0x6b4422),x,-3.75);mp.blocks.push([x-1.1,x+1.1,-4,-3.3]);});
@@ -28,14 +28,14 @@ await Promise.all([walkTo(el,3.3,-1.5,1.5),wait(400).then(()=>walkPlayer(0,-0.35
 await say(['この机の上に、3匹のモンスターがおる。','好きな1匹を選ぶがよい。そばに行って、Aで調べるんじゃ。'],'長老');el.talking=false;G.flags.elderMet=true;G.mode='field';};
 mp.triggers.push({r:[-1,1,3.55,5],go:()=>goMap('village','elderDoor')});mp.spawns={door:[0,2.9,Math.PI]};mp.camOff=[0,8,8];mp.song='inside';kfElderHouse(mp);return mp;}
 function buildVillage(){const mp=newMap();mp.bounds=[-25,25,-15.2,26];groundPlane(mp,84,226,0,-67);
-mp.paths=[[-10.25,-7.75,11.45,17.2],[-9,9,1.6,3.6],[-1.2,1.2,-15.2,1.6],[-7.8,-6.2,1.4,2],[6.2,7.8,1.4,2],[-1.2,1.2,3.6,19],[-19,19,15.5,17.2],[-19,-17.3,3.6,15.5],[17.3,19,3.6,15.5],[-19,-9,1.6,3.6],[9,19,1.6,3.6],[13.8,16.2,-5.1,1.6]];addPaths(mp);
-const h1=makeHouse(6,5,3,0xd04a38);h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
-const h2=makeHouse(6,5,3,0x4a9a5a);h2.position.set(7,0,-1);mp.g.add(h2);mp.blocks.push([3.7,10.3,-3.8,1.6]);
-const h3=makeHouse(5,4,2.8,0x4a6ad0);h3.position.set(-9,0,9.5);mp.g.add(h3);mp.blocks.push([-11.8,-6.2,7.2,11.8]);// タツヤの家
+/* ふるさとの 里山（2026-12-31）：床・田んぼ・水車などは sato_city.js の viCity。道の 形は VI_PATH */mp.paths=[];viFloor(mp);
+const h1=viHouse(6,5,3,0xd04a38,0,{id:'home'});h1.position.set(-7,0,-1);mp.g.add(h1);mp.blocks.push([-10.3,-3.7,-3.8,1.6]);
+const h2=viHouse(6,5,3,0x4a9a5a,0,{id:'elder'});h2.position.set(7,0,-1);mp.g.add(h2);mp.blocks.push([3.7,10.3,-3.8,1.6]);
+const h3=viHouse(5,4,2.8,0x4a6ad0,0,{id:'tatsuya'});h3.position.set(-9,0,9.5);mp.g.add(h3);mp.blocks.push([-11.8,-6.2,7.2,11.8]);// タツヤの家
 {const ts=makeSign('タツヤの家','');ts.scale.setScalar(0.78);ts.position.set(-12.6,0,12.3);mp.g.add(ts);mp.blocks.push([-13.3,-11.9,12.05,12.55]);mp.inter.push({x:-12.6,z:13.1,fz:12.3,r:1.2,act:()=>say(['表札に 書いてある。','「タツヤの家」'])});
 }
 // 村の北東に案内の家。既存の道・家・池とは重ならない。
-{const house=makeHouse(6,4.6,3,0xb67c35,0xffeed3);house.position.set(15,0,-7.5);mp.g.add(house);mp.blocks.push([11.7,18.3,-10.1,-5.05]);
+{const house=viHouse(6,4.6,3,0xb67c35,0,{id:'guide'});house.position.set(15,0,-7.5);mp.g.add(house);mp.blocks.push([11.7,18.3,-10.1,-5.05]);
 const sign=makeSign('案内の家','旅の 知恵');sign.scale.setScalar(.8);sign.position.set(11.9,0,-4.45);mp.g.add(sign);mp.blocks.push([11.2,12.6,-4.7,-4.2]);mp.inter.push({x:11.9,z:-3.7,fz:-4.45,r:1.2,act:()=>say(['「案内の家」','旅の ことなら 何でも お聞きください。'])});
 }
 const sg=makeSign('とよっちょむら','↑ 1ばんどうろ');sg.position.set(2.6,0,-10.5);sg.rotation.y=-0.2;mp.g.add(sg);mp.blocks.push([1.7,3.5,-10.8,-10.2]);mp.inter.push({x:2.6,z:-10,r:1.2,act:()=>say(['看板に書いてある。','「とよっちょむら」 ↑1ばんどうろ'])});
@@ -44,15 +44,15 @@ const fm=M(0xa07650);fenceLine(mp,-25,-15,-2.4,-15,0);fenceLine(mp,2.4,-15,25,-1
 /* 西の 入り江：かんいボートで「ほむら水路」へ（2026-12-27） */{const g=mp.g;mp.water.push({e:[-23.4,8.6,3.7,3.5]},{r:[-34,-23,6.4,10.8]});const p=mk(CY(1,1,0.04,28),yhWaterM(),-23.4,0.03,8.6,g,false);p.scale.set(3.7,1,3.5);mk(BX(18,0.04,4.4),yhWaterM(),-33,0.034,8.6,g,false);mp.sea=(X,Z)=>X<-24.4&&Math.abs(Z-8.6)<3.2;mp.boat=[{e:[-23.4,8.6,3.7,3.5]},[-26,-23,6.4,10.8]];mp.boatArea='ほむら水路';
   /* 水路の 岸：石と 草で ふちを かくす */for(let i=0;i<16;i++){const x=-26.6-(i>>1)*1.25,s=i%2?1:-1;pkPut(g,'sviBank'+(i%4),K=>{for(let k=0;k<4;k++)K.rock(K.r(0.45,0.85),K.r(0.26,0.5),K.r(0.32,0.55),(k-1.5)*0.42,0.04,K.r(-0.14,0.14),{c:[0x9a9284,0x8a8478,0xa49a88][k%3],j:0.10});},x+(i%3)*0.16,0,8.6+s*(2.32+(i%4)*0.07),i,1);if(i%3===0)pkPut(g,'p_wild'+(i%3),PROP.wild.f,x,0,8.6+s*3.1,i,1);}
   boatDock(mp,{x:-19.8,z:8.6,d:'w',len:1.0,sign:['ボート乗り場','西：ほむら水路',-21.0,4.0],lines:['看板に書いてある。','「村の ボート乗り場」 西の 入り江は「ほむら水路」へ 続いています。','流れが 速いので ご注意を。かんいボートは、ミライポートの どうぐやへ。']});mp.triggers.push({r:[-25,-23.9,6.2,11],go:()=>goMap('suiC','south')});}
-const tp=[];for(const side of [-1,1]){for(let z=-13.5;z<=26;z+=1.85)for(const dx of [0,2]){if(side<0&&z>3.6&&z<16.4)continue;tp.push([side*(25+dx),z+(dx?.8:0),1.2]);}}for(let x=-25;x<=25;x+=1.85)for(const z of [26,28])tp.push([x,z,1.2]);addForest(mp,tp,false);
-const inner=[[-20,-9],[-19,-4],[20,-10],[21,-4],[-21,9],[21,9],[-21,21],[-12,22],[10,22],[21,21],[-13.5,-10],[10,-11.8]];inner.forEach(([x,z])=>addTree(mp,x,z,1.05));
+const tp=[];for(const side of [-1,1]){for(let z=-13.5;z<=26;z+=1.85)for(const dx of [0,2]){if(side<0&&z>3.6&&z<16.4)continue;if((dx&&Math.round((z+13.5)/1.85)%2)||(z>16&&!dx))continue;tp.push([side*(25+dx),z+(dx?.8:0),1.2]);}}for(let x=-25;x<=25;x+=1.85)for(const z of [26.4,28.4]){if(Math.round((x+25)/1.85)%2===(z>27?1:0)||(z<27&&Math.abs(x)<18.5&&Math.abs(x)>3.6))continue;tp.push([x,z,1.2]);}addForest(mp,tp,false);
+const inner=[[-23,-4.4],[21,-2],[21.6,10.4]];inner.forEach(([x,z])=>addTree(mp,x,z,1.05));
 // 南側は広場と庭。花壇は道から離し、通行を妨げない。
 for(const [x,z] of [[-13,19],[13,19],[-20,-6],[20,-6]]){makeFlowers(mp.g,28,[x-1.7,x+1.7,z-1.2,z+1.2],(a,b)=>!blockedPt(mp,a,b,.3)&&!mp.paths.some(q=>inR(q,a,b,.3)));}
 // 外周の森林と同じ位置に通行限界を置く。
 mp.blocks.push([-27,-24.5,-15.2,26],[24.5,27,-15.2,26],[-25,25,25.5,28]);
 mp.tall=[];
-makeFlowers(mp.g,250,[-24,24,-14,25],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
-addGrass(mp,[-24,24,-15,25],9000);
+makeFlowers(mp.g,120,[-24,24,-14,25],(x,z)=>!mp.paths.some(r=>inR(r,x,z,0.3))&&!blockedPt(mp,x,z,0.4));
+addGrass(mp,[-24,24,-15,25],6400);
 const guard=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x5aa84a,topD:0x3a8a3a,cap:0x3a6ad0},2.4,-13.1,-Math.PI/2,null,null);guard.onTalk=guardTalk;guard.st.faceT=-Math.PI/2;mp.guard=guard;
 addNPC(mp,{model:'mob_boy',style:'short',hair:0xd8a040,hair2:0xf0c060,top:0xf0a030,topD:0xd08020,scale:0.78},-3,7,0,['ぼく、大きくなったらモンスターマスターになるんだ！','でも、草むらはまだ怖いんだよね……'],(c,dt)=>{c.st.a=(c.st.a||0)+dt*0.45;const r=1.6;c.grp.position.x=-3.4+Math.cos(c.st.a)*r;c.grp.position.z=7+Math.sin(c.st.a)*r;c.grp.rotation.y=Math.atan2(-Math.sin(c.st.a),Math.cos(c.st.a));c.walk=1.6*0.45;});
 addNPC(mp,{style:'bun',hair:0x2a1a12,top:0x7a5ad0,topD:0x5a3ab0,dress:true,pants:0xffd2a8},5.2,8.6,Math.PI/2,['この池の水は、とってもきれいなのよ。','昔はもっと大きな池だったって、長老が言ってたわ。'],(c,dt,t)=>{c.grp.rotation.y=Math.PI/2+Math.sin(t*0.4)*0.4;});
@@ -63,4 +63,4 @@ cart.position.set(12.2,0,5);cart.rotation.y=-Math.PI/2;g.add(cart);mp.blocks.pus
 const ped=addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x6a8a3a,topD:0x4a6a2a,pants:0x5a4a3a,boot:0x3a2a1a,beard:true},11.1,5,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));
 ped.onTalk=async()=>{await say(['いらっしゃい！ たびの 行商人だよ。','町に お店が できるまで、ここで 道具を 売っているんだ。'],'行商人');openShop('peddler');};
 const sg2=makeSign('どうぐ','行商人の みせ');sg2.position.set(10.6,0,6.6);sg2.rotation.y=-0.4;g.add(sg2);mp.blocks.push([10.2,11,6.3,6.9]);}
-kfVillage(mp);fsVillage(mp);return mp;}
+viCity(mp);{const u=mp.update;mp.update=(dt,t)=>{if(u)u(dt,t);twTick(mp);};}kfVillage(mp);fsVillage(mp);return mp;}
