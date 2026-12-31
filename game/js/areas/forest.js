@@ -69,7 +69,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   [BR[2]+0.05,BR[3]-0.05].forEach(z=>{mk(BX(BR[1]-BR[0],0.05,0.05),ropeM,(BR[0]+BR[1])/2,5.4,z,g,false);for(let x=BR[0];x<=BR[1];x+=2)mk(BX(0.06,1,0.06),ropeM,x,4.95,z,g,false);});
   mp.blocks.push([BR[0],BR[1],BR[2]-0.3,BR[2]+0.05],[BR[0],BR[1],BR[3]-0.05,BR[3]+0.3]);
   mk(BX(WP[1]-WP[0],0.3,WP[3]-WP[2]),woodM,(WP[0]+WP[1])/2,4.35,(WP[2]+WP[3])/2,g);mk(CY(1.8,2.4,4.4,10),barkM,-30.5,2.2,-100,g);
-  const wpTree=new THREE.Group();wpTree.position.set(-30.5,0,-100);g.add(wpTree);mk(CY(1.5,1.8,11,10),barkM,0,9.8,0,wpTree);bigLeaf([[0,14,0,5],[2.5,13,2,3.6],[-2.6,13.4,-1.4,3.8]],canM2,wpTree,57);
+  const wpLeafM=leafMat(0x3f8f44,{transparent:true,opacity:1});/* 千年樹とは 別に 透ける（前は いっしょで、カメラが 葉の 中に 入ると 画面が まっ黒に なった） */const wpTree=new THREE.Group();wpTree.position.set(-30.5,0,-100);g.add(wpTree);mk(CY(1.5,1.8,11,10),barkM,0,9.8,0,wpTree);bigLeaf([[0,14,0,5],[2.5,13,2,3.6],[-2.6,13.4,-1.4,3.8]],wpLeafM,wpTree,57);
   fenceRect(mp,WP,4.5,{e:[BR[2],BR[3]],w:[-100.8,-99.2]},woodD);fenceRect(mp,DK,4.5,{w:[BR[2],BR[3]],e:[-103.2,-96.8]},woodD);
   mp.ladders.push({r:[-35.7,-34.6,-100.6,-99.4],dir:[1,0],top:4.5});thLadder(g,-34.75,-100,0,4.8,-Math.PI/2);
   // 橋の下は深い谷（歩けない）
@@ -176,7 +176,8 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
     const d=Math.min(p.x-MIST[0],MIST[1]-p.x,p.z-MIST[2],MIST[3]-p.z),kk=Math.max(0,Math.min(1,d/9));fogK+=(kk-fogK)*Math.min(1,dt*1.5);
     // 霧は主人公より奥にかける（カメラの距離に合わせる。カメラを引く画面でも主人公は白くならない）
     const cdist=Math.hypot(mp.camOff[1],mp.camOff[2])*camK;if(fieldScene.fog){fieldScene.fog.near=cdist+2-5*fogK;fieldScene.fog.far=cdist+34-25*fogK;fieldScene.fog.color.copy(fogC).lerp(mistC,fogK);if(fieldScene.background&&fieldScene.background.copy)fieldScene.background.copy(fieldScene.fog.color);}
-    const cd=Math.hypot(cam.position.x-TX,cam.position.z-TZ),op=cd<13?0.32:cd<18?0.32+(cd-13)/5*0.68:1;canM.opacity+=(op-canM.opacity)*Math.min(1,dt*5);canM2.opacity=canM.opacity;canM.depthWrite=canM2.depthWrite=canM.opacity>0.95;
+    const cd=Math.hypot(cam.position.x-TX,cam.position.z-TZ),op=cd<13?0.12:cd<18?0.12+(cd-13)/5*0.88:1;canM.opacity+=(op-canM.opacity)*Math.min(1,dt*5);canM2.opacity=canM.opacity;canM.depthWrite=canM2.depthWrite=canM.opacity>0.95;
+    {const wd=Math.hypot(cam.position.x+30.5,cam.position.y-13.5,cam.position.z+100),wo=wd<7.5?0:wd<11?(wd-7.5)/3.5:1;wpLeafM.opacity+=(wo-wpLeafM.opacity)*Math.min(1,dt*8);wpLeafM.depthWrite=wpLeafM.opacity>0.95;wpLeafM.visible=wpLeafM.opacity>0.02;}
     const behind=p.z<TZ-2&&p.z>TZ-22&&Math.abs(p.x-TX)<9,bo=behind?0.3:1;bigBark.opacity+=(bo-bigBark.opacity)*Math.min(1,dt*5);bigBark.depthWrite=bigBark.opacity>0.95;
     fallT.offset.y=(t*1.6)%1;foam.forEach((f,i)=>{const k=1+Math.sin(t*5+i*1.7)*0.25;f.scale.set(k,0.5*k,k);});
     mp.bouncers.forEach(b=>{if(b.k>0){b.k=Math.max(0,b.k-dt*4);const s=1+Math.sin(b.k*Math.PI)*0.25;b.mesh.scale.set(s,1-Math.sin(b.k*Math.PI)*0.3,s);}});
