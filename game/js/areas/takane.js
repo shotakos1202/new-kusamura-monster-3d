@@ -44,28 +44,22 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
     // おく：水晶の かべの 向こう
     C(0,-76,0,-88,2.4),E(0,-96,14,8),C(10,-102,22,-108,2),E(26,-108,6,5),C(-8,-102,-22,-106,2),E(-26,-106,6,5.4),C(-26,-109,-26,-114,1.5)/* 隠しの とびら（shounon.js） */,C(0,-103,0,-114,1.8)];
   W.forEach(a=>mp.walk.push(a));
-  {const f=mk(new THREE.PlaneGeometry(76,118),lkFx(M(0xffffff,{map:rockT('#4e4a5a',15,23),flatShading:false,roughness:1}),'land'),0,0,-56,g,false);f.rotation.x=-Math.PI/2;}
-  // かべ：2マス刻みで、歩ける所の となりに 岩を 置く
-  const isF=(x,z)=>W.some(a=>inA(a,x,z));const wallPts=[];
-  for(let x=-36;x<=36;x+=2)for(let z=0;z>=-114;z-=2){if(isF(x,z)||(x<-21&&x>-31&&z<-109))continue;/* 隠しの とびらの まわりは shounon.js が 岩を 置く */if([[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[2,-2],[-2,2]].some(([dx,dz])=>isF(x+dx,z+dz)))wallPts.push([x+rnd(-0.4,0.4),rnd(-0.3,0.2),z+rnd(-0.4,0.4),rnd(1.6,2.8),rnd(1.3,1.8),new THREE.Color().setHSL(0.69,0.16,rnd(0.10,0.17))]);}
-  inst(g,new THREE.DodecahedronGeometry(1,0),M(0xffffff),wallPts,false);
   // 地底の 湖と 橋
-  mp.water.push({e:[0,-58,16,9]});{const lk=mk(CY(1,1,0.04,32),M(0x1c4a78,{transparent:true,opacity:0.88,flatShading:false,roughness:0.08,emissive:0x0c2a50,emissiveIntensity:0.5}),0,0.03,-58,g,false);lk.scale.set(16,1,9);}
+  mp.water.push({e:[0,-58,16,9]});/* 見た目は hibiki_cave.js の hbLake */
   yhDeck(mp,[-1.2,1.2,-68,-48]);yhDeck(mp,[-18,0,-59.2,-56.8]);
   // でこぼこの 地面（モンスターが ひそむ）
   const rub=[E(-6,-8,3,2.4),E(24,-24,4,3),E(-24,-26,4,3.4),E(-22,-48,5,3),E(22,-68,6,3),E(20,-46,5,3),E(-20,-70,5,3),E(0,-96,5,3),E(26,-108,3,2.4)];
-  rub.forEach(a=>{mp.tall.push(a);areaBase(mp,a,0.015,0x2a2630);const pts=areaPts(a,5).filter(()=>Math.random()<0.6).map(([x,z])=>[x,0.0,z,rnd(0.08,0.2),rnd(0.14,0.3),new THREE.Color().setHSL(0.7,0.05,rnd(0.2,0.3))]);inst(g,new THREE.DodecahedronGeometry(1,0),M(0xffffff),pts,false);});
-  // 光る 水晶（目じるし・あかり）
-  const crysM=M(0x9ad8ff,{emissive:0x4aa8ff,emissiveIntensity:0.7,transparent:true,opacity:0.9});
-  [[-7,-3],[7,-12],[30,-22],[-30,-30],[-26,-46],[26,-50],[-24,-70],[28,-62],[12,-92],[-12,-98],[30,-110],[-30,-104]].forEach(([x,z])=>{const c=mk(new THREE.OctahedronGeometry(0.6,0),crysM,x,0.7,z,g,false);c.scale.y=1.8;mp.circles.push([x,z,0.5]);const L=new THREE.PointLight(0x7ac8ff,0.6,10,1.6);L.position.set(x,1.6,z);g.add(L);});
+  rub.forEach(a=>{mp.tall.push(a);/* じゃりの 地面は 床の もよう（hbFloor）*/const pts=areaPts(a,3.4).filter(()=>Math.random()<0.6).map(([x,z])=>[x,0.0,z,rnd(0.07,0.20),rnd(0.10,0.24),new THREE.Color().setHSL(rnd(0,1)<0.2?0.09:0.94,rnd(0.10,0.18),rnd(0.24,0.36))]);inst(g,new THREE.DodecahedronGeometry(1,0),M(0xffffff),pts,false);});
+  // 床・岩・水晶・湖・光（areas/hibiki_cave.js）
+  hbBuild(mp,W,rub);
   // ひびき石：鳴らすと しばらく 光る。3つが 同時に 光ると、北の 水晶の かべが くだける
   mp.t=0;mp.echo=[];const stones=[[-24,-50],[24,-56],[0,-44]];
-  const wallG=new THREE.Group();for(let i=0;i<7;i++){const c=mk(new THREE.OctahedronGeometry(0.9,0),M(0xc0a0ff,{emissive:0x8a60ff,emissiveIntensity:0.5,transparent:true,opacity:0.9}),-3+i,1.2+(i%2)*0.6,0,wallG,false);c.scale.y=2;}wallG.position.set(0,0,-79);g.add(wallG);
+  const wallG=new THREE.Group();g.add(wallG);mp.hbWall=hbWall(wallG,0,-79);
   const wallR=[-3.6,3.6,-80,-78];if(!F.caveWall)mp.blocks.push(wallR);else wallG.visible=false;
-  stones.forEach(([x,z],i)=>{const sm=M(0x8a86a0,{emissive:0x6a8aff,emissiveIntensity:0});const s=mk(CY(0.6,0.8,1.4,6),sm,x,0.7,z,g);mp.circles.push([x,z,0.7]);mp.echo.push({x,z,m:sm,at:-99});
-    mp.inter.push({x,z:z+1.2,fz:z,r:1.4,act:async()=>{if(F.caveWall){await say(['ひびき石が しずかに 光っている。']);return;}const e=mp.echo[i];e.at=mp.t;sm.emissiveIntensity=1;sfx('reveal');
+  stones.forEach(([x,z],i)=>{const es=hbEchoStone(mp,x,z),sm=es.m;mp.circles.push([x,z,0.7]);mp.echo.push({x,z,m:sm,at:-99,ring:es.ring,co:es.co});
+    mp.inter.push({x,z:z+1.2,fz:z,r:1.4,act:async()=>{if(F.caveWall){hbPulse(x,z,1,HB_COL.aqua);hbTone([72,76,79][i],0.08,5);await say(['ひびき石が しずかに 光っている。']);return;}const e=mp.echo[i];e.at=mp.t;sm.emissiveIntensity=1;sfx('reveal');hbPulse(x,z,1.1,[HB_COL.aqua,HB_COL.teal,HB_COL.vio][i]);hbTone([72,76,79][i],0.09,6);
       await say(['ひびき石に 声を かけた……','オーーーイ……オーイ……オーィ……','声が どうくつ じゅうに ひびいて いく！']);
-      if(mp.echo.every(q=>mp.t-q.at<mp.echoTime)){F.caveWall=1;sfx('get');await say(['3つの ひびき石が いっせいに 鳴りだした！','キィィィン……','北の 水晶の かべが、くだけちった！']);wallG.visible=false;mp.blocks=mp.blocks.filter(b=>b!==wallR);}}});});
+      if(mp.echo.every(q=>mp.t-q.at<mp.echoTime)){F.caveWall=1;G.mode='trans';await say(['3つの ひびき石が いっせいに 鳴りだした！','キィィィン……']);await hbShatter(mp,wallG,stones);mp.blocks=mp.blocks.filter(b=>b!==wallR);await say(['北の 水晶の かべが、くだけちった！']);G.camAt=null;G.mode='field';}}});});
   mp.echoTime=40;
   addNPC(mp,{style:'short',hair:0x3a2a1a,top:0x8a5a2a,topD:0x6a3a1a,beard:true,cap:0x5a7a3a,pants:0x4a4a3a},-4,-74,Math.PI,['この 水晶の かべの 向こうが、どうくつの おくじゃ。','おおひろまの ひびき石を 3つ、つづけて 鳴らすと……','ひびきで 水晶が くだける、という 言い伝えが あるんじゃ。','ひびきは しばらくすると しずまる。急いで 回るんじゃぞ。']);
   addNPC(mp,{style:'spiky',hair:0x2a1a12,top:0xe0b060,topD:0xc09040,cap:0xe8d8a8,pants:0x6a5a3a},4,-6,Math.PI,['ここは ひびきの どうくつ。','でこぼこの 地面には、モンスターが ひそんでいるよ。','おおひろまへは、右か 左の 通路から 行けるんだ。']);
@@ -75,7 +69,7 @@ function buildCave(){const mp=newMap();mp.area='ひびきの どうくつ';mp.bo
   yhSign(mp,-4.2,-101.4,0,'↑ タカネシティ','出口',['看板に書いてある。','「↑ 出口 タカネシティ」']);
   mp.triggers.push({r:[-1.8,1.8,0.2,0.6],go:()=>goMap('route6','cave')},{r:[-1.8,1.8,-114,-113.4],go:()=>twArrive('takane','south','tkArrive',tkArrive)});
   mp.spawns={south:[0,-1.8,Math.PI],north:[0,-111.6,0]};mp.camOff=[0,11,12];mp.song='cave';
-  mp.update=(dt,t)=>{mp.t+=dt;mp.echo.forEach(e=>{const k=mp.t-e.at;e.m.emissiveIntensity=F.caveWall?0.8:k<mp.echoTime?Math.max(0.15,1-k/mp.echoTime)*(0.8+Math.sin(t*6)*0.2):0;});};
+  mp.update=(dt,t)=>{mp.t+=dt;mp.echo.forEach((e,i)=>{const k=mp.t-e.at,on=F.caveWall||k<mp.echoTime;e.m.emissiveIntensity=F.caveWall?0.9:on?0.9+Math.sin(t*6)*0.2:0.10+0.05*Math.sin(t*1.5+i);/* 足もとの 輪が 残り時間 */e.ring.k.value=F.caveWall?1:on?1-k/mp.echoTime:0;e.ring.on.value=on?1:0;e.co.rotation.y=t*(on?2.2:0.4);});mp.hbTick(dt,t);};
   shoCave(mp);kfCave(mp);return mp;}
 
 /* ---------- タカネシティ：山の上の 風の 町 ---------- */

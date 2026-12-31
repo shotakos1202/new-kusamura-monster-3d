@@ -55,7 +55,7 @@ const SCN={
  route8:[['wild',18],['stonep',14],['boat',3],['nets',2],['dbone',2],['anchor',1],['meadow',5]],
  bousou:[['dpost',7],['drum',3],['dbone',1],['stonep',9],['wild',7]],
  crag:[['dbone',5],['cairn',9],['stonep',18],['wild',10],['dpost',5],['torch',4]],
- cave:[['stal',26],['mush',30],['crys',9]],
+ cave:[['stal',20],['mush',30]],/* 水晶と 光は areas/hibiki_cave.js */
  kamoSea:[['clam',9]],
  kamoRuins:[['corals',5],['clam',3]],
  fuji1:[['obsid',22],['cairn',5],['dbone',2]],
@@ -80,9 +80,7 @@ function sceneryMap(mp){const L=SCN[G.mapName];if(!L||mp.interior)return;let sd=
         if(bad||mp.circles.some(a=>Math.hypot(a[0]-x,a[1]-z)<a[2]+w+0.5)||mp.inter.some(a=>Math.hypot(a.x-x,a.z-z)<1.5+w)||mp.npcs.some(a=>Math.hypot((a.x0!=null?a.x0:a.grp.position.x)-x,(a.z0!=null?a.z0:a.grp.position.z)-z)<1.6+w)||mp.ladders.some(a=>inR(a.r,x,z,2))||mp.solids.some(a=>a.r&&a!==s&&(a.r[1]-a.r[0]<3.2&&a.r[3]-a.r[2]<3.2)&&inR(a.r,x,z,2))||Object.values(mp.spawns||{}).some(a=>Math.hypot(a[0]-x,a[1]-z)<2))continue;
         P0.push([x,z,k]);putProp(mp,k,x,z,rn()*6.283,{y:s.top,s:0.85+rn()*0.4,free:P.soft});c++;}});
   /* 広い 石だたみの 広場：すみに 植木・カフェ・植えこみ */if(town){const P0=mp.paths;P0.forEach(r=>{if(r.nofx||r[1]-r[0]<8||r[3]-r[2]<8)return;[[r[0]+1.3,r[2]+1.3],[r[1]-1.3,r[2]+1.3],[r[0]+1.3,r[3]-1.3],[r[1]-1.3,r[3]-1.3],[(r[0]+r[1])/2-3.4,r[3]-1.4],[(r[0]+r[1])/2+3.4,r[3]-1.4],[r[0]+1.4,(r[2]+r[3])/2],[r[1]-1.4,(r[2]+r[3])/2]].forEach(([x,z],i)=>{const ks=G.mapName==='yunohama'?['toro','topiary']:G.mapName==='bousou'?['dpost','torch']:['cafe','topiary','topiary','pots'],k=ks[rn()*ks.length|0],q=PROP[k].r,ps=mp.paths;if(P0.some(o=>o!==r&&!o.nofx&&inR(o,x,z,1.0)))return;mp.paths=[];const ok=dressFree(mp,x,z,q[0]+1.3,q[1]+1.3,null,0.2)&&!(mp.kz&&mp.kz.some(o=>o.r&&inR(o.r,x,z,2)));mp.paths=ps;if(ok)putProp(mp,k,x,z,rn()*6.28);});});}
-  if(G.mapName==='cave')scnCave(mp);if(G.mapName==='fuji1')scnLava(mp);}
-/* どうくつ：天井の 穴から さす 光と、しずくの たまった 水 */
-function scnCave(mp){const m=new THREE.MeshBasicMaterial({color:0x9ac8ff,transparent:true,opacity:0.075,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});[[3,-10],[24,-26],[-24,-25],[-12,-50],[14,-66],[-3,-95],[26,-107]].forEach(([x,z],i)=>{const c=mk(new THREE.CylinderGeometry(0.7,2.3,11,16,1,true),m,x+0.8,5.4,z,mp.g,false);c.rotation.z=0.10;c.renderOrder=4;const f=mk(new THREE.CircleGeometry(2.2,24),new THREE.MeshBasicMaterial({color:0x7ab0f0,transparent:true,opacity:0.10,depthWrite:false,blending:THREE.AdditiveBlending}),x,0.03,z,mp.g,false);f.rotation.x=-Math.PI/2;});}
+  if(G.mapName==='fuji1')scnLava(mp);}
 /* 溶岩の 川の ふち：冷えて 固まった 黒い 岩 */
 function scnLava(mp){const br=mp.solids.filter(s=>s.r).map(s=>s.r);mp.water.forEach((w,wi)=>{if(!w.r)return;const r=w.r,K={};for(const [z,s] of [[r[2],-1],[r[3],1]])for(let x=r[0];x<r[1];){const q=K[Math.floor(x/16)]=K[Math.floor(x/16)]||new PK(wi*7+Math.floor(x/16)+90),l=q.r(0.35,1.0);if(!br.some(b=>inR(b,x,z,0.9)))q.rock(l,q.r(0.16,0.42),q.r(0.35,0.8),x-Math.floor(x/16)*16,0.04,z-r[2]-s*q.r(-0.25,0.5),{c:0x2e2628,j:0.12});x+=l*1.15;}Object.entries(K).forEach(([k,q])=>q.mesh(mp.g,k*16,0,r[2]));});}
 /* 緑の 迷路の 生け垣：かべの 箱を 葉の かたまりに */
