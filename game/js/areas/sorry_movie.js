@@ -24,4 +24,4 @@ async function smSorry(mp){const TO='父さん',GE='大工の ゲンさん',UM='
   cineCam({p:[0.95,1.55,17.6],l:[-1.45,1.46,16.2],f:24,w:0.56},{p:[0.75,1.55,17.4],l:[-1.45,1.50,16.2]},6);await cineCap(TO,'……はい。\n何年 かかっても。',{c:fa,face:'sad',sec:4.0});
   // 5 その日から
   far({p:[-0.2,2.3,22.8],l:[0.6,1.0,15.9],f:34,w:3.6},{p:[-0.5,3.4,24.4],l:[0.4,1.4,15.2],f:40,w:3.8},7);[ha,mn,um,ge].forEach(c=>setFace(c,'smile'));setFace(P,'smile');cW(1.2).then(()=>cW(0).then(async()=>{for(let i=0;i<5&&!CINE.skip&&CINE.on;i++){cineSfx('cane');await cW(0.62);}}));await cineCap('','その 日から、村には\n父さんの かなづちの 音が ひびくように なった。',{sec:5.4});
-  await fade(1);$('fade').style.opacity=1;[fa,P].forEach(c=>{CINE.poses.delete(c);cineRest(c);});player.st.auto=null;cineEnd();G.flags.faSorry=1;await goMap('village','title',true);kfEnd();await fade(0);saveGame('auto');}
+  await fade(1);$('fade').style.opacity=1;[fa,P].forEach(c=>{CINE.poses.delete(c);cineRest(c);});player.st.auto=null;cineEnd();G.flags.faSorry=1;await goMap('village','title',true);kfHold();await fade(0);kfEnd();saveGame('auto');}

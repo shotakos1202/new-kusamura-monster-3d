@@ -2,7 +2,7 @@
 // 各エリアの buildXxx の 最後から kfXxx(mp) を 呼ぶ。場面は「まだ 終わって いなければ、その場所に 入ると 始まる」作り（kfZone）なので、負けても 中断しても やり直せる
 /* ---------- 道具 ---------- */
 function kfZone(mp,r,cond,go){if(!mp.kz){mp.kz=[];const u=mp.update;mp.update=(dt,t)=>{if(u)u(dt,t);kfTick(mp);};}mp.kz.push({r,cond,go});}
-function kfTick(mp){if(mp!==G.map||G.mode!=='field'||dlg.open||!G.party)return;const p=player.grp.position;for(const z of mp.kz||[])if(inR(z.r,p.x,p.z)&&z.cond()){kfHold();z.go();break;}}
+function kfTick(mp){if(mp!==G.map||G.mode!=='field'||dlg.open||!G.party||mp.kzRun)return;const p=player.grp.position;for(const z of mp.kz||[])if(inR(z.r,p.x,p.z)&&z.cond()){kfHold();/* 終わるまで 次を はじめない */mp.kzRun=1;Promise.resolve(z.go()).finally(()=>{mp.kzRun=0;});break;}}
 function kfHold(){G.mode='trans';inp.keys.clear();inp.jx=inp.jz=0;player.st.v=[0,0];}
 function kfEnd(){setFace(player,'normal');G.noFol=false;if(G.map&&G.map.cam0)G.map.camOff=G.map.cam0;G.camAt=null;G.camZoom=1;kfDark(G.map&&G.map.dim||0);G.mode='field';}
 /* 物語が 進むと かわる セリフ：[はじめ, ブラックタワーの あと, エンディングの あと（なければ 塔の あとと 同じ）] */

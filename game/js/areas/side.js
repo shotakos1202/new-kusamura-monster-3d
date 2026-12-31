@@ -261,7 +261,7 @@ QUESTS.o_quit={t:'黒い 服を ぬぐ 日',a:'オオアミシティ',w:'元 黒
 qOn('oami',mp=>{const id='o_quit',N='元 黒服の ユキナ',a=qNpc(mp,kfLook('kuro_f'),-15,-69,0,async()=>{kfFaceTo(a,player);if(!qS(id)){setFace(a,'sad');if(!await qAsk(id,N,['……っ！ お、お願い、だれにも 言わないで！','わたし、黒服を やめたいの。塔が 空っぽに なった すきに、ぬけだして……','でも、昔の 仲間が 追いかけて くるの。たすけて！'],['ありがとう……！ ……あっ、来た！'],['……そうよね。わたし、わるい ことを してきたもの……']))return;}
     kfHold();const x=a.grp.position.x,z=a.grp.position.z,b=kfCast(mp,'kuro_m',x+7,z+3,-Math.PI/2),d=kfCast(mp,'kuro_m',x+8.4,z+2,-Math.PI/2);await Promise.all([walkTo(b,x+2.4,z+1.5,5),walkTo(d,x+3.4,z+0.4,5)]);lookAt(player,b);await kfSay(b,'angry',['見つけたぞ、ユキナ！ 裏切り者は ゆるさねえ！'],'黒服の 男');await kfSay(a,'angry',['もう いやなの！ モンスターを 泣かせるのは！'],N);setFace(player,'angry');
     if(!await kfBattle(b,'sq_quit1'))return;if(!await kfBattle(d,'sq_quit2'))return;await kfSay(b,'sad',['……くそっ。……なあ、ユキナ。','外の 世界って、おれたちでも やり直せるのか？'],'黒服の 男');await kfSay(a,'smile',['……わからない。でも、やって みなきゃ。いっしょに 来る？'],N);await kfSay(b,'surprise',['…………。','……考えとく。行くぞ！'],'黒服の 男');await Promise.all([kfRun(mp,b,[[x+10,z+3]],4),kfRun(mp,d,[[x+10,z+2]],4)]);
-    await kfSay(a,'smile',['ありがとう。あなたが いなかったら、わたし……','わたし、この 町の どうぐやで 働いて みる！ もう、黒い 服は いらないわ。'],N);await fade(1);a.gone=true;await qEnd(id);await fade(0);kfEnd();},qMk(id),()=>!!G.flags.towerDone&&!qDone(id));
+    await kfSay(a,'smile',['ありがとう。あなたが いなかったら、わたし……','わたし、この 町の どうぐやで 働いて みる！ もう、黒い 服は いらないわ。'],N);await fade(1);a.gone=true;kfGone(mp,a);await fade(0);await qEnd(id);kfEnd();},qMk(id),()=>!!G.flags.towerDone&&!qDone(id));
   qNpc(mp,sL('lady',{hair:0x8a5ab0,top:0xf0c0d0,topD:0xd090a8,apron:0xffffff}),12,-25.4,0,()=>say(['いらっしゃいませ！ ……ふふ、にあう？','きのうね、あの ふたりが 面接に 来たの。黒い 服の まま！','みんなで わらっちゃった。'],'どうぐや見習い ユキナ'),null,()=>qDone(id));});
 
 /* ===== 第6章 ===== */

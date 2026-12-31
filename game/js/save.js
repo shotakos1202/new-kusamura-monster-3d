@@ -49,11 +49,13 @@ function endBattleSuspend(){battleSuspendCheckpoint=null;}
 function suspendSave(){if(G.devScene||G.noSuspend||!G.team.length||G.slot==null||G.mode==='title'||G.mode==='narr')return;try{const s=battleSuspendCheckpoint?JSON.parse(JSON.stringify(battleSuspendCheckpoint)):snapshot();s.slot=G.slot;s.suspend=1;localStorage.setItem(SUS_KEY,JSON.stringify(s));}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')suspendSave();});addEventListener('pagehide',suspendSave);
 function saveGame(kind){if(!G.team.length||G.mode==='title')return false;if(G.devScene){if(kind==='manual')toast('シナリオワープ中は 記録しません（タイトルから始め直すと元に戻ります）',2200);return false;}if(G.slot==null)G.slot=0;try{const s=snapshot();localStorage.setItem(SLOT_KEY(G.slot),JSON.stringify(s));clearSuspend();G.savedAt=s.savedAt;if(kind==='auto')toast('自動でレポートしました',1100);return true;}catch(e){toast('レポートを書けませんでした（空き容量を確認してください）',2500);return false;}}
+/* 読みこんだ あと、明るく なってから、その 場所の「着いた とき」の 話を はじめる */
+async function enterLate(){const mp=G.map;if(mp&&mp.onEnter&&G.mode==='field')await mp.onEnter();}
 async function loadGame(s){s=s||readSave();if(!s)return false;
   G.playerName=normalizePlayerName(s.playerName);
   battleSuspendCheckpoint=null;G.team=s.team.map(unpackMon).filter(Boolean);G.learnQ=(s.learnQ||[]).filter(q=>G.team[q.index]&&MV[q.id]).map(q=>({m:G.team[q.index],id:q.id,learned:!!q.learned}));G.box=(s.box||[]).map(unpackMon).filter(Boolean);G.bag=Object.assign({},s.bag);G.bagOrder=(s.bagOrder||[]).slice();bagFix();G.money=s.money||0;G.flags=Object.assign({items:{}},s.flags);
   G.dex={seen:Object.assign({},s.dex&&s.dex.seen),caught:Object.assign({},s.dex&&s.dex.caught)};G.visited=Object.assign({},s.visited);G.playTime=s.playTime||0;G.lastHeal=s.lastHeal||G.lastHeal;G.savedAt=s.savedAt||0;dexSyncTeam();if(boatFix())setTimeout(()=>toast('「かんいボート」が バッグに 入った！ 海は ボートで わたれる',3200),1800);
-  const pos=s.pos||{map:'village',x:0,z:0,r:0};G.fieldDrops=s.fieldDrops||null;G.dropMem=s.dropMem&&s.dropMem.map&&s.dropMem.a?JSON.parse(JSON.stringify(s.dropMem)):null;G.restoringDrops=true;try{await goMap(BUILD[pos.map]?pos.map:'village','title',true);}finally{G.restoringDrops=false;}
+  const pos=s.pos||{map:'village',x:0,z:0,r:0};G.fieldDrops=s.fieldDrops||null;G.dropMem=s.dropMem&&s.dropMem.map&&s.dropMem.a?JSON.parse(JSON.stringify(s.dropMem)):null;G.restoringDrops=true;G.holdEnter=true;/* 着いた ときの 話は、明るく なってから（enterLate） */try{await goMap(BUILD[pos.map]?pos.map:'village','title',true);}finally{G.restoringDrops=false;G.holdEnter=false;}
   if(BUILD[pos.map]){player.grp.position.set(pos.x,0,pos.z);player.grp.rotation.y=pos.r||0;player.st.y=null;camT.copy(player.grp.position);}
   G.area=areaName();refreshFieldDrops(dropArea(),true);return true;}
 // 引き継ぎコード（セーブデータを文字にして書き出す／読み込む）
