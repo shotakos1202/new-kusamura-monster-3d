@@ -12,12 +12,12 @@ def glb_to_gltf(src,dst):
   json.dump(j,open(dst,'w'),separators=(',',':'))
 if os.path.exists(OUT):shutil.rmtree(OUT)
 shutil.copytree(os.path.join(R,'game'),OUT)
-# オープニング動画（v13。作り方は docs/opening.md）。中身が違えば公開を止める。
+# オープニング動画（v14。作り方は docs/opening.md）。中身が違えば公開を止める。
 os.makedirs(os.path.join(OUT,'video'),exist_ok=True)
-with open(os.path.join(R,'assets','video','opening-v13.mp4'),'rb') as f:buf=f.read()
-if hashlib.sha256(buf).hexdigest()!='6564770434d63092e4f4867a5a200c8ab86650f7b8f89b9a9d60ce22665b4b56':
+with open(os.path.join(R,'assets','video','opening-v14.mp4'),'rb') as f:buf=f.read()
+if hashlib.sha256(buf).hexdigest()!='8f758385d355a809c7e96a134b89a856b0a7eee8b9cc87b6048964786b52a743':
   raise ValueError('オープニング動画の内容が想定と一致しません')
-open(os.path.join(OUT,'video','kusamon3d-opening-v13.mp4'),'wb').write(buf)
+open(os.path.join(OUT,'video','kusamon3d-opening-v14.mp4'),'wb').write(buf)
 for q in ['wide','square','tall']:  # スタッフロールの 背景（tools/film_roll.py で 作る）
   if os.path.exists(os.path.join(R,'assets','video','roll-'+q+'.mp4')):shutil.copy(os.path.join(R,'assets','video','roll-'+q+'.mp4'),os.path.join(OUT,'video','roll-'+q+'.mp4'))
 shutil.copy(os.path.join(R,'assets','video','ura-ending.mp4'),os.path.join(OUT,'video','ura-ending.mp4'))  # 裏エンディング（tools/ura/ で 作る）

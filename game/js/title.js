@@ -94,7 +94,7 @@ function playOpening(src,label,hint){
     if(hint&&innerHeight>innerWidth){const tip=document.createElement('div');tip.textContent='よこ向きに すると 大きく 見られます';tip.style.cssText='position:absolute;left:0;right:0;top:max(24px,env(safe-area-inset-top));text-align:center;color:#cfd8e8;font-size:14px;transition:opacity 1s';dialog.append(tip);setTimeout(()=>{tip.style.opacity=0;},6000);}
     document.body.append(dialog);
     dialog.showModal();
-    video.src=src||'video/kusamon3d-opening-v13.mp4';
+    video.src=src||'video/kusamon3d-opening-v14.mp4';
     startPlayback();
   });
 }
