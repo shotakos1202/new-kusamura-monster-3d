@@ -55,7 +55,7 @@ function buildOami(){const mp=newMap();mp.area='オオアミシティ';mp.bounds
   stall(-8,-34,0x5ac04a,'',['やさいの 屋台だ。','6ばんどうろの 山で とれた やさいが ならんでいる。']);
   {pkPut(g,'oaStone',K=>{K.box(1.50,0.16,1.50,0,0.08,0,{k:'stone',c:0x9a9890,b:0.03});K.box(1.14,0.22,1.14,0,0.27,0,{k:'stone',c:0xb0aca2,b:0.04});K.lathe([[0.62,0.36],[0.50,1.90],[0.56,1.94],[0.56,2.06],[0,2.42]],4,0,0,0,{k:'floor',c:0x8e949c,ry:Math.PI/4,b:0,j:0});for(let i=0;i<4;i++){K.push(0,1.32,0,i*Math.PI/2);K.push(0,0,0.415,0,-0.055);K.box(0.52,0.62,0.025,0,0,0,{k:'gold',c:0xc89a48,b:0.01});K.lathe([[0.10,0],[0.10,0.012]],3,0,0.16,0.016,{k:'paint',c:0x3a2c1a,rx:Math.PI/2,b:0});for(let j=0;j<3;j++)K.box(0.34-j*0.06,0.032,0.006,0,-0.02-j*0.09,0.016,{k:'paint',c:0x4a3820,b:0});K.pop();K.pop();}},8,0.02,-34);mp.circles.push([8,-34,0.8]);mp.inter.push({x:8,z:-32.6,fz:-34,r:1.4,act:()=>say(['道しるべの 石だ。','「北 ブラックタワー（旧 星見の 丘）  東 8ばんどうろ・ぼうそうむら  南 7ばんどうろ・タカネシティ」','この 町は、むかしから 道が 集まる 町らしい。'])});}
   // 東の 出口：8ばんどうろ（黒服が ふさいでいる。塔の 事件の あとで 通れる）
-  entranceGate(mp,39.4,-40,-Math.PI/2,'8ばんどうろ','ぼうそうむら へ','オオアミシティ','');
+  entranceGate(mp,39.4,-40,Math.PI/2,'8ばんどうろ','ぼうそうむら へ','オオアミシティ','');
   if(!F.towerDone){[[37.6,-41.2],[37.6,-38.8]].forEach(([x,z],i)=>{const b=addNPC(mp,{model:i?'kuro_f':'kuro_m',style:i?'bun':'spiky',hair:0x2a2a2a,top:0x1a1a1e,topD:0x0e0e12,pants:0x1a1a1e,boot:0x111111,dress:!!i},x,z,-Math.PI/2,null,(c,dt)=>turnTo(c,-Math.PI/2,dt,3));b.onTalk=async()=>{await say(['……ここは 通さない。','あの方の 命令だ。'],i?'黒服の 女':'黒服の 男');};});mp.blocks.push([38.4,40,-42,-38]);}
   else mp.triggers.push({r:[39.6,40,-42,-38],go:()=>goMap('route8','west')});
   // 町の人

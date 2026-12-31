@@ -14,7 +14,7 @@ SCAN="""()=>{const mp=G.map,out=[],V=()=>new THREE.Vector3();mp.g.updateMatrixWo
   const p=o.localToWorld(ce.clone()),n=V().set(0,0,1).transformDirection(o.matrixWorld),r=V().set(1,0,0).transformDirection(o.matrixWorld),mir=o.matrixWorld.determinant()<0;let hid=false;for(let q=o;q;q=q.parent)if(!q.visible)hid=true;
   /* その 看板の 前に 立った ときの カメラから、板の 5点が 見えるか */let block=0,who={};const co=mp.camOff,stand=V().set(p.x,0,p.z+2.2),C=V().set(stand.x+co[0],groundAt(p.x,p.z+2.2)*0.75+co[1],stand.z+co[2]),rc=new THREE.Raycaster(),gone=goneAt(C);
   if(flat&&!hid)[[0,0],[-.4,-.3],[.4,-.3],[-.4,.3],[.4,.3]].forEach(([a,b])=>{const q=o.localToWorld(V().set(ce.x+a*sz.x,ce.y+b*sz.y,ce.z+0.02)),d=q.clone().sub(C),L=d.length();rc.set(C,d.normalize());rc.far=L-0.06;const h=rc.intersectObjects(all.filter(x=>x!==o&&!gone.has(x)&&x.visible&&!(x.material.transparent&&x.material.opacity<0.5)),false).filter(x=>x.object.geometry.type!=='PlaneGeometry'||!x.object.material.transparent);if(h.length){block++;const k=(h[0].object.name||h[0].object.geometry.userData.n||h[0].object.geometry.type)+(h[0].object.isInstancedMesh?'*':'')+' '+h[0].point.x.toFixed(1)+','+h[0].point.y.toFixed(1)+','+h[0].point.z.toFixed(1);who[k]=1;}});
-  const ws=V();o.getWorldScale(ws);out.push({tx:u.map(t=>t.t),l:Math.min(...u.map(t=>t.l)),r:Math.max(...u.map(t=>t.r)),p:[p.x,p.y,p.z].map(v=>+v.toFixed(2)),n:[n.x,n.y,n.z].map(v=>+v.toFixed(2)),w:+(sz.x*ws.x).toFixed(2),h:+(sz.y*ws.y).toFixed(2),px:+(Math.max(...u.map(t=>t.h))*sz.y*ws.y).toFixed(2),flat,hid,mir,block,who:Object.keys(who),cam:V().copy(C).sub(p).normalize().dot(n)});});});return out;}"""
+  const ws=V();o.getWorldScale(ws);out.push({tx:u.map(t=>t.t),ln:c._l||[],l:Math.min(...u.map(t=>t.l)),r:Math.max(...u.map(t=>t.r)),p:[p.x,p.y,p.z].map(v=>+v.toFixed(2)),n:[n.x,n.y,n.z].map(v=>+v.toFixed(2)),w:+(sz.x*ws.x).toFixed(2),h:+(sz.y*ws.y).toFixed(2),px:+(Math.max(...u.map(t=>t.h))*sz.y*ws.y).toFixed(2),flat,hid,mir,block,who:Object.keys(who),cam:V().copy(C).sub(p).normalize().dot(n)});});});return out;}"""
 FRONT="""async([p,n,w])=>{G.mode='x';const s=new THREE.Vector3(...n),d=Math.max(2.6,w*1.5);player.grp.position.set(p[0]+s.x*30,0,p[2]+s.z*30);camT.set(p[0],0,p[2]);fieldUpdate(0.0001,3.2);cam.position.set(p[0]+s.x*d+s.z*d*.25,p[1]+d*.32,p[2]+s.z*d-s.x*d*.25);cam.lookAt(p[0],p[1]-0.1,p[2]);cam.updateMatrixWorld();gUni.time.value=LK.time.value=3;if(typeof LKB==='object'&&LKB.see)LKB.see.value&&0;POST.on=true;POST.render(fieldScene,cam);return R.domElement.toDataURL('image/jpeg',0.9);}"""
 OLD=re.compile(r'\d+番道路|いわの 山')
 async def main():
@@ -43,9 +43,14 @@ async def main():
             elif s['n'][2]>0.35 and s['block']>=2:e.append(f"かくれる {s['block']}/5 "+'／'.join(s['who'])[:90])
             if s['p'][1]-s['h']/2<0.0 and s['n'][1]<0.9:e.append('地面に うまる')
             if any(OLD.search(t) for t in s['tx']):e.append('古い 書き方')
+            # 東西の 門の わきの 看板（「← 名前」「名前 →」）：近い 方の 端と 矢印の 向きが 合っているか（2026-12-31 オオアミの 東の 門が ぎゃくだった）
+            mm=re.match(r'^(←) [^←→↑↓]+$|^[^←→↑↓]+ (→)$',(s['ln'] or [''])[0] or '')
+            if mm and s['n'][2]>0.5:
+              B=await pg.evaluate('()=>G.map.bounds');dl,dr=s['p'][0]-B[0],B[1]-s['p'][0]
+              if min(dl,dr)<8 and (dl<dr)!=bool(mm.group(1)):e.append('矢印が ぎゃく')
             if m in('miraiV','dpRoof') and s['p'][1]<10:e=[]  # 展望台から 見下ろす 町の 看板は 読む物では ない（歩く 町は mirai で 見る）
             if e:ng+=1
-            print('NG ' if e else 'ok ',m,'|'.join(s['tx'])[:60],s['p'],'向き',s['n'],f"{s['w']}x{s['h']}",' ／ '.join(e),flush=True)
+            print('NG ' if e else 'ok ',m,'|'.join(t for t in (s['ln'] or s['tx']) if t)[:60],s['p'],'向き',s['n'],f"{s['w']}x{s['h']}",' ／ '.join(e),flush=True)
             if OUT and s['flat']:
               a=Image.open(io.BytesIO(base64.b64decode((await pg.evaluate(FRONT,[s['p'],s['n'],s['w']])).split(',')[1])));c=Image.open(io.BytesIO(base64.b64decode((await pg.evaluate(g['SHOT'],[s['p'][0],s['p'][2]+2.2])).split(',')[1])))
               S=Image.new('RGB',(a.width*2,a.height));S.paste(a,(0,0));S.paste(c,(a.width,0));d=ImageDraw.Draw(S);d.rectangle([0,0,250,14],fill=(150,0,0) if e else (0,0,0));d.text((3,2),f"{m} {s['p'][0]:.0f},{s['p'][2]:.0f}",fill=(255,255,0));ims.append(S)

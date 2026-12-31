@@ -65,7 +65,7 @@ function makeHouse(w,d,h,roofC,wallC,o){o=o||{};const g=new THREE.Group(),seed=(
   mk(geo,PROPM,0,0,0,g);g.userData.house={w,d,h,seed};return g;}
 
 /* ---------- 看板：字は 前と 同じ 大きさ。板の 絵を 木目に ---------- */
-function signTex(l1,l2,W,H,o){o=o||{};const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d'),F=' "M PLUS Rounded 1c",sans-serif',n=o.rows||3;
+function signTex(l1,l2,W,H,o){o=o||{};const c=document.createElement('canvas');c.width=W;c.height=H;c._l=[l1,l2];/* 点検の 道具が 矢印を 読む */const k=c.getContext('2d'),F=' "M PLUS Rounded 1c",sans-serif',n=o.rows||3;
   /* 字は 板の はばと 高さに おさまる いちばん 大きい 寸法。長い 名前は 自動で 小さくなる */
   const fit=(t,m)=>{k.font='800 100px'+F;const n0=(t.match(/[←→↑↓]/g)||[]).length,p=t.replace(/[←→↑↓]/g,''),q=k.measureText&&k.measureText(p),w=(q&&q.width>0?q.width:p.length*100)+n0*100;return Math.floor(Math.min(m,W*0.90/w*100));};
   const draw=()=>{let sd=(l1+l2).length*77+13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};k.globalAlpha=1;if(o.city){k.fillStyle='#f6f8fa';k.fillRect(0,0,W,H);k.fillStyle='#2f6aa8';k.fillRect(0,0,W,H*0.07);k.fillRect(0,H*0.93,W,H*0.07);k.textAlign='center';k.textBaseline='middle';write();return;}k.fillStyle=o.bg||'#dcb884';k.fillRect(0,0,W,H);for(let i=0;i<n;i++){const y=i*H/n;k.globalAlpha=0.08+rn()*0.08;k.fillStyle=i%2?'#5a3a1c':'#f0d0a0';k.fillRect(0,y,W,H/n);k.globalAlpha=1;}
