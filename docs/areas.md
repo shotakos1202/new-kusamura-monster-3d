@@ -262,6 +262,7 @@
 - **タカネシティ「雲の 上の 風の 町」** `takane_city.js`：白い 石の 家と 屋上の じゅうたん、まん中の 風の 塔、祈りの 旗、風ぐるまの 道、気球、町の 外は 雲海（biome.js の takane。`br`＝道の 所だけ 尾根で つなぐ、`south`）。道の 形は `TK_PATH`。展望台（28,-38.4）は `tkView`（3種類の ながめ）
 - **オオアミシティ「夜の ネオンと 電気の 街」** `oami_city.js`：いつも 夜（`mp.night=1` で ガラスの 半分くらいに 明かりが つく）。ネオン管 `twTubes`・ネオン文字 `twNeon`・電気の 柱と アーク `oaCoil`＋`twBolts`・ぬれた 道の 映りこみ `twWet`・立体映像 `twHolo`・サーチライト `twBeams`・街路樹の 電飾。ブラックタワーは `F.towerDone` の 前が 赤、あとが 青と 金（星あかりの 塔）。家を 動かしたら `OA_BL`（屋上の わくの 表）も 直す
 - **ぼうそうむら「竜の 里」** `bousou_city.js`：うす紫の 朝もやの 谷。うろこ屋根で 棟が 1ぴきの 竜に なって いる 家 `boHouse`（`CITY_ON='dragon'`）、うろこの 石だたみ（`BO_PATH`）、竜の 炎の かがり火 `boTorch`、あばら骨の 門 `boRibs`、竜の 骨 `boBones`、卵の 巣 `boNest`、北に ねむる 竜の 岩山 `boSleeper`（近くで 調べられる）、空を まわる 竜と 地面の 影 `twDragons`、炎 `twFlames`
-- バトルの 背景も 街に 合わせた：`town_venues.js` の onsen・wind・neon・ryu（`BV_TOWN`）
+- **ハナサキタウン「花の 町」** `hana_city.js`：花を ふせた 形の 屋根の 家 `hnHouse`（`CITY_ON='hana'`。ジムは もらった 外観モデルの まま）、花の 石だたみと 広場の 花びらの 絵（`HN_PATH`・`HN_PAT`）、花の 帯と 花畑 `twBlooms`（何千本でも 1回の 描画）、バラの 門 `hnArch`、大きな 花 `hnBig`、花の 木 `hnTree`、花時計 `hnClock`（スマホの 本当の 時こく）、すずらんの 街灯 `hnLamp`、ちょう `twFlies`、虹 `twRainbow`。2ばんどうろと 同じ マップなので、光・空気の 色は 変えて いない。バトル背景 hana は 町の 中だけ（2ばんどうろは 草原）
+- バトルの 背景も 街に 合わせた：`town_venues.js` の onsen・wind・neon・ryu・hana（`BV_TOWN`）
 - エンディングの モリタと ウエノの 場面も 新しい ユノハマで 撮り直した。1場面だけ 入れかえる ときは `tools/film_roll_patch.py`
-- つぎの 案（未着手）：セセラギ（水の 都）・ハナサキ（花の 町）・とよっちょむら（ふるさとの 里山）・ミライポート（未来の 港町）
+- つぎの 案（未着手）：セセラギ（水の 都）・とよっちょむら（ふるさとの 里山）・ミライポート（未来の 港町）
