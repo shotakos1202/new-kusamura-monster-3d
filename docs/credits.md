@@ -10,6 +10,7 @@
 | game/props/gym_water.glb・gym_grass.glb・gym_fire.glb | ジムの外観（本人提供・2026-12-20）。ハナサキ＝くさ、セセラギ・カモガワ＝みず、ユノハマ＝ほのお。町の家の幅に合わせて縮めて置く（world.js の GYM_MODELS）。 | 本人提供 |
 | assets/models/monsters/069-tsunoryuu.glb・070-ootsunoryuu.glb | ツノリュウ・オオツノリュウ（2026-12-31 作り直し） | Claude がコードで作ったもの（`tools/make_tsuno.py`。外の素材は使っていない） |
 | assets/models/monsters/089-hisuiko.glb・090-hisuiryu.glb・091-hisuijin.glb | ヒスイコ・ヒスイリュウ・ヒスイジン（2026-12-31 作り直し） | Claude がコードで作ったもの（`tools/make_hisui.py`。外の素材は使っていない） |
+| assets/models/monsters/093-uppy.glb・094-minezou.glb・094-minezou-jashin.glb・095-sazanami.glb | ウッピー・ミネゾーウ・邪神ミネゾーウ・さざなみ（2026-12-31 作り直し） | Claude がコードで作ったもの（`tools/make_gods.py`。外の素材は使っていない） |
 | game/fx/flame・boom・smoke・splash・bits.webp | 技の演出の絵（炎・爆発・煙・水しぶき・葉や雪の結晶などの小さな形） | Claude が計算で描いたもの（`tools/fxbake/`。外の素材は使っていない） |
 | assets/models/hero/kusamon2-hero-motion.glb | 主人公（動きの確認用デモ・マントの焼き込み変形つき。ゲームでは動きもマントもその場で計算し、デモの動きとマントの変形は使わない）。剣の柄は Quaternius（CC0）の素材をもとにしたもの | 本人提供 |
 | assets/models/hero/cape-physics.mjs・cape-input.json | 主人公のマントの物理と格子（game/js/cape_physics.js にそのまま入れ、同じ計算の高速版を追加） | 本人提供 |

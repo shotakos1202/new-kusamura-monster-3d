@@ -2,7 +2,7 @@
 const YM_DARK=[0x4a4060,16,120,0.42,0xa898d8,0.40,0x8880b8],YM_MIST=[0x6a6080,3,40,0.34,0xa898d8,0.42,0x9088b8];
 const YM_V='radial-gradient(circle at 50% 50%,rgba(10,6,26,0) 42%,rgba(6,4,20,.74))';
 /* 影だけに する：からだは 真っ黒、目だけ 赤く 光る。K.fog(true)＝霧に とける */
-function ymShade(mz){const m=new THREE.MeshBasicMaterial({color:0x07050c,side:THREE.DoubleSide}),e=new THREE.MeshBasicMaterial({color:0xff2a3c,fog:false}),L=[];let hd=null;mz.traverse(o=>{if(o.name==='Head')hd=o;if(o.isMesh){o.material=/^Head_[45]$/.test(o.name)?e:m;o.castShadow=false;}});
+function ymShade(mz){const m=new THREE.MeshBasicMaterial({color:0x07050c,side:THREE.DoubleSide}),e=new THREE.MeshBasicMaterial({color:0xff2a3c,fog:false}),L=[];let hd=null;mz.traverse(o=>{if(o.name==='Head')hd=o;if(o.isMesh){o.material=/^Eye/.test((o.parent&&o.parent.name)||'')||/^Eye/.test(o.name)?e:m;/* 目の 部品は 名前（Eye.L など）で 見分ける */o.castShadow=false;}});
   mz.updateMatrixWorld(true);if(hd&&hd.worldToLocal)[-0.36,0.36].forEach(x=>{const s=cineGlow(0xff1830,1),v=hd.worldToLocal(new THREE.Vector3(x,3.45,1.42).add(mz.position));s.position.copy(v);s.scale.setScalar(0.36);hd.add(s);L.push(s);});
   return{fog(b){m.fog=b;m.needsUpdate=true;},eye(k,z){L.forEach(s=>{s.material.opacity=k;s.scale.setScalar(z||0.36);});e.color.setRGB(k,0.10*k,0.16*k);}};}
 /* 流れる 湯けむり */
