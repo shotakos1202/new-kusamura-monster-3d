@@ -17,7 +17,7 @@ const KIND_OVR={minamori:{'^orb':'wisp'},reiou:{'^spark':'wisp'},voidrem:{'^wing
 // （「Arm.L」のような点区切りの名前も左右の判定に使う：以前は左右が同じ向きに動いていた）
 const ANIM_OVR={minamori:{hover:0.12,nest:{'^hairback':'cloth','^lockvine':'sway'}},yuira:{hover:0.08,nest:{'^ear':'sway','^wishseed':'float'}},
  happaru:{waddle:0.06},kokedama:{waddle:0.08},namigame:{waddle:0.04},koromagu:{waddle:0.05},magumajiro:{waddle:0.04},kirakoro:{waddle:0.06},kiraseki:{waddle:0.03},
- tsunoryuu:{nest:{'^tailend':'tailend'}},ootsunoryuu:{nest:{'^tailend':'tailend'}},
+ tsunoryuu:{nest:{'^tailend':'tailend'}},ootsunoryuu:{nest:{'^tailend':'tailend'}},hisuiko:{nest:{'^tailend':'tailend'}},hisuiryu:{nest:{'^tailend':'tailend'}},hisuijin:{nest:{'^tailend':'tailend'}},
  hidane:{hover:0.12},chouchinko:{hover:0.12,waddle:0.07},umibouzu:{hover:0.06},mizuchi:{hover:0.1,waddle:0.04}};
 function glbMon(id){const root=GLB[id].clone(true),g=new THREE.Group(),P={glb:true,parts:[]};g.add(root);const fit=(GLB[id].userData.fit||1)*((typeof MON!=='undefined'&&MON[id]&&MON[id].bs)||1);/* bs：データの bsize（バトル・図鑑での大きさの倍率） */if(fit!==1)root.scale.multiplyScalar(fit);P.glow=[];
 root.traverse(o=>{if(o.isMesh){o.material=rimFx(o.material.clone());o.material.needsUpdate=true;o.castShadow=true;if(o.material.emissive&&o.material.emissive.getHex()!==0&&!/eye/i.test((o.name||'')+' '+((o.parent&&o.parent.name)||''))){/* 目の光（ハイライトなど）はちらつかせない */o.material.userData.ei=o.material.emissiveIntensity||1;P.glow.push(o.material);}}});
