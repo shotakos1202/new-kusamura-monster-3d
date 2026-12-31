@@ -55,7 +55,7 @@ function buildForest(){const mp=newMap();mp.area='まよいの もり';mp.deepAr
   const canM=leafMat(0x2f7a3a,{transparent:true,opacity:1}),canM2=leafMat(0x3f8f44,{transparent:true,opacity:1});/* 大きな木の 葉：かたまりを まとめて 1つの 形に */const bigLeaf=(bl,mt,par,sd)=>leafMk(leafBlobs(bl,{size:3.6,den:3.2,seed:sd}),mt,0,0,0,par,false);
   {const bb=[[0,23,0,9],[6,21,3,6.5],[-6,21.5,-2,6.8],[2,22,-7,6.2],[-3,25.5,3,6],[4,24,6,5.5]];bigLeaf(bb.filter((_,i)=>i%2===0),canM,big,51);bigLeaf(bb.filter((_,i)=>i%2),canM2,big,53);}
   // らせん階段（南から東・北を回って西の展望台へ）
-  for(let i=0;i<15;i++){const a=i*18*Math.PI/180,x=TX+Math.sin(a)*6.7,z=TZ+Math.cos(a)*6.7,t=0.3*(i+1);mp.solids.push({c:[x,z,1.08],top:t});const st=mk(BX(2.1,0.22,1.5),woodM,x,t-0.11,z,g);st.rotation.y=a;mk(CY(0.1,0.1,t,6),woodD,x+Math.sin(a)*0.8,t/2,z+Math.cos(a)*0.8,g);}
+  for(let i=0;i<15;i++){const a=i*18*Math.PI/180,x=TX+Math.sin(a)*6.7,z=TZ+Math.cos(a)*6.7,t=0.3*(i+1);mp.solids.push({c:[x,z,1.08],top:t});if(i<14){/* 板と 板の つなぎ目：幹の 側と 外側に 小さな すき間が あり、幹の 側へ 落ちると 出られなかった（2027-01-01） */const b=a+Math.PI/20;mp.solids.push({c:[TX+Math.sin(b)*6.0,TZ+Math.cos(b)*6.0,0.66],top:t+0.3},{c:[TX+Math.sin(b)*7.05,TZ+Math.cos(b)*7.05,0.56],top:t+0.15});}const st=mk(BX(2.1,0.22,1.5),woodM,x,t-0.11,z,g);st.rotation.y=a;mk(CY(0.1,0.1,t,6),woodD,x+Math.sin(a)*0.8,t/2,z+Math.cos(a)*0.8,g);}
   // 展望台・つり橋・西の木の上
   const DK=W.deck,BR=W.bridge,WP=W.wp;
   mp.solids.push({r:DK,top:4.5},{r:BR,top:4.5},{r:WP,top:4.5});
